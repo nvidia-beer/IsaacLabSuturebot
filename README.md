@@ -1,0 +1,195 @@
+# IsaacLabSuturebot
+
+An Isaac Lab 3.0 project for a **single entry/exit needle throw using left and right
+stereo cameras**. A privileged state policy learns with PPO, then a camera student
+learns from that teacher on the states the student visits, following the
+[NVIDIA tutorial](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/2026-10.0/train-a-robot-arm/index.html).
+
+![Eight physical scenes: left and right camera in each row](docs/media/stereo_eight_scenes.png)
+
+The current primitive is a curved needle driven by a finite Cartesian force/torque
+servo through deformable FEM tissue: the held-needle part of the
+[SutureBot](https://suturebot.github.io/) needle throw. **Articulated dVRK control,
+pickup/handoff, trailing thread, and knot tying remain unimplemented here.**
+The bundled `fem_dvrk` example provides measured-motion replay and visual references;
+training advances the separate physical needle/FEM solver.
+The original bundled `suturebot_rig.usda` also contains two actual PSM joint
+chains with finite drives. A [CPU actuation diagnostic](docs/ARTICULATION.md)
+verifies those available articulations; they are not connected to this training
+backend's needle or tissue.
+
+## Install
+
+Linux x86-64 or ARM64, Python 3.12, `uv`, and an NVIDIA CUDA 13-compatible driver.
+Validated hardware: DGX Spark / GB10.
+
+```bash
+cd /home/beer/Dev/Robotics/IsaacLabSuturebot
+git -c protocol.file.allow=always submodule update --init --recursive
+uv sync --locked --extra isaaclab
+uv run --locked --extra isaaclab pytest -q -m 'not integration'
+```
+
+The solver is a Git submodule at `third_party/newton-solver-suturebot`, sourced from
+`/home/beer/Dev/Robotics/NewtonSolvers/newton-solver-suturebot`. The local URL is
+intentional; substitute a shared remote when moving to another machine. Prepared
+assets are bundled in the submodule; the original dataset is optional.
+
+Isaac Lab uses the tutorial's release commit. Newton is overridden to **1.8.0**,
+required by the solver, with Warp 1.17/cu13 and MuJoCo/MuJoCo-Warp 3.17. A small
+model-builder compatibility adjustment lives in this repository; installed
+packages are not patched.
+
+## Pass the eight-scene gate first
+
+```bash
+uv run --locked --extra isaaclab suturebot-scale --num-envs 8 --steps 120
+uv run --locked --extra isaaclab python scripts/render_stereo.py --num-envs 8
+uv run --locked --extra isaaclab python scripts/check_native.py
+```
+
+Eight concurrent spawned workers own independent MuJoCo models, FEM state,
+contact history, and actions. The gate checks finite states, positive element
+volumes, exact fixed boundaries, actual motion, concurrent worker intervals,
+and selective-reset isolation. Each scene preserves **7,205 vertices and 29,160
+tetrahedra** from Wound 1, with the source material and numerical tolerances.
+
+Training and native environment creation require `outputs/scaling.json`. Evidence
+is bound to sources, physical assets, integration settings, dependency versions,
+and GPU identity. Rerun the gate after changing them, or before increasing the
+number of worlds. Reset seeds and free-air reset perturbations may vary.
+
+The latest GB10 scaling gate measured **87 environment steps/s above tissue**.
+With CUDA MPS, eight scenes actively piercing tissue measured **56 environment
+steps/s**, preserving mesh resolution and solver tolerances. The optional launcher
+starts and cleans up a private MPS daemon:
+
+```bash
+scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-train --mode teacher --stage approach --num-envs 8 --iterations 1000 --output logs/approach_teacher
+```
+
+These are independently owned process scenes. Contact, host synchronization and
+physical resets remain bottlenecks. See [performance and reproducible
+benchmarks](docs/PERFORMANCE.md) and [validation](docs/VALIDATION.md).
+
+The [eight-scene stereo reference video](docs/media/reference_extraction.mp4)
+shows physical insertion and complete needle extraction. It uses a geometric
+reference controller. [Learning experiments](docs/EXPERIMENTS.md) separately
+report the evaluated PPO and camera policies.
+
+## Train and evaluate
+
+```bash
+# Privileged state PPO teacher.
+uv run --locked --extra isaaclab suturebot-train --mode teacher --stage approach --num-envs 8 --iterations 1000 --output logs/approach_teacher
+
+# Student acts, frozen teacher labels; two consecutive left/right RGB pairs.
+uv run --locked --extra isaaclab suturebot-train --mode student --stage approach --num-envs 8 --iterations 1000 --checkpoint logs/approach_teacher/model_final.pt --output logs/approach_student
+
+# One independently counted episode per environment, with fresh seeded resets.
+uv run --locked --extra isaaclab suturebot-evaluate --controller teacher --stage approach --checkpoint logs/approach_teacher/model_final.pt --output outputs/teacher_evaluation.json
+uv run --locked --extra isaaclab suturebot-evaluate --controller student --stage approach --checkpoint logs/approach_student/model_final.pt --output outputs/student_evaluation.json
+```
+
+Checkpoint creation validates the learning pipeline; task mastery requires a
+separate evaluation. Reports identify controller, stage, success rate, timeouts,
+and accepted entry/exit errors. Reference-control reachability is not learned
+policy success.
+
+Resume with `--checkpoint` and a fresh `--output` directory. Existing run
+directories are protected because periodic checkpoints depend on their original
+`run.json` for task and observation metadata.
+
+| Stage | Completion condition |
+| --- | --- |
+| `approach` | Recover the canonical pre-entry pose from a small free-air reset perturbation; any puncture fails the trial. |
+| `insert` | First accepted physical entry lies within 1 mm of the material entry goal. |
+| `exit` | Valid entry followed by an accepted outward exit within 1 mm of the exit goal. |
+| `extract` | Valid entry/exit, needle outside, negligible shaft engagement, low speed; this does not certify thread pull-through. |
+
+Select later stages with `--stage insert`, `exit`, or `extract`. Promotion is
+explicit, not based on an iteration counter. Later stages start at the canonical
+pre-entry pose and retain earlier requirements. Resets never invent an insertion
+tunnel. Intermediate wound-gap crossings are permitted; a wrong first entry
+permanently fails the episode. Run a physical reachability reference separately:
+
+```bash
+uv run --locked --extra isaaclab suturebot-evaluate --controller reference --stage exit --output outputs/reference_exit.json
+```
+
+## Observations and controls
+
+- Six normalized actions increment Cartesian position/rotation targets. The
+  solver applies finite forces; actions never overwrite physical poses. Zero
+  holds the last target. Control is 60 Hz with four normal physics substeps and
+  adaptive convergence safeguards.
+- Teacher/critic: 43 privileged state values. The default student receives only
+  live ray-traced stereo RGB, with two frames of history (`12 × 144 × 192`).
+  Channels are previous left/right followed by current left/right. Selective
+  resets replace both frames in the reset scene. The student receives neither
+  tissue state, actual needle pose, nor absolute commanded pose.
+- `--student-inputs stereo-command` enables the optional 17-value commanded-pose,
+  previous-action and stage input. This variant can exploit the fixed task's
+  commanded position, so it needs separate visual-ablation evidence.
+- Tissue vertices and needle transforms update from accepted physical states.
+  The eyes have distinct optical centers and real disparity. Recorded frames
+  are never substituted for simulated observations.
+- The default fixed 8 mm pair is a reproducible simulator target, distinct from
+  the recorded episode's approximately 5.41 mm annotation pair.
+
+The default rig is a synthetic rectified pair. `--camera-source recording`
+selects fitted native dVRK cameras, with consistent phantom coordinate mapping.
+Those camera estimates are **not independently calibrated or rectified**. See
+[data provenance and conventions](docs/DATA.md).
+
+The default view samples the needle diameter at roughly two to three pixels.
+See [camera sampling](docs/CAMERA_SAMPLING.md) for resolution, depth sensitivity
+and full-trajectory image coverage. `--image-size WIDTH HEIGHT` and
+`--camera-distance-scale SCALE` configure new students. Resuming or evaluating
+a student restores its saved image settings and validates its numerical camera
+calibration before loading weights.
+
+Evaluate camera dependence with `suturebot-evaluate --controller student ...
+--stereo-ablation blank` or `--stereo-ablation swap`, using the same checkpoint,
+seed and stage as the normal evaluation. Both eyes being connected to the CNN
+does not by itself establish learned stereo dependence.
+
+```bash
+uv run --locked --extra isaaclab suturebot-data --output outputs/recording.json
+uv run --locked --extra isaaclab python scripts/render_stereo.py --recording-cameras
+uv run --locked --extra isaaclab python -m newton_solver_suturebot.examples fem_dvrk
+```
+
+## Integration and checks
+
+Native tasks are `Isaac-SutureBot-State-v0` and `Isaac-SutureBot-Stereo-v0`.
+They use `DirectRLEnv`, the normal Newton manager lifecycle, and the standard
+RSL-RL wrapper. `SutureSolverCfg.class_type` installs the custom manager, which
+dispatches coupled physical workers and mirrors accepted states into Isaac Lab's
+Newton model. See [integration details](docs/ISAACLAB_INTEGRATION.md).
+
+```text
+src/isaaclab_suturebot/
+  physics.py       custom Newton manager and physical worker adapter
+  tasks/           native env, configs, PPO/distillation models
+  curriculum.py    accepted-event stages, rewards, observations
+  rendering.py     deformable stereo ray tracing
+  scaling.py       gate and reproducibility evidence
+  train.py         teacher and student training
+  evaluate.py      exact first-episode evaluation
+  reference.py     finite-servo reachability reference
+  data.py          recording, stereo, single annotation pair
+third_party/newton-solver-suturebot/   physical solver Git submodule
+```
+
+```bash
+uv run --locked --extra isaaclab ruff check src scripts tests
+uv run --locked --extra isaaclab ruff format --check src scripts tests
+SUTUREBOT_TEST_DEVICE=cuda:0 uv run --locked --extra isaaclab pytest -q
+```
+
+Tests cover live stereo geometry, world isolation, event/failure/reset semantics,
+student input isolation, gate invalidation, source provenance, and real model
+configuration compatibility. The submodule has its own physical unittest suite.
+
+License: Apache-2.0. See [third-party notices](THIRD_PARTY_NOTICES).

@@ -1,0 +1,96 @@
+{
+  "scope": "CPU exact source planner endpoint; archived trace poses use rest pad only, final state uses actual archived deformation",
+  "endpoint_clearance_m": 0.0008670734790490685,
+  "endpoint_winding": 8.061822630098497e-17,
+  "goal_pose": [
+    0.0298117348196442,
+    -0.04938687982337216,
+    0.007725232791939466,
+    0.6487982273101807,
+    0.2476653903722763,
+    0.6733830571174622,
+    0.2535311281681061
+  ],
+  "trace_rest_pad_bounds": [
+    {
+      "step": 672,
+      "rest_pad_bounds_m": [
+        -0.0029768141112690226,
+        -0.0029768141112690226,
+        -0.0029768141112690226,
+        -0.0029768141112690226,
+        -0.0029768141112690226,
+        -0.0029768141112690226,
+        -0.0029768141112690226,
+        -0.0029768141112690226
+      ]
+    },
+    {
+      "step": 708,
+      "rest_pad_bounds_m": [
+        0.0008668969367378029,
+        0.0008668969367378029,
+        0.0008668969367378029,
+        0.0008668969367378029,
+        0.0008668969367378029,
+        0.0008668969367378029,
+        0.0008668969367378029,
+        0.0008668969367378029
+      ]
+    },
+    {
+      "step": 840,
+      "rest_pad_bounds_m": [
+        0.0008670701342769494,
+        0.0008670701342769494,
+        0.0008670701342769494,
+        0.0008670701342769494,
+        0.0008670701342769494,
+        0.0008670701342769494,
+        0.0008670701342769494,
+        0.0008670701342769494
+      ]
+    }
+  ],
+  "actual_final_clearance_lower_bounds_m": [
+    0.0008670662486357066,
+    0.0008670662486357066,
+    0.0008670662486357066,
+    0.0008670662486357066,
+    0.0008670662486357066,
+    0.0008670662486357066,
+    0.0008670662486357066,
+    0.0008670662486357066
+  ],
+  "actual_final_maximum_active_node_deformation_m": [
+    3.885641242796533e-09,
+    3.885641242796533e-09,
+    3.885641242796533e-09,
+    3.885641242796533e-09,
+    3.885641242796533e-09,
+    3.885641242796533e-09,
+    3.885641242796533e-09,
+    3.885641242796533e-09
+  ],
+  "wall_seconds": 5.284126391998143,
+  "archive_inputs": {
+    "extraction.json": {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/reference/extraction.json",
+      "sha256": "a7a3ec4a70dcbc9bb4aabce3f71553a358d1d07e665acd0029000b6e0054109e"
+    },
+    "extraction.final_state.npz": {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/reference/extraction.final_state.npz",
+      "sha256": "1cc133784d4c390fb7f5ae494918169a371b18146377e8b48f2199ff6711db44"
+    }
+  },
+  "implementation_sha256": {
+    "src/isaaclab_suturebot/clearance.py": "11fd480c8df4979bba35214d008814b41581f335d91cd59b04e14f44c22f0b13",
+    "src/isaaclab_suturebot/curriculum.py": "9d9d01e745b1017e233acad8d16862f54775a13e0074070f0ae4153280fe0a59",
+    "src/isaaclab_suturebot/reference.py": "c3077cf575229f7162531562dc98742c2fe5ef3a4e12e98be2a487c84e11219b"
+  },
+  "geometry_reconstruction": {
+    "device": "cpu",
+    "physical_steps": 0,
+    "method": "newton_solver_suturebot.parallel._make_scene(SutureSceneConfig(device=\"cpu\"),0), _geometry; CUDA_VISIBLE_DEVICES empty"
+  }
+}

@@ -1,0 +1,253 @@
+"""Validate local checkpoint task identity before distillation or evaluation."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+STAGES = ("approach", "insert", "exit", "extract")
+CONTROLLERS = ("teacher", "student", "student_evaluation")
+PHYSICS_IDENTITY_FIELDS = ("physical_configuration", "assets", "dependencies")
+STUDENT_INPUTS = ("stereo", "stereo-command")
+
+
+def teacher_action_history_contract(metadata=None):
+    """Read the teacher-state contract, preserving legacy action-history inputs."""
+    if metadata is None:
+        return True
+    if not isinstance(metadata, dict):
+        raise ValueError("Checkpoint teacher observation metadata must be a dictionary")
+    environment = metadata.get("environment_configuration", {})
+    if not isinstance(environment, dict):
+        raise ValueError("Checkpoint environment configuration must be a dictionary")
+    declared = [
+        mapping["teacher_action_history"] for mapping in (metadata, environment) if "teacher_action_history" in mapping
+    ]
+    if any(type(value) is not bool for value in declared):
+        raise ValueError("Checkpoint teacher_action_history must be boolean")
+    if declared and any(value != declared[0] for value in declared[1:]):
+        raise ValueError("Checkpoint teacher action-history contract conflicts with its environment configuration")
+    return declared[0] if declared else True
+
+
+def configure_teacher_observations(cfg, metadata=None, *, teacher_action_history=None):
+    """Restore teacher inputs for PPO, distillation and evaluation before launch.
+
+    Checkpoints without this field used action history. Explicit overrides are
+    permitted only without a checkpoint or when they match its saved contract.
+    """
+    recorded = teacher_action_history_contract(metadata)
+    if teacher_action_history is not None:
+        if type(teacher_action_history) is not bool:
+            raise ValueError("teacher_action_history must be boolean")
+        if metadata is not None and teacher_action_history != recorded:
+            raise ValueError("Requested teacher action-history contract differs from checkpoint")
+        cfg.teacher_action_history = teacher_action_history
+    elif metadata is not None:
+        cfg.teacher_action_history = recorded
+    if type(cfg.teacher_action_history) is not bool:
+        raise ValueError("teacher_action_history must be boolean")
+    return cfg.teacher_action_history
+
+
+def configure_camera(cfg, metadata=None, *, image_size=None, distance_scale=None):
+    """Restore a student's recorded image setup unless explicitly overridden.
+
+    Teacher checkpoints impose no camera settings on a newly created student.
+    Numerical camera validation still runs after rendering initializes.
+    """
+    import math
+
+    if metadata is not None and metadata.get("mode") == "student":
+        camera = metadata.get("camera", {})
+        environment = metadata.get("environment_configuration", {})
+        cfg.image_width = camera.get("width", environment.get("image_width", cfg.image_width))
+        cfg.image_height = camera.get("height", environment.get("image_height", cfg.image_height))
+        cfg.stereo_history = camera.get("stereo_history", environment.get("stereo_history", 1))
+        # The original wide camera predates this explicit configuration field.
+        cfg.camera_distance_scale = environment.get("camera_distance_scale", 1.0)
+    if image_size is not None:
+        cfg.image_width, cfg.image_height = image_size
+    if distance_scale is not None:
+        cfg.camera_distance_scale = distance_scale
+    if any(type(value) is not int or value < 8 for value in (cfg.image_width, cfg.image_height)):
+        raise ValueError("Image width and height must be integers of at least eight pixels")
+    if not math.isfinite(cfg.camera_distance_scale) or cfg.camera_distance_scale <= 0:
+        raise ValueError("Camera distance scale must be finite and positive")
+    if type(cfg.stereo_history) is not int or cfg.stereo_history not in (1, 2):
+        raise ValueError("Stereo history must have one or two frames")
+
+
+def stereo_observation_metadata(camera, history):
+    """Bind numerical cameras to the exact image stack consumed by the policy."""
+    if type(history) is not int or history < 1:
+        raise ValueError("Stereo history must be a positive integer")
+    return {
+        **camera,
+        "stereo_history": history,
+        "observation_channel_order": [
+            f"t{frame - history + 1}:{eye}:{channel}"
+            for frame in range(history)
+            for eye in ("left", "right")
+            for channel in ("r", "g", "b")
+        ],
+        "observation_dtype": "float32",
+        "pixel_scale": 1.0 / 255,
+    }
+
+
+def validate_student_camera(metadata, actual):
+    """Reject a resumed/evaluated student's changed optics or preprocessing."""
+    if metadata["mode"] == "teacher":
+        return
+    import numpy as np
+
+    recorded = metadata.get("camera")
+    if not isinstance(recorded, dict):
+        raise ValueError("Student checkpoint lacks numerical camera calibration")
+    environment = metadata.get("environment_configuration", {})
+    if not isinstance(environment, dict):
+        raise ValueError("Student checkpoint lacks valid environment configuration")
+    history = recorded.get("stereo_history", environment.get("stereo_history", 1))
+    defaults = stereo_observation_metadata({}, history)
+    for key, default in {"camera_order": ["left", "right"], **defaults}.items():
+        if recorded.get(key, default) != actual.get(key):
+            raise ValueError(f"Student checkpoint camera observation contract differs: {key}")
+    for key in ("width", "height", "optical_convention"):
+        if key not in recorded or recorded[key] != actual.get(key):
+            raise ValueError(f"Student checkpoint camera calibration differs: {key}")
+    for key, shape, tolerance in (
+        ("poses_camera_to_world_xyzw", (2, 7), 1e-7),
+        ("intrinsics", (2, 3, 3), 1e-5),
+        ("opencv_distortion", (2, 12), 1e-7),
+        ("world_from_recording", (4, 4), 1e-7),
+    ):
+        left, right = recorded.get(key), actual.get(key)
+        if key == "world_from_recording" and left is None and right is None:
+            continue
+        left, right = np.asarray(left, dtype=float), np.asarray(right, dtype=float)
+        if (
+            left.shape != shape
+            or right.shape != shape
+            or not np.isfinite(left).all()
+            or not np.isfinite(right).all()
+            or not np.allclose(left, right, rtol=0, atol=tolerance)
+        ):
+            raise ValueError(f"Student checkpoint camera calibration differs: {key}")
+
+
+def student_input_contract(metadata):
+    """Read explicit input identity or infer an older checkpoint's recorded groups."""
+    explicit = metadata.get("student_inputs")
+    runner = metadata.get("runner_configuration")
+    groups = runner.get("obs_groups") if isinstance(runner, dict) else None
+    selected = groups.get("student") if isinstance(groups, dict) else None
+    inferred = None
+    if selected == ["stereo_rgb"]:
+        inferred = "stereo"
+    elif selected == ["stereo_rgb", "proprioception"]:
+        inferred = "stereo-command"
+    if explicit is not None and explicit not in STUDENT_INPUTS:
+        raise ValueError("Student checkpoint declares an unrecognized input contract")
+    if explicit is not None and selected is not None and inferred != explicit:
+        raise ValueError("Student checkpoint input contract conflicts with its recorded observation groups")
+    contract = explicit if explicit is not None else inferred
+    if contract is None:
+        raise ValueError("Student checkpoint lacks an input contract and recognized runner observation groups")
+    return contract
+
+
+def checkpoint_metadata(path):
+    import torch
+
+    path = Path(path)
+    payload = torch.load(path, map_location="cpu", weights_only=False)
+    if not isinstance(payload, dict):
+        raise ValueError("Checkpoint must contain a runner state dictionary")
+    metadata = payload.get("infos")
+    if metadata is None:
+        sidecar = path.parent / "run.json"
+        if not sidecar.is_file():
+            raise ValueError("Checkpoint lacks task metadata; use a checkpoint produced by suturebot-train")
+        metadata = json.loads(sidecar.read_text())
+    if not isinstance(metadata, dict):
+        raise ValueError("Checkpoint task metadata must be a dictionary")
+    if metadata.get("stage") not in STAGES:
+        raise ValueError("Checkpoint has no recognized curriculum stage")
+    if metadata.get("mode") not in ("teacher", "student"):
+        raise ValueError("Checkpoint has no recognized policy type")
+    model_keys = (
+        ("actor_state_dict",)
+        if metadata["mode"] == "teacher"
+        else (
+            "student_state_dict",
+            "teacher_state_dict",
+        )
+    )
+    if any(not isinstance(payload.get(key), dict) for key in model_keys):
+        raise ValueError("Checkpoint model payload does not match its declared policy type")
+    if metadata["mode"] == "student" and "actor_state_dict" in payload:
+        raise ValueError("Student checkpoint contains an ambiguous teacher actor payload")
+    with path.open("rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    return {**metadata, "validated_checkpoint_sha256": digest, "validated_checkpoint_filename": path.name}
+
+
+def validate_checkpoint(
+    path,
+    *,
+    stage,
+    controller,
+    solver_fingerprint,
+    allow_stage_transfer=False,
+    runtime_identity=None,
+    camera_source=None,
+    student_inputs=None,
+    teacher_action_history=None,
+):
+    """Bind learned policies to their task, physical workload, and camera source.
+
+    A teacher can initialize a later curriculum stage or a new camera student.
+    A resumed/evaluated student retains its camera source. Hardware can change
+    after a fresh scaling gate; physical configuration, assets, and dependency
+    versions must still match the checkpoint's recorded runtime.
+    """
+    if stage not in STAGES or controller not in CONTROLLERS:
+        raise ValueError("Checkpoint validation requires a recognized stage and controller")
+    if allow_stage_transfer and controller != "teacher":
+        raise ValueError("Only a state teacher can explicitly transfer curriculum stages")
+    if not isinstance(solver_fingerprint, str) or not solver_fingerprint:
+        raise ValueError("Current solver fingerprint must be a nonempty string")
+    if camera_source is not None and camera_source not in ("auto", "recording"):
+        raise ValueError("Checkpoint validation requires a recognized camera source")
+    if student_inputs is not None and student_inputs not in STUDENT_INPUTS:
+        raise ValueError("Checkpoint validation requires recognized student inputs")
+    metadata = checkpoint_metadata(path)
+    recorded_action_history = teacher_action_history_contract(metadata)
+    if teacher_action_history is not None:
+        if type(teacher_action_history) is not bool:
+            raise ValueError("Requested teacher_action_history must be boolean")
+        if teacher_action_history != recorded_action_history:
+            raise ValueError("Checkpoint teacher action-history contract differs from requested observations")
+    if metadata["stage"] != stage and not allow_stage_transfer:
+        raise ValueError(f"Checkpoint stage {metadata['stage']!r} does not match requested stage {stage!r}")
+    if controller == "teacher" and metadata["mode"] != "teacher":
+        raise ValueError("A student checkpoint cannot be used as a state teacher")
+    if controller == "student_evaluation" and metadata["mode"] != "student":
+        raise ValueError("Evaluate a distilled student checkpoint, not an undistilled teacher")
+    if metadata.get("solver_fingerprint") != solver_fingerprint:
+        raise ValueError("Checkpoint physics sources differ from the current gate; retrain for this solver version")
+    if runtime_identity is not None:
+        recorded = metadata.get("runtime_identity")
+        if not isinstance(runtime_identity, dict) or not isinstance(recorded, dict):
+            raise ValueError("Checkpoint lacks physical runtime provenance")
+        for field in PHYSICS_IDENTITY_FIELDS:
+            if field not in runtime_identity or field not in recorded or runtime_identity[field] != recorded[field]:
+                raise ValueError(f"Checkpoint {field} differs from the current physical workload")
+    if metadata["mode"] == "student" and camera_source is not None and metadata.get("camera_source") != camera_source:
+        raise ValueError("Student checkpoint camera source differs from the requested camera source")
+    if metadata["mode"] == "student" and student_inputs is not None:
+        if student_input_contract(metadata) != student_inputs:
+            raise ValueError("Student checkpoint input contract differs from the requested student inputs")
+    return metadata

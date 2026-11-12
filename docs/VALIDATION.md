@@ -1,0 +1,151 @@
+# What the validation establishes
+
+The installed project passed **258 tests and 163 subtests** on 12 November 2026,
+with the stereo renderer tested on CUDA. The pinned solver separately passed
+612 tests with five existing expected failures. Lint and format checks passed.
+See [learning experiments](EXPERIMENTS.md) for actual teacher/student outcomes;
+test counts alone are not evidence of task mastery.
+
+The scaling prerequisite is a measured run of at least eight independently owned
+MuJoCo needle/FEM tissue scenes. Commands are submitted to every worker before results
+are collected. Overlapping worker time intervals demonstrate process concurrency;
+they do not measure simultaneous GPU-kernel residency. Mesh resolution, material
+parameters, convergence budgets and physical action limits remain part of the workload.
+
+Generate current evidence before creating a training or inference environment:
+
+```bash
+python -m isaaclab_suturebot.scaling --num-envs 8 --device cuda:0 --output outputs/scaling.json
+```
+
+Schema 2 requires every declared check to be boolean `true`, positive finite volume
+ratios for every world, nonzero workload counts and finite timing measurements. It
+binds the run to solver Python contents, the phantom/needle USD dependency graph,
+the phantom region numbering, Newton/Warp/MuJoCo/USD versions, Python, and the actual
+processor identity (including CUDA GPU UUID and driver). A partially populated report,
+an older schema, a changed physical configuration or stale code/assets does not pass.
+The solver and runtime signatures must also remain unchanged during the benchmark.
+
+The native Isaac Lab environment checks the same report before worker creation.
+Target pair, tissue region, integration timestep, substeps, action scales, solver and
+example arguments must match. Reset seed and free-air position perturbations may vary.
+After an eight-world run, smaller inference runs are allowed; a larger world count
+requires its own benchmark. Moving to another machine or changing the GPU/software
+requires a fresh run. This is reproducible experiment evidence, not a signed security
+attestation against a person deliberately fabricating JSON.
+
+The default scaling motion stays above tissue. It verifies independent action response,
+finite state, positive tetrahedral volumes, fixed boundaries, physical time progression
+and selective resets. It does **not** establish successful puncture, target emergence,
+needle extraction, articulated robot control, thread motion or learned-policy quality.
+
+## Physical contact reference
+
+A separate 340-frame reference-action run was inspected across eight scenes. It used
+bounded Cartesian servo commands and the real MuJoCo/FEM interaction; it did not set
+simulated poses to a scripted trajectory. All eight scenes remained finite and reported
+no solver failure. First material entries occurred at about 1.0417 simulated seconds
+with 0.052625–0.052656 mm target error; final target exits occurred at about 3.8042 seconds
+with 0.034277–0.034291 mm error. Both are below the task's declared 1 mm tolerance.
+
+Every scene recorded three entries and three exits. Intermediate events included the
+wound gap and a reused opening, so requiring exactly one physical crossing would reject
+this valid single-target-pair passage. Curriculum accounting uses the first intended
+entry and a subsequent exit near the target, with goal errors captured at event time.
+The default reference run ended with about 5.6672 mm of engaged needle/material track;
+it therefore did **not** demonstrate the extraction stage. Measured throughput for
+that contact run was approximately 21.06 environment steps per second.
+An unrelated interactive example overlapped part of the initial measurement;
+these timings are retained as preliminary evidence, not an uncontended speedup claim.
+
+These numbers establish physical reachability in this illustrative model. They are
+neither learned-policy success rates nor independently calibrated real-world accuracy.
+The default synthetic pair also differs from the recorded dataset pair; see [DATA.md](DATA.md).
+
+## Observation and task contracts
+
+Unit tests construct the actual installed RSL-RL teacher MLP, critic and stereo CNN on
+CPU through Isaac Lab's version-compatible configuration adapter. They check six action
+outputs and the 43-dimensional teacher state. The default `--student-inputs stereo`
+student selects only image history: previous left/right RGB, then current left/right
+RGB, for 12 channels. It receives no commanded pose, action history, stage, or simulated
+state. Deliberately poisoning every nonimage group with NaNs leaves its actions unchanged;
+gradient checks establish that both eyes in both frames contribute to its output.
+`--student-inputs stereo-command` adds the explicit 17-dimensional command proprioception
+comparison. Both configurations complete actual CPU distillation rollouts and optimizer
+updates. Image-only input disables the 1D normalizer because no 1D groups are selected.
+Teacher checkpoint weights
+load into the distillation teacher with identical outputs, and teacher action labels
+are clipped to the same bounds as executed commands.
+
+Task tests reject proximity-only insertion success, incorrect first entries, malformed
+or nonfinite event evidence and failed solver states. They cover chronological event
+consumption, moving material goals, duplicate reward prevention, selective reset,
+intermediate wound crossings and extraction engagement. A failed trial stays failed
+until reset. Passing these contracts supports running the workflow; train/evaluation
+artifacts are still needed to establish learned behavior.
+
+Extraction additionally requires a positive conservative clearance bound for the
+entire finite-radius needle against the full deforming pad. The earlier
+outside/zero-engagement criterion could finish too early. See the
+[geometric proof and regression evidence](EXTRACTION_CLEARANCE.md).
+
+The implemented stages are approach, insertion, target emergence and needle extraction.
+Pickup, bimanual handoff, thread pull-through and knot tying remain outside this backend.
+
+## Checkpoint identity and resumption
+
+Training and evaluation check the declared stage, policy type, solver fingerprint,
+physical configuration, asset hashes and dependency versions before loading a model.
+A privileged teacher can initialize another curriculum stage. Distillation and
+student evaluation require the original stage; student resumption also retains the
+camera source and `--student-inputs` contract. The actual per-eye transforms, intrinsics,
+distortion, resolution, history length, channel order and pixel preprocessing are checked
+after renderer creation and before model loading. A state teacher can initialize either
+student input variant with either camera source because the teacher does not consume images.
+A different GPU requires its own
+scaling evidence but does not by itself invalidate learned weights.
+
+Final checkpoints embed run metadata. RSL-RL's periodic checkpoints use the adjacent
+`run.json` when their `infos` field is empty. Keep that file beside periodic checkpoints.
+Resume into a new output directory: training rejects overwriting an existing
+run or checkpoint directory so older task metadata remains intact.
+Malformed metadata and model payloads inconsistent with their policy type are rejected.
+Older student input contracts are inferred only from their recorded runner observation
+groups. Older single-frame camera metadata implies one frame and cannot silently load
+into the two-frame default. Training metadata records the restored iteration index and
+final iteration index; `iterations_completed_this_run` counts only the newly requested
+iterations, not the prior checkpoint's history.
+An interrupted run records completed logged updates separately and leaves the
+exact completion count unknown if interruption occurred inside an update.
+The CPU tests exercise the installed algorithm's actual PPO-to-teacher load and a
+student/teacher/Adam-state save/load round trip. These checks establish compatibility;
+they do not infer policy success from the presence of a checkpoint.
+
+Evaluation JSON includes the validated checkpoint metadata, absolute checkpoint and
+scaling-report paths, physical runtime identity, complete environment and runner
+configurations, seed, episode outcomes and the actual rendered camera calibration.
+State/reference controllers record a null camera and explicitly mark camera
+observations disabled. Incomplete episodes remain null and count against the requested
+episode denominator; they are never silently omitted from the reported success rate.
+
+For a learned student, repeat evaluation with the same seed/checkpoint and
+`--stereo-ablation blank` or `--stereo-ablation swap`. These diagnostics replace only
+the policy's RGB history; a swap exchanges eyes independently in each frame and preserves
+time order. Any configured command inputs and the simulated scene remain identical.
+Each output records the ablation explicitly. Compare success and
+trajectory errors with `--stereo-ablation none` before claiming image dependence.
+The `stereo-command` comparison can exploit the fixed target pair and absolute commanded
+pose. The image-only default removes that shortcut; nonzero CNN gradients alone still
+do not establish learned stereo use. Two frames add motion information but do not expose
+hidden contact history or material state directly.
+
+## Learning pipeline smoke check
+
+Eight native Isaac Lab scenes completed two PPO iterations with 16 rollout steps
+per environment, saved `outputs/teacher_smoke/model_final.pt`, and then completed
+two stereo-distillation iterations using that checkpoint. Both runs updated model
+weights and saved their final checkpoint. These small runs validate runner,
+observation, checkpoint and optimizer compatibility; they do not establish a
+successful learned needle throw. This original smoke used the single-frame
+`stereo-command` contract. Longer-run outcomes are recorded separately.

@@ -1,0 +1,257 @@
+"""Count exactly one episode per world for a learned policy or a reference control."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from datetime import UTC, datetime
+from pathlib import Path
+
+
+def freeze_completed_actions(actions, results):
+    """Leave first episodes active and preserve any policy-owned output buffer."""
+    if actions.ndim != 2 or actions.shape != (len(results), 6):
+        raise ValueError("Evaluation actions must have shape [world,6]")
+    frozen = actions.clone()
+    finished = [index for index, result in enumerate(results) if result is not None]
+    frozen[finished] = 0
+    return frozen
+
+
+def ablate_stereo_observations(observations, mode):
+    """Replace the policy's stereo group without changing environment observations."""
+    if mode == "none":
+        return observations
+    if mode not in ("blank", "swap"):
+        raise ValueError("Stereo ablation must be none, blank, or swap")
+    import torch
+
+    pixels = observations["stereo_rgb"]
+    if pixels.ndim != 4 or pixels.shape[1] < 6 or pixels.shape[1] % 6:
+        raise ValueError("Stereo ablation requires [N,6*history,H,W] left/right RGB observations")
+    result = observations.clone(recurse=False)
+    if mode == "blank":
+        result["stereo_rgb"] = torch.zeros_like(pixels)
+    else:
+        stack = pixels.reshape(pixels.shape[0], -1, 2, 3, *pixels.shape[-2:])
+        result["stereo_rgb"] = stack.flip(2).reshape_as(pixels)
+    return result
+
+
+def evaluation_report(*, args, gate, checkpoint_info, environment_config, runner_config, camera, results, wall_seconds):
+    """Build a portable JSON record from actual evaluation configuration/evidence.
+
+    The camera is absent for state/reference controllers because those runs do
+    not render stereo observations. Class/callback values in configuration are
+    preserved as repr strings, matching the training run metadata.
+    """
+    report = {
+        "schema_version": 1,
+        "created_utc": datetime.now(UTC).isoformat(),
+        "controller": args.controller,
+        "stage": args.stage,
+        "checkpoint": str(args.checkpoint.resolve()) if args.checkpoint else None,
+        "checkpoint_metadata": checkpoint_info,
+        "seed": args.seed,
+        "num_envs": args.num_envs,
+        "episodes": results,
+        "episodes_completed": sum(item is not None for item in results),
+        "success_rate": sum(item is not None and item["success"] for item in results) / args.num_envs,
+        "wall_seconds": wall_seconds,
+        "scaling_evidence": str(args.gate.resolve()),
+        "solver_fingerprint": gate["solver_fingerprint"],
+        "runtime_identity": gate["runtime_identity"],
+        "environment_configuration": environment_config,
+        "runner_configuration": runner_config,
+        "camera_source": args.camera_source,
+        "stereo_ablation": args.stereo_ablation,
+        "student_inputs": args.student_inputs if args.controller == "student" else None,
+        "camera_observations_enabled": bool(environment_config["stereo"]),
+        "camera": camera,
+        "zero_actions_after_first_outcome": True,
+        "scope": "held-needle primitive; no articulated dVRK, pickup, thread or knot",
+    }
+    return json.loads(json.dumps(report, default=repr, allow_nan=False))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--controller", choices=("teacher", "student", "reference", "zero"), default="teacher")
+    parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--stage", choices=("approach", "insert", "exit", "extract"), default="approach")
+    parser.add_argument("--num-envs", type=int, default=8)
+    parser.add_argument("--device", default="cuda:0")
+    parser.add_argument("--seed", type=int, default=123)
+    parser.add_argument("--gate", type=Path, default=Path("outputs/scaling.json"))
+    parser.add_argument("--output", type=Path, default=Path("outputs/evaluation.json"))
+    parser.add_argument(
+        "--trace-output", type=Path, help="Optional numerical state/action/outcome .npz archive; no images are stored"
+    )
+    parser.add_argument("--episode-seconds", type=float, help="Default: 14 for extraction, 12 for other stages")
+    parser.add_argument("--camera-source", choices=("auto", "recording"), default="auto")
+    parser.add_argument("--image-size", nargs=2, type=int, metavar=("WIDTH", "HEIGHT"))
+    parser.add_argument("--camera-distance-scale", type=float)
+    parser.add_argument(
+        "--student-inputs",
+        choices=("stereo", "stereo-command"),
+        default="stereo",
+        help="Student observation contract; must match its checkpoint",
+    )
+    parser.add_argument(
+        "--stereo-ablation",
+        choices=("none", "blank", "swap"),
+        default="none",
+        help="Student diagnostic: blank both images or swap left/right while preserving any configured command inputs",
+    )
+    args = parser.parse_args()
+    if args.episode_seconds is None:
+        args.episode_seconds = 14.0 if args.stage == "extract" else 12.0
+    if args.controller in ("teacher", "student") and args.checkpoint is None:
+        raise SystemExit("Learned policy evaluation requires --checkpoint")
+    if args.stereo_ablation != "none" and args.controller != "student":
+        raise SystemExit("Stereo ablations require --controller student")
+    if args.trace_output and (
+        args.trace_output.suffix.lower() != ".npz" or args.trace_output.resolve() == args.output.resolve()
+    ):
+        raise SystemExit("Trace output must be a separate .npz file")
+    from isaaclab_suturebot.scaling import validate_gate
+
+    gate = validate_gate(args.gate, num_envs=args.num_envs)
+    if gate["device"] != args.device:
+        raise SystemExit("Benchmark this physics device before evaluating")
+    checkpoint_info = None
+    if args.checkpoint:
+        from isaaclab_suturebot.checkpoints import validate_checkpoint
+
+        checkpoint_info = validate_checkpoint(
+            args.checkpoint,
+            stage=args.stage,
+            controller="student_evaluation" if args.controller == "student" else "teacher",
+            solver_fingerprint=gate["solver_fingerprint"],
+            runtime_identity=gate["runtime_identity"],
+            camera_source=args.camera_source,
+            student_inputs=args.student_inputs if args.controller == "student" else None,
+        )
+
+    import numpy as np
+    import torch
+    from isaaclab.app import launch_simulation
+    from isaaclab.utils import to_dict
+    from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper
+    from rsl_rl.runners import DistillationRunner, OnPolicyRunner
+
+    from isaaclab_suturebot.reference import ReferenceController
+    from isaaclab_suturebot.tasks.agents import StatePPORunnerCfg, runner_config, student_config
+    from isaaclab_suturebot.tasks.env import SutureEnv
+    from isaaclab_suturebot.tasks.env_cfg import SutureEnvCfg, SutureStereoEnvCfg
+
+    cfg = SutureStereoEnvCfg() if args.controller == "student" else SutureEnvCfg()
+    from isaaclab_suturebot.checkpoints import configure_camera, configure_teacher_observations
+
+    configure_camera(cfg, checkpoint_info, image_size=args.image_size, distance_scale=args.camera_distance_scale)
+    configure_teacher_observations(cfg, checkpoint_info)
+    cfg.scene.num_envs, cfg.sim.device, cfg.seed = args.num_envs, args.device, args.seed
+    cfg.stage, cfg.camera_source = args.stage, args.camera_source
+    cfg.scaling_report = str(args.gate.resolve())
+    cfg.episode_length_s = args.episode_seconds
+    cfg.reset_position_noise_m = 0.0007 if args.stage == "approach" else 0.0
+    cfg.worker_log_dir = str(args.output.parent / "evaluation_workers")
+    results = [None] * args.num_envs
+    camera_metadata = None
+    runner_configuration = None
+    trace = None
+    if args.trace_output:
+        from isaaclab_suturebot.evaluation_trace import EvaluationTrace, file_sha256
+
+        trace = EvaluationTrace(args.num_envs)
+    started = time.perf_counter()
+    with launch_simulation(cfg, {"visualizer": ["none"], "device": args.device}):
+        base = SutureEnv(cfg)
+        env = RslRlVecEnvWrapper(base, clip_actions=1.0)
+        try:
+            obs = env.get_observations()
+            if cfg.stereo:
+                from isaaclab_suturebot.checkpoints import stereo_observation_metadata, validate_student_camera
+
+                camera_metadata = stereo_observation_metadata(base.renderer.camera.metadata(), cfg.stereo_history)
+                validate_student_camera(checkpoint_info, camera_metadata)
+            if args.controller in ("teacher", "student"):
+                runner_cfg = (
+                    student_config(args.student_inputs) if args.controller == "student" else StatePPORunnerCfg()
+                )
+                runner_cfg.seed, runner_cfg.device = args.seed, args.device
+                runner_configuration = runner_config(runner_cfg)
+                runner_cls = DistillationRunner if args.controller == "student" else OnPolicyRunner
+                runner = runner_cls(env, runner_configuration, log_dir=None, device=args.device)
+                runner.load(str(args.checkpoint))
+                if trace is not None and file_sha256(args.checkpoint) != checkpoint_info["validated_checkpoint_sha256"]:
+                    raise ValueError("Checkpoint changed between provenance validation and loading")
+                policy = runner.get_inference_policy(device=args.device)
+            reference = ReferenceController(base.geometry, base.pool.config, stage=args.stage)
+            for step in range(base.max_episode_length + 2):
+                with torch.inference_mode():
+                    if args.controller in ("teacher", "student"):
+                        actions = policy(ablate_stereo_observations(obs, args.stereo_ablation))
+                    elif args.controller == "reference":
+                        actions = torch.as_tensor(reference(base.snapshots), device=args.device)
+                    else:
+                        actions = torch.zeros((args.num_envs, 6), device=args.device)
+                    actions = freeze_completed_actions(actions, results)
+                    if trace is not None:
+                        trace.before_step(base.snapshots, obs["teacher_state"], actions.clamp(-1, 1))
+                    obs, rewards, dones, extras = env.step(actions)
+                metrics = extras["suturebot"]
+                if trace is not None:
+                    trace.after_step(rewards, dones, extras["time_outs"], metrics)
+                for index in np.flatnonzero(dones.cpu().numpy()):
+                    if results[index] is None:
+                        results[index] = {
+                            "env_id": int(index),
+                            "steps": step + 1,
+                            "success": bool(metrics["success"][index]),
+                            "failure": bool(metrics["failure"][index]),
+                            "timeout": bool(extras["time_outs"][index].item()),
+                            "entry_error_m": finite_or_none(metrics["first_entry_error_m"][index]),
+                            "exit_error_m": finite_or_none(metrics["final_exit_error_m"][index]),
+                        }
+                if all(item is not None for item in results):
+                    break
+        finally:
+            env.close()
+    report = evaluation_report(
+        args=args,
+        gate=gate,
+        checkpoint_info=checkpoint_info,
+        environment_config=to_dict(cfg),
+        runner_config=runner_configuration,
+        camera=camera_metadata,
+        results=results,
+        wall_seconds=time.perf_counter() - started,
+    )
+    if trace is not None:
+        report["trace"] = trace.save(args.trace_output, report)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    print(
+        json.dumps(
+            {
+                "report": str(args.output),
+                "controller": args.controller,
+                "stage": args.stage,
+                "episodes_completed": report["episodes_completed"],
+                "success_rate": report["success_rate"],
+            },
+            allow_nan=False,
+        )
+    )
+
+
+def finite_or_none(value):
+    import math
+
+    return float(value) if math.isfinite(value) else None
+
+
+if __name__ == "__main__":
+    main()

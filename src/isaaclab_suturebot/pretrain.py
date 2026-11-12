@@ -1,0 +1,560 @@
+"""Optional geometric-reference behavior cloning before ordinary PPO training.
+
+Collection executes finite servo actions through the real parallel physics workers.
+CPU fitting initializes the installed PPO actor, critic and optimizer; it is not a
+PPO-trained policy and demonstration success is not learned-policy success.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import time
+from dataclasses import asdict
+from datetime import UTC, datetime
+from pathlib import Path
+
+import numpy as np
+
+from isaaclab_suturebot.curriculum import STAGES, STATE_DIM, TaskProgress
+from isaaclab_suturebot.observations import teacher_states
+
+DATASET_SCHEMA = 2
+LEGACY_ARRAY_FIELDS = ("states", "actions", "rewards", "returns", "dones", "episode_ids", "env_ids", "steps")
+ARRAY_FIELDS = (*LEGACY_ARRAY_FIELDS, "executed_actions")
+ACTION_SEMANTICS = {
+    "actions": "clean_reference_labels",
+    "executed_actions": "actual_clipped_solver_commands",
+    "previous_action_features": "previous_executed_actions",
+    "rewards_and_returns": "executed_actions",
+}
+
+
+def exploration_actions(labels, *, noise_std, rng):
+    """Copy clean labels, add independent Gaussian noise, then clip servo inputs."""
+    labels = np.asarray(labels, dtype=np.float32)
+    if labels.ndim != 2 or labels.shape[1] != 6 or not np.isfinite(labels).all() or np.any(np.abs(labels) > 1):
+        raise ValueError("Reference labels must be finite bounded [N,6] actions")
+    if not np.isfinite(noise_std) or noise_std < 0:
+        raise ValueError("Action noise standard deviation must be finite and nonnegative")
+    if noise_std == 0:
+        return labels.copy()
+    return np.clip(labels + rng.normal(0, noise_std, labels.shape), -1, 1).astype(np.float32)
+
+
+def discounted_returns(rewards, episode_ids, gamma=0.995):
+    """Finite-horizon Monte Carlo returns, keeping interleaved worlds separate."""
+    rewards = np.asarray(rewards, dtype=np.float64)
+    episode_ids = np.asarray(episode_ids)
+    if rewards.ndim != 1 or episode_ids.shape != rewards.shape or not np.isfinite(rewards).all():
+        raise ValueError("Returns require finite rewards and matching episode IDs")
+    if not np.isfinite(gamma) or not 0 <= gamma <= 1:
+        raise ValueError("Discount must lie in [0,1]")
+    values = np.empty_like(rewards)
+    running = {}
+    for index in range(len(rewards) - 1, -1, -1):
+        episode = int(episode_ids[index])
+        running[episode] = rewards[index] + gamma * running.get(episode, 0.0)
+        values[index] = running[episode]
+    return values.astype(np.float32)
+
+
+def validate_dataset(arrays, metadata):
+    """Reject malformed demonstrations before an optimizer sees their labels."""
+    schema = metadata.get("schema_version")
+    if type(schema) is not int or schema not in (1, DATASET_SCHEMA) or metadata.get("stage") not in STAGES:
+        raise ValueError("Reference dataset requires a recognized schema and curriculum stage")
+    if not isinstance(metadata.get("solver_fingerprint"), str) or not metadata["solver_fingerprint"]:
+        raise ValueError("Reference dataset lacks solver provenance")
+    if not isinstance(metadata.get("runtime_identity"), dict) or not metadata.get("collection_method"):
+        raise ValueError("Reference dataset lacks runtime and collection provenance")
+    fields = LEGACY_ARRAY_FIELDS if schema == 1 else ARRAY_FIELDS
+    if set(arrays) != set(fields):
+        raise ValueError("Reference dataset has missing or unexpected arrays")
+    count = len(arrays["states"])
+    if count < 1 or arrays["states"].shape != (count, STATE_DIM) or arrays["actions"].shape != (count, 6):
+        raise ValueError("Reference states/actions must be nonempty [N,43] and [N,6]")
+    if any(arrays[name].shape != (count,) for name in LEGACY_ARRAY_FIELDS[2:]):
+        raise ValueError("Reference transition arrays must have the same length")
+    if any(not np.isfinite(arrays[name]).all() for name in ("states", "actions", "rewards", "returns")):
+        raise ValueError("Reference dataset contains nonfinite states, actions or rewards")
+    if np.any(np.abs(arrays["actions"]) > 1):
+        raise ValueError("Reference action labels must be bounded clean reference commands")
+    if schema == 2:
+        executed = arrays["executed_actions"]
+        if executed.shape != (count, 6) or not np.isfinite(executed).all() or np.any(np.abs(executed) > 1):
+            raise ValueError("Executed actions must be finite bounded [N,6] solver commands")
+        if metadata.get("action_semantics") != ACTION_SEMANTICS:
+            raise ValueError("Schema 2 must distinguish expert labels from executed actions")
+        noise_std = metadata.get("action_noise_std")
+        if (
+            type(noise_std) not in (int, float)
+            or not np.isfinite(noise_std)
+            or noise_std < 0
+            or metadata.get("reference") not in ("clock", "feedback")
+            or (noise_std > 0 and metadata["reference"] != "feedback")
+        ):
+            raise ValueError("Action exploration requires finite nonnegative noise and a feedback reference")
+        if noise_std > 0 and (type(metadata.get("action_noise_seed")) is not int or metadata["action_noise_seed"] < 0):
+            raise ValueError("Noisy reference datasets must identify their nonnegative action-noise seed")
+        if noise_std == 0 and not np.array_equal(executed, arrays["actions"]):
+            raise ValueError("Noiseless collections must execute their clean reference labels exactly")
+    if arrays["dones"].dtype != np.bool_:
+        raise ValueError("Reference terminal flags must be boolean")
+    for name in ("episode_ids", "env_ids", "steps"):
+        if arrays[name].dtype.kind not in "iu" or np.any(arrays[name] < 0):
+            raise ValueError("Reference transition identifiers must be nonnegative integers")
+    episodes = metadata.get("episodes")
+    if not isinstance(episodes, list) or len(episodes) != len(np.unique(arrays["episode_ids"])):
+        raise ValueError("Reference dataset requires one outcome record per episode")
+    by_id = {item["episode_id"]: item for item in episodes}
+    if len(by_id) != len(episodes):
+        raise ValueError("Reference episode outcomes contain duplicate identifiers")
+    for episode in np.unique(arrays["episode_ids"]):
+        rows = np.flatnonzero(arrays["episode_ids"] == episode)
+        if not np.array_equal(arrays["steps"][rows], np.arange(len(rows))):
+            raise ValueError("Reference episode steps must be consecutive from zero")
+        if not arrays["dones"][rows[-1]] or arrays["dones"][rows[:-1]].any():
+            raise ValueError("Every stored episode must end exactly once")
+        outcome = by_id.get(int(episode))
+        if outcome is None or outcome["steps"] != len(rows):
+            raise ValueError("Reference outcome does not match its transition count")
+        if not np.all(arrays["env_ids"][rows] == outcome["env_id"]):
+            raise ValueError("Reference episode mixes physical worlds")
+        if schema == 2 and (
+            np.any(arrays["states"][rows[0], 30:36] != 0)
+            or not np.array_equal(arrays["states"][rows[1:], 30:36], arrays["executed_actions"][rows[:-1]])
+        ):
+            raise ValueError("Teacher action history must match executed actions and be zero after reset")
+    expected = discounted_returns(arrays["rewards"], arrays["episode_ids"], metadata["discount"])
+    if not np.allclose(arrays["returns"], expected, rtol=1e-5, atol=1e-5):
+        raise ValueError("Stored returns disagree with rewards and episode boundaries")
+
+
+def save_dataset(path, arrays, metadata):
+    validate_dataset(arrays, metadata)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    encoded = json.dumps(metadata, allow_nan=False)
+    with path.open("wb") as stream:
+        np.savez_compressed(stream, **arrays, metadata=np.asarray(encoded))
+    path.with_suffix(".json").write_text(json.dumps(metadata, indent=2, allow_nan=False) + "\n")
+
+
+def load_dataset(path):
+    with np.load(path, allow_pickle=False) as archive:
+        arrays = {name: archive[name].copy() for name in archive.files if name != "metadata"}
+        metadata = json.loads(str(archive["metadata"].item()))
+    validate_dataset(arrays, metadata)
+    return arrays, metadata
+
+
+def collect_reference(
+    path,
+    *,
+    gate,
+    stage="exit",
+    num_envs=8,
+    episodes_per_env=4,
+    episode_seconds=12.0,
+    device="cuda:0",
+    seed=42,
+    gamma=0.995,
+    reset_position_noise_m=None,
+    reference="clock",
+    action_noise_std=0.0,
+):
+    """Collect accepted physical transitions; resets are the only pose initialization."""
+    from newton_solver_suturebot.parallel import ParallelSutureScenes, SutureSceneConfig
+
+    from isaaclab_suturebot.feedback_reference import FeedbackReferenceController
+    from isaaclab_suturebot.reference import ReferenceController
+    from isaaclab_suturebot.scaling import validate_gate
+
+    if num_envs < 8 or episodes_per_env < 1 or stage not in STAGES:
+        raise ValueError("Reference collection requires at least eight scenes and positive episode counts")
+    if not np.isfinite(episode_seconds) or episode_seconds <= 0:
+        raise ValueError("Episode duration must be positive and finite")
+    if reference not in ("clock", "feedback"):
+        raise ValueError("Reference must be clock or feedback")
+    if not np.isfinite(action_noise_std) or action_noise_std < 0:
+        raise ValueError("Action noise standard deviation must be finite and nonnegative")
+    if action_noise_std > 0 and reference != "feedback":
+        raise ValueError("Action exploration requires --reference feedback")
+    if reset_position_noise_m is None:
+        reset_position_noise_m = 0.0007 if stage == "approach" else 0.0003
+    config = SutureSceneConfig(device=device, seed=seed, reset_position_noise_m=reset_position_noise_m)
+    evidence = validate_gate(gate, num_envs=num_envs, config=config, device=device)
+    max_steps = int(np.ceil(episode_seconds / config.frame_dt))
+    columns = {name: [] for name in ARRAY_FIELDS if name != "returns"}
+    outcomes = []
+    episode_counts = np.zeros(num_envs, dtype=np.int64)
+    steps = np.zeros(num_envs, dtype=np.int64)
+    previous_actions = np.zeros((num_envs, 6), dtype=np.float32)
+    noise_rng = np.random.default_rng(seed)
+    started = time.perf_counter()
+    path = Path(path)
+    task_sources = {
+        name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+        for name in (
+            "curriculum.py",
+            "clearance.py",
+            "reference.py",
+            "pretrain.py",
+            *(("feedback_reference.py",) if reference == "feedback" else ()),
+        )
+    }
+    with ParallelSutureScenes(config, num_envs=num_envs, log_dir=path.parent / "reference_workers") as scenes:
+        observations = scenes.observe()
+        geometry = scenes.geometry()
+        task = TaskProgress(num_envs, stage=stage, geometry=geometry)
+        controller_type = {"clock": ReferenceController, "feedback": FeedbackReferenceController}[reference]
+        controller = controller_type(geometry, config, stage=stage)
+        while np.any(episode_counts < episodes_per_env):
+            active = episode_counts < episodes_per_env
+            states = task.features(observations, previous_actions)
+            actions = np.zeros((num_envs, 6), dtype=np.float32)
+            actions[active] = controller([observations[index] for index in np.flatnonzero(active)])
+            if not np.isfinite(states[active]).all() or not np.isfinite(actions).all() or np.any(np.abs(actions) > 1):
+                raise ValueError("Physical reference produced invalid observations or commands")
+            executed = exploration_actions(actions, noise_std=action_noise_std, rng=noise_rng)
+            executed[~active] = 0
+            observations = scenes.step(executed)
+            rewards, terminated, metrics = task.update(observations, executed)
+            steps[active] += 1
+            timeouts = (steps >= max_steps) & ~terminated
+            done = (terminated | timeouts) & active
+            for index in np.flatnonzero(active):
+                episode_id = int(index * episodes_per_env + episode_counts[index])
+                columns["states"].append(states[index].copy())
+                columns["actions"].append(actions[index].copy())
+                columns["executed_actions"].append(executed[index].copy())
+                columns["rewards"].append(float(rewards[index]))
+                columns["dones"].append(bool(done[index]))
+                columns["episode_ids"].append(episode_id)
+                columns["env_ids"].append(int(index))
+                columns["steps"].append(int(steps[index] - 1))
+                if done[index]:
+                    diagnostics = observations[index]["diagnostics"]
+                    outcomes.append(
+                        {
+                            "episode_id": episode_id,
+                            "env_id": int(index),
+                            "steps": int(steps[index]),
+                            "success": bool(metrics["success"][index]),
+                            "failure": bool(metrics["failure"][index]),
+                            "timeout": bool(timeouts[index]),
+                            "physical_time_s": diagnostics["physical_time_s"],
+                            "interaction_events": diagnostics.get("interaction_events", []),
+                            "failure_reason": diagnostics.get("failure_reason"),
+                        }
+                    )
+            previous_actions[:] = executed
+            episode_counts[done] += 1
+            ids = np.flatnonzero(done & (episode_counts < episodes_per_env)).tolist()
+            if ids:
+                for index, reset in zip(ids, scenes.reset(ids), strict=True):
+                    observations[index] = reset
+                task.reset(ids)
+                previous_actions[ids] = 0
+                steps[ids] = 0
+    # Refuse to bind data collected across source/configuration changes.
+    validate_gate(gate, num_envs=num_envs, config=config, device=device)
+    if any(
+        hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest() != digest
+        for name, digest in task_sources.items()
+    ):
+        raise ValueError("Task/reference sources changed during demonstration collection")
+    arrays = {
+        name: np.asarray(
+            values,
+            dtype=np.bool_
+            if name == "dones"
+            else np.int64
+            if name in ("episode_ids", "env_ids", "steps")
+            else np.float32,
+        )
+        for name, values in columns.items()
+    }
+    arrays["returns"] = discounted_returns(arrays["rewards"], arrays["episode_ids"], gamma)
+    metadata = {
+        "schema_version": DATASET_SCHEMA,
+        "created_utc": datetime.now(UTC).isoformat(),
+        "collection_method": "finite_servo_geometric_reference",
+        "physical_collection": True,
+        "stage": stage,
+        "num_envs": num_envs,
+        "episodes_per_env": episodes_per_env,
+        "episode_seconds": episode_seconds,
+        "seed": seed,
+        "discount": gamma,
+        "return_estimator": "finite-horizon discounted rewards; zero bootstrap at terminal/time limit",
+        "scaling_evidence": str(Path(gate).resolve()),
+        "solver_fingerprint": evidence["solver_fingerprint"],
+        "runtime_identity": evidence["runtime_identity"],
+        "physical_scene_configuration": asdict(config),
+        "reference": reference,
+        "reference_controller": f"{controller_type.__module__}:{controller_type.__name__}",
+        "reference_parameters": asdict(controller.parameters) if reference == "feedback" else None,
+        "action_noise_std": action_noise_std,
+        "action_noise_seed": seed if action_noise_std > 0 else None,
+        "action_noise_generator": type(noise_rng.bit_generator).__name__,
+        "action_noise_distribution": "independent Gaussian per world/step/axis, before componentwise clipping",
+        "action_semantics": ACTION_SEMANTICS.copy(),
+        "task_reference_source_sha256": task_sources,
+        "task_tolerance_m": task.tolerance,
+        "entry_position_m": np.asarray(geometry["entry_position"]).tolist(),
+        "exit_position_m": np.asarray(geometry["exit_position"]).tolist(),
+        "ready_pose_xyzw": np.asarray(geometry["ready_pose"]).tolist(),
+        "camera_observations": False,
+        "camera": None,
+        "observations": "TaskProgress.features,43D, before the executed action",
+        "actions": "clean bounded reference labels at the stored physical state; actor fitting targets",
+        "executed_actions": "clipped noisy Cartesian servo increments actually passed to solver and task",
+        "episodes": outcomes,
+        "transitions": len(arrays["states"]),
+        "demonstration_success_rate": sum(item["success"] for item in outcomes) / len(outcomes),
+        "wall_seconds": time.perf_counter() - started,
+        "scope": "geometric reference demonstrations; not learned-policy evaluation",
+    }
+    save_dataset(path, arrays, metadata)
+    return metadata
+
+
+def teacher_algorithm(states, *, seed=42, learning_rate=3e-4, gamma=0.995, teacher_action_history=True):
+    """Construct the actual configured PPO models/storage/optimizer on CPU."""
+    import torch
+    from rsl_rl.storage import RolloutStorage
+    from rsl_rl.utils import resolve_class
+    from tensordict import TensorDict
+
+    from isaaclab_suturebot.tasks.agents import StatePPORunnerCfg, runner_config
+
+    torch.manual_seed(seed)
+    run_cfg = StatePPORunnerCfg()
+    run_cfg.seed, run_cfg.device = seed, "cpu"
+    run_cfg.algorithm.learning_rate = learning_rate
+    run_cfg.algorithm.gamma = gamma
+    cfg = runner_config(run_cfg)
+    values = torch.as_tensor(teacher_states(states, action_history=teacher_action_history), dtype=torch.float32)
+    obs = TensorDict({"policy": values, "critic": values}, batch_size=[len(values)])
+    actor_class, actor_kwargs = resolve_class(cfg["actor"])
+    critic_class, critic_kwargs = resolve_class(cfg["critic"])
+    actor = actor_class(obs, cfg["obs_groups"], "actor", 6, **actor_kwargs)
+    critic = critic_class(obs, cfg["obs_groups"], "critic", 1, **critic_kwargs)
+    storage = RolloutStorage("rl", 1, 1, obs[:1], [6], "cpu")
+    algorithm_class, algorithm_kwargs = resolve_class(cfg["algorithm"])
+    algorithm_kwargs.pop("share_cnn_encoders", None)
+    algorithm = algorithm_class(actor, critic, storage, device="cpu", **algorithm_kwargs)
+    return algorithm, obs, cfg
+
+
+def fit_teacher(
+    dataset,
+    output,
+    *,
+    epochs=100,
+    batch_size=256,
+    seed=42,
+    learning_rate=3e-4,
+    fit_critic=True,
+    mask_action_history=False,
+):
+    """Fit bounded reference labels, then save a genuine PPO-compatible checkpoint."""
+    import torch
+
+    if epochs < 1 or batch_size < 1 or not np.isfinite(learning_rate) or learning_rate <= 0:
+        raise ValueError("Fitting requires positive epochs, batch size and learning rate")
+    if type(mask_action_history) is not bool:
+        raise ValueError("mask_action_history must be boolean")
+    arrays, provenance = load_dataset(dataset)
+    algorithm, obs, configuration = teacher_algorithm(
+        arrays["states"],
+        seed=seed,
+        learning_rate=learning_rate,
+        gamma=provenance["discount"],
+        teacher_action_history=not mask_action_history,
+    )
+    algorithm.actor.update_normalization(obs)
+    algorithm.critic.update_normalization(obs)
+    labels = torch.as_tensor(arrays["actions"])
+    returns = torch.as_tensor(arrays["returns"]).unsqueeze(-1)
+    generator = torch.Generator().manual_seed(seed)
+    with torch.no_grad():
+        before = float(torch.nn.functional.mse_loss(algorithm.actor(obs), labels))
+    history = []
+    started = time.perf_counter()
+    for epoch in range(epochs):
+        total_action_loss = total_value_loss = 0.0
+        for indices in torch.randperm(len(labels), generator=generator).split(batch_size):
+            prediction = algorithm.actor(obs[indices])
+            actor_loss = torch.nn.functional.mse_loss(prediction, labels[indices])
+            critic_loss = (
+                torch.nn.functional.mse_loss(algorithm.critic(obs[indices]), returns[indices])
+                if fit_critic
+                else actor_loss.new_zeros(())
+            )
+            if not torch.isfinite(actor_loss + critic_loss):
+                raise ValueError("Behavior cloning produced nonfinite loss")
+            algorithm.optimizer.zero_grad()
+            (actor_loss + critic_loss).backward()
+            torch.nn.utils.clip_grad_norm_(
+                list(algorithm.actor.parameters()) + list(algorithm.critic.parameters()), 1.0
+            )
+            algorithm.optimizer.step()
+            total_action_loss += float(actor_loss.detach()) * len(indices)
+            total_value_loss += float(critic_loss.detach()) * len(indices)
+        history.append(
+            {
+                "epoch": epoch + 1,
+                "action_mse": total_action_loss / len(labels),
+                "return_mse": total_value_loss / len(labels),
+            }
+        )
+    with torch.no_grad():
+        after = float(torch.nn.functional.mse_loss(algorithm.actor(obs), labels))
+    with Path(dataset).open("rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    metadata = {
+        "mode": "teacher",
+        "stage": provenance["stage"],
+        "seed": seed,
+        "num_envs": provenance.get("num_envs"),
+        "camera": None,
+        "camera_source": None,
+        "training_method": "geometric_reference_behavior_cloning",
+        "ppo_updates": 0,
+        "training_completed": True,
+        "behavior_cloning_epochs": epochs,
+        "fit_critic": fit_critic,
+        "teacher_action_history": not mask_action_history,
+        "iterations_completed_this_run": 0,
+        "iteration_start": 0,
+        "iteration_end": 0,
+        "solver_fingerprint": provenance["solver_fingerprint"],
+        "runtime_identity": provenance["runtime_identity"],
+        "scaling_evidence": provenance.get("scaling_evidence"),
+        "demonstration_provenance": provenance,
+        "dataset": str(Path(dataset).resolve()),
+        "dataset_sha256": digest,
+        "runner_configuration": configuration,
+        "dataset_transitions": len(labels),
+        "behavior_cloning_label_array": "actions",
+        "behavior_cloning_label_semantics": "clean_reference_labels"
+        if provenance["schema_version"] == 2
+        else "legacy_noiseless_reference_and_executed_actions",
+        "environment_configuration": {
+            "teacher_action_history": not mask_action_history,
+            "backend": "ParallelSutureScenes",
+            "stage": provenance["stage"],
+            "physical_scene_configuration": provenance.get("physical_scene_configuration"),
+            "task_tolerance_m": provenance.get("task_tolerance_m"),
+            "task_reference_source_sha256": provenance.get("task_reference_source_sha256"),
+        },
+        "bc_action_mse_before": before,
+        "bc_action_mse_after": after,
+        "loss_history": history,
+        "evaluation_success_rate": None,
+        "wall_seconds": time.perf_counter() - started,
+        "scope": "reference-informed initialization only; no PPO updates or learned-policy success claim",
+    }
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    # PPO.save supplies genuine actor/critic/optimizer state. The runner adds
+    # only its conventional iteration/infos fields, reproduced here at zero.
+    payload = algorithm.save()
+    payload.update(iter=0, infos=metadata)
+    torch.save(payload, output / "model_final.pt")
+    (output / "run.json").write_text(json.dumps(metadata, indent=2, allow_nan=False) + "\n")
+    return metadata
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--stage", choices=STAGES, default="exit", help="Collection stage; fitting uses the dataset's stage"
+    )
+    parser.add_argument("--dataset", type=Path, default=Path("outputs/reference_exit.npz"))
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--gate", type=Path, default=Path("outputs/scaling.json"))
+    parser.add_argument("--num-envs", type=int, default=8)
+    parser.add_argument("--episodes-per-env", type=int, default=4)
+    parser.add_argument("--episode-seconds", type=float, default=12)
+    parser.add_argument("--device", default="cuda:0")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--reference", choices=("clock", "feedback"), default="clock")
+    parser.add_argument(
+        "--action-noise-std",
+        type=float,
+        default=0.0,
+        help="Gaussian exploration standard deviation in normalized action units; nonzero requires feedback",
+    )
+    parser.add_argument(
+        "--reset-position-noise",
+        type=float,
+        default=None,
+        help="Reset perturbation in metres; default 0.7 mm approach, 0.3 mm contact stages",
+    )
+    parser.add_argument("--epochs", type=int, default=100)
+    parser.add_argument("--batch-size", type=int, default=256)
+    parser.add_argument("--learning-rate", type=float, default=3e-4)
+    parser.add_argument("--cpu-threads", type=int, default=4)
+    parser.add_argument("--no-critic-fit", action="store_true")
+    parser.add_argument(
+        "--mask-action-history",
+        action="store_true",
+        help="Zero teacher state slots 30:36 before actor/critic normalization and fitting; preserve the 43D layout.",
+    )
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--collect-only", action="store_true")
+    mode.add_argument("--fit-only", action="store_true")
+    args = parser.parse_args()
+    if not args.fit_only:
+        metadata = collect_reference(
+            args.dataset,
+            gate=args.gate,
+            stage=args.stage,
+            num_envs=args.num_envs,
+            episodes_per_env=args.episodes_per_env,
+            episode_seconds=args.episode_seconds,
+            device=args.device,
+            seed=args.seed,
+            reset_position_noise_m=args.reset_position_noise,
+            reference=args.reference,
+            action_noise_std=args.action_noise_std,
+        )
+        print(
+            json.dumps({"dataset": str(args.dataset), "reference_success_rate": metadata["demonstration_success_rate"]})
+        )
+    if not args.collect_only:
+        import torch
+
+        if args.cpu_threads < 1:
+            raise SystemExit("CPU thread count must be positive")
+        torch.set_num_threads(args.cpu_threads)
+        _, data_metadata = load_dataset(args.dataset)
+        output = args.output or Path("logs") / f"reference_bc_{data_metadata['stage']}"
+        metadata = fit_teacher(
+            args.dataset,
+            output,
+            epochs=args.epochs,
+            batch_size=args.batch_size,
+            seed=args.seed,
+            learning_rate=args.learning_rate,
+            fit_critic=not args.no_critic_fit,
+            mask_action_history=args.mask_action_history,
+        )
+        print(
+            json.dumps(
+                {
+                    "checkpoint": str(output / "model_final.pt"),
+                    "training_method": metadata["training_method"],
+                    "action_mse": metadata["bc_action_mse_after"],
+                }
+            )
+        )
+
+
+if __name__ == "__main__":
+    main()

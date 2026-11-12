@@ -1,0 +1,14 @@
+The NVIDIA Isaac Lab arm tutorial provides the reference state-PPO-teacher and
+camera-student-distillation workflow. Local reference: IsaacLabTutorial.
+https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/2026-10.0/train-a-robot-arm/index.html
+
+Isaac Lab: Copyright (c) The Isaac Lab Project Developers, BSD-3-Clause.
+RSL-RL: Copyright (c) ETH Zurich and NVIDIA CORPORATION, BSD-3-Clause.
+Newton and newton-solver-suturebot: Apache-2.0. Their source notices and asset
+attribution are preserved in their original packages and the Git submodule.
+
+SutureBot task definitions and recordings: Haworth et al., SutureBot: A Precision
+Framework & Benchmark For Autonomous End-to-End Suturing, NeurIPS 2025.
+https://suturebot.github.io/
+The original dataset is not redistributed by this parent repository. Prepared
+assets remain in the submodule with its THIRD_PARTY_NOTICES and provenance.

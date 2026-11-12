@@ -1,0 +1,67 @@
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[project]
+name = "isaaclab-suturebot"
+version = "0.1.0"
+description = "Parallel Newton suturing physics with stereo policy learning for Isaac Lab"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+dependencies = [
+    "newton-solver-suturebot[examples]",
+    "numpy>=2,<3",
+    "gymnasium>=1.0,<2",
+    "torch==2.11.0",
+    "rsl-rl-lib==5.5.1",
+    "tensordict>=0.10,<0.13",
+    "mujoco==3.17.0",
+    "mujoco-warp==3.17.0",
+]
+
+[project.optional-dependencies]
+isaaclab = ["isaaclab==3.0.0", "torchvision==0.26.0"]
+
+[project.entry-points."isaaclab.tasks"]
+isaaclab_suturebot = "isaaclab_suturebot.tasks"
+
+[project.scripts]
+suturebot-scale = "isaaclab_suturebot.scaling:main"
+suturebot-train = "isaaclab_suturebot.train:main"
+suturebot-evaluate = "isaaclab_suturebot.evaluate:main"
+suturebot-data = "isaaclab_suturebot.data:main"
+
+[dependency-groups]
+dev = ["ruff==0.17.3", "pytest>=8.3,<10"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'aarch64'", "sys_platform == 'linux' and platform_machine == 'x86_64'"]
+override-dependencies = ["newton==1.8.0", "newton-usd-schemas>=0.6,<0.7"]
+
+[tool.uv.sources]
+newton-solver-suturebot = { path = "third_party/newton-solver-suturebot", editable = true }
+isaaclab = { git = "https://github.com/isaac-sim/IsaacLab.git", rev = "d061bf35a58273ef0cc8aceae76392166f9b7d15", subdirectory = "tools/wheel_builder" }
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
+warp-lang = [
+    { url = "https://github.com/NVIDIA/warp/releases/download/v1.17.0/warp_lang-1.17.0%2Bcu13-py3-none-manylinux_2_34_aarch64.whl", marker = "platform_machine == 'aarch64'" },
+    { url = "https://github.com/NVIDIA/warp/releases/download/v1.17.0/warp_lang-1.17.0%2Bcu13-py3-none-manylinux_2_28_x86_64.whl", marker = "platform_machine == 'x86_64'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: runs physical Newton simulation", "cuda: requires an NVIDIA GPU"]

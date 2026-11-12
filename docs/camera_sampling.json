@@ -1,0 +1,375 @@
+{
+  "method": "Analytic pinhole projection of saved accepted physical needle poses; no rendering or new simulation",
+  "trajectory": {
+    "path": "outputs/reference/extraction.json",
+    "sha256": "a7a3ec4a70dcbc9bb4aabce3f71553a358d1d07e665acd0029000b6e0054109e",
+    "physical_steps": 840,
+    "sampled_trace_frames": 420,
+    "sampled_step_range": [
+      2,
+      840
+    ],
+    "num_envs": 8,
+    "additional_final_state_snapshot": true
+  },
+  "geometry": {
+    "path": "outputs/reference/extraction.final_state.npz",
+    "sha256": "1cc133784d4c390fb7f5ae494918169a371b18146377e8b48f2199ff6711db44",
+    "needle_centerline_samples": 33,
+    "needle_radius_m": 0.00028
+  },
+  "original_camera": {
+    "camera_order": [
+      "left",
+      "right"
+    ],
+    "poses_camera_to_world_xyzw": [
+      [
+        0.06079883128404617,
+        -0.06583544611930847,
+        0.058498233556747437,
+        0.15444634854793549,
+        0.28050315380096436,
+        -0.04578408598899841,
+        0.9462389349937439
+      ],
+      [
+        0.06582949310541153,
+        -0.06583544611930847,
+        0.055228300392627716,
+        0.15444634854793549,
+        0.28050315380096436,
+        -0.04578408598899841,
+        0.9462389349937439
+      ]
+    ],
+    "optical_convention": "opengl",
+    "intrinsics": [
+      [
+        [
+          161.7146453857422,
+          0.0,
+          95.5
+        ],
+        [
+          0.0,
+          161.7146453857422,
+          71.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        [
+          161.7146453857422,
+          0.0,
+          95.5
+        ],
+        [
+          0.0,
+          161.7146453857422,
+          71.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    ],
+    "opencv_distortion": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "width": 192,
+    "height": 144,
+    "baseline_m": 0.006000001449137926,
+    "provenance": "synthetic rectified auto view; not recorded calibration",
+    "world_from_recording": null
+  },
+  "look_at_target_estimated_m": [
+    0.029689189203373746,
+    -0.045143155943670896,
+    0.005132543724197143
+  ],
+  "look_at_target_reconstruction_error_m": 3.60506929279932e-08,
+  "baseline_m": 0.006,
+  "coverage_semantics": "Both eyes, all centerline samples with projected capsule-radius margin; image-frustum only, not visibility through tissue. Includes final snapshot, which repeats the final time. Intermediate simulation states between saved trace frames are not included.",
+  "alternatives": [
+    {
+      "image_size": [
+        96,
+        72
+      ],
+      "vertical_fov_degrees": 48,
+      "distance_scale": 1,
+      "focal_px": 80.85732386055177,
+      "target_distance_m": 0.06507593571667625,
+      "tip_translation_0_2mm_pixel_displacement_xyz": [
+        0.20480828211891944,
+        0.21375593255104405,
+        0.14527379391909248
+      ],
+      "tip_optical_depth_0_2mm_disparity_change_px": 0.01999963181769715,
+      "needle_diameter_px_range": [
+        0.649944321728385,
+        0.8416541566620938
+      ],
+      "all_shaft_capsules_in_frame_fraction": 1.0,
+      "tip_in_frame_fraction": 1.0,
+      "minimum_camera_depth_m": 0.053798939865615125,
+      "minimum_frustum_edge_clearance_px": 19.00586635120574,
+      "centerline_pixel_bounds_uv": [
+        30.81827662002036,
+        54.13372043666323,
+        18.875294051631265,
+        43.28989505743288
+      ]
+    },
+    {
+      "image_size": [
+        192,
+        144
+      ],
+      "vertical_fov_degrees": 48,
+      "distance_scale": 1,
+      "focal_px": 161.71464772110355,
+      "target_distance_m": 0.06507593571667625,
+      "tip_translation_0_2mm_pixel_displacement_xyz": [
+        0.4096165642378389,
+        0.4275118651020881,
+        0.29054758783818496
+      ],
+      "tip_optical_depth_0_2mm_disparity_change_px": 0.0399992636353943,
+      "needle_diameter_px_range": [
+        1.29988864345677,
+        1.6833083133241875
+      ],
+      "all_shaft_capsules_in_frame_fraction": 1.0,
+      "tip_in_frame_fraction": 1.0,
+      "minimum_camera_depth_m": 0.053798939865615125,
+      "minimum_frustum_edge_clearance_px": 38.01173270241148,
+      "centerline_pixel_bounds_uv": [
+        62.13655324004072,
+        108.76744087332646,
+        38.25058810326253,
+        87.07979011486576
+      ]
+    },
+    {
+      "image_size": [
+        96,
+        72
+      ],
+      "vertical_fov_degrees": 35,
+      "distance_scale": 1,
+      "focal_px": 114.17741288507565,
+      "target_distance_m": 0.06507593571667625,
+      "tip_translation_0_2mm_pixel_displacement_xyz": [
+        0.28920669981737623,
+        0.30184154263633745,
+        0.2051389429891147
+      ],
+      "tip_optical_depth_0_2mm_disparity_change_px": 0.028241179779051606,
+      "needle_diameter_px_range": [
+        0.9177766172706207,
+        1.1884871965015864
+      ],
+      "all_shaft_capsules_in_frame_fraction": 1.0,
+      "tip_in_frame_fraction": 1.0,
+      "minimum_camera_depth_m": 0.053798939865615125,
+      "minimum_frustum_edge_clearance_px": 12.002839055261079,
+      "centerline_pixel_bounds_uv": [
+        23.9439889047602,
+        56.8673770179103,
+        12.024502363774904,
+        46.49999383899785
+      ]
+    },
+    {
+      "image_size": [
+        192,
+        144
+      ],
+      "vertical_fov_degrees": 35,
+      "distance_scale": 1,
+      "focal_px": 228.3548257701513,
+      "target_distance_m": 0.06507593571667625,
+      "tip_translation_0_2mm_pixel_displacement_xyz": [
+        0.5784133996347525,
+        0.6036830852726749,
+        0.4102778859782294
+      ],
+      "tip_optical_depth_0_2mm_disparity_change_px": 0.05648235955810321,
+      "needle_diameter_px_range": [
+        1.8355532345412413,
+        2.376974393003173
+      ],
+      "all_shaft_capsules_in_frame_fraction": 1.0,
+      "tip_in_frame_fraction": 1.0,
+      "minimum_camera_depth_m": 0.053798939865615125,
+      "minimum_frustum_edge_clearance_px": 24.005678110522158,
+      "centerline_pixel_bounds_uv": [
+        48.3879778095204,
+        114.2347540358206,
+        24.549004727549807,
+        93.4999876779957
+      ]
+    },
+    {
+      "image_size": [
+        96,
+        72
+      ],
+      "vertical_fov_degrees": 48,
+      "distance_scale": 0.5,
+      "focal_px": 80.85732386055177,
+      "target_distance_m": 0.032537967858338124,
+      "tip_translation_0_2mm_pixel_displacement_xyz": [
+        0.3950685445371418,
+        0.3907443511337054,
+        0.2831481329957698
+      ],
+      "tip_optical_depth_0_2mm_disparity_change_px": 0.07043755093859971,
+      "needle_diameter_px_range": [
+        1.2195118311474047,
+        2.1297286571098883
+      ],
+      "all_shaft_capsules_in_frame_fraction": 0.7695961995249406,
+      "tip_in_frame_fraction": 1.0,
+      "minimum_camera_depth_m": 0.02126097200727701,
+      "minimum_frustum_edge_clearance_px": -0.7862546825144423,
+      "centerline_pixel_bounds_uv": [
+        5.613949902933115,
+        60.090461753969386,
+        -0.447994792993228,
+        52.60018898185268
+      ]
+    },
+    {
+      "image_size": [
+        192,
+        144
+      ],
+      "vertical_fov_degrees": 48,
+      "distance_scale": 0.5,
+      "focal_px": 161.71464772110355,
+      "target_distance_m": 0.032537967858338124,
+      "tip_translation_0_2mm_pixel_displacement_xyz": [
+        0.7901370890742836,
+        0.7814887022674109,
+        0.5662962659915396
+      ],
+      "tip_optical_depth_0_2mm_disparity_change_px": 0.14087510187719943,
+      "needle_diameter_px_range": [
+        2.4390236622948094,
+        4.259457314219777
+      ],
+      "all_shaft_capsules_in_frame_fraction": 0.7695961995249406,
+      "tip_in_frame_fraction": 1.0,
+      "minimum_camera_depth_m": 0.02126097200727701,
+      "minimum_frustum_edge_clearance_px": -1.5725093650288846,
+      "centerline_pixel_bounds_uv": [
+        11.72789980586623,
+        120.68092350793877,
+        -0.39598958598645595,
+        105.70037796370536
+      ]
+    },
+    {
+      "image_size": [
+        192,
+        144
+      ],
+      "vertical_fov_degrees": 48,
+      "distance_scale": 0.65,
+      "focal_px": 161.71464772110355,
+      "target_distance_m": 0.042299358215839564,
+      "tip_translation_0_2mm_pixel_displacement_xyz": [
+        0.6179011435266405,
+        0.626086916557349,
+        0.44035988415037497
+      ],
+      "tip_optical_depth_0_2mm_disparity_change_px": 0.08831283381896071,
+      "needle_diameter_px_range": [
+        1.931288294595476,
+        2.919191055115662
+      ],
+      "all_shaft_capsules_in_frame_fraction": 1.0,
+      "tip_in_frame_fraction": 1.0,
+      "minimum_camera_depth_m": 0.031022362364778445,
+      "minimum_frustum_edge_clearance_px": 17.699232235526065,
+      "centerline_pixel_bounds_uv": [
+        37.88900709936852,
+        115.33009273513301,
+        18.39968928709468,
+        96.62926479271512
+      ]
+    },
+    {
+      "image_size": [
+        192,
+        144
+      ],
+      "vertical_fov_degrees": 48,
+      "distance_scale": 0.75,
+      "focal_px": 161.71464772110355,
+      "target_distance_m": 0.048806951787507186,
+      "tip_translation_0_2mm_pixel_displacement_xyz": [
+        0.5395112993141667,
+        0.5527568256292591,
+        0.38369989016847295
+      ],
+      "tip_optical_depth_0_2mm_disparity_change_px": 0.06809414939613134,
+      "needle_diameter_px_range": [
+        1.6959259273678264,
+        2.41301116572517
+      ],
+      "all_shaft_capsules_in_frame_fraction": 1.0,
+      "tip_in_frame_fraction": 1.0,
+      "minimum_camera_depth_m": 0.03752995593644606,
+      "minimum_frustum_edge_clearance_px": 25.658211665518724,
+      "centerline_pixel_bounds_uv": [
+        47.80210909645765,
+        112.87303094707066,
+        26.177365562436336,
+        92.87465532109371
+      ]
+    }
+  ],
+  "recommendation": {
+    "width": 192,
+    "height": 144,
+    "vertical_fov_degrees": 48,
+    "distance_scale": 0.65
+  }
+}

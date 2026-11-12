@@ -1,0 +1,5638 @@
+{
+  "config": {
+    "device": "cuda:0",
+    "asset": null,
+    "region": 1,
+    "entry_xy": [
+      0.03,
+      -0.04
+    ],
+    "exit_xy": [
+      0.03,
+      -0.048
+    ],
+    "substeps": 4,
+    "frame_dt": 0.016666666666666666,
+    "translation_step": 0.0001,
+    "rotation_step": 0.01,
+    "needle_solver": "partitioned",
+    "example_arguments": []
+  },
+  "envs": 1,
+  "frames": 340,
+  "scope": "Actual finite-force Cartesian action reference trajectory; no state overwrites",
+  "initialization_s": 6.020376266998937,
+  "rows": [
+    {
+      "frame": 0,
+      "wall_s": 0.16394215601030737,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 1,
+      "wall_s": 0.013944249003543518,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 2,
+      "wall_s": 0.016645651994622312,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 3,
+      "wall_s": 0.019051884999498725,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 4,
+      "wall_s": 0.014629116005380638,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 5,
+      "wall_s": 0.022354922999511473,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 6,
+      "wall_s": 0.015141294003115036,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 7,
+      "wall_s": 0.015105662008863874,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 8,
+      "wall_s": 0.017123301993706264,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 9,
+      "wall_s": 0.019139886004268192,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 10,
+      "wall_s": 0.015097916999366134,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 11,
+      "wall_s": 0.018271385997650214,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 12,
+      "wall_s": 0.015117517992621288,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 13,
+      "wall_s": 0.01510788498853799,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 14,
+      "wall_s": 0.018331707004108466,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 15,
+      "wall_s": 0.018437915001413785,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 16,
+      "wall_s": 0.014471467002294958,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 17,
+      "wall_s": 0.018692252997425385,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 18,
+      "wall_s": 0.014852908003376797,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 19,
+      "wall_s": 0.018879772993386723,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 20,
+      "wall_s": 0.017588183996849693,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 21,
+      "wall_s": 0.015030493013910018,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 22,
+      "wall_s": 0.01974369600065984,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 23,
+      "wall_s": 0.01372280799841974,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 24,
+      "wall_s": 0.016655571991577744,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 25,
+      "wall_s": 0.016774692994658835,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 26,
+      "wall_s": 0.021840872999746352,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 27,
+      "wall_s": 0.01274931499210652,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 28,
+      "wall_s": 0.019356591001269408,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 29,
+      "wall_s": 0.013556214995332994,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 30,
+      "wall_s": 0.020497844001511112,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 31,
+      "wall_s": 0.017205926997121423,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 32,
+      "wall_s": 0.015418751005199738,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 33,
+      "wall_s": 0.013498839005478658,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 34,
+      "wall_s": 0.021431158995255828,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 35,
+      "wall_s": 0.012406531008309685,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 36,
+      "wall_s": 0.017858872990473174,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 37,
+      "wall_s": 0.013298646008479409,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 38,
+      "wall_s": 0.01915523000934627,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 39,
+      "wall_s": 0.013618215001770295,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 40,
+      "wall_s": 0.01892095699440688,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 41,
+      "wall_s": 0.013476998996338807,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 42,
+      "wall_s": 0.017898377001984045,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 43,
+      "wall_s": 0.016018720998545177,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 44,
+      "wall_s": 0.01566630399611313,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 45,
+      "wall_s": 0.01728813399677165,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 46,
+      "wall_s": 0.01974209598847665,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 47,
+      "wall_s": 0.01546228799270466,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 48,
+      "wall_s": 0.015124413999728858,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 49,
+      "wall_s": 0.021592568009509705,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 50,
+      "wall_s": 0.02187741700618062,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 51,
+      "wall_s": 0.019602512009441853,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 52,
+      "wall_s": 0.015863680993788876,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 53,
+      "wall_s": 0.018982749999850057,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 54,
+      "wall_s": 0.019020348991034552,
+      "statuses": [
+        "approach"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0
+      ]
+    },
+    {
+      "frame": 55,
+      "wall_s": 0.06200110100326128,
+      "statuses": [
+        "contact"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00018057155949041567
+      ]
+    },
+    {
+      "frame": 56,
+      "wall_s": 0.11882882099598646,
+      "statuses": [
+        "contact"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0006812062978545001
+      ]
+    },
+    {
+      "frame": 57,
+      "wall_s": 0.1850404989963863,
+      "statuses": [
+        "contact"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0011484313589693927
+      ]
+    },
+    {
+      "frame": 58,
+      "wall_s": 0.2270561580080539,
+      "statuses": [
+        "contact"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0016061382406781393
+      ]
+    },
+    {
+      "frame": 59,
+      "wall_s": 0.23506654299853835,
+      "statuses": [
+        "contact"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0020614296538349684
+      ]
+    },
+    {
+      "frame": 60,
+      "wall_s": 0.29799326400097925,
+      "statuses": [
+        "contact"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.002517514024599799
+      ]
+    },
+    {
+      "frame": 61,
+      "wall_s": 0.47976546300924383,
+      "statuses": [
+        "contact"
+      ],
+      "entries": [
+        0
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.0029765982567811315
+      ]
+    },
+    {
+      "frame": 62,
+      "wall_s": 0.12629106000531465,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 63,
+      "wall_s": 0.04059738099749666,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 64,
+      "wall_s": 0.035507153006619774,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 65,
+      "wall_s": 0.05033170900424011,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 66,
+      "wall_s": 0.03475118200003635,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 67,
+      "wall_s": 0.09500693199515808,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 68,
+      "wall_s": 0.06839039099577349,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 69,
+      "wall_s": 0.05165761899843346,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 70,
+      "wall_s": 0.04983423500380013,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 71,
+      "wall_s": 0.05674389599880669,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 72,
+      "wall_s": 0.07747093999932986,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 73,
+      "wall_s": 0.05465854299836792,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 74,
+      "wall_s": 0.046110924988170154,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 75,
+      "wall_s": 0.06386954100162257,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 76,
+      "wall_s": 0.051339105993974954,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 77,
+      "wall_s": 0.06525337000493892,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 78,
+      "wall_s": 0.053678010997828096,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 79,
+      "wall_s": 0.05541697899752762,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 80,
+      "wall_s": 0.053115368995349854,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 81,
+      "wall_s": 0.05388314899755642,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 82,
+      "wall_s": 0.05777314800070599,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 83,
+      "wall_s": 0.05759991500235628,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 84,
+      "wall_s": 0.05303741699026432,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 85,
+      "wall_s": 0.056050981002044864,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 86,
+      "wall_s": 0.04526325598999392,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 87,
+      "wall_s": 0.057380155005375855,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 88,
+      "wall_s": 0.055135664995759726,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 89,
+      "wall_s": 0.0490395610104315,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 90,
+      "wall_s": 0.05272746398986783,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 91,
+      "wall_s": 0.05306732100143563,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 92,
+      "wall_s": 0.06219241500366479,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 93,
+      "wall_s": 0.06032343099650461,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 94,
+      "wall_s": 0.0712511710007675,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 95,
+      "wall_s": 0.06010387800051831,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 96,
+      "wall_s": 0.0724286159966141,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 97,
+      "wall_s": 0.060202166001545265,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 98,
+      "wall_s": 0.07120574700820725,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 99,
+      "wall_s": 0.06951668400142808,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 100,
+      "wall_s": 0.06421216699527577,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 101,
+      "wall_s": 0.05103974399389699,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 102,
+      "wall_s": 0.0472330889897421,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 103,
+      "wall_s": 0.06299816099635791,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 104,
+      "wall_s": 0.07205938300467096,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 105,
+      "wall_s": 0.051067569002043456,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 106,
+      "wall_s": 0.05344010599947069,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 107,
+      "wall_s": 0.055272130004595965,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 108,
+      "wall_s": 0.066999778005993,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 109,
+      "wall_s": 0.062133069994160905,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 110,
+      "wall_s": 0.062214894001954235,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 111,
+      "wall_s": 0.05323197798861656,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 112,
+      "wall_s": 0.05639794199669268,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 113,
+      "wall_s": 0.05550259500159882,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 114,
+      "wall_s": 0.06017327000154182,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 115,
+      "wall_s": 0.05215653299819678,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 116,
+      "wall_s": 0.04581794700061437,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 117,
+      "wall_s": 0.08443553000688553,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 118,
+      "wall_s": 0.08517508499789983,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 119,
+      "wall_s": 0.09054907500103582,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 120,
+      "wall_s": 0.08266232200548984,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        0
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 121,
+      "wall_s": 0.11626645900832955,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 122,
+      "wall_s": 0.08462034600961488,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 123,
+      "wall_s": 0.08547806199931074,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 124,
+      "wall_s": 0.08529170900874306,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 125,
+      "wall_s": 0.08122026799537707,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 126,
+      "wall_s": 0.0801235439867014,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 127,
+      "wall_s": 0.07357537299685646,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 128,
+      "wall_s": 0.08309448399813846,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 129,
+      "wall_s": 0.0796839260001434,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 130,
+      "wall_s": 0.07601855100074317,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 131,
+      "wall_s": 0.07363964499381837,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 132,
+      "wall_s": 0.05791191699972842,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 133,
+      "wall_s": 0.051143313001375645,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 134,
+      "wall_s": 0.05207466099818703,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 135,
+      "wall_s": 0.05419967799389269,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 136,
+      "wall_s": 0.05062321500736289,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 137,
+      "wall_s": 0.05448846300714649,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 138,
+      "wall_s": 0.05458492699835915,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 139,
+      "wall_s": 0.05234531899623107,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 140,
+      "wall_s": 0.05128200200852007,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 141,
+      "wall_s": 0.04749709099996835,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 142,
+      "wall_s": 0.049831067997729406,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 143,
+      "wall_s": 0.05176360398763791,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 144,
+      "wall_s": 0.04705979299615137,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 145,
+      "wall_s": 0.049955901005887426,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 146,
+      "wall_s": 0.04991908399097156,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 147,
+      "wall_s": 0.052910200000042096,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 148,
+      "wall_s": 0.05157990699808579,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 149,
+      "wall_s": 0.05079683200165164,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 150,
+      "wall_s": 0.04666172699944582,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 151,
+      "wall_s": 0.08445276199199725,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 152,
+      "wall_s": 0.08713126899965573,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 153,
+      "wall_s": 0.08025402500061318,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 154,
+      "wall_s": 0.08531218999996781,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 155,
+      "wall_s": 0.08053536900843028,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 156,
+      "wall_s": 0.08997603300667834,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 157,
+      "wall_s": 0.07936827800585888,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 158,
+      "wall_s": 0.0827160670014564,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 159,
+      "wall_s": 0.12830300501082093,
+      "statuses": [
+        "contact"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 160,
+      "wall_s": 0.1946289889892796,
+      "statuses": [
+        "contact"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 161,
+      "wall_s": 0.2726944299938623,
+      "statuses": [
+        "contact"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 162,
+      "wall_s": 0.2760967320064083,
+      "statuses": [
+        "contact"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 163,
+      "wall_s": 0.31135746800282504,
+      "statuses": [
+        "contact"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 164,
+      "wall_s": 0.31765286999871023,
+      "statuses": [
+        "contact"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 165,
+      "wall_s": 0.3049662580015138,
+      "statuses": [
+        "contact"
+      ],
+      "entries": [
+        1
+      ],
+      "exits": [
+        1
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 166,
+      "wall_s": 0.16799814499972854,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 167,
+      "wall_s": 0.08352155900502112,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 168,
+      "wall_s": 0.06297069000720512,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 169,
+      "wall_s": 0.06391779800469521,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 170,
+      "wall_s": 0.0646656089957105,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 171,
+      "wall_s": 0.09158250399923418,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 172,
+      "wall_s": 0.07727438099391293,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 173,
+      "wall_s": 0.07706276400131173,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 174,
+      "wall_s": 0.05411799800640438,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 175,
+      "wall_s": 0.062134157997206785,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 176,
+      "wall_s": 0.0659830869990401,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 177,
+      "wall_s": 0.05179627599136438,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 178,
+      "wall_s": 0.05040836699481588,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 179,
+      "wall_s": 0.06577143700269517,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 180,
+      "wall_s": 0.04775371600408107,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 181,
+      "wall_s": 0.06431994400918484,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 182,
+      "wall_s": 0.04815754199807998,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 183,
+      "wall_s": 0.048397878010291606,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 184,
+      "wall_s": 0.04885496800125111,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 185,
+      "wall_s": 0.05003143700014334,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 186,
+      "wall_s": 0.05946786000276916,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 187,
+      "wall_s": 0.05785201299295295,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 188,
+      "wall_s": 0.04757424299896229,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 189,
+      "wall_s": 0.06485951400827616,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 190,
+      "wall_s": 0.04846309499407653,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 191,
+      "wall_s": 0.057709052998689,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 192,
+      "wall_s": 0.058478273000218906,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 193,
+      "wall_s": 0.051478995999787,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 194,
+      "wall_s": 0.04739869000331964,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 195,
+      "wall_s": 0.047691618994576856,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 196,
+      "wall_s": 0.06409991100372281,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 197,
+      "wall_s": 0.054693407990271226,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 198,
+      "wall_s": 0.06358846899820492,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 199,
+      "wall_s": 0.0518674769991776,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 200,
+      "wall_s": 0.05048065500159282,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 201,
+      "wall_s": 0.0520841170073254,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 202,
+      "wall_s": 0.0703321600012714,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 203,
+      "wall_s": 0.0485251439968124,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 204,
+      "wall_s": 0.048057558000436984,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 205,
+      "wall_s": 0.04772073899221141,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 206,
+      "wall_s": 0.050711871997918934,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 207,
+      "wall_s": 0.06692929900600575,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 208,
+      "wall_s": 0.048393461998784915,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 209,
+      "wall_s": 0.046121166000375524,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 210,
+      "wall_s": 0.0617366379883606,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 211,
+      "wall_s": 0.04783411599055398,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 212,
+      "wall_s": 0.06485591400996782,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 213,
+      "wall_s": 0.054497776000062004,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 214,
+      "wall_s": 0.0510977450030623,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 215,
+      "wall_s": 0.05101155299053062,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 216,
+      "wall_s": 0.04418248600268271,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 217,
+      "wall_s": 0.05508179499884136,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 218,
+      "wall_s": 0.05467873600719031,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 219,
+      "wall_s": 0.04723774599551689,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 220,
+      "wall_s": 0.04799350899702404,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 221,
+      "wall_s": 0.10151022499485407,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 222,
+      "wall_s": 0.08360074400843587,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 223,
+      "wall_s": 0.08567268800106831,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 224,
+      "wall_s": 0.07724050899560098,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 225,
+      "wall_s": 0.07706439700268675,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 226,
+      "wall_s": 0.07583781499124598,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 227,
+      "wall_s": 0.0764160099934088,
+      "statuses": [
+        "inserted"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        2
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 228,
+      "wall_s": 0.11602060399309266,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 229,
+      "wall_s": 0.08082649199059233,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 230,
+      "wall_s": 0.07088275499700103,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 231,
+      "wall_s": 0.07513434099382721,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 232,
+      "wall_s": 0.07781956800317857,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 233,
+      "wall_s": 0.07919730100547895,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 234,
+      "wall_s": 0.07723222200002056,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 235,
+      "wall_s": 0.0769028270005947,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 236,
+      "wall_s": 0.07181384699651971,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 237,
+      "wall_s": 0.07567595900036395,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 238,
+      "wall_s": 0.07539466200978495,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 239,
+      "wall_s": 0.07654258600086905,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 240,
+      "wall_s": 0.05642220001027454,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 241,
+      "wall_s": 0.04281439998885617,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 242,
+      "wall_s": 0.04733861099521164,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 243,
+      "wall_s": 0.047379154013469815,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 244,
+      "wall_s": 0.042331101998570375,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 245,
+      "wall_s": 0.04322705800586846,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 246,
+      "wall_s": 0.04301624000072479,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 247,
+      "wall_s": 0.04250143899116665,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 248,
+      "wall_s": 0.043520067003555596,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 249,
+      "wall_s": 0.042837376007810235,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 250,
+      "wall_s": 0.04529503399680834,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 251,
+      "wall_s": 0.04677220800658688,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 252,
+      "wall_s": 0.04291713699058164,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 253,
+      "wall_s": 0.04272401599155273,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 254,
+      "wall_s": 0.04387514000700321,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 255,
+      "wall_s": 0.042922799999359995,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 256,
+      "wall_s": 0.04280609599663876,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 257,
+      "wall_s": 0.04694662499241531,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 258,
+      "wall_s": 0.04181673200218938,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 259,
+      "wall_s": 0.028550436996738426,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 260,
+      "wall_s": 0.023398767996695824,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 261,
+      "wall_s": 0.022297100003925152,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 262,
+      "wall_s": 0.018821149002178572,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 263,
+      "wall_s": 0.021825480987899937,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 264,
+      "wall_s": 0.018688396987272426,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 265,
+      "wall_s": 0.0192706390080275,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 266,
+      "wall_s": 0.02271425400977023,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 267,
+      "wall_s": 0.01900123000086751,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 268,
+      "wall_s": 0.01920771101140417,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 269,
+      "wall_s": 0.022536732998560183,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 270,
+      "wall_s": 0.02021315500314813,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 271,
+      "wall_s": 0.019422272001975216,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 272,
+      "wall_s": 0.021703657999751158,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 273,
+      "wall_s": 0.019127934996504337,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 274,
+      "wall_s": 0.022511164002935402,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 275,
+      "wall_s": 0.019453039989457466,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 276,
+      "wall_s": 0.019211406994145364,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 277,
+      "wall_s": 0.021563593007158488,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 278,
+      "wall_s": 0.01897524599917233,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 279,
+      "wall_s": 0.023082207000697963,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 280,
+      "wall_s": 0.01925083099922631,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 281,
+      "wall_s": 0.019504672003677115,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 282,
+      "wall_s": 0.022942909999983385,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 283,
+      "wall_s": 0.018893372995080426,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 284,
+      "wall_s": 0.021121926998603158,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 285,
+      "wall_s": 0.018654700994375162,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 286,
+      "wall_s": 0.019737921000341885,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 287,
+      "wall_s": 0.023056815000018105,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 288,
+      "wall_s": 0.019382686994504184,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 289,
+      "wall_s": 0.02166631299769506,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 290,
+      "wall_s": 0.01936542299517896,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 291,
+      "wall_s": 0.021743704986874945,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 292,
+      "wall_s": 0.018844110003556125,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 293,
+      "wall_s": 0.02129778399830684,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 294,
+      "wall_s": 0.019854001002386212,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 295,
+      "wall_s": 0.02223004300321918,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 296,
+      "wall_s": 0.01945553600671701,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 297,
+      "wall_s": 0.021115351002663374,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 298,
+      "wall_s": 0.01922732799721416,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 299,
+      "wall_s": 0.022211132003576495,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 300,
+      "wall_s": 0.01957955298712477,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 301,
+      "wall_s": 0.02210877899779007,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 302,
+      "wall_s": 0.019055085998843424,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 303,
+      "wall_s": 0.022355195993441157,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 304,
+      "wall_s": 0.018656396001460962,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 305,
+      "wall_s": 0.021720425007515587,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 306,
+      "wall_s": 0.019712433000677265,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 307,
+      "wall_s": 0.019698129006428644,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 308,
+      "wall_s": 0.02258194900059607,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 309,
+      "wall_s": 0.019071037997491658,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 310,
+      "wall_s": 0.023011790006421506,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 311,
+      "wall_s": 0.01896786999714095,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 312,
+      "wall_s": 0.021565607996308245,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 313,
+      "wall_s": 0.019597376987803727,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 314,
+      "wall_s": 0.020111219011596404,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 315,
+      "wall_s": 0.022633132990449667,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 316,
+      "wall_s": 0.019186558987712488,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 317,
+      "wall_s": 0.021045350993517786,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 318,
+      "wall_s": 0.018765661006909795,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 319,
+      "wall_s": 0.02298266999423504,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 320,
+      "wall_s": 0.019731777007109486,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 321,
+      "wall_s": 0.02163066501088906,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 322,
+      "wall_s": 0.019242830996518023,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 323,
+      "wall_s": 0.022414235994801857,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 324,
+      "wall_s": 0.021228775003692135,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 325,
+      "wall_s": 0.018819485005224124,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 326,
+      "wall_s": 0.022092650993727148,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 327,
+      "wall_s": 0.018968685995787382,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 328,
+      "wall_s": 0.02201186600723304,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 329,
+      "wall_s": 0.019140399002935737,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 330,
+      "wall_s": 0.02202505098830443,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 331,
+      "wall_s": 0.02187671400315594,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 332,
+      "wall_s": 0.01901468599680811,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 333,
+      "wall_s": 0.02152845700038597,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 334,
+      "wall_s": 0.022341564006637782,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 335,
+      "wall_s": 0.02012557099806145,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 336,
+      "wall_s": 0.021917289996054024,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 337,
+      "wall_s": 0.01896579000458587,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 338,
+      "wall_s": 0.02238921199750621,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    },
+    {
+      "frame": 339,
+      "wall_s": 0.022305435995804146,
+      "statuses": [
+        "outside"
+      ],
+      "entries": [
+        3
+      ],
+      "exits": [
+        3
+      ],
+      "force_N": [
+        0.00331674593142411
+      ]
+    }
+  ],
+  "final": [
+    {
+      "outcome": "Tip outside tissue",
+      "success": false,
+      "task_status": "running",
+      "needle_solver_requested": "partitioned",
+      "needle_solver_class": "NeedleTissueCoupler",
+      "simultaneous_steps": 0,
+      "simultaneous_iterations": 0,
+      "control_mode": "sliders",
+      "manual_position_m": [
+        0.0,
+        0.0
+      ],
+      "manual_target_m": [
+        0.0,
+        0.0
+      ],
+      "step_refinements": 0,
+      "accepted_physics_steps": 1360,
+      "minimum_step_dt_s": 0.004166666666666667,
+      "current_deformation_m": 1.3902927883766278e-05,
+      "engaged_track_length_m": 0.005667205434292555,
+      "failure_reason": null,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.03001690309371557,
+            -0.04014772408818824,
+            0.0011611270478713367
+          ],
+          "reused": false
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.030001340433955193,
+            -0.040070123970508575,
+            0.0012212740257382393
+          ],
+          "reused": false
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.03002946451306343,
+            -0.042968664318323135,
+            0.0007811877876520157
+          ],
+          "reused": false
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.770833333333366,
+          "position_m": [
+            0.030060620663872214,
+            -0.04529445664005218,
+            0.0010132376071005616
+          ],
+          "reused": false
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.03002913109958172,
+            -0.04520173370838165,
+            0.001058340072631836
+          ],
+          "reused": false
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.030029572546482086,
+            -0.04520624876022339,
+            0.0010586120188236237
+          ],
+          "reused": false
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.03002968244254589,
+            -0.04520721361041069,
+            0.0010585356503725052
+          ],
+          "reused": true
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.029998978599905968,
+            -0.04802943766117096,
+            0.002277873456478119
+          ],
+          "reused": false
+        }
+      ],
+      "entry_count": 3,
+      "exit_count": 3,
+      "physical_time_s": 5.666666666666665,
+      "exit_error_m": null,
+      "exit_tolerance_m": 0.001,
+      "puncture_count": 2,
+      "track_samples": 24,
+      "track_section_count": 2,
+      "track_length_m": 0.005667205195846875,
+      "maximum_interface_force_N": 0.00331674593142411,
+      "maximum_deformation_m": 0.0002046115223385982,
+      "maximum_deformation_time_s": 1.0374999999999976,
+      "maximum_force_balance_error_N": 4.728812727050367e-10,
+      "maximum_torque_balance_error_Nm": 1.543463690584498e-11,
+      "maximum_coupling_iterations": 42,
+      "maximum_coupling_residual_N": 5.147271565938353e-06,
+      "last_coupling_attempt_iterations": 2,
+      "last_coupling_attempt_residual_N": 1.2968916962563526e-07,
+      "fem_graph_captures": 104,
+      "fem_graph_launches": 1673,
+      "fem_graph_status": "replaying",
+      "coupling_graph_status": "replaying",
+      "coupling_graph_captures": 88,
+      "coupling_graph_launches": 1110,
+      "coupling_graph_fallbacks": 254,
+      "coupling_graph_verifications": 856,
+      "shaft_preconditioner_status": "enabled",
+      "coupling_absolute_tolerance_N": 2e-06,
+      "coupling_relative_tolerance": 0.001,
+      "coupling_iteration_cap": 160,
+      "fem_iteration_cap": 160,
+      "fem_relative_tolerance": 0.003,
+      "young_modulus_Pa": 25000.0,
+      "poisson_ratio": 0.35,
+      "density_kg_per_m3": 1000.0,
+      "cutting_resistance_omitted": true,
+      "last_interface_load_on_fixed_nodes_N": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dt_s": 0.004166666666666667,
+      "track_spacing_m": 0.00025,
+      "shaft_spacing_m": 0.00014,
+      "shaft_stiffness_N_per_m2": 60000.0,
+      "tunnel_model": "alm",
+      "tunnel_clearance_m": 2e-05,
+      "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+      "tunnel_penalty_N_per_m2": 60000.0,
+      "tunnel_tolerance_m": 2e-06,
+      "tunnel_alm_dual_updates": 562,
+      "tunnel_alm_last_normal_error_m": 2.2860673857399982e-14,
+      "tunnel_alm_last_dual_residual_N": 2.1727394994286442e-08,
+      "drive_stiffness_N_per_m": 400.0,
+      "angular_drive_stiffness_Nm_per_rad": 0.05,
+      "implicit_drive_spring": true,
+      "status": "outside",
+      "calibrated": false
+    }
+  ],
+  "measured_env_steps_per_s": 18.980450641955183,
+  "all_finite": true,
+  "all_entered": true,
+  "all_exited": true,
+  "all_failure_free": true
+}

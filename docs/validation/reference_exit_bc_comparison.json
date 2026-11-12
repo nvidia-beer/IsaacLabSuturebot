@@ -1,0 +1,118 @@
+{
+  "dataset": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/reference_exit_demos.npz",
+  "dataset_sha256": "c06c4cf95bcfdb5cac972596241307ddca0ef217ac20e7901de759e026e7e4e6",
+  "metric": "Normalized action errors against executed reference labels on the fitting dataset; not held-out or physical learned-policy evaluation",
+  "step_indexing": "zero-based non-overlapping groups:0..16,17..200,201..end",
+  "reports": [
+    {
+      "checkpoint": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/reference_exit_bc/model_final.pt",
+      "checkpoint_sha256": "63cf83f8a53682b98241e79542ac3dc4fc2ad6ff11682d0b71fa109efe19042f",
+      "epochs": 100,
+      "ppo_updates": 0,
+      "fit_seconds": 7.103111552991322,
+      "raw_action_mse": 0.00043794760131277144,
+      "executed_action_mse": 0.0004066182882525027,
+      "final_critic_return_mse": 0.0024901707982034403,
+      "all_finite": true,
+      "groups": {
+        "steps_0_through_16": {
+          "samples": 544,
+          "raw_action_mse": 0.005514742806553841,
+          "executed_action_mse": 0.005092719104140997,
+          "transition_action_rmse_percentiles": {
+            "p50": 0.005070596933364868,
+            "p90": 0.11500613689422605,
+            "p95": 0.17687665596604354,
+            "p99": 0.34771391779184385,
+            "max": 0.4167436957359314
+          },
+          "translation_increment_rmse_m": 1.0488380212336779e-05,
+          "rotation_increment_rmse_rad": 5.373345629777759e-05
+        },
+        "steps_17_through_200": {
+          "samples": 5888,
+          "raw_action_mse": 2.4794158889562823e-05,
+          "executed_action_mse": 2.4794158889562823e-05,
+          "transition_action_rmse_percentiles": {
+            "p50": 0.004403123166412115,
+            "p90": 0.006843695836141706,
+            "p95": 0.007272872678004205,
+            "p99": 0.009921329217031599,
+            "max": 0.01045868918299675
+          },
+          "translation_increment_rmse_m": 6.897440130160248e-07,
+          "rotation_increment_rmse_rad": 1.4190289221005514e-05
+        },
+        "steps_above_200": {
+          "samples": 896,
+          "raw_action_mse": 7.061612268444151e-05,
+          "executed_action_mse": 7.061612268444151e-05,
+          "transition_action_rmse_percentiles": {
+            "p50": 0.008246127050369978,
+            "p90": 0.009983616881072521,
+            "p95": 0.010400427039712667,
+            "p99": 0.010751798748970032,
+            "max": 0.010763815604150295
+          },
+          "translation_increment_rmse_m": 1.182884943773388e-06,
+          "rotation_increment_rmse_rad": 1.1448069017205853e-05
+        }
+      }
+    },
+    {
+      "checkpoint": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/reference_exit_bc500/model_final.pt",
+      "checkpoint_sha256": "683512beac755bfc1c6fa172b3ec5d29f20751eb90b6a2bbe36d961111627d59",
+      "epochs": 500,
+      "ppo_updates": 0,
+      "fit_seconds": 61.81907827100076,
+      "raw_action_mse": 0.00014257142902351916,
+      "executed_action_mse": 0.0001268896012334153,
+      "final_critic_return_mse": 0.0010524032178424363,
+      "all_finite": true,
+      "groups": {
+        "steps_0_through_16": {
+          "samples": 544,
+          "raw_action_mse": 0.001652891980484128,
+          "executed_action_mse": 0.001441648812033236,
+          "transition_action_rmse_percentiles": {
+            "p50": 0.007353457156568766,
+            "p90": 0.06920549273490906,
+            "p95": 0.10945325046777737,
+            "p99": 0.15697731286287359,
+            "max": 0.1851681023836136
+          },
+          "translation_increment_rmse_m": 5.6817261793185025e-06,
+          "rotation_increment_rmse_rad": 8.808104030322284e-05
+        },
+        "steps_17_through_200": {
+          "samples": 5888,
+          "raw_action_mse": 2.2134070604806766e-05,
+          "executed_action_mse": 2.2134070604806766e-05,
+          "transition_action_rmse_percentiles": {
+            "p50": 0.004866161849349737,
+            "p90": 0.00556021211668849,
+            "p95": 0.005788893438875675,
+            "p99": 0.005989790102466941,
+            "max": 0.005998936947435141
+          },
+          "translation_increment_rmse_m": 5.780412379863265e-07,
+          "rotation_increment_rmse_rad": 3.2946882129181176e-05
+        },
+        "steps_above_200": {
+          "samples": 896,
+          "raw_action_mse": 1.7036394638125785e-05,
+          "executed_action_mse": 1.7036394638125785e-05,
+          "transition_action_rmse_percentiles": {
+            "p50": 0.003908557700924575,
+            "p90": 0.004939620848745108,
+            "p95": 0.0052744310814887285,
+            "p99": 0.005720707541331649,
+            "max": 0.005730212666094303
+          },
+          "translation_increment_rmse_m": 4.3118291159771616e-07,
+          "rotation_increment_rmse_rad": 3.934579945052974e-05
+        }
+      }
+    }
+  ]
+}
