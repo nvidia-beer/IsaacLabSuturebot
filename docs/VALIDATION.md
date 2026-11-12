@@ -1,10 +1,10 @@
 # What the validation establishes
 
-The latest full project suite passed **615 tests and 224 subtests** in 12.39
-seconds on 12 November 2026 at revision `7086c22`, using
+The latest full project suite passed **630 tests and 224 subtests** in 25.97
+seconds on 12 November 2026 at revision `928478e`, using
 `SUTUREBOT_TEST_DEVICE=cuda:0 .venv/bin/python -m pytest -q`.
-The [captured output](validation/project_validation_7086c22.log) and
-[exact command/runtime record](validation/project_validation_7086c22.json)
+The [captured output](validation/project_validation_928478e.log) and
+[exact command/runtime record](validation/project_validation_928478e.json)
 identify this run, including the stereo renderer integration on CUDA. The earlier
 [602-test run](validation/project_validation_1dd5dda.json) used the renderer's
 CPU default; its scope remains recorded separately. All 35 warnings in the
@@ -13,14 +13,17 @@ latest run were PyTorch's dependency-level
 selected-checkpoint metadata, reset-variation configuration, extraction metrics,
 output collision protection, optional physical recovery collection, retained
 replay provenance summaries, accepted terminal snapshot reporting, teacher
-optimizer-state reset, interrupted-evaluation prefix consistency and CPU playback
-lifecycle contracts. These tests
+optimizer-state reset, interrupted-evaluation prefix consistency and persistence
+before cleanup, MPS signal/subprocess behavior, and CPU playback lifecycle
+contracts. These tests
 do not certify a visible desktop GUI; native viewport verification is separate.
 These results describe the tested revision, not subsequent pending changes. The pinned
-solver separately passed 612 tests with five existing expected failures. Lint
-passed at that revision. A later [formatting-only cleanup](validation/formatting_after_7086c22.json)
-corrected six files with identical Python ASTs; whole-tree format and lint checks
-then passed for all 122 Python files.
+solver separately passed 612 tests with five existing expected failures. Ruff
+lint and format checks passed for all 93 files under `src scripts tests`.
+The preceding [formatting-only cleanup](validation/formatting_after_7086c22.json)
+corrected six files with identical Python ASTs; its original diagnostics remain
+archived. The earlier [615-test CUDA record](validation/project_validation_7086c22.json)
+also remains available.
 See [learning experiments](EXPERIMENTS.md) for actual teacher/student outcomes;
 test counts alone are not evidence of task mastery.
 

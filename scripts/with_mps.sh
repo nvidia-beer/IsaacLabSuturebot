@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Run one command and its workers through an owned, isolated CUDA MPS daemon.
 # No GPU compute mode or existing MPS daemon is changed. Logs remain in /tmp.
+# For graceful interruption, launch the application directly, for example
+# .venv/bin/python -m isaaclab_suturebot.evaluate. The installed `uv run` does
+# not forward a parent-only SIGINT to Python; sync the environment beforehand.
 set -euo pipefail
 set +m
 

@@ -206,8 +206,15 @@ contact throughput in this comparison. The optional launcher
 starts and cleans up a private MPS daemon:
 
 ```bash
-scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-train --mode teacher --stage approach --num-envs 8 --iterations 1000 --output logs/new_approach_teacher
+scripts/with_mps.sh .venv/bin/suturebot-train --mode teacher --stage approach --num-envs 8 --iterations 1000 --output logs/new_approach_teacher
 ```
+
+Run `uv sync --locked --extra isaaclab` first, then invoke the installed
+`.venv/bin/suturebot-*` executable or `.venv/bin/python` directly inside the MPS
+launcher. The installed `uv run` does not forward the launcher's parent-only
+SIGINT to Python, so it cannot be used for the graceful interrupted-report path.
+Historical experiment commands are preserved as records; use the direct
+commands here for new runs. See [launcher behavior](docs/PERFORMANCE.md).
 
 Use this as an alternative to the teacher command below.
 
@@ -272,7 +279,7 @@ Evaluate the selected learned stereo **entry/exit** checkpoint and record its ac
 policy images, including the newest left/right pair from its temporal input:
 
 ```bash
-scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-evaluate \
+scripts/with_mps.sh .venv/bin/suturebot-evaluate \
   --controller student --stage exit --num-envs 8 --seed 123 \
   --episode-seconds 12 --reset-position-noise 0 \
   --checkpoint logs/exit_stereo_replay192_from50/model_interrupted.pt \
@@ -291,7 +298,7 @@ adjacent `run.json`.
 Evaluate the selected learned **state-policy extraction** separately:
 
 ```bash
-scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-evaluate \
+scripts/with_mps.sh .venv/bin/suturebot-evaluate \
   --controller teacher --stage extract --num-envs 8 --seed 123 \
   --episode-seconds 14 --reset-position-noise 0 \
   --checkpoint logs/extract_bc_canonical2000/model_final.pt \

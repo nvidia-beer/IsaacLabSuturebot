@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scope": "Real interruption reporting/shutdown validation with partial accepted prefix; NOT successful extraction or final0/8 evaluation",
+  "artifacts": {
+    "docs/validation/extract_stereo_replay100_interrupt_probe.json": {
+      "sha256": "e55ea59b50725af97d1abaf1ece9b711ce3c02e3b0f135c9c9431d3f23c56e5a",
+      "bytes": 1152312
+    },
+    "docs/validation/extract_stereo_replay100_interrupt_probe.npz": {
+      "sha256": "8e87adcf4a7ce7ca4548454b9f5661c3365566d8e4bb041c3481453186628ad5",
+      "bytes": 1256416
+    },
+    "docs/validation/extract_stereo_replay100_interrupt_probe_console.txt": {
+      "sha256": "48a690b967c7712ea62d51b2b0d9d1fa0e4f0703252434c2f8c98cbc6ab235f5",
+      "bytes": 4640
+    },
+    "docs/media/extract_stereo_replay100_interrupt_probe.mp4": {
+      "sha256": "47c3b11b669ad6cbafd303eef6a9d77c69748ba1f601de4b5d96f887fc5d7918",
+      "bytes": 586719
+    },
+    "docs/media/extract_stereo_replay100_interrupt_probe_slate.png": {
+      "sha256": "b1d574eff239d91f7b424a6656fcb454aa915cfd17050d38740d3cf641616771",
+      "bytes": 56244
+    },
+    "docs/validation/extract_stereo_replay100_interrupt_probe_audit.json": {
+      "sha256": "e4d65560166ddcb9cb4eab2dd21f54ee7ddaa9a06324ad04db691fa07d354282",
+      "bytes": 4048
+    },
+    "docs/validation/audit_interrupt_probe.py.txt": {
+      "sha256": "4dbf514315d6d9e5ca1f2163a906b27c79ce9bdba1b51d04cb0ae4ffadd4a4a6",
+      "bytes": 7570
+    }
+  }
+}

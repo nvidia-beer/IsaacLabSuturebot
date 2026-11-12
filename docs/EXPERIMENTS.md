@@ -459,6 +459,27 @@ binds the exact checkpoint, raw logs, source hashes and earlier CPU count audit.
 Complete stereo extraction remains unverified; the validated entry/exit policy
 and BC2000 state-policy extraction are separate results.
 
+A subsequent **real interruption probe**, source `928478e`, successfully
+preserved [partial JSON](validation/extract_stereo_replay100_interrupt_probe.json),
+[NPZ](validation/extract_stereo_replay100_interrupt_probe.npz) and
+[video](media/extract_stereo_replay100_interrupt_probe.mp4) before cleanup.
+It used the same model100 candidate with `INT` at 180 seconds and a 30-second
+kill grace. The wrapper returned 124 after 190.543 seconds; the final report
+snapshot took 177.200 seconds before subsequent cleanup. The
+[audit](validation/extract_stereo_replay100_interrupt_probe_audit.json) verifies
+559 completed control steps, one known task failure in world 4, zero observed
+successes, and **seven unknown outcomes with overall success rate `null`**.
+The pending vector step was discarded, preserving matching report/trace counts.
+
+World 4's accepted terminal state reports `Regional FEM inverted an element:
+minimum J=-0.0076564`. This identifies the reported failure, not its initiating
+cause or the outcomes of earlier artifact-free runs. It had accepted entry/exit
+but still retained 5.881 mm engaged track and no extraction-clearance bound.
+The [inspected video slate](media/extract_stereo_replay100_interrupt_probe_slate.png)
+shows one failure and seven incomplete worlds. This is successful evidence
+preservation, **not successful extraction or a final 0/8 evaluation**; see
+[terminal reporting details](TERMINAL_EVIDENCE.md#observed-native-interruption-probe).
+
 ## Stereo approach student
 
 `logs/approach_stereo_192/model_final.pt` completed 128 distillation updates

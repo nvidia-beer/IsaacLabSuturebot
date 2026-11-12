@@ -72,3 +72,31 @@ The interruption tests use mocked worker boundaries with the real evaluator and
 NPZ writer, and a short real FFmpeg encode. They cover a saved accepted prefix,
 an interruption on the first step, retained terminal flags, unknown outcomes,
 normal completion, and encoder cleanup; they do not establish physical success.
+
+## Observed native interruption probe
+
+A real eight-world model100 extraction evaluation under source `928478e`
+persisted its [partial report](validation/extract_stereo_replay100_interrupt_probe.json),
+[559-step trace](validation/extract_stereo_replay100_interrupt_probe.npz) and
+[interrupted video](media/extract_stereo_replay100_interrupt_probe.mp4) before
+environment cleanup. GNU timeout sent `INT` after 180 seconds with a 30-second
+kill grace; the wrapper returned 124 after 190.543 seconds. The final report's
+177.200-second timer excludes subsequent cleanup and launcher overhead.
+
+The [CPU audit](validation/extract_stereo_replay100_interrupt_probe_audit.json)
+verifies 4,472 accepted world transitions, one known task failure in world 4
+at step 559, zero observed successes and seven unknown first-episode outcomes.
+Overall `success_rate` remains `null`. The pending step was discarded; no
+already-appended uncommitted row needed removal. Embedded trace metadata is
+the earlier 176.659-second report snapshot; final JSON additionally records
+the finished video and later timer. Their committed prefix and outcomes match.
+
+The accepted terminal state reports `Regional FEM inverted an element: minimum
+J=-0.0076564`; this is a reported solver failure, not an established initiating
+cause. Entry and exit had been accepted, but 5.881 mm of track remained engaged
+and the extraction-clearance bound was unavailable. No terminal mesh was
+archived or independently reconstructed. The [inspected final slate](media/extract_stereo_replay100_interrupt_probe_slate.png)
+correctly labels the run `INTERRUPTED`, world 4 `FAILURE` and seven worlds
+`INCOMPLETE`. The [hash manifest](validation/extract_stereo_replay100_interrupt_probe_artifacts.json)
+binds all raw artifacts and the audit source. This validates interruption
+reporting and shutdown behavior; **full stereo extraction remains unverified**.

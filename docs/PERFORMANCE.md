@@ -101,8 +101,9 @@ The optional launcher starts a daemon in a fresh private temporary directory,
 runs the command and its workers, and shuts down only that daemon:
 
 ```bash
-scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-scale --num-envs 8 --steps 120
-scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-train \
+uv sync --locked --extra isaaclab
+scripts/with_mps.sh .venv/bin/suturebot-scale --num-envs 8 --steps 120
+scripts/with_mps.sh .venv/bin/suturebot-train \
   --mode teacher --stage approach --num-envs 8 --iterations 128 --output logs/new_approach_teacher_mps
 ```
 
@@ -130,12 +131,23 @@ child saves a report and exits 130. Default TERM does not request Python's
 longer launcher grace is configured. This is a bounded cleanup opportunity,
 not a guarantee that an unresponsive native operation will return.
 
+Launch interruptible runs with a direct virtual-environment executable, such as
+`.venv/bin/python -m isaaclab_suturebot.evaluate`. The installed `uv run` does not
+forward a parent-only SIGINT to its Python child, so place environment setup
+outside this launcher. Historical experiment commands remain recorded as
+executed; they do not establish graceful interruption through `uv run`.
+
 The earlier two-second grace was reproduced dropping a real Python handler's
 three-second artifact save. CPU subprocess tests now verify that save through
 both direct SIGINT and GNU timeout, preserve worker operation during the first
 interrupt, and forcibly clean a parent/worker pair that ignores graceful signals.
 Interrupted evaluation also saves its numerical evidence before potentially slow
 worker cleanup; see [terminal reporting](TERMINAL_EVIDENCE.md#interrupted-evaluations).
+The [CPU interrupt diagnostic](validation/mps_interrupt_cpu.json) is reproduced
+with `.venv/bin/python scripts/check_mps_interrupt.py --output outputs/mps_interrupt_cpu.json`.
+It substitutes a private stub for MPS control and runs no GPU work. It records
+the exact launcher/script hashes, interpreter and uv version, and each real
+process's observed artifact-save/exit behavior.
 
 The physics workers retain separate processes, model state, contact histories,
 and reset ownership. MPS allows their CUDA work to share the device efficiently.
@@ -145,7 +157,7 @@ and policy computation.
 To reproduce the contact workload and reset checks:
 
 ```bash
-scripts/with_mps.sh uv run --locked python scripts/benchmark_contact.py \
+scripts/with_mps.sh .venv/bin/python scripts/benchmark_contact.py \
   --envs 8 --frames 340 --reset-timing --output logs/contact_8_mps.json
 ```
 
@@ -212,7 +224,7 @@ geometry and 3 mm/s speed, the reference reaches that pose after approximately
 11.80 seconds. Allow 14 seconds for evaluation and settling:
 
 ```bash
-scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-evaluate \
+scripts/with_mps.sh .venv/bin/suturebot-evaluate \
   --controller reference --stage extract --episode-seconds 14 \
   --output outputs/reference_extract.json
 ```
@@ -273,7 +285,7 @@ hash alongside the tracked reports, video, preview, and task implementation.
 Record a new video and preserve its actual final state with:
 
 ```bash
-scripts/with_mps.sh uv run --locked python scripts/record_reference.py \
+scripts/with_mps.sh .venv/bin/python scripts/record_reference.py \
   --stage extract --frames 840 --num-envs 8 --save-final-state \
   --output outputs/reference/new_extraction.mp4
 ```

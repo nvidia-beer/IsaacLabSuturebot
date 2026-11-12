@@ -138,7 +138,7 @@ full needle clearance. The report records 72.076 seconds internally and
 Reproduce a student trial with a new output name:
 
 ```bash
-scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-evaluate \
+scripts/with_mps.sh .venv/bin/suturebot-evaluate \
   --controller student --stage exit --num-envs 8 --seed 123 \
   --checkpoint logs/exit_stereo_replay192_from50/model_interrupted.pt \
   --episode-seconds 12 --reset-position-noise 0.0001 \

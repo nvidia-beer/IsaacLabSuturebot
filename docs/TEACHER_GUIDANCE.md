@@ -8,7 +8,7 @@ policy result. It is disabled by default.
 To start a fresh 192-update experiment:
 
 ```bash
-scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-train \
+scripts/with_mps.sh .venv/bin/suturebot-train \
   --mode student --stage exit --iterations 192 --steps-per-env 32 \
   --checkpoint logs/exit_teacher_frozen32/model_final.pt \
   --student-initial-checkpoint logs/approach_stereo_192/model_final.pt \
