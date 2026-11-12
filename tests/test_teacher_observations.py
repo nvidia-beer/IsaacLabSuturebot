@@ -77,6 +77,7 @@ def test_logging_counts_only_completed_worlds_and_reports_missing_error_evidence
         episode_length_buf=torch.tensor([10, 2, 10, 3]),
         max_episode_length=10,
         extras={},
+        snapshots=[{"needle_velocity": np.zeros(6), "diagnostics": {}} for _ in range(4)],
     )
     terminal, timeout = SutureEnv._get_dones(fake)
     np.testing.assert_array_equal(terminal, [True, False, False, False])

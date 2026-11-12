@@ -170,8 +170,8 @@ The final JSON reports 236.58 wall seconds; the last in-loop progress line repor
 wrapper reported 241.23 seconds. The numerical trace remains in local `outputs/`
 with its SHA-256 archived. Task failures are recorded, but the report does not
 retain per-world textual solver failure reasons; no specific physical root cause
-is inferred from those flags. Learned full extraction remains unachieved by
-these candidates despite lower offline fitting error. The selected validated
+is inferred from those flags. These candidates did not establish learned full
+extraction despite lower offline fitting error. The selected validated
 entry/exit policies are unchanged.
 
 The [independent trace audit](validation/extract_bc2000_canonical_trace_analysis.json)
@@ -195,7 +195,7 @@ preserves those limits and the exact scripts.
 
 ![Actual BC2000 extraction path departure and diagnostic state ranges](media/extract_bc2000_canonical_diagnostics.png)
 
-### Canonical extraction dataset and untested BC fit
+### Canonical extraction dataset and learned BC extraction
 
 A narrower collection used zero reset noise, retaining **16/16 successful
 feedback-reference episodes**, 11,198 transitions and 1,403 vector steps. All
@@ -228,17 +228,50 @@ The fit took 125.85 s internally while a separate GPU training job was active;
 this timing is not a clean cross-run throughput comparison. Physical evaluation
 is required before attributing extraction success to the checkpoint.
 
-A separate 2,000-epoch fit of that same canonical dataset is also **physically
-untested**, with zero PPO updates. Its overall action MSE is 0.0000353981,
+A separate 2,000-epoch fit of that same canonical dataset has zero PPO updates.
+Its overall action MSE is 0.0000353981,
 first-30-step MSE 0.0000537394 and remaining-step MSE 0.0000345767. The
 [raw fit metadata](validation/extract_bc_canonical2000_fit.json) and
 [compact checkpoint audit](validation/extract_bc_canonical2000_fit_artifacts.json)
 identify `logs/extract_bc_canonical2000/model_final.pt`, SHA-256
 `96a7d7def0685a6cc3b8583a845ae858fc281d086f66d68b53059e6394eacfbc`.
 The checkpoint contains finite actor/critic weights and metadata matching the
-saved fit. It is not selected as a validated extraction policy. Internal fit time
+saved fit. The original fit archive marks the then-untested checkpoint; the
+subsequent physical result follows below. Internal fit time
 was 512.02 s, with a 514.11 s coordinator-reported wrapper time, again overlapping
 GPU replay training. Lower offline loss does not establish physical completion.
+
+The subsequent learned-teacher evaluation completed **8/8 full extractions at
+696 control steps (11.6 simulated seconds)**, with no failures or timeouts.
+The actual post-action whole-needle clearance lower bound was positive in every
+world: **+74.835 to +99.521 µm**. Accepted entry errors were 42.170–42.316 µm and
+goal-exit errors 28.317–28.818 µm. The
+[raw evaluation](validation/extract_bc_canonical2000_evaluation.json),
+[console log](validation/extract_bc_canonical2000_evaluation_console.txt) and
+[checkpoint/trace manifest](validation/extract_bc_canonical2000_evaluation_artifacts.json)
+bind source `51f8959` and the same BC checkpoint SHA above. The evaluation took
+117.094 s and retained 5,568 first-episode transitions.
+
+This is learned control from the privileged 43-feature teacher observation,
+with previous actions masked, **not camera-only extraction or PPO training**.
+All eight workers shared one full initial state, with zero reset noise; seed
+123 does not make those canonical starts distinct. The task's positive clearance
+certificate covers the complete finite-radius needle. Success also enforces
+the existing linear-speed and engagement limits, but the saved velocity/state
+arrays are pre-action, so this report does not invent an exact post-terminal
+velocity, angular-speed limit or settled dwell. Articulated grasp, thread and
+knot handling remain outside the backend.
+
+Re-evaluate this exact BC checkpoint with a fresh output path:
+
+```bash
+scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.evaluate \
+  --controller teacher --stage extract --num-envs 8 --seed 123 \
+  --checkpoint logs/extract_bc_canonical2000/model_final.pt \
+  --reset-position-noise 0 --episode-seconds 16 \
+  --output outputs/new_extract_bc_canonical2000_evaluation.json \
+  --trace-output outputs/new_extract_bc_canonical2000_evaluation.npz
+```
 
 ## Stereo approach student
 
@@ -539,7 +572,40 @@ CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
   --output outputs/exit_stereo_guided192_final_trace_analysis.json
 ```
 
-## Replay continuation: saved-checkpoint audit only
+## Replay continuation: interrupted after 179 updates
+
+The replay run requested 192 updates but reached its **1,470-second external
+wall-time cap after 179 completed updates** (indices 0–178). It saved
+`logs/exit_stereo_replay192_from50/model_interrupted.pt`, SHA-256
+`723e99d0fc177bf637dc0af2494663be56d65b835e62fe2b313c0b60cd7b5224`.
+The coordinator's tool result reported exit code 124 and 1,472.307 s wrapper
+time; the run sidecar records 1,466.594 s internally and
+`training_completed: false`. These are execution-limit observations, not
+physical task outcomes. This checkpoint has **not yet been physically evaluated**
+at the time of this archive and does not replace the selected validated student.
+
+There are 45,824 transitions in completed optimized rollouts and another 120
+captured transitions from 15 vector steps in the unfinished next rollout:
+45,944 captures in total. The saved 5,728 sampled optimizer minibatches equal
+179 × 32; the partial rollout did not receive an additional update. The
+[interrupted payload audit](validation/exit_stereo_replay179_interrupted_cpu_audit.json)
+confirms all teacher tensors remain bit-identical to frozen32 and 12 student
+CNN/MLP tensors changed. Its `infos` matches the final sidecar except for
+`wall_seconds`, added after saving. The
+[raw run metadata](validation/exit_stereo_replay179_interrupted_run.json),
+[console log](validation/exit_stereo_replay179_interrupted_console.txt) and
+[artifact manifest](validation/exit_stereo_replay179_interrupted_artifacts.json)
+bind this interrupted checkpoint, source `4deae34`, and the time-cap evidence.
+
+![Replay training stopped after 179 logged updates](media/exit_stereo_replay179_training.png)
+
+The [recorded curve snapshot](media/exit_stereo_replay179_training.json)
+contains 96 assisted and 83 student-only updates, with final recorded behavior
+loss 0.00206354. Episode outcomes and loss in that training plot do not establish
+an independent unassisted evaluation result. The archived audit is for the
+interrupted payload, not the earlier periodic `model_175.pt`.
+
+### Earlier periodic checkpoint audit
 
 `logs/exit_stereo_replay192_from50/model_50.pt` contains **51 new distillation
 updates and 13,056 captured physical transitions**. The

@@ -32,6 +32,7 @@ The following learned-policy results use the implemented single-pair simulator:
 | State entry/exit teacher, behavior cloning | 8/8 canonical exits; zero PPO updates | `logs/feedback_exit_bc_weighted/model_final.pt` |
 | State entry/exit teacher, PPO with frozen normalization | 8/8 canonical exits in 205 steps after 32 PPO updates | `logs/exit_teacher_frozen32/model_final.pt` |
 | Image-only stereo entry/exit student | 8/8 canonical exits in 217 steps; blank and swapped inputs each 0/8 | `logs/exit_stereo_guided192/model_50.pt` |
+| State full-needle extraction policy, behavior cloning | 8/8 canonical extractions in 696 steps; zero PPO updates | `logs/extract_bc_canonical2000/model_final.pt` |
 
 The selected PPO exit teacher completed sooner than its BC initializer
 (205 versus 227 steps), with entry errors of 46.5 µm and exit errors of 24.3 µm
@@ -46,10 +47,17 @@ Blank and swapped-eye evaluations each produced 0/8 successes, demonstrating
 image and eye-order sensitivity in this fixed scene. These identical-start
 trials do not establish metric depth estimation or generalization. The
 extraction video uses a geometric reference.
-Learned full-needle extraction remains unsuccessful: the 2,000-epoch state
-initializer completed entry/exit but failed all eight canonical extraction
-trials at steps 586–588. Its [physical trace analysis](docs/validation/extract_bc2000_canonical_trace_analysis.json)
-shows late path deviation; it is not a selected successful policy.
+Learned full-needle extraction is verified for the **state policy** fitted for
+2,000 epochs on canonical-start reference demonstrations: all eight scenes
+completed in 696 steps (11.6 simulated seconds), with positive terminal
+whole-shaft clearance bounds of 74.8–99.5 µm. The
+[independent trace audit](docs/validation/extract_bc_canonical2000_audit.json)
+binds the actual actions and checkpoint. These identical starts do not establish
+recovery robustness, and **stereo-only extraction remains unverified**.
+The earlier model fitted on reset-perturbed demonstrations
+(`extract_bc_reset03_2000`) failed all eight trials; its
+[failed trace](docs/validation/extract_bc2000_canonical_trace_analysis.json)
+remains archived and is not selected.
 Separate [translation-reset tests](docs/RESET_VARIATION.md) gave the selected
 stereo policy 8/8 successes at 0.1 mm per-axis variation and 5/8 at 0.3 mm.
 The state teacher achieved 2/8 at the matched 0.3 mm starts. These small tests
@@ -228,6 +236,20 @@ This command requires ffmpeg with libx264 and performs a fresh physical evaluati
 Completed panes hold their last sampled pre-action view and are labeled; they
 are not presented as exact terminal states. A final slate reports actual outcomes.
 Keep `logs/exit_stereo_guided192/run.json` beside this periodic checkpoint.
+
+Evaluate the selected learned **state-policy extraction** separately:
+
+```bash
+scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-evaluate \
+  --controller teacher --stage extract --num-envs 8 --seed 123 \
+  --episode-seconds 14 --reset-position-noise 0 \
+  --checkpoint logs/extract_bc_canonical2000/model_final.pt \
+  --output outputs/new_selected_extraction_evaluation.json \
+  --trace-output outputs/new_selected_extraction_evaluation.npz
+```
+
+This checkpoint consumes privileged simulation state. It is a behavior-cloned
+policy with zero PPO updates, and its evaluation uses no geometric controller.
 
 [SutureBot's task decomposition](https://suturebot.github.io/) is
 needle pickup, needle throw and knot tying. The local dataset uses

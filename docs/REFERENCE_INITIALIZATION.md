@@ -114,9 +114,11 @@ hash is included in `fitting_source_sha256`.
 
 `--initial-action-std 0.05` optionally sets the checkpoint's initial stochastic
 PPO exploration standard deviation. The default remains `0.2`, and accepted
-values lie within the existing PPO range `[0.05, 0.3]`. This changes the saved
+values for this fitting option lie within `[0.05, 0.3]`. This changes the saved
 Gaussian exploration parameter, not the deterministic actor means, fitting
 labels or physical action limits. PPO may subsequently learn that parameter.
+The separate training option [`--action-std`](TRAINING_OPTIONS.md) can explicitly
+lower exploration and its clamp minimum after loading, including to `0.01`.
 It does not guarantee that exploratory physical rollouts remain stable.
 
 To test whether cloning relies on copying the previous action, add

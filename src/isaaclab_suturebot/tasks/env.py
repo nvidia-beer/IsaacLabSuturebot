@@ -16,6 +16,7 @@ from isaaclab_suturebot.physics import NewtonSutureManager
 from isaaclab_suturebot.rendering import StereoCamera, StereoRenderer, populate_render_worlds
 from isaaclab_suturebot.scaling import validate_gate
 from isaaclab_suturebot.stereo_history import StereoHistory
+from isaaclab_suturebot.terminal_evidence import terminal_snapshot
 
 from .env_cfg import SutureEnvCfg
 
@@ -153,9 +154,17 @@ class SutureEnv(DirectRLEnv):
         terminal = torch.as_tensor(terminated, device=self.device)
         # DirectRLEnv has already counted the accepted control step here.
         time_out = (self.episode_length_buf >= self.max_episode_length) & ~terminal
+        completed = (terminal | time_out).detach().cpu().numpy()
+        # DirectRLEnv returns observations only after resetting these worlds.
+        # Replace this per-step mapping so an active world cannot inherit an
+        # earlier episode's evidence; values contain no views into worker arrays.
+        self.extras["suturebot_terminal"] = {
+            int(index): terminal_snapshot(self.snapshots[index], metrics, index)
+            for index in np.flatnonzero(completed)
+        }
         self.extras["log"] = completed_episode_log(
             metrics,
-            (terminal | time_out).detach().cpu().numpy(),
+            completed,
             time_out.detach().cpu().numpy(),
             device=self.device,
         )

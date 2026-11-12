@@ -1,0 +1,180 @@
+"""CPU audit of the completed canonical BC2000 learned extraction evaluation.
+
+No simulation is run. Terminal task metrics and pre-action physical snapshots
+have distinct timestamps; this audit never substitutes one for the other.
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+import torch
+from tensordict import TensorDict
+from isaaclab_suturebot.clearance import ExtractionClearance, quaternion_normalization_bound, sample_shaft, shaft_clearance, unit_pose
+from isaaclab_suturebot.feedback_reference import FeedbackReferenceController, _orientation_error
+from isaaclab_suturebot.pretrain import teacher_algorithm
+from isaaclab_suturebot.reference import pose_at
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def stats(values):
+    return dict(zip(('min', 'median', 'p95', 'max'), map(float, np.percentile(values, [0, 50, 95, 100])), strict=True))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repository', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--plot', type=Path)
+    args = parser.parse_args()
+    torch.set_num_threads(1)
+    root = args.repository
+    paths = {
+        'evaluation': root/'outputs/extract_bc_canonical2000_evaluation.json',
+        'trace': root/'outputs/extract_bc_canonical2000_evaluation.npz',
+        'checkpoint': root/'logs/extract_bc_canonical2000/model_final.pt',
+        'dataset': root/'outputs/feedback_extract_canonical_noise001.npz',
+        'feedback_geometry_report': root/'outputs/feedback_extract_canonical.json',
+        'reference_geometry_archive': root/'outputs/reference/extraction_certified.final_state.npz',
+        'reference_geometry_report': root/'outputs/reference/extraction_certified.json',
+    }
+    evaluation = json.loads(paths['evaluation'].read_text())
+    with np.load(paths['trace'], allow_pickle=False) as archive:
+        trace = {k: archive[k] for k in archive.files if k != 'metadata_json'}
+        metadata = json.loads(str(archive['metadata_json']))
+    with np.load(paths['dataset'], allow_pickle=False) as archive:
+        provenance = json.loads(str(archive['metadata']))
+        demonstration_count = len(archive['states'])
+    with np.load(paths['reference_geometry_archive'], allow_pickle=False) as archive:
+        geometry_metadata = json.loads(str(archive['metadata_json']))
+        geometry = {key: archive[key] for key in ('tissue_rest_positions', 'reference_positions', 'reference_triangles', 'needle_centerline', 'needle_radius')}
+    geometry_report = json.loads(paths['reference_geometry_report'].read_text())
+    assert geometry_report['final_state']['sha256'] == sha(paths['reference_geometry_archive'])
+    assert geometry_metadata['solver_fingerprint'] == geometry_report['solver_fingerprint'] == evaluation['solver_fingerprint']
+    physical = json.loads(paths['feedback_geometry_report'].read_text())
+    assert physical['solver_fingerprint'] == evaluation['solver_fingerprint']
+    plan = {k: np.asarray(v) if isinstance(v,list) else v for k,v in physical['insertion_plan'].items()}
+    radial = geometry['needle_centerline'] - plan['arc_center_local']
+    span = float(np.ptp(np.unwrap(np.arctan2(radial@plan['local_basis'][:,1], radial@plan['local_basis'][:,0]))))
+    geometry.update(insertion_plan=plan, needle_span=span, ready_pose=provenance['ready_pose_xyzw'])
+    config = SimpleNamespace(**provenance['physical_scene_configuration'])
+    controller = FeedbackReferenceController(geometry, config, stage='extract')
+    certificate = ExtractionClearance(geometry, pose_at(plan, plan['finish_angle']+span))
+    checkpoint = torch.load(paths['checkpoint'], map_location='cpu', weights_only=False)
+    infos = checkpoint['infos']
+    mask = trace['first_episode_mask']
+    assert mask.shape == (696,8) and mask.all()
+    assert evaluation['success_rate'] == 1 and evaluation['episodes_completed'] == 8
+    assert evaluation['controller'] == 'teacher' and evaluation['stage'] == 'extract'
+    assert evaluation['camera_observations_enabled'] is False and evaluation['camera'] is None
+    assert sha(paths['checkpoint']) == metadata['checkpoint_sha256'] == evaluation['checkpoint_metadata']['validated_checkpoint_sha256']
+    assert sha(paths['trace']) == evaluation['trace']['sha256']
+    assert infos['dataset_sha256'] == sha(paths['dataset'])
+    assert infos['ppo_updates'] == 0 and infos['behavior_cloning_epochs'] == 2000
+    assert infos['teacher_action_history'] is False
+    assert np.all(trace['teacher_state'][...,30:36] == 0)
+    assert not trace['task_failure'].any() and not trace['timeouts'].any()
+    assert trace['task_success'][-1].all() and not trace['task_success'][:-1].any()
+    assert trace['dones'][-1].all() and not trace['dones'][:-1].any()
+    assert trace['task_valid_entry'][-1].all() and trace['task_valid_exit'][-1].all()
+    assert np.all(trace['task_extraction_clearance_lower_bound_m'][-1] > 0)
+    assert len(np.unique(trace['needle_pose'][0],axis=0)) == 1
+    assert np.all(trace['reset_count'] == trace['reset_count'][0])
+    assert np.allclose(np.diff(trace['physical_time_s'],axis=0),config.frame_dt,rtol=0,atol=1e-11)
+    assert np.max(np.abs(trace['executed_actions'])) <= 1
+    for world, episode in enumerate(evaluation['episodes']):
+        assert episode['env_id'] == world and episode['steps'] == 696 and episode['success']
+        assert not episode['failure'] and not episode['timeout']
+        assert episode['entry_error_m'] == trace['task_first_entry_error_m'][-1,world]
+        assert episode['exit_error_m'] == trace['task_final_exit_error_m'][-1,world]
+    states = trace['teacher_state'][mask]
+    algorithm, _, _ = teacher_algorithm(states, teacher_action_history=False)
+    algorithm.load(checkpoint, None, strict=True)
+    algorithm.actor.eval()
+    with torch.inference_mode():
+        tensor = torch.tensor(states)
+        prediction = algorithm.actor(TensorDict({'policy':tensor,'critic':tensor},batch_size=[len(states)])).numpy()
+    reproduction = float(np.max(np.abs(np.clip(prediction,-1,1)-trace['executed_actions'][mask])))
+    assert reproduction < 1e-5
+    metrics = {name:np.empty(mask.shape) for name in ('phase_rad','needle_off_arc_m','command_off_arc_m','needle_off_axis_rad','command_off_axis_rad')}
+    for step,world in np.ndindex(mask.shape):
+        pose,target = trace['needle_pose'][step,world],trace['target_pose'][step,world]
+        phase, command_phase = controller.phase(pose),controller.phase(target)
+        closest,command_closest = pose_at(plan,phase),pose_at(plan,command_phase)
+        values = (phase,np.linalg.norm(pose[:3]-closest[:3]),np.linalg.norm(target[:3]-command_closest[:3]),_orientation_error(pose[3:],closest[3:]),_orientation_error(target[3:],command_closest[3:]))
+        for key,value in zip(metrics,values,strict=True):metrics[key][step,world]=value
+    # Check the independently reconstructed pose part of the online certificate
+    # against previous-step task metrics. The current deformation is stored only
+    # as a float32 normalized scalar, so allow its known quantization error.
+    recomputed = np.empty(mask.shape)
+    for step,world in np.ndindex(mask.shape):
+        qraw = trace['needle_pose'][step,world].astype(float)
+        pose = unit_pose(qraw)
+        chord = min(np.linalg.norm(pose[3:]-certificate.goal_pose[3:]),np.linalg.norm(pose[3:]+certificate.goal_pose[3:]))
+        displacement = np.linalg.norm(pose[:3]-certificate.goal_pose[:3]) + certificate.maximum_local_radius*chord*np.sqrt(max(0,4-chord*chord))
+        recomputed[step,world] = certificate.endpoint_clearance-displacement-quaternion_normalization_bound(qraw[3:],certificate.maximum_local_radius)-float(trace['teacher_state'][step,world,40])*.01
+    error = float(np.max(np.abs(recomputed[1:]-trace['task_extraction_clearance_lower_bound_m'][:-1])))
+    assert error < 1e-8, error
+    # Last PRE-ACTION shaft query uses the full REST pad plus a conservative
+    # displacement envelope from the recorded current-deformation scalar. It is
+    # additional evidence at t=11.5833s, not a query of the unarchived t=11.6 mesh.
+    samples,gap = sample_shaft(geometry['needle_centerline'],0.00014)
+    triangles = geometry['reference_positions'][geometry['reference_triangles']]
+    pre_action_queries=[]
+    for world in range(8):
+        raw = trace['needle_pose'][-1,world].astype(float)
+        pose=unit_pose(raw);q=pose[3:]
+        points = pose[:3]+samples+2*q[3]*np.cross(q[:3],samples)+2*np.cross(q[:3],np.cross(q[:3],samples))
+        distance,clearance,winding = shaft_clearance(points,triangles,float(geometry['needle_radius']),gap)
+        envelope = float(np.nextafter(trace['teacher_state'][-1,world,40],np.float32(np.inf)))*.01+1e-9
+        clearance -= quaternion_normalization_bound(raw[3:],certificate.maximum_local_radius)+envelope
+        assert clearance > 0 and abs(winding) < .5
+        pre_action_queries.append({'env_id':world,'minimum_sample_centerline_rest_surface_distance_m':distance,'deformation_upper_envelope_m':envelope,'full_pad_capsule_clearance_lower_bound_m':clearance,'winding':winding})
+    sources={name:sha(root/'src/isaaclab_suturebot'/name) for name in ('curriculum.py','clearance.py','reference.py','feedback_reference.py','evaluation_trace.py','evaluate.py')}
+    report={
+        'schema_version':1,'scope':'Actual learned state-policy full-needle extraction, one fixed pair and identical canonical start; zero PPO updates, no reference control during evaluation. No articulated arm/thread/stereo-only extraction claim.',
+        'evaluation_source_revision':'51f89595a564075e47be28514594bc387679c2c0',
+        'artifacts':{key:{'path':str(path.relative_to(root)),'sha256':sha(path),'bytes':path.stat().st_size} for key,path in paths.items()},
+        'audit_script_sha256':sha(__file__),'runtime_source_sha256':sources,
+        'training':{'behavior_cloning_epochs':2000,'ppo_updates':0,'demonstration_transitions':demonstration_count,'demonstration_episodes':len(provenance['episodes']),'teacher_action_history':False},
+        'outcome':{'successes':8,'failures':0,'timeouts':0,'steps_per_world':[696]*8,'simulated_terminal_time_s':696*config.frame_dt,'first_episode_transitions':int(mask.sum()),'unique_initial_poses':1,'reset_count_constant':True,'entry_error_m':stats([x['entry_error_m'] for x in evaluation['episodes']]),'exit_error_m':stats([x['exit_error_m'] for x in evaluation['episodes']])},
+        'entry_steps_one_based':[int(np.flatnonzero(trace['task_valid_entry'][:,world])[0]+1) for world in range(8)],
+        'exit_steps_one_based':[int(np.flatnonzero(trace['task_valid_exit'][:,world])[0]+1) for world in range(8)],
+        'actor_clipped_action_reproduction_max_abs_error':reproduction,
+        'terminal_post_step':{'clearance_lower_bound_m':trace['task_extraction_clearance_lower_bound_m'][-1].tolist(),'all_bounds_positive':True,'success_valid_entry_valid_exit_all_worlds':True,'status_engagement_velocity':'Not directly archived at terminal. Hashed TaskProgress success predicate requires status outside, engaged length <1e-5m, linear speed <.01m/s and no failure; no angular-speed/dwell requirement.','full_tissue_mesh_stored':False},
+        'last_pre_action':{'control_step_zero_based':695,'physical_time_s':trace['physical_time_s'][-1].tolist(),'engaged_length_m':(trace['teacher_state'][-1,:,42].astype(float)*.01).tolist(),'linear_speed_m_per_s':np.linalg.norm(trace['needle_velocity'][-1,:,:3].astype(float),axis=1).tolist(),'angular_speed_rad_per_s':np.linalg.norm(trace['needle_velocity'][-1,:,3:].astype(float),axis=1).tolist(),'current_deformation_m':(trace['teacher_state'][-1,:,40].astype(float)*.01).tolist(),'direct_full_rest_pad_plus_deformation_envelope':pre_action_queries},
+        'online_clearance_reconstruction':{'scope':'Stored pre-action pose and float32 current-deformation scalar compared with preceding post-step clearance, excluding initial state; does not reconstruct unrecorded terminal mesh.','maximum_abs_difference_m':error,'reference_endpoint_clearance_m':certificate.endpoint_clearance,'sample_maximum_gap_m':gap,'needle_radius_m':float(geometry['needle_radius'])},
+        'physical_path':{key:stats(value) for key,value in metrics.items()},
+        'measured_backward_arc_increments_over_10nm':int((np.diff(metrics['phase_rad'],axis=0)*controller.radius < -1e-8).sum()),
+        'physical_diagnostics':{'current_deformation_m':stats(trace['teacher_state'][...,40].astype(float)*.01),'historical_max_interface_force_N':stats(trace['teacher_state'][...,41].astype(float)*.1),'engaged_length_m':stats(trace['teacher_state'][...,42].astype(float)*.01),'scope':'Simulator features, not calibrated tissue-damage or real-world safety measures.'},
+        'waveform':{'control_step_before_action':list(range(696)),**{key:value.mean(axis=1).tolist() for key,value in metrics.items()},'post_step_clearance_min_m':trace['task_extraction_clearance_lower_bound_m'].min(axis=1).tolist(),'pre_action_engagement_mean_m':(trace['teacher_state'][...,42].mean(axis=1)*.01).tolist()},
+        'limits':['No full post-terminal tissue/needle state was saved; terminal numeric clearance is the live audited-task metric, not a second full-mesh terminal query.','Direct full-pad query above uses the final pre-action pose and conservatively enlarged recorded deformation envelope.','All eight worlds started at the same pose; no reset/camera/anatomy generalization tested.','Reference video remains a separate controller; this evaluation has no learned-policy video.']}
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    args.output.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
+    if args.plot:
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+        fig,axes=plt.subplots(2,2,figsize=(10,6),layout='constrained')
+        x=np.arange(696)/60
+        axes[0,0].plot(x,(metrics['phase_rad']-controller.initial_angle).mean(axis=1)*controller.radius*1e3)
+        axes[0,0].set_ylabel('Needle arc progress (mm)')
+        axes[0,1].plot(x,metrics['needle_off_arc_m'].mean(axis=1)*1e6,label='Measured needle')
+        axes[0,1].plot(x,metrics['command_off_arc_m'].mean(axis=1)*1e6,label='Commanded pose')
+        axes[0,1].set_ylabel('Off-arc position error (µm)');axes[0,1].legend(fontsize=8)
+        axes[1,0].plot(x,trace['teacher_state'][...,42].mean(axis=1)*10)
+        axes[1,0].set_ylabel('Engaged needle length (mm)')
+        axes[1,1].plot((np.arange(596,696)+1)/60,trace['task_extraction_clearance_lower_bound_m'][596:].min(axis=1)*1e3)
+        axes[1,1].axhline(0,color='black',linewidth=.7);axes[1,1].set_ylabel('Worst-world clearance bound (mm)\npost-step, final100 steps')
+        for ax in axes.flat:ax.set_xlabel('Simulated time (s)');ax.grid(alpha=.25)
+        fig.suptitle('Learned state-policy extraction: 8/8 canonical successes, BC2000, zero PPO')
+        args.plot.parent.mkdir(parents=True,exist_ok=True);fig.savefig(args.plot,dpi=160);plt.close(fig)
+    print(json.dumps({k:v for k,v in report.items() if k not in ('waveform','artifacts')},indent=2))
+
+if __name__=='__main__':main()

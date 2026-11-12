@@ -63,8 +63,12 @@ Normalized action noise remained 0.01; all whole-needle clearance bounds were
 positive, 10.516–106.803 µm. The
 [dataset comparison](validation/feedback_extract_dataset_comparison.json)
 distinguishes this repeated-start coverage from the earlier 16 perturbed starts.
-Its new 500- and 2,000-epoch BC fits have zero PPO updates and remain physically untested;
-see [the exact fit and collection provenance](EXPERIMENTS.md#canonical-extraction-dataset-and-untested-bc-fit).
+Its 500-epoch BC fit remains physically untested. The separate 2,000-epoch fit
+subsequently achieved **8/8 learned full extractions at step 696**, with zero PPO
+updates. Actual terminal whole-needle clearance bounds were +74.835–99.521 µm;
+accepted entry/goal-exit errors were 42.170–42.316/28.317–28.818 µm. This is a
+privileged-state teacher at one repeated canonical start, not stereo extraction
+or perturbed-start robustness. See [the independent physical evaluation and fit provenance](EXPERIMENTS.md#canonical-extraction-dataset-and-learned-bc-extraction).
 
 A subsequent physical collection executed independent Gaussian action noise
 with standard deviation 0.02 in normalized servo units. It retained **31/32

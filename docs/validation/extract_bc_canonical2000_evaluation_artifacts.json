@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "scope": "Completed canonical learned teacher full-extraction evaluation, 8/8 successes; zero PPO updates; not stereo student extraction",
+  "source_commit": "51f89595a564075e47be28514594bc387679c2c0",
+  "source_identity_basis": "Coordinator recorded source51f8959 for this evaluation",
+  "checkpoint": {
+    "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/extract_bc_canonical2000/model_final.pt",
+    "sha256": "96a7d7def0685a6cc3b8583a845ae858fc281d086f66d68b53059e6394eacfbc",
+    "bytes": 2817480,
+    "training_method": "geometric_reference_behavior_cloning",
+    "behavior_cloning_epochs": 2000,
+    "ppo_updates": 0
+  },
+  "dataset_sha256": "b8e9b1c3fec826704a379d5bb3b10f28da4ab666ae303a25ea67d13a8133658b",
+  "artifacts": {
+    "extract_bc_canonical2000_evaluation.json": {
+      "sha256": "79c268ce7ade117b106b511a9c1c0fd71b0143c18fd25ec229d70c6320813fb9",
+      "bytes": 456364
+    },
+    "extract_bc_canonical2000_evaluation_console.txt": {
+      "sha256": "dac3613619d2b2e50556a8df7140433d231ba0d422c4aad3a3cb022a08e125bc",
+      "bytes": 4201
+    },
+    "extract_bc_canonical2000_fit.json": {
+      "sha256": "369ed7cb1c904547eec2f6d478f83c1b8ac4f8135dbc18bfef378ceb3004c7d7",
+      "bytes": 415701
+    },
+    "extract_bc_canonical2000_fit_artifacts.json": {
+      "sha256": "74ee0514eecb60c7e629dc3e1f5a88058670146223278fa6870be341091438ad",
+      "bytes": 1548
+    }
+  },
+  "local_trace": {
+    "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/extract_bc_canonical2000_evaluation.npz",
+    "sha256": "11c55e6cd6bba257e63a8534574f8a707af05de0ef3953bff1dcd8b12da2c2e8",
+    "bytes": 1268260,
+    "tracked_in_git": false
+  },
+  "successes": 8,
+  "task_failures": 0,
+  "episode_timeouts": 0,
+  "steps_per_world": 696,
+  "physical_seconds_per_world": 11.6,
+  "actual_first_episode_transitions": 5568,
+  "unique_initial_teacher_states": 1,
+  "reset_position_noise_m": 0.0,
+  "seed": 123,
+  "episode_limit_seconds": 16.0,
+  "report_wall_seconds": 117.09412268298911,
+  "entry_error_m_range": [
+    4.216990186746793e-05,
+    4.231624974107186e-05
+  ],
+  "goal_exit_error_m_range": [
+    2.8317235669277174e-05,
+    2.881750196511304e-05
+  ],
+  "actual_terminal_clearance_lower_bound_m_range": [
+    7.48351547034184e-05,
+    9.952060031696986e-05
+  ],
+  "scope_limits": [
+    "Eight separate physics worlds share one initial state; not randomized-start robustness",
+    "Privileged state teacher, not camera-only learned extraction",
+    "No PPO updates, articulated arm, physical grasp, thread or knot",
+    "Terminal success enforces current speed/engagement limits, but raw velocity/state trace arrays are pre-action; no invented post-terminal numeric speed or dwell claim"
+  ]
+}

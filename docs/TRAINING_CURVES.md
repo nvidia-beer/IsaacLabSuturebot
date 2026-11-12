@@ -43,3 +43,19 @@ timed out in all eight worlds with no entry; see
 and [the later collapse](EXPERIMENTS.md#guided-stereo-exit-later-training-collapse).
 The JSON retains the snapshot timestamp and exact event prefixes. Regenerate
 the figure when inspecting a different or subsequently extended run.
+
+The [replay continuation preview](media/exit_stereo_replay179_training.png) and
+[exact snapshot](media/exit_stereo_replay179_training.json) stop at index 178:
+**179 completed updates**, with 96 assisted and 83 student-only updates. That
+run hit a 1,470-second external cap before its requested 192 updates and saved
+`model_interrupted.pt`. Another 120 captured transitions belonged to the
+unfinished next rollout; they do not constitute an extra plotted update.
+Final recorded behavior loss is 0.00206354. See the
+[interruption and checkpoint audit](EXPERIMENTS.md#replay-continuation-interrupted-after-179-updates).
+Physical evaluation of that saved checkpoint is pending at this snapshot.
+
+The replay continuation starts from the already-passing exit student, whereas
+the earlier guided192 run started from the approach student. Its minibatch and
+optimizer organization also differ. Comparing these plots does not isolate the
+causal effect of replay, and training success is not a replacement for a fresh
+physical rollout.

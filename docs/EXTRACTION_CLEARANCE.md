@@ -184,9 +184,17 @@ features far beyond the training demonstrations. The report does not identify
 the exact solver failure cause.
 
 A later canonical-start reference collection again passed 16/16 episodes, but
-has only one unique initial state. Its newly fitted 500- and 2,000-epoch BC
-checkpoints are **untested physically**, with zero PPO updates; neither is a
-validated extraction policy. See [the dataset comparison and fit provenance](EXPERIMENTS.md#canonical-extraction-dataset-and-untested-bc-fit).
+has only one unique initial state. Its 500-epoch BC checkpoint remains physically
+untested. The separate 2,000-epoch BC checkpoint subsequently completed **8/8
+learned full extractions at step 696**, with no failures or timeouts and zero PPO
+updates. The [actual evaluation](validation/extract_bc_canonical2000_evaluation.json)
+and [checkpoint/trace manifest](validation/extract_bc_canonical2000_evaluation_artifacts.json)
+record positive post-action whole-needle clearance bounds of **+74.835–99.521 µm**.
+This is learned privileged-state control at a repeated canonical start; it does
+not establish stereo extraction or randomized-start robustness. The success
+rule enforces the existing linear-speed and engagement limits, but exact
+post-terminal velocity is not archived: trace velocities are pre-action. There
+is no angular-speed or dwell requirement. See [the dataset comparison and fit provenance](EXPERIMENTS.md#canonical-extraction-dataset-and-learned-bc-extraction).
 
 ## Nominal camera coverage, without a visibility claim
 

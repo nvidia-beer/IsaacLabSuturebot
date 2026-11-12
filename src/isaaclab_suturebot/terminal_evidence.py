@@ -6,8 +6,18 @@ import numpy as np
 
 
 def _finite_scalar(value):
-    value = float(value)
+    try:
+        value = float(value)
+    except (TypeError, ValueError):
+        return None
     return value if np.isfinite(value) else None
+
+
+def _finite_vector(value, size):
+    if value is None:
+        return None
+    array = np.asarray(value, dtype=float)
+    return array.tolist() if array.shape == (size,) and np.isfinite(array).all() else None
 
 
 def terminal_evidence(observation, metrics, index):
@@ -27,6 +37,25 @@ def terminal_evidence(observation, metrics, index):
         "angular_speed_rad_s": _finite_scalar(np.linalg.norm(velocity[3:])),
         "engaged_track_length_m": _finite_scalar(diagnostics.get("engaged_track_length_m", np.nan)),
         "status": diagnostics.get("status"),
+    }
+
+
+def terminal_snapshot(observation, metrics, index):
+    """Detach small accepted-state measurements before native selective reset.
+
+    Vectors are copied as JSON lists; missing/nonfinite vectors are null. No
+    tissue mesh is copied and the online task clearance is not recomputed.
+    """
+    diagnostics = observation["diagnostics"]
+    return {
+        "terminal_evidence": terminal_evidence(observation, metrics, index),
+        "terminal_state": {
+            "needle_pose_xyzw": _finite_vector(observation.get("needle_pose"), 7),
+            "command_target_pose_xyzw": _finite_vector(observation.get("target_pose"), 7),
+            "needle_velocity_world": _finite_vector(observation.get("needle_velocity"), 6),
+            "physical_time_s": _finite_scalar(diagnostics.get("physical_time_s")),
+            "failure_reason": diagnostics.get("failure_reason"),
+        },
     }
 
 

@@ -5,10 +5,17 @@ from __future__ import annotations
 import argparse
 import json
 import time
+from copy import deepcopy
 from datetime import UTC, datetime
 from pathlib import Path
 
 from isaaclab_suturebot.reset_options import reset_position_noise as evaluation_reset_position_noise
+
+
+def terminal_outcome_fields(extras, index):
+    """Use detached pre-reset evidence; never substitute returned reset states."""
+    captured = extras.get("suturebot_terminal", {}).get(int(index), {})
+    return {key: deepcopy(captured.get(key)) for key in ("terminal_evidence", "terminal_state")}
 
 
 def freeze_completed_actions(actions, results):
@@ -72,6 +79,14 @@ def evaluation_report(*, args, gate, checkpoint_info, environment_config, runner
         "camera_observations_enabled": bool(environment_config["stereo"]),
         "camera": camera,
         "zero_actions_after_first_outcome": True,
+        "terminal_state_capture": {
+            "timing": "accepted post-action worker snapshot before DirectRLEnv selective reset",
+            "pose_layout": "world position in meters, then quaternion xyzw",
+            "velocity_layout": "world linear velocity m/s, then angular velocity rad/s",
+            "terminal_mesh_archived": False,
+            "clearance": "online task lower bound; not an independent terminal-mesh recomputation",
+            "missing_or_nonfinite_measurements": None,
+        },
         "scope": "held-needle primitive; no articulated dVRK, pickup, thread or knot",
     }
     return json.loads(json.dumps(report, default=repr, allow_nan=False))
@@ -260,6 +275,7 @@ def main():
                             "timeout": bool(extras["time_outs"][index].item()),
                             "entry_error_m": finite_or_none(metrics["first_entry_error_m"][index]),
                             "exit_error_m": finite_or_none(metrics["final_exit_error_m"][index]),
+                            **terminal_outcome_fields(extras, index),
                         }
                 completed = sum(item is not None for item in results)
                 if (step + 1) % 60 == 0 or completed != completed_before:

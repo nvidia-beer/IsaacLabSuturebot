@@ -1,14 +1,16 @@
 # What the validation establishes
 
-The latest full project suite passed **561 tests and 224 subtests** in 11.64
-seconds on 12 November 2026 at revision `a593d0d`, using
+The latest full project suite passed **592 tests and 224 subtests** in 11.83
+seconds on 12 November 2026 at revision `51f8959`, using
 `SUTUREBOT_TEST_DEVICE=cuda:0 .venv/bin/python -m pytest -q` with the stereo
-renderer tested on CUDA. The [captured output](validation/project_validation_a593d0d.log)
-and [command/runtime record](validation/project_validation_a593d0d.json) identify
-this run. The earlier [536-test record](validation/project_validation_973b5f0.json)
-remains archived. The suite includes dataset lineage, replay preflight,
+renderer tested on CUDA. The [captured output](validation/project_validation_51f8959.log)
+and [command/runtime record](validation/project_validation_51f8959.json) identify
+this run. The earlier [561-test record](validation/project_validation_a593d0d.json)
+remains archived. All 35 warnings were PyTorch's dependency-level
+`torch.jit.script` deprecation warning. The suite includes dataset lineage, replay preflight,
 selected-checkpoint metadata, reset-variation configuration, extraction metrics,
-output collision protection and CPU playback lifecycle contracts. These tests
+output collision protection, optional physical recovery collection, retained
+replay provenance summaries and CPU playback lifecycle contracts. These tests
 do not certify a visible desktop GUI; native viewport verification is separate.
 These results describe the tested revision, not subsequent pending changes. The pinned
 solver separately passed 612 tests with five existing expected failures. Lint
@@ -67,6 +69,22 @@ test counts alone are not evidence of task mastery.
 - The geometric reference completed full-needle extraction in 8/8 scenes under
   the strict whole-shaft clearance check. This is physical reachability evidence,
   not learned extraction or thread pull-through.
+- The canonical-start BC2000 **state policy** completed
+  [8/8 learned full-needle extractions](validation/extract_bc_canonical2000_evaluation.json)
+  at 696 steps (11.6 simulated seconds), after 2,000 behavior-cloning epochs and
+  zero PPO updates. All scenes accepted entry at step 59 and target exit at step
+  225. Errors were 42.17–42.32 µm and 28.32–28.82 µm respectively. The saved
+  post-step clearance lower bounds were positive in every terminal transition:
+  74.84–99.52 µm. The [independent audit](validation/extract_bc_canonical2000_audit.json)
+  reproduces the recorded actions from the selected actor and audits 5,568
+  physical transitions, with maximum off-arc needle error 62.6 µm and no
+  backward arc increments above 10 nm. All eight initial poses were identical.
+  This is privileged-state extraction, not stereo-only extraction or reset robustness.
+  Exact terminal velocity and tissue snapshots were not saved: their task
+  limits were enforced online, while the stored numeric clearance and a
+  separate last-pre-action full-pad query provide distinct evidence. The
+  earlier reset-perturbed-data BC2000 model remains a
+  [failed 0/8 experiment](validation/extract_bc2000_canonical.json).
 
 The [experiment reports](EXPERIMENTS.md) retain exact model identities, episode
 outcomes, numerical traces and the interrupted PPO run's metadata. The baseline

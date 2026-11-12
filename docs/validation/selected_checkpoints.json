@@ -186,6 +186,60 @@
           "episodes": 8
         }
       ]
+    },
+    {
+      "id": "extract_bc_state_teacher",
+      "checkpoint": "logs/extract_bc_canonical2000/model_final.pt",
+      "sha256": "96a7d7def0685a6cc3b8583a845ae858fc281d086f66d68b53059e6394eacfbc",
+      "bytes": 2817480,
+      "controller": "teacher",
+      "stage": "extract",
+      "metadata_sidecar_required": null,
+      "training": {
+        "behavior_cloning_epochs": 2000,
+        "demonstration_transitions": 11198,
+        "demonstration_episodes": 16,
+        "ppo_updates": 0,
+        "teacher_action_history": false,
+        "count_evidence": "Explicit behavior-cloning/PPO counters embedded in final checkpoint; exact dataset SHA and actor inference independently audited."
+      },
+      "evaluation": {
+        "successes": 8,
+        "episodes": 8,
+        "steps_per_world": [
+          696,
+          696,
+          696,
+          696,
+          696,
+          696,
+          696,
+          696
+        ],
+        "seed": 123,
+        "start_condition": "one identical canonical initial pose, fixed pair, no reset noise",
+        "teacher_assistance_during_evaluation": false,
+        "controller_inputs": "privileged43D state; no cameras",
+        "terminal_extraction_clearance_lower_bound_m": [
+          7.48351547034184e-05,
+          9.927402621194934e-05,
+          9.945914334965353e-05,
+          9.952060031696986e-05,
+          9.902961748860235e-05,
+          9.684294743307983e-05,
+          9.919381209036414e-05,
+          9.686168363396326e-05
+        ],
+        "terminal_evidence_limit": "Live task clearance metric preserved after accepted step; final needle/tissue/velocity snapshots not archived. Last pre-action geometry audited separately.",
+        "stereo_only_extraction_validated": false
+      },
+      "evidence": [
+        "docs/validation/extract_bc_canonical2000_evaluation.json",
+        "docs/validation/extract_bc_canonical2000_evaluation_artifacts.json",
+        "docs/validation/extract_bc_canonical2000_fit.json",
+        "docs/validation/extract_bc_canonical2000_audit.json",
+        "docs/validation/extract_bc_canonical2000_audit_artifacts.json"
+      ]
     }
   ],
   "not_selected": [
