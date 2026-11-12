@@ -100,6 +100,12 @@ optimization settings and trajectories; their MSE comparison is not a controlled
 physical ablation. Physical checkpoint evaluation is separate from this CPU
 audit, which does not report a success rate.
 
+The separate [physical evaluation](validation/exit_teacher_frozen32.json)
+subsequently recorded 8/8 successes from the canonical initial pose, each after
+205 steps. Its [trace analysis](validation/exit_teacher_frozen32_trace_analysis.json)
+is independent evidence of the executed trajectories; these repeated canonical
+starts do not establish robustness to disturbed initial states.
+
 The [frozen checkpoint preflight](validation/exit_teacher_frozen32_preflight.json)
 and [initializer preflight](validation/exit_bc_initializer_preflight.json)
 contain the full synthetic probes. Reproduce the checkpoint/count audit and

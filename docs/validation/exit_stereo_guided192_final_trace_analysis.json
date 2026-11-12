@@ -1,0 +1,1063 @@
+{
+  "schema_version": 1,
+  "scope": "CPU audit of saved first-episode actual student motion; no physical simulation or new policy evaluation",
+  "analysis_script_sha256": "bc2ef61e789761f898c1f8c7c052fde8685be722bc397abe43e4b87742bc28dd",
+  "evaluation_sha256": "dca712b30cf15afbc6859013b78cf4128ef613b11e81280bd4df6016bcb27385",
+  "trace_sha256": "421ee6aad64d164b559f95a9dd1955bb10a67dccfebcc826ac9f4e9cec52795d",
+  "geometry_report_sha256": "7195a90248e2f047215ed6e76feb542420fbf64d5bc5304df3a7169236e54a9b",
+  "checkpoint_sha256": "6424260fb54002dd37241a3493316da30a1140864b2d8096ee29901d8a192ccf",
+  "physical_transitions": 5760,
+  "worlds": [
+    {
+      "world": 0,
+      "outcome": {
+        "env_id": 0,
+        "steps": 720,
+        "success": false,
+        "failure": false,
+        "timeout": true,
+        "entry_error_m": null,
+        "exit_error_m": null
+      },
+      "first_pre_action_needle_pose_xyzw": [
+        0.029482297599315643,
+        -0.03858384117484093,
+        0.015616369433701038,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_needle_pose_xyzw": [
+        -0.0059250351041555405,
+        -0.11035093665122986,
+        0.08689171075820923,
+        -0.5517123937606812,
+        -0.6213349103927612,
+        -0.5164194703102112,
+        0.20704412460327148
+      ],
+      "first_pre_action_target_pose_xyzw": [
+        0.029482297975721772,
+        -0.0385838428167873,
+        0.015616369756373111,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_target_pose_xyzw": [
+        -0.0059252212157821105,
+        -0.11035131572767024,
+        0.08689208162656828,
+        -0.5517123863754707,
+        -0.6213293588436953,
+        -0.5164228012574938,
+        0.20705255588890603
+      ],
+      "first_tip_position_m": [
+        0.02995569445192814,
+        -0.03790385648608208,
+        0.0022230781614780426
+      ],
+      "last_tip_position_m": [
+        -0.006896750070154667,
+        -0.1046939268708229,
+        0.09902103990316391
+      ],
+      "last_pre_action_time_s": 11.983333333332974,
+      "needle_net_translation_m": 0.1071651503443718,
+      "needle_sampled_translation_path_length_m": 0.10716515779495239,
+      "needle_sampled_angular_path_length_rad": 9.011186090052014,
+      "needle_unwrapped_orientation_projection_change_rad": -8.593288562067336,
+      "target_unwrapped_orientation_projection_change_rad": -8.593306416910696,
+      "maximum_position_servo_lag_m": 5.696441202896545e-07,
+      "last_position_servo_lag_m": 5.620318718171054e-07,
+      "command_translation_action_reconstruction_max_error_m": 2.5600757311060883e-15,
+      "minimum_tip_distance_to_entry_m": 0.0023142516125479696,
+      "last_tip_distance_to_entry_m": 0.12291119649596997,
+      "unique_executed_action_vectors": 1,
+      "first_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "last_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_minimum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_maximum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "saturated_action_component_fraction": 0.16666666666666666,
+      "valid_entry_recorded": false,
+      "valid_exit_recorded": false,
+      "task_failure_recorded": false
+    },
+    {
+      "world": 1,
+      "outcome": {
+        "env_id": 1,
+        "steps": 720,
+        "success": false,
+        "failure": false,
+        "timeout": true,
+        "entry_error_m": null,
+        "exit_error_m": null
+      },
+      "first_pre_action_needle_pose_xyzw": [
+        0.029482297599315643,
+        -0.03858384117484093,
+        0.015616369433701038,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_needle_pose_xyzw": [
+        -0.0059250351041555405,
+        -0.11035093665122986,
+        0.08689171075820923,
+        -0.5517123937606812,
+        -0.6213349103927612,
+        -0.5164194703102112,
+        0.20704412460327148
+      ],
+      "first_pre_action_target_pose_xyzw": [
+        0.029482297975721772,
+        -0.0385838428167873,
+        0.015616369756373111,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_target_pose_xyzw": [
+        -0.0059252212157821105,
+        -0.11035131572767024,
+        0.08689208162656828,
+        -0.5517123863754707,
+        -0.6213293588436953,
+        -0.5164228012574938,
+        0.20705255588890603
+      ],
+      "first_tip_position_m": [
+        0.02995569445192814,
+        -0.03790385648608208,
+        0.0022230781614780426
+      ],
+      "last_tip_position_m": [
+        -0.006896750070154667,
+        -0.1046939268708229,
+        0.09902103990316391
+      ],
+      "last_pre_action_time_s": 11.983333333332974,
+      "needle_net_translation_m": 0.1071651503443718,
+      "needle_sampled_translation_path_length_m": 0.10716515779495239,
+      "needle_sampled_angular_path_length_rad": 9.011186090052014,
+      "needle_unwrapped_orientation_projection_change_rad": -8.593288562067336,
+      "target_unwrapped_orientation_projection_change_rad": -8.593306416910696,
+      "maximum_position_servo_lag_m": 5.696441202896545e-07,
+      "last_position_servo_lag_m": 5.620318718171054e-07,
+      "command_translation_action_reconstruction_max_error_m": 2.5600757311060883e-15,
+      "minimum_tip_distance_to_entry_m": 0.0023142516125479696,
+      "last_tip_distance_to_entry_m": 0.12291119649596997,
+      "unique_executed_action_vectors": 1,
+      "first_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "last_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_minimum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_maximum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "saturated_action_component_fraction": 0.16666666666666666,
+      "valid_entry_recorded": false,
+      "valid_exit_recorded": false,
+      "task_failure_recorded": false
+    },
+    {
+      "world": 2,
+      "outcome": {
+        "env_id": 2,
+        "steps": 720,
+        "success": false,
+        "failure": false,
+        "timeout": true,
+        "entry_error_m": null,
+        "exit_error_m": null
+      },
+      "first_pre_action_needle_pose_xyzw": [
+        0.029482297599315643,
+        -0.03858384117484093,
+        0.015616369433701038,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_needle_pose_xyzw": [
+        -0.0059250351041555405,
+        -0.11035093665122986,
+        0.08689171075820923,
+        -0.5517123937606812,
+        -0.6213349103927612,
+        -0.5164194703102112,
+        0.20704412460327148
+      ],
+      "first_pre_action_target_pose_xyzw": [
+        0.029482297975721772,
+        -0.0385838428167873,
+        0.015616369756373111,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_target_pose_xyzw": [
+        -0.0059252212157821105,
+        -0.11035131572767024,
+        0.08689208162656828,
+        -0.5517123863754707,
+        -0.6213293588436953,
+        -0.5164228012574938,
+        0.20705255588890603
+      ],
+      "first_tip_position_m": [
+        0.02995569445192814,
+        -0.03790385648608208,
+        0.0022230781614780426
+      ],
+      "last_tip_position_m": [
+        -0.006896750070154667,
+        -0.1046939268708229,
+        0.09902103990316391
+      ],
+      "last_pre_action_time_s": 11.983333333332974,
+      "needle_net_translation_m": 0.1071651503443718,
+      "needle_sampled_translation_path_length_m": 0.10716515779495239,
+      "needle_sampled_angular_path_length_rad": 9.011186090052014,
+      "needle_unwrapped_orientation_projection_change_rad": -8.593288562067336,
+      "target_unwrapped_orientation_projection_change_rad": -8.593306416910696,
+      "maximum_position_servo_lag_m": 5.696441202896545e-07,
+      "last_position_servo_lag_m": 5.620318718171054e-07,
+      "command_translation_action_reconstruction_max_error_m": 2.5600757311060883e-15,
+      "minimum_tip_distance_to_entry_m": 0.0023142516125479696,
+      "last_tip_distance_to_entry_m": 0.12291119649596997,
+      "unique_executed_action_vectors": 1,
+      "first_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "last_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_minimum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_maximum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "saturated_action_component_fraction": 0.16666666666666666,
+      "valid_entry_recorded": false,
+      "valid_exit_recorded": false,
+      "task_failure_recorded": false
+    },
+    {
+      "world": 3,
+      "outcome": {
+        "env_id": 3,
+        "steps": 720,
+        "success": false,
+        "failure": false,
+        "timeout": true,
+        "entry_error_m": null,
+        "exit_error_m": null
+      },
+      "first_pre_action_needle_pose_xyzw": [
+        0.029482297599315643,
+        -0.03858384117484093,
+        0.015616369433701038,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_needle_pose_xyzw": [
+        -0.0059250351041555405,
+        -0.11035093665122986,
+        0.08689171075820923,
+        -0.5517123937606812,
+        -0.6213349103927612,
+        -0.5164194703102112,
+        0.20704412460327148
+      ],
+      "first_pre_action_target_pose_xyzw": [
+        0.029482297975721772,
+        -0.0385838428167873,
+        0.015616369756373111,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_target_pose_xyzw": [
+        -0.0059252212157821105,
+        -0.11035131572767024,
+        0.08689208162656828,
+        -0.5517123863754707,
+        -0.6213293588436953,
+        -0.5164228012574938,
+        0.20705255588890603
+      ],
+      "first_tip_position_m": [
+        0.02995569445192814,
+        -0.03790385648608208,
+        0.0022230781614780426
+      ],
+      "last_tip_position_m": [
+        -0.006896750070154667,
+        -0.1046939268708229,
+        0.09902103990316391
+      ],
+      "last_pre_action_time_s": 11.983333333332974,
+      "needle_net_translation_m": 0.1071651503443718,
+      "needle_sampled_translation_path_length_m": 0.10716515779495239,
+      "needle_sampled_angular_path_length_rad": 9.011186090052014,
+      "needle_unwrapped_orientation_projection_change_rad": -8.593288562067336,
+      "target_unwrapped_orientation_projection_change_rad": -8.593306416910696,
+      "maximum_position_servo_lag_m": 5.696441202896545e-07,
+      "last_position_servo_lag_m": 5.620318718171054e-07,
+      "command_translation_action_reconstruction_max_error_m": 2.5600757311060883e-15,
+      "minimum_tip_distance_to_entry_m": 0.0023142516125479696,
+      "last_tip_distance_to_entry_m": 0.12291119649596997,
+      "unique_executed_action_vectors": 1,
+      "first_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "last_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_minimum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_maximum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "saturated_action_component_fraction": 0.16666666666666666,
+      "valid_entry_recorded": false,
+      "valid_exit_recorded": false,
+      "task_failure_recorded": false
+    },
+    {
+      "world": 4,
+      "outcome": {
+        "env_id": 4,
+        "steps": 720,
+        "success": false,
+        "failure": false,
+        "timeout": true,
+        "entry_error_m": null,
+        "exit_error_m": null
+      },
+      "first_pre_action_needle_pose_xyzw": [
+        0.029482297599315643,
+        -0.03858384117484093,
+        0.015616369433701038,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_needle_pose_xyzw": [
+        -0.0059250351041555405,
+        -0.11035093665122986,
+        0.08689171075820923,
+        -0.5517123937606812,
+        -0.6213349103927612,
+        -0.5164194703102112,
+        0.20704412460327148
+      ],
+      "first_pre_action_target_pose_xyzw": [
+        0.029482297975721772,
+        -0.0385838428167873,
+        0.015616369756373111,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_target_pose_xyzw": [
+        -0.0059252212157821105,
+        -0.11035131572767024,
+        0.08689208162656828,
+        -0.5517123863754707,
+        -0.6213293588436953,
+        -0.5164228012574938,
+        0.20705255588890603
+      ],
+      "first_tip_position_m": [
+        0.02995569445192814,
+        -0.03790385648608208,
+        0.0022230781614780426
+      ],
+      "last_tip_position_m": [
+        -0.006896750070154667,
+        -0.1046939268708229,
+        0.09902103990316391
+      ],
+      "last_pre_action_time_s": 11.983333333332974,
+      "needle_net_translation_m": 0.1071651503443718,
+      "needle_sampled_translation_path_length_m": 0.10716515779495239,
+      "needle_sampled_angular_path_length_rad": 9.011186090052014,
+      "needle_unwrapped_orientation_projection_change_rad": -8.593288562067336,
+      "target_unwrapped_orientation_projection_change_rad": -8.593306416910696,
+      "maximum_position_servo_lag_m": 5.696441202896545e-07,
+      "last_position_servo_lag_m": 5.620318718171054e-07,
+      "command_translation_action_reconstruction_max_error_m": 2.5600757311060883e-15,
+      "minimum_tip_distance_to_entry_m": 0.0023142516125479696,
+      "last_tip_distance_to_entry_m": 0.12291119649596997,
+      "unique_executed_action_vectors": 1,
+      "first_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "last_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_minimum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_maximum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "saturated_action_component_fraction": 0.16666666666666666,
+      "valid_entry_recorded": false,
+      "valid_exit_recorded": false,
+      "task_failure_recorded": false
+    },
+    {
+      "world": 5,
+      "outcome": {
+        "env_id": 5,
+        "steps": 720,
+        "success": false,
+        "failure": false,
+        "timeout": true,
+        "entry_error_m": null,
+        "exit_error_m": null
+      },
+      "first_pre_action_needle_pose_xyzw": [
+        0.029482297599315643,
+        -0.03858384117484093,
+        0.015616369433701038,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_needle_pose_xyzw": [
+        -0.0059250351041555405,
+        -0.11035093665122986,
+        0.08689171075820923,
+        -0.5517123937606812,
+        -0.6213349103927612,
+        -0.5164194703102112,
+        0.20704412460327148
+      ],
+      "first_pre_action_target_pose_xyzw": [
+        0.029482297975721772,
+        -0.0385838428167873,
+        0.015616369756373111,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_target_pose_xyzw": [
+        -0.0059252212157821105,
+        -0.11035131572767024,
+        0.08689208162656828,
+        -0.5517123863754707,
+        -0.6213293588436953,
+        -0.5164228012574938,
+        0.20705255588890603
+      ],
+      "first_tip_position_m": [
+        0.02995569445192814,
+        -0.03790385648608208,
+        0.0022230781614780426
+      ],
+      "last_tip_position_m": [
+        -0.006896750070154667,
+        -0.1046939268708229,
+        0.09902103990316391
+      ],
+      "last_pre_action_time_s": 11.983333333332974,
+      "needle_net_translation_m": 0.1071651503443718,
+      "needle_sampled_translation_path_length_m": 0.10716515779495239,
+      "needle_sampled_angular_path_length_rad": 9.011186090052014,
+      "needle_unwrapped_orientation_projection_change_rad": -8.593288562067336,
+      "target_unwrapped_orientation_projection_change_rad": -8.593306416910696,
+      "maximum_position_servo_lag_m": 5.696441202896545e-07,
+      "last_position_servo_lag_m": 5.620318718171054e-07,
+      "command_translation_action_reconstruction_max_error_m": 2.5600757311060883e-15,
+      "minimum_tip_distance_to_entry_m": 0.0023142516125479696,
+      "last_tip_distance_to_entry_m": 0.12291119649596997,
+      "unique_executed_action_vectors": 1,
+      "first_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "last_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_minimum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_maximum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "saturated_action_component_fraction": 0.16666666666666666,
+      "valid_entry_recorded": false,
+      "valid_exit_recorded": false,
+      "task_failure_recorded": false
+    },
+    {
+      "world": 6,
+      "outcome": {
+        "env_id": 6,
+        "steps": 720,
+        "success": false,
+        "failure": false,
+        "timeout": true,
+        "entry_error_m": null,
+        "exit_error_m": null
+      },
+      "first_pre_action_needle_pose_xyzw": [
+        0.029482297599315643,
+        -0.03858384117484093,
+        0.015616369433701038,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_needle_pose_xyzw": [
+        -0.0059250351041555405,
+        -0.11035093665122986,
+        0.08689171075820923,
+        -0.5517123937606812,
+        -0.6213349103927612,
+        -0.5164194703102112,
+        0.20704412460327148
+      ],
+      "first_pre_action_target_pose_xyzw": [
+        0.029482297975721772,
+        -0.0385838428167873,
+        0.015616369756373111,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_target_pose_xyzw": [
+        -0.0059252212157821105,
+        -0.11035131572767024,
+        0.08689208162656828,
+        -0.5517123863754707,
+        -0.6213293588436953,
+        -0.5164228012574938,
+        0.20705255588890603
+      ],
+      "first_tip_position_m": [
+        0.02995569445192814,
+        -0.03790385648608208,
+        0.0022230781614780426
+      ],
+      "last_tip_position_m": [
+        -0.006896750070154667,
+        -0.1046939268708229,
+        0.09902103990316391
+      ],
+      "last_pre_action_time_s": 11.983333333332974,
+      "needle_net_translation_m": 0.1071651503443718,
+      "needle_sampled_translation_path_length_m": 0.10716515779495239,
+      "needle_sampled_angular_path_length_rad": 9.011186090052014,
+      "needle_unwrapped_orientation_projection_change_rad": -8.593288562067336,
+      "target_unwrapped_orientation_projection_change_rad": -8.593306416910696,
+      "maximum_position_servo_lag_m": 5.696441202896545e-07,
+      "last_position_servo_lag_m": 5.620318718171054e-07,
+      "command_translation_action_reconstruction_max_error_m": 2.5600757311060883e-15,
+      "minimum_tip_distance_to_entry_m": 0.0023142516125479696,
+      "last_tip_distance_to_entry_m": 0.12291119649596997,
+      "unique_executed_action_vectors": 1,
+      "first_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "last_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_minimum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_maximum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "saturated_action_component_fraction": 0.16666666666666666,
+      "valid_entry_recorded": false,
+      "valid_exit_recorded": false,
+      "task_failure_recorded": false
+    },
+    {
+      "world": 7,
+      "outcome": {
+        "env_id": 7,
+        "steps": 720,
+        "success": false,
+        "failure": false,
+        "timeout": true,
+        "entry_error_m": null,
+        "exit_error_m": null
+      },
+      "first_pre_action_needle_pose_xyzw": [
+        0.029482297599315643,
+        -0.03858384117484093,
+        0.015616369433701038,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_needle_pose_xyzw": [
+        -0.0059250351041555405,
+        -0.11035093665122986,
+        0.08689171075820923,
+        -0.5517123937606812,
+        -0.6213349103927612,
+        -0.5164194703102112,
+        0.20704412460327148
+      ],
+      "first_pre_action_target_pose_xyzw": [
+        0.029482297975721772,
+        -0.0385838428167873,
+        0.015616369756373111,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "last_pre_action_target_pose_xyzw": [
+        -0.0059252212157821105,
+        -0.11035131572767024,
+        0.08689208162656828,
+        -0.5517123863754707,
+        -0.6213293588436953,
+        -0.5164228012574938,
+        0.20705255588890603
+      ],
+      "first_tip_position_m": [
+        0.02995569445192814,
+        -0.03790385648608208,
+        0.0022230781614780426
+      ],
+      "last_tip_position_m": [
+        -0.006896750070154667,
+        -0.1046939268708229,
+        0.09902103990316391
+      ],
+      "last_pre_action_time_s": 11.983333333332974,
+      "needle_net_translation_m": 0.1071651503443718,
+      "needle_sampled_translation_path_length_m": 0.10716515779495239,
+      "needle_sampled_angular_path_length_rad": 9.011186090052014,
+      "needle_unwrapped_orientation_projection_change_rad": -8.593288562067336,
+      "target_unwrapped_orientation_projection_change_rad": -8.593306416910696,
+      "maximum_position_servo_lag_m": 5.696441202896545e-07,
+      "last_position_servo_lag_m": 5.620318718171054e-07,
+      "command_translation_action_reconstruction_max_error_m": 2.5600757311060883e-15,
+      "minimum_tip_distance_to_entry_m": 0.0023142516125479696,
+      "last_tip_distance_to_entry_m": 0.12291119649596997,
+      "unique_executed_action_vectors": 1,
+      "first_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "last_executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_minimum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "action_component_maximum": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ],
+      "saturated_action_component_fraction": 0.16666666666666666,
+      "valid_entry_recorded": false,
+      "valid_exit_recorded": false,
+      "task_failure_recorded": false
+    }
+  ],
+  "world_zero_checkpoints": [
+    {
+      "step_before_action": 0,
+      "time_s": 0.0,
+      "needle_translation_from_start_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_translation_from_start_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orientation_projection_change_rad": 0.0,
+      "tip_position_m": [
+        0.02995569445192814,
+        -0.03790385648608208,
+        0.0022230781614780426
+      ],
+      "executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ]
+    },
+    {
+      "step_before_action": 30,
+      "time_s": 0.49999999999999944,
+      "needle_translation_from_start_m": [
+        -0.0014771781861782074,
+        -0.002994094043970108,
+        0.0029735779389739037
+      ],
+      "target_translation_from_start_m": [
+        -0.0014773651957512152,
+        -0.002994470357894838,
+        0.002973951816558837
+      ],
+      "orientation_projection_change_rad": -0.313763949824995,
+      "tip_position_m": [
+        0.025617092847824097,
+        -0.03696120157837868,
+        0.006218618713319302
+      ],
+      "executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ]
+    },
+    {
+      "step_before_action": 60,
+      "time_s": 0.9999999999999977,
+      "needle_translation_from_start_m": [
+        -0.002954544499516487,
+        -0.005988564342260361,
+        0.005947529338300228
+      ],
+      "target_translation_from_start_m": [
+        -0.0029547303915024303,
+        -0.005988940715789676,
+        0.005947903633117674
+      ],
+      "orientation_projection_change_rad": -0.6543728866871189,
+      "tip_position_m": [
+        0.021806012839078903,
+        -0.03651800751686096,
+        0.011925512924790382
+      ],
+      "executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ]
+    },
+    {
+      "step_before_action": 120,
+      "time_s": 1.9999999999999942,
+      "needle_translation_from_start_m": [
+        -0.005909273400902748,
+        -0.011977508664131165,
+        0.011895433999598026
+      ],
+      "target_translation_from_start_m": [
+        -0.005909460783004861,
+        -0.011977881431579351,
+        0.011895807266235348
+      ],
+      "orientation_projection_change_rad": -1.349741649322527,
+      "tip_position_m": [
+        0.016952482983469963,
+        -0.038913652300834656,
+        0.026759274303913116
+      ],
+      "executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ]
+    },
+    {
+      "step_before_action": 240,
+      "time_s": 4.000000000000093,
+      "needle_translation_from_start_m": [
+        -0.011818734928965569,
+        -0.023955386132001877,
+        0.02379123866558075
+      ],
+      "target_translation_from_start_m": [
+        -0.011818921566009721,
+        -0.023955762863158703,
+        0.0237916145324707
+      ],
+      "orientation_projection_change_rad": -2.5345937365175386,
+      "tip_position_m": [
+        0.018901128321886063,
+        -0.059716105461120605,
+        0.05246766284108162
+      ],
+      "executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ]
+    },
+    {
+      "step_before_action": 480,
+      "time_s": 7.999999999999866,
+      "needle_translation_from_start_m": [
+        -0.02363765612244606,
+        -0.0479111485183239,
+        0.04758286103606224
+      ],
+      "target_translation_from_start_m": [
+        -0.023637843132019408,
+        -0.04791152572631907,
+        0.047583229064941446
+      ],
+      "orientation_projection_change_rad": -6.075648908903522,
+      "tip_position_m": [
+        0.008455786854028702,
+        -0.0886165201663971,
+        0.050208937376737595
+      ],
+      "executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ]
+    },
+    {
+      "step_before_action": 719,
+      "time_s": 11.983333333332974,
+      "needle_translation_from_start_m": [
+        -0.03540733456611633,
+        -0.07176709175109863,
+        0.07127533853054047
+      ],
+      "target_translation_from_start_m": [
+        -0.03540751919150388,
+        -0.07176747291088294,
+        0.07127571187019517
+      ],
+      "orientation_projection_change_rad": -8.593288562067336,
+      "tip_position_m": [
+        -0.006896750070154667,
+        -0.1046939268708229,
+        0.09902103990316391
+      ],
+      "executed_action": [
+        -0.49245506525039673,
+        -0.9981567859649658,
+        0.9913172721862793,
+        1.0,
+        0.750143826007843,
+        -0.08965737372636795
+      ]
+    }
+  ],
+  "orientation_projection_scope": "Unwrapped orientation around the reference plane; large off-path motion means this is NOT distance travelled along the intended needle arc",
+  "planned_entry_phase_change_rad": 0.24553544842032313,
+  "planned_exit_phase_change_rad": 1.1272398799688588,
+  "timing": "State is pre-action; outcomes are post-step. The final post-action terminal pose is absent.",
+  "causal_limit": "These traces identify executed motion and constant output, not the cause inside the image encoder, optimizer or observation pipeline"
+}

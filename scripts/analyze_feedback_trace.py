@@ -17,6 +17,36 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def resolve_dataset_lineage(metadata):
+    """Find one consistent fitted-dataset identity through checkpoint ancestry.
+
+    PPO run metadata nests its initializer under ``source_checkpoint_metadata``.
+    Inspect every ancestor instead of silently trusting the first dataset hash.
+    """
+    identities = {}
+    visited = set()
+    path = ["checkpoint_metadata"]
+    while metadata is not None:
+        if not isinstance(metadata, dict):
+            raise ValueError("Checkpoint dataset lineage must contain metadata dictionaries")
+        if id(metadata) in visited:
+            raise ValueError("Checkpoint dataset lineage contains a cycle")
+        visited.add(id(metadata))
+        if "dataset_sha256" in metadata:
+            value = metadata["dataset_sha256"]
+            if not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdef" for c in value):
+                raise ValueError("Checkpoint dataset lineage contains an invalid SHA-256")
+            identities.setdefault(value, []).append(path.copy())
+        metadata = metadata.get("source_checkpoint_metadata")
+        path.append("source_checkpoint_metadata")
+    if not identities:
+        raise ValueError("Trace checkpoint has no recorded fitted-dataset lineage")
+    if len(identities) != 1:
+        raise ValueError("Checkpoint dataset lineage contains conflicting dataset identities")
+    value, paths = next(iter(identities.items()))
+    return {"sha256": value, "metadata_paths": paths}
+
+
 def summary(values):
     values = np.asarray(values)
     return {
@@ -45,8 +75,9 @@ def main():
     evaluation = trace_metadata["evaluation"]
     if evaluation["stage"] != "exit" or provenance["stage"] != "exit":
         raise ValueError("This diagnostic currently supports the entry/exit primitive")
-    if evaluation["checkpoint_metadata"]["dataset_sha256"] != digest(args.dataset):
-        raise ValueError("Trace checkpoint was fitted from a different dataset")
+    dataset_lineage = resolve_dataset_lineage(evaluation["checkpoint_metadata"])
+    if dataset_lineage["sha256"] != digest(args.dataset):
+        raise ValueError("Trace checkpoint initializer was fitted from a different dataset")
     entry = np.asarray(provenance["entry_position_m"])
     geometry = {"insertion_plan": physical_report["insertion_plan"], "ready_pose": provenance["ready_pose_xyzw"]}
     controller = FeedbackReferenceController(geometry, SimpleNamespace(**provenance["physical_scene_configuration"]))
@@ -100,6 +131,8 @@ def main():
         "scope": "Measured physical learned-policy trace; geometric feedback evaluated offline only for error comparison. Canonical fixed-pair trial, not randomized-start generalization.",
         "trace_sha256": digest(args.trace),
         "dataset_sha256": digest(args.dataset),
+        "dataset_lineage": dataset_lineage,
+        "analysis_script_sha256": digest(__file__),
         "checkpoint_sha256": trace_metadata["checkpoint_sha256"],
         "feedback_geometry_report_sha256": digest(args.feedback_report),
         "trace_convention": "Observations are pre-action; task metrics/dones are post-step. Final physical terminal pose is not included.",
@@ -141,7 +174,7 @@ def main():
             strict=True,
         ):
             for prefix, name in (
-                ("learned", "Learned BC policy, 8 scenes"),
+                ("learned", "Learned policy, physical scenes"),
                 ("demonstrations", "Feedback demos, noisy actions"),
             ):
                 ax.plot(
@@ -152,7 +185,7 @@ def main():
             ax.set(xlabel="Control step before action", ylabel=label)
             ax.grid(alpha=0.25)
         axes[0, 0].legend(fontsize=8)
-        figure.suptitle("Canonical entry/exit: learned policy vs physical demonstrations (zero PPO updates)")
+        figure.suptitle("Canonical entry/exit: learned policy vs physical demonstrations")
         args.plot.parent.mkdir(parents=True, exist_ok=True)
         figure.savefig(args.plot, dpi=160)
         plt.close(figure)

@@ -64,4 +64,5 @@ ignore = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 markers = ["integration: runs physical Newton simulation", "cuda: requires an NVIDIA GPU"]

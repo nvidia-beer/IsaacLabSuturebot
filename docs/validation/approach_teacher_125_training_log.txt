@@ -1,0 +1,27 @@
+
+################################################################################
+[1m                           Learning iteration 125/256                           [0m 
+
+                            Total steps: 32256 
+                       Steps per second: 8 
+                        Collection time: 28.453s 
+                          Learning time: 0.154s 
+                        Mean value loss: 0.0303
+                    Mean surrogate loss: -0.0233
+                      Mean entropy loss: -1.1482
+                            Mean reward: 10.48
+                    Mean episode length: 25.32
+                        Mean action std: 0.20
+                   Mean episode success: 0.0547
+                   Mean episode failure: 0.0000
+               Mean episode valid_entry: 0.0000
+                Mean episode valid_exit: 0.0000
+       Mean episode first_entry_error_m: 0.0000
+Mean episode first_entry_error_m_valid_count: 0.0000
+        Mean episode final_exit_error_m: 0.0000
+Mean episode final_exit_error_m_valid_count: 0.0000
+--------------------------------------------------------------------------------
+                         Iteration time: 28.61s
+                           Time elapsed: 0:13:49
+                                    ETA: 0:14:15
+

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from copy import deepcopy
 from pathlib import Path
 
 STAGES = ("approach", "insert", "exit", "extract")
@@ -166,11 +167,13 @@ def checkpoint_metadata(path):
     if not isinstance(payload, dict):
         raise ValueError("Checkpoint must contain a runner state dictionary")
     metadata = payload.get("infos")
+    metadata_source = "embedded_infos"
     if metadata is None:
         sidecar = path.parent / "run.json"
         if not sidecar.is_file():
             raise ValueError("Checkpoint lacks task metadata; use a checkpoint produced by suturebot-train")
         metadata = json.loads(sidecar.read_text())
+        metadata_source = "sidecar_run_json"
     if not isinstance(metadata, dict):
         raise ValueError("Checkpoint task metadata must be a dictionary")
     if metadata.get("stage") not in STAGES:
@@ -191,9 +194,40 @@ def checkpoint_metadata(path):
         raise ValueError("Teacher checkpoint contains an ambiguous distillation model payload")
     if metadata["mode"] == "student" and "actor_state_dict" in payload:
         raise ValueError("Student checkpoint contains an ambiguous teacher actor payload")
+    iteration = payload.get("iter")
+    if iteration is not None and (type(iteration) is not int or iteration < 0):
+        raise ValueError("Checkpoint iteration index must be a nonnegative integer")
+    selected_training = {
+        "metadata_source": metadata_source,
+        "iteration_index_zero_based": iteration,
+        "completed_updates": None,
+        "completed_updates_source": None,
+        "teacher_guidance": None,
+    }
+    guidance = payload.get("teacher_guidance")
+    if guidance is not None:
+        if not isinstance(guidance, dict):
+            raise ValueError("Checkpoint teacher guidance must be a dictionary")
+        completed = guidance.get("completed_updates")
+        if completed is not None and (type(completed) is not int or completed < 0):
+            raise ValueError("Checkpoint guidance completed updates must be a nonnegative integer")
+        selected_training["teacher_guidance"] = deepcopy(guidance)
+        if completed is not None:
+            selected_training["completed_updates"] = completed
+            selected_training["completed_updates_source"] = "payload.teacher_guidance.completed_updates"
+    # RSL's iteration label alone is ambiguous before/after an interrupted
+    # update. A periodic checkpoint's sidecar may also describe a later run
+    # state. Keep those historical fields intact and expose payload facts
+    # separately instead of inferring a PPO completion count from iter + 1.
     with path.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
-    return {**metadata, "validated_checkpoint_sha256": digest, "validated_checkpoint_filename": path.name}
+    return {
+        **metadata,
+        "validated_checkpoint_sha256": digest,
+        "validated_checkpoint_filename": path.name,
+        "validated_replay_distillation_payload": "replay_distillation" in payload,
+        "validated_checkpoint_training": selected_training,
+    }
 
 
 def validate_checkpoint(

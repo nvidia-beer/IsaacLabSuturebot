@@ -1,0 +1,1039 @@
+{
+  "scope": "CPU deterministic inference on synthetic image patterns only; no GPU, physics, or recorded-image replay",
+  "checkpoint_sha256": "6424260fb54002dd37241a3493316da30a1140864b2d8096ee29901d8a192ccf",
+  "trace_sha256": "421ee6aad64d164b559f95a9dd1955bb10a67dccfebcc826ac9f4e9cec52795d",
+  "script_sha256": "a5684caa59c71f4dd214d3a2d6f9e47a7dfffb12dcc77a34b16398ba2e6ac26a",
+  "image_patterns": [
+    "black",
+    "white",
+    "gray",
+    "horizontal_ramp",
+    "vertical_ramp",
+    "checkerboard",
+    "uniform_noise",
+    "alternating_channels"
+  ],
+  "input_shape": [
+    8,
+    12,
+    144,
+    192
+  ],
+  "pixel_range": [
+    0,
+    1
+  ],
+  "raw_actions": [
+    [
+      -0.328011155128479,
+      -0.3351060450077057,
+      0.46886128187179565,
+      0.7268688082695007,
+      -0.3393036127090454,
+      1.2481268644332886
+    ],
+    [
+      -0.49245521426200867,
+      -0.9981565475463867,
+      0.9913172125816345,
+      1.000045895576477,
+      0.7501438856124878,
+      -0.08965730667114258
+    ],
+    [
+      -0.49245521426200867,
+      -0.9981565475463867,
+      0.9913172125816345,
+      1.000045895576477,
+      0.7501438856124878,
+      -0.08965730667114258
+    ],
+    [
+      -0.49245521426200867,
+      -0.9981565475463867,
+      0.9913172125816345,
+      1.000045895576477,
+      0.7501438856124878,
+      -0.08965730667114258
+    ],
+    [
+      -0.49245521426200867,
+      -0.9981565475463867,
+      0.9913172125816345,
+      1.000045895576477,
+      0.7501438856124878,
+      -0.08965730667114258
+    ],
+    [
+      -0.49245521426200867,
+      -0.9981565475463867,
+      0.9913172125816345,
+      1.000045895576477,
+      0.7501438856124878,
+      -0.08965730667114258
+    ],
+    [
+      -0.49245521426200867,
+      -0.9981565475463867,
+      0.9913172125816345,
+      1.000045895576477,
+      0.7501438856124878,
+      -0.08965730667114258
+    ],
+    [
+      -0.49245521426200867,
+      -0.9981565475463867,
+      0.9913172125816345,
+      1.000045895576477,
+      0.7501438856124878,
+      -0.08965730667114258
+    ]
+  ],
+  "clipped_actions": [
+    [
+      -0.328011155128479,
+      -0.3351060450077057,
+      0.46886128187179565,
+      0.7268688082695007,
+      -0.3393036127090454,
+      1.0
+    ],
+    [
+      -0.49245521426200867,
+      -0.9981565475463867,
+      0.9913172125816345,
+      1.0,
+      0.7501438856124878,
+      -0.08965730667114258
+    ],
+    [
+      -0.49245521426200867,
+      -0.9981565475463867,
+      0.9913172125816345,
+      1.0,
+      0.7501438856124878,
+      -0.08965730667114258
+    ],
+    [
+      -0.49245521426200867,
+      -0.9981565475463867,
+      0.9913172125816345,
+      1.0,
+      0.7501438856124878,
+      -0.08965730667114258
+    ],
+    [
+      -0.49245521426200867,
+      -0.9981565475463867,
+      0.9913172125816345,
+      1.0,
+      0.7501438856124878,
+      -0.08965730667114258
+    ],
+    [
+      -0.49245521426200867,
+      -0.9981565475463867,
+      0.9913172125816345,
+      1.0,
+      0.7501438856124878,
+      -0.08965730667114258
+    ],
+    [
+      -0.49245521426200867,
+      -0.9981565475463867,
+      0.9913172125816345,
+      1.0,
+      0.7501438856124878,
+      -0.08965730667114258
+    ],
+    [
+      -0.49245521426200867,
+      -0.9981565475463867,
+      0.9913172125816345,
+      1.0,
+      0.7501438856124878,
+      -0.08965730667114258
+    ]
+  ],
+  "maximum_between_image_raw_action_range": 1.3377841711044312,
+  "input_gradient_max_absolute": 0.321044921875,
+  "input_gradient_nonzero_count": 2316071,
+  "input_gradient_max_absolute_by_pattern": {
+    "black": 0.321044921875,
+    "white": 2.14398665041697e-43,
+    "gray": 1.1996946235384853e-28,
+    "horizontal_ramp": 1.0981576132089796e-34,
+    "vertical_ramp": 2.7563246840760317e-33,
+    "checkerboard": 3.406813720019386e-10,
+    "uniform_noise": 1.6275300433633695e-35,
+    "alternating_channels": 8.184380335955138e-34
+  },
+  "trace_transition_count": 5760,
+  "trace_unique_action_rows": [
+    [
+      -0.49245506525039673,
+      -0.9981567859649658,
+      0.9913172721862793,
+      1.0,
+      0.750143826007843,
+      -0.08965737372636795
+    ]
+  ],
+  "synthetic_clipped_max_difference_from_trace": 1.0896574258804321,
+  "synthetic_clipped_difference_from_trace_by_pattern": {
+    "black": 1.0896574258804321,
+    "white": 2.384185791015625e-07,
+    "gray": 2.384185791015625e-07,
+    "horizontal_ramp": 2.384185791015625e-07,
+    "vertical_ramp": 2.384185791015625e-07,
+    "checkerboard": 2.384185791015625e-07,
+    "uniform_noise": 2.384185791015625e-07,
+    "alternating_channels": 2.384185791015625e-07
+  },
+  "constant_negative_one_hidden_action": [
+    -0.49245521426200867,
+    -0.9981565475463867,
+    0.9913172125816345,
+    1.000045895576477,
+    0.7501438856124878,
+    -0.08965730667114258
+  ],
+  "parameters": {
+    "distribution.log_std_param": {
+      "shape": [
+        6
+      ],
+      "finite": true,
+      "min": -4.605170249938965,
+      "max": -4.605170249938965,
+      "norm": 11.280317306518555
+    },
+    "mlp.0.weight": {
+      "shape": [
+        256,
+        11264
+      ],
+      "finite": true,
+      "min": -0.5346949100494385,
+      "max": 0.5748206973075867,
+      "norm": 88.51431274414062
+    },
+    "mlp.0.bias": {
+      "shape": [
+        256
+      ],
+      "finite": true,
+      "min": -0.3124779462814331,
+      "max": 0.06847304850816727,
+      "norm": 1.7343735694885254
+    },
+    "mlp.2.weight": {
+      "shape": [
+        128,
+        256
+      ],
+      "finite": true,
+      "min": -0.25830090045928955,
+      "max": 0.2653823494911194,
+      "norm": 8.302199363708496
+    },
+    "mlp.2.bias": {
+      "shape": [
+        128
+      ],
+      "finite": true,
+      "min": -0.3554730713367462,
+      "max": 0.005366215948015451,
+      "norm": 1.3041341304779053
+    },
+    "mlp.4.weight": {
+      "shape": [
+        6,
+        128
+      ],
+      "finite": true,
+      "min": -0.08144385367631912,
+      "max": 0.06549869477748871,
+      "norm": 0.4330376088619232
+    },
+    "mlp.4.bias": {
+      "shape": [
+        6
+      ],
+      "finite": true,
+      "min": -0.13098672032356262,
+      "max": 0.06135188788175583,
+      "norm": 0.18064723908901215
+    },
+    "cnns.stereo_rgb.0.weight": {
+      "shape": [
+        16,
+        12,
+        5,
+        5
+      ],
+      "finite": true,
+      "min": -0.19206909835338593,
+      "max": 0.21522317826747894,
+      "norm": 3.653236150741577
+    },
+    "cnns.stereo_rgb.0.bias": {
+      "shape": [
+        16
+      ],
+      "finite": true,
+      "min": -0.18348856270313263,
+      "max": 0.19074127078056335,
+      "norm": 0.4168562889099121
+    },
+    "cnns.stereo_rgb.2.weight": {
+      "shape": [
+        32,
+        16,
+        3,
+        3
+      ],
+      "finite": true,
+      "min": -0.20992353558540344,
+      "max": 0.24057555198669434,
+      "norm": 3.517876625061035
+    },
+    "cnns.stereo_rgb.2.bias": {
+      "shape": [
+        32
+      ],
+      "finite": true,
+      "min": -0.051161885261535645,
+      "max": 0.03629853576421738,
+      "norm": 0.1266002655029297
+    },
+    "cnns.stereo_rgb.4.weight": {
+      "shape": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "finite": true,
+      "min": -0.19092035293579102,
+      "max": 0.24416376650333405,
+      "norm": 4.458737850189209
+    },
+    "cnns.stereo_rgb.4.bias": {
+      "shape": [
+        32
+      ],
+      "finite": true,
+      "min": -0.05933988466858864,
+      "max": 0.07772056758403778,
+      "norm": 0.20439504086971283
+    }
+  },
+  "activations": {
+    "cnns.stereo_rgb.0:call0": {
+      "type": "Conv2d",
+      "shape": [
+        8,
+        16,
+        70,
+        94
+      ],
+      "min": -2.9763965606689453,
+      "max": 4.242025375366211,
+      "finite": true,
+      "maximum_between_image_range": 4.391227722167969,
+      "fraction_exact_negative_one": 0.0,
+      "fraction_below_negative_17": 0.0,
+      "per_pattern": {
+        "black": {
+          "min": -0.18348856270313263,
+          "max": 0.19074127078056335,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "white": {
+          "min": -2.9763965606689453,
+          "max": 2.5780415534973145,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "gray": {
+          "min": -1.4797921180725098,
+          "max": 1.2023369073867798,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "horizontal_ramp": {
+          "min": -2.923279047012329,
+          "max": 2.485895872116089,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "vertical_ramp": {
+          "min": -2.903146982192993,
+          "max": 2.4908149242401123,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "checkerboard": {
+          "min": -2.9763965606689453,
+          "max": 4.242025375366211,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "uniform_noise": {
+          "min": -2.526700496673584,
+          "max": 2.546879529953003,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "alternating_channels": {
+          "min": -2.0149857997894287,
+          "max": 1.4418420791625977,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        }
+      }
+    },
+    "cnns.stereo_rgb.1:call0": {
+      "type": "ELU",
+      "shape": [
+        8,
+        16,
+        70,
+        94
+      ],
+      "min": -0.9490237832069397,
+      "max": 4.242025375366211,
+      "finite": true,
+      "maximum_between_image_range": 4.380629539489746,
+      "fraction_exact_negative_one": 0.0,
+      "fraction_below_negative_17": 0.0,
+      "per_pattern": {
+        "black": {
+          "min": -0.1676385998725891,
+          "max": 0.19074127078056335,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "white": {
+          "min": -0.9490237832069397,
+          "max": 2.5780415534973145,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "gray": {
+          "min": -0.7723149657249451,
+          "max": 1.2023369073867798,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "horizontal_ramp": {
+          "min": -0.9462428689002991,
+          "max": 2.485895872116089,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "vertical_ramp": {
+          "min": -0.9451496601104736,
+          "max": 2.4908149242401123,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "checkerboard": {
+          "min": -0.9490237832069397,
+          "max": 4.242025375366211,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "uniform_noise": {
+          "min": -0.9200776815414429,
+          "max": 2.546879529953003,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "alternating_channels": {
+          "min": -0.8666777014732361,
+          "max": 1.4418420791625977,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        }
+      }
+    },
+    "cnns.stereo_rgb.2:call0": {
+      "type": "Conv2d",
+      "shape": [
+        8,
+        32,
+        34,
+        46
+      ],
+      "min": -3.5020148754119873,
+      "max": 5.618729591369629,
+      "finite": true,
+      "maximum_between_image_range": 5.901047706604004,
+      "fraction_exact_negative_one": 0.0,
+      "fraction_below_negative_17": 0.0,
+      "per_pattern": {
+        "black": {
+          "min": -0.28231820464134216,
+          "max": 0.12438132613897324,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "white": {
+          "min": -1.8326743841171265,
+          "max": 5.585057735443115,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "gray": {
+          "min": -1.0473415851593018,
+          "max": 2.9899179935455322,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "horizontal_ramp": {
+          "min": -1.803356647491455,
+          "max": 5.383175373077393,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "vertical_ramp": {
+          "min": -1.7657438516616821,
+          "max": 5.321381092071533,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "checkerboard": {
+          "min": -3.5020148754119873,
+          "max": 5.618729591369629,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "uniform_noise": {
+          "min": -2.4538018703460693,
+          "max": 4.855582237243652,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "alternating_channels": {
+          "min": -1.1410398483276367,
+          "max": 2.9638967514038086,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        }
+      }
+    },
+    "cnns.stereo_rgb.1:call1": {
+      "type": "ELU",
+      "shape": [
+        8,
+        32,
+        34,
+        46
+      ],
+      "min": -0.9698634147644043,
+      "max": 5.618729591369629,
+      "finite": true,
+      "maximum_between_image_range": 5.864696025848389,
+      "fraction_exact_negative_one": 0.0,
+      "fraction_below_negative_17": 0.0,
+      "per_pattern": {
+        "black": {
+          "min": -0.24596628546714783,
+          "max": 0.12438132613897324,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "white": {
+          "min": -0.8400148749351501,
+          "max": 5.585057735443115,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "gray": {
+          "min": -0.6491307616233826,
+          "max": 2.9899179935455322,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "horizontal_ramp": {
+          "min": -0.8352550268173218,
+          "max": 5.383175373077393,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "vertical_ramp": {
+          "min": -0.8289405107498169,
+          "max": 5.321381092071533,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "checkerboard": {
+          "min": -0.9698634147644043,
+          "max": 5.618729591369629,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "uniform_noise": {
+          "min": -0.9140338897705078,
+          "max": 4.855582237243652,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "alternating_channels": {
+          "min": -0.6805133819580078,
+          "max": 2.9638967514038086,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        }
+      }
+    },
+    "cnns.stereo_rgb.4:call0": {
+      "type": "Conv2d",
+      "shape": [
+        8,
+        32,
+        16,
+        22
+      ],
+      "min": -5.832667350769043,
+      "max": 6.714511871337891,
+      "finite": true,
+      "maximum_between_image_range": 7.100549221038818,
+      "fraction_exact_negative_one": 0.0,
+      "fraction_below_negative_17": 0.0,
+      "per_pattern": {
+        "black": {
+          "min": -0.3860374689102173,
+          "max": 0.3281722962856293,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "white": {
+          "min": -5.370865345001221,
+          "max": 6.714511871337891,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "gray": {
+          "min": -3.195223808288574,
+          "max": 3.7991106510162354,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "horizontal_ramp": {
+          "min": -5.072047710418701,
+          "max": 6.3288726806640625,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "vertical_ramp": {
+          "min": -4.951913833618164,
+          "max": 6.100487232208252,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "checkerboard": {
+          "min": -4.044074535369873,
+          "max": 4.838268280029297,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "uniform_noise": {
+          "min": -5.832667350769043,
+          "max": 5.063448905944824,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "alternating_channels": {
+          "min": -3.3523879051208496,
+          "max": 3.9277710914611816,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        }
+      }
+    },
+    "cnns.stereo_rgb.1:call2": {
+      "type": "ELU",
+      "shape": [
+        8,
+        32,
+        16,
+        22
+      ],
+      "min": -0.997069776058197,
+      "max": 6.714511871337891,
+      "finite": true,
+      "maximum_between_image_range": 7.034766674041748,
+      "fraction_exact_negative_one": 0.0,
+      "fraction_below_negative_17": 0.0,
+      "per_pattern": {
+        "black": {
+          "min": -0.32025495171546936,
+          "max": 0.3281722962856293,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "white": {
+          "min": -0.9953498840332031,
+          "max": 6.714511871337891,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "gray": {
+          "min": -0.9590426683425903,
+          "max": 3.7991106510162354,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "horizontal_ramp": {
+          "min": -0.9937304258346558,
+          "max": 6.3288726806640625,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "vertical_ramp": {
+          "min": -0.9929301142692566,
+          "max": 6.100487232208252,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "checkerboard": {
+          "min": -0.9824740886688232,
+          "max": 4.838268280029297,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "uniform_noise": {
+          "min": -0.997069776058197,
+          "max": 5.063448905944824,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "alternating_channels": {
+          "min": -0.9649993181228638,
+          "max": 3.9277710914611816,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        }
+      }
+    },
+    "mlp.0:call0": {
+      "type": "Linear",
+      "shape": [
+        8,
+        256
+      ],
+      "min": -497.20843505859375,
+      "max": 736.6281127929688,
+      "finite": true,
+      "maximum_between_image_range": 780.1622314453125,
+      "fraction_exact_negative_one": 0.0,
+      "fraction_below_negative_17": 0.30224609375,
+      "per_pattern": {
+        "black": {
+          "min": -48.275665283203125,
+          "max": 33.91265106201172,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.30078125
+        },
+        "white": {
+          "min": -497.20843505859375,
+          "max": 736.6281127929688,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.30859375
+        },
+        "gray": {
+          "min": -294.2140808105469,
+          "max": 440.9421081542969,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.29296875
+        },
+        "horizontal_ramp": {
+          "min": -287.3040466308594,
+          "max": 437.4479064941406,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.3125
+        },
+        "vertical_ramp": {
+          "min": -261.90887451171875,
+          "max": 403.3066101074219,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.32421875
+        },
+        "checkerboard": {
+          "min": -287.7622375488281,
+          "max": 372.6323547363281,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.26953125
+        },
+        "uniform_noise": {
+          "min": -299.99810791015625,
+          "max": 432.0717468261719,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.30078125
+        },
+        "alternating_channels": {
+          "min": -301.29913330078125,
+          "max": 461.3587646484375,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.30859375
+        }
+      }
+    },
+    "mlp.1:call0": {
+      "type": "ELU",
+      "shape": [
+        8,
+        256
+      ],
+      "min": -1.0,
+      "max": 736.6281127929688,
+      "finite": true,
+      "maximum_between_image_range": 737.6281127929688,
+      "fraction_exact_negative_one": 0.3037109375,
+      "fraction_below_negative_17": 0.0,
+      "per_pattern": {
+        "black": {
+          "min": -1.0,
+          "max": 33.91265106201172,
+          "fraction_exact_negative_one": 0.30078125,
+          "fraction_below_negative_17": 0.0
+        },
+        "white": {
+          "min": -1.0,
+          "max": 736.6281127929688,
+          "fraction_exact_negative_one": 0.3125,
+          "fraction_below_negative_17": 0.0
+        },
+        "gray": {
+          "min": -1.0,
+          "max": 440.9421081542969,
+          "fraction_exact_negative_one": 0.29296875,
+          "fraction_below_negative_17": 0.0
+        },
+        "horizontal_ramp": {
+          "min": -1.0,
+          "max": 437.4479064941406,
+          "fraction_exact_negative_one": 0.3125,
+          "fraction_below_negative_17": 0.0
+        },
+        "vertical_ramp": {
+          "min": -1.0,
+          "max": 403.3066101074219,
+          "fraction_exact_negative_one": 0.328125,
+          "fraction_below_negative_17": 0.0
+        },
+        "checkerboard": {
+          "min": -1.0,
+          "max": 372.6323547363281,
+          "fraction_exact_negative_one": 0.2734375,
+          "fraction_below_negative_17": 0.0
+        },
+        "uniform_noise": {
+          "min": -1.0,
+          "max": 432.0717468261719,
+          "fraction_exact_negative_one": 0.30078125,
+          "fraction_below_negative_17": 0.0
+        },
+        "alternating_channels": {
+          "min": -1.0,
+          "max": 461.3587646484375,
+          "fraction_exact_negative_one": 0.30859375,
+          "fraction_below_negative_17": 0.0
+        }
+      }
+    },
+    "mlp.2:call0": {
+      "type": "Linear",
+      "shape": [
+        8,
+        128
+      ],
+      "min": -1257.0184326171875,
+      "max": 13.331155776977539,
+      "finite": true,
+      "maximum_between_image_range": 1267.2696533203125,
+      "fraction_exact_negative_one": 0.0,
+      "fraction_below_negative_17": 0.875,
+      "per_pattern": {
+        "black": {
+          "min": -13.513514518737793,
+          "max": 13.331155776977539,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "white": {
+          "min": -1257.0184326171875,
+          "max": -93.7660903930664,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 1.0
+        },
+        "gray": {
+          "min": -771.9840087890625,
+          "max": -60.05198669433594,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 1.0
+        },
+        "horizontal_ramp": {
+          "min": -722.2422485351562,
+          "max": -74.206298828125,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 1.0
+        },
+        "vertical_ramp": {
+          "min": -675.2756958007812,
+          "max": -70.97186279296875,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 1.0
+        },
+        "checkerboard": {
+          "min": -686.2794799804688,
+          "max": -17.425125122070312,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 1.0
+        },
+        "uniform_noise": {
+          "min": -734.8060302734375,
+          "max": -75.78662872314453,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 1.0
+        },
+        "alternating_channels": {
+          "min": -787.3658447265625,
+          "max": -72.03030395507812,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 1.0
+        }
+      }
+    },
+    "mlp.1:call1": {
+      "type": "ELU",
+      "shape": [
+        8,
+        128
+      ],
+      "min": -1.0,
+      "max": 13.331155776977539,
+      "finite": true,
+      "maximum_between_image_range": 14.331155776977539,
+      "fraction_exact_negative_one": 0.875,
+      "fraction_below_negative_17": 0.0,
+      "per_pattern": {
+        "black": {
+          "min": -0.9999986290931702,
+          "max": 13.331155776977539,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "white": {
+          "min": -1.0,
+          "max": -1.0,
+          "fraction_exact_negative_one": 1.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "gray": {
+          "min": -1.0,
+          "max": -1.0,
+          "fraction_exact_negative_one": 1.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "horizontal_ramp": {
+          "min": -1.0,
+          "max": -1.0,
+          "fraction_exact_negative_one": 1.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "vertical_ramp": {
+          "min": -1.0,
+          "max": -1.0,
+          "fraction_exact_negative_one": 1.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "checkerboard": {
+          "min": -1.0,
+          "max": -1.0,
+          "fraction_exact_negative_one": 1.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "uniform_noise": {
+          "min": -1.0,
+          "max": -1.0,
+          "fraction_exact_negative_one": 1.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "alternating_channels": {
+          "min": -1.0,
+          "max": -1.0,
+          "fraction_exact_negative_one": 1.0,
+          "fraction_below_negative_17": 0.0
+        }
+      }
+    },
+    "mlp.4:call0": {
+      "type": "Linear",
+      "shape": [
+        8,
+        6
+      ],
+      "min": -0.9981565475463867,
+      "max": 1.2481268644332886,
+      "finite": true,
+      "maximum_between_image_range": 1.3377841711044312,
+      "fraction_exact_negative_one": 0.0,
+      "fraction_below_negative_17": 0.0,
+      "per_pattern": {
+        "black": {
+          "min": -0.3393036127090454,
+          "max": 1.2481268644332886,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "white": {
+          "min": -0.9981565475463867,
+          "max": 1.000045895576477,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "gray": {
+          "min": -0.9981565475463867,
+          "max": 1.000045895576477,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "horizontal_ramp": {
+          "min": -0.9981565475463867,
+          "max": 1.000045895576477,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "vertical_ramp": {
+          "min": -0.9981565475463867,
+          "max": 1.000045895576477,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "checkerboard": {
+          "min": -0.9981565475463867,
+          "max": 1.000045895576477,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "uniform_noise": {
+          "min": -0.9981565475463867,
+          "max": 1.000045895576477,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        },
+        "alternating_channels": {
+          "min": -0.9981565475463867,
+          "max": 1.000045895576477,
+          "fraction_exact_negative_one": 0.0,
+          "fraction_below_negative_17": 0.0
+        }
+      }
+    }
+  }
+}

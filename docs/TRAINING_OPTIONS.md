@@ -100,3 +100,18 @@ cost and physical learning performance require measurement. The CPU tests verify
 actual sampled Gaussian variance after real PPO and distillation checkpoint
 loads, as well as unchanged deterministic means and optimizer state; they make
 no physical performance claim.
+
+## Change the initial position distribution explicitly
+
+Both training and evaluation accept `--reset-position-noise 0.0003` in meters.
+Omitting it preserves the existing defaults: `0.0007` for approach and zero for
+insert, exit, and extract. Explicit zero disables initialization perturbations.
+Values must be finite and nonnegative; validation happens before physics starts.
+
+This option changes only reset initialization: each world's existing independent
+random generator samples X/Y offsets within the requested range and a nonnegative
+Z offset. It does not teleport a running policy or change material/contact
+parameters. Fresh and checkpoint-initialized runs may intentionally use a new
+distribution. The current run's `environment_configuration.reset_position_noise_m`
+records the actual value, while source-checkpoint metadata remains unchanged.
+The option does not add state or command inputs to the default stereo student.

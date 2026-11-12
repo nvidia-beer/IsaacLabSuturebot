@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "scope": "Selected local simulator weights for the held-needle task; no articulated dVRK, thread, knot, new-anatomy generalization or real-world accuracy claim",
+  "paths_relative_to": "repository root",
+  "weights_in_git": false,
+  "selection": "Use these exact independently evaluated files; the newest checkpoint is not necessarily the selected one. Keep required run.json sidecars beside periodic weights.",
+  "checkpoints": [
+    {
+      "id": "approach_state_teacher",
+      "checkpoint": "logs/approach_teacher/model_125.pt",
+      "sha256": "fd4335feccea87981074fdd8582d3f4b1b15f2ebc90c35bca49ed04a5c11dd80",
+      "bytes": 2673891,
+      "controller": "teacher",
+      "stage": "approach",
+      "metadata_sidecar_required": "logs/approach_teacher/run.json",
+      "training": {
+        "iteration_index_zero_based": 125,
+        "ppo_updates": 126,
+        "collected_transitions": 32256,
+        "count_evidence": "Original update 125 log records 32,256 collected world transitions; archived independent training-count audit, not iteration-label inference.",
+        "payload_completed_updates_counter": null
+      },
+      "evaluation": {
+        "successes": 8,
+        "episodes": 8,
+        "seed": 123,
+        "start_condition": "independently perturbed free-air starts, up to 0.7 mm per axis",
+        "teacher_assistance_during_evaluation": false
+      },
+      "evidence": [
+        "docs/validation/teacher_approach_125.json",
+        "docs/validation/approach_teacher_125_training_count.json",
+        "docs/validation/approach_teacher_125_training_log.txt"
+      ],
+      "metadata_sidecar_sha256": "9ae75d95ff2b1568db08b037e06e454c75dc58a4d3def159afa636c9754db09a"
+    },
+    {
+      "id": "approach_stereo_student",
+      "checkpoint": "logs/approach_stereo_192/model_final.pt",
+      "sha256": "bc80086f3bfae15e39b0962c4906590a0fa81f554f0dfe6df2980d9016d9ea23",
+      "bytes": 35714041,
+      "controller": "student",
+      "stage": "approach",
+      "metadata_sidecar_required": null,
+      "training": {
+        "iteration_index_zero_based": 127,
+        "distillation_updates_this_run": 128,
+        "collected_transitions_this_run": 32768,
+        "count_evidence": "Completed-run counters embedded in selected final checkpoint infos"
+      },
+      "evaluation": {
+        "successes": 8,
+        "episodes": 8,
+        "seed": 123,
+        "start_condition": "independently perturbed free-air starts, up to 0.7 mm per axis",
+        "teacher_assistance_during_evaluation": false,
+        "camera_ablation_successes": {
+          "normal": 8,
+          "blank": 0,
+          "swap": 0
+        }
+      },
+      "evidence": [
+        "docs/validation/approach_stereo_192_none.json",
+        "docs/validation/approach_stereo_192_blank.json",
+        "docs/validation/approach_stereo_192_swap.json",
+        "docs/validation/approach_stereo_video.json"
+      ]
+    },
+    {
+      "id": "exit_bc_state_teacher",
+      "checkpoint": "logs/feedback_exit_bc_weighted/model_final.pt",
+      "sha256": "aefe4779926df83d77ca4fd7f4fd3696e3f3773dc007e6e01c24226c877366b6",
+      "bytes": 2745284,
+      "controller": "teacher",
+      "stage": "exit",
+      "metadata_sidecar_required": null,
+      "training": {
+        "iteration_index_zero_based": 0,
+        "behavior_cloning_epochs": 500,
+        "demonstration_transitions": 7149,
+        "ppo_updates": 0,
+        "count_evidence": "Explicit behavior-cloning and PPO counters embedded in selected checkpoint infos"
+      },
+      "evaluation": {
+        "successes": 8,
+        "episodes": 8,
+        "seed": 123,
+        "start_condition": "one identical canonical initial pose, fixed pair, no reset noise",
+        "teacher_assistance_during_evaluation": false
+      },
+      "evidence": [
+        "docs/validation/feedback_exit_bc_weighted.json",
+        "docs/validation/feedback_exit_bc_weighted_fit.json"
+      ]
+    },
+    {
+      "id": "exit_ppo_state_teacher",
+      "checkpoint": "logs/exit_teacher_frozen32/model_final.pt",
+      "sha256": "a2922fd05247a3f9d0255631794a163d7669af41dec516f9c463757ee8957ca3",
+      "bytes": 2757383,
+      "controller": "teacher",
+      "stage": "exit",
+      "metadata_sidecar_required": null,
+      "training": {
+        "iteration_index_zero_based": 31,
+        "ppo_updates_this_run": 32,
+        "ppo_transitions_this_run": 8192,
+        "count_evidence": "Completed-run counters embedded in selected checkpoint infos; independent normalization audit"
+      },
+      "evaluation": {
+        "successes": 8,
+        "episodes": 8,
+        "seed": 123,
+        "start_condition": "one identical canonical initial pose, fixed pair, no reset noise",
+        "teacher_assistance_during_evaluation": false
+      },
+      "evidence": [
+        "docs/validation/exit_teacher_frozen32.json",
+        "docs/validation/exit_teacher_frozen32_audit.json",
+        "docs/validation/exit_teacher_frozen32_trace_analysis.json"
+      ]
+    },
+    {
+      "id": "exit_stereo_student",
+      "checkpoint": "logs/exit_stereo_guided192/model_50.pt",
+      "sha256": "5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f",
+      "bytes": 35698093,
+      "controller": "student",
+      "stage": "exit",
+      "metadata_sidecar_required": "logs/exit_stereo_guided192/run.json",
+      "training": {
+        "iteration_index_zero_based": 50,
+        "distillation_updates": 51,
+        "collected_transitions": 13056,
+        "teacher_assisted_training_updates": 51,
+        "pure_student_training_updates": 0,
+        "last_collected_teacher_fraction": 0.71875,
+        "next_rollout_teacher_fraction": 0.703125,
+        "count_evidence": "Actual payload teacher_guidance.completed_updates; sidecar describes the later completed 192-update run"
+      },
+      "evaluation": {
+        "successes": 8,
+        "episodes": 8,
+        "seed": 123,
+        "start_condition": "one identical canonical initial pose, fixed pair, no reset noise",
+        "teacher_assistance_during_evaluation": false,
+        "camera_ablation_successes": {
+          "normal": 8,
+          "blank": 0,
+          "swap": 0
+        }
+      },
+      "evidence": [
+        "docs/validation/exit_stereo_guided192_50.json",
+        "docs/validation/exit_stereo_guided192_50_video.json",
+        "docs/validation/exit_stereo_guided192_50_audit.json",
+        "docs/validation/exit_stereo_guided192_50_trace_analysis.json",
+        "docs/validation/exit_stereo_guided192_50_blank.json",
+        "docs/validation/exit_stereo_guided192_50_swap.json",
+        "docs/validation/exit_stereo_guided192_50_ablations.json"
+      ],
+      "metadata_sidecar_sha256": "3145cb28d6098076ebf05cd7770dabf384053c49214e9160fd7ca7baa27d3a63"
+    }
+  ],
+  "not_selected": [
+    {
+      "checkpoint": "logs/exit_stereo_guided192/model_final.pt",
+      "sha256": "6424260fb54002dd37241a3493316da30a1140864b2d8096ee29901d8a192ccf",
+      "reason": "Later 192-update student collapsed; independent evaluation had 0/8 successes. Earlier model_50.pt selected instead.",
+      "distillation_updates": 192,
+      "evidence": [
+        "docs/validation/exit_stereo_guided192_final.json",
+        "docs/validation/exit_stereo_guided192_cnn_diagnosis.json"
+      ]
+    }
+  ]
+}

@@ -160,23 +160,224 @@ not part of the saved pre-action trace. See [reference initialization](REFERENCE
 for collection, fit and evaluation commands. Subsequent PPO evaluation is reported
 below. A stereo exit student requires its own physical evaluation.
 
-## PPO fine-tuning of the exit teacher
+## Selected PPO entry/exit teacher with frozen normalization
 
-The selected `logs/exit_teacher_feedback/model_25.pt` completed **8/8 canonical
+`logs/exit_teacher_frozen32/model_final.pt` is the selected state entry/exit
+teacher. It completed **32 PPO updates and 8,192 PPO transitions** from the
+feedback BC initializer above, using a fixed learning rate of `1e-5` and frozen
+loaded actor/critic observation normalization. This was a new run from BC, not
+a continuation of the older 26-update PPO checkpoint below. All 32 requested
+updates completed; the final zero-based runner index is 31. The
+[CPU normalization audit](NORMALIZATION_AUDIT.md) verifies both models' four
+normalization buffers remain byte-identical to BC at count 7,149 while their
+weights change. Exploration standard deviation remained 0.05 in this run.
+
+Its deterministic physical evaluation completed **8/8 exits**, all at control
+step **205 (3.4167 simulated seconds)**. First entry occurred at step 51 in every
+world. Entry errors were **46.464–46.532 µm** and target-exit errors
+**24.215–24.294 µm**, with no failures or timeouts. Evaluation wall time was
+55.80 seconds including launch and cleanup. These are simulator event-position
+errors for the configured pair, not real-world accuracy measurements.
+
+| Deterministic teacher | First-entry error | Target-exit error | Exit control step |
+| --- | ---: | ---: | ---: |
+| BC, zero PPO updates | 0.049415–0.049492 mm | 0.026472–0.026624 mm | 227 |
+| Earlier PPO, 26 updates | 0.705803–0.705944 mm | 0.525497–0.535468 mm | 230–231 |
+| Selected PPO, 32 updates, frozen normalization | 0.046464–0.046532 mm | 0.024215–0.024294 mm | 205 |
+
+All three evaluations used eight copies of the same noiseless canonical start,
+with privileged state and no camera or reference-controller input. The new
+checkpoint completed sooner and with smaller event errors in these evaluations.
+The PPO configurations changed learning rate/schedule as well as normalization,
+so this is not a controlled attribution of improvement to normalization alone.
+Repeated workers do not establish robustness to different starts, geometry,
+camera placement, or physical materials.
+
+The [CPU trace analysis](validation/exit_teacher_frozen32_trace_analysis.json)
+covers all **1,640 first-episode transitions**, with one unique initial position
+and no later auto-reset transitions. Measured arc progress never moved backwards;
+median advance was 53.70 µm per control step. The maximum measured/commanded
+off-arc position error was 44.75 µm, orientation error 5.381 mrad, and servo
+position lag 7.45 µm. The off-arc errors exceed the BC trace's 12.66 µm and
+0.686 mrad despite the smaller target-event errors. These are different metrics;
+task completion does not require exactly reproducing the reference arc.
+
+![Selected frozen-normalization PPO teacher and physical feedback demonstrations](media/exit_teacher_frozen32_trace.png)
+
+The plot averages the eight learned worlds and available demonstration episodes
+at each control step. Poses are pre-action; event metrics are post-step, so the
+terminal physical pose is not included in the trace. Feedback commands in this
+analysis are computed offline for comparison and never drive the evaluated
+learned policy. The [raw evaluation](validation/exit_teacher_frozen32.json),
+[completed training metadata](validation/exit_teacher_frozen32_run.json), and
+[artifact manifest](validation/exit_teacher_frozen32_artifacts.json) bind the
+checkpoint, original trace, BC dataset lineage, analysis code, plot, and audit.
+The generic analyzer now resolves nested checkpoint ancestry and rejects
+conflicting dataset identities.
+
+```bash
+scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.evaluate \
+  --controller teacher --stage exit \
+  --checkpoint logs/exit_teacher_frozen32/model_final.pt \
+  --output outputs/exit_teacher_frozen32.json \
+  --trace-output outputs/exit_teacher_frozen32_trace.npz
+```
+
+This teacher was selected for the guided stereo-student experiment below.
+Assisted training does not establish student success.
+
+## Selected image-only stereo entry/exit checkpoint
+
+`logs/exit_stereo_guided192/model_50.pt` completed **8/8 entry/exit episodes**
+in a separate deterministic, teacher-free evaluation. All scenes reached the
+target exit at control step **217**, with entry errors of **0.150393–0.150469 mm**
+and exit errors of **0.667904–0.671748 mm**. There were no task failures,
+timeouts or solver failures. Both event errors satisfy the unchanged 1 mm
+criterion. Evaluation wall time was 68.61 seconds including launch and cleanup.
+
+The selected checkpoint was saved after **51 distillation updates**, or
+13,056 new physical transitions, in the guided training run described below.
+Its earlier approach initialization is separate. Teacher assistance was used
+during training; the evaluated policy receives only the two-frame stereo image
+history and executes its own actions, with no privileged teacher or reference
+controller. The exact selected SHA-256 is
+`5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f`.
+
+All eight scenes start at the same canonical pose with the same fixed pair,
+geometry and cameras. This proves canonical entry/exit for this saved student;
+it does not establish randomized-start or real-world generalization, full
+needle extraction, articulated control or thread handling. Its
+[raw evaluation](validation/exit_stereo_guided192_50.json),
+[trace analysis](validation/exit_stereo_guided192_50_trace_analysis.json),
+[checkpoint audit](validation/exit_stereo_guided192_50_audit.json), and
+[artifact manifest](validation/exit_stereo_guided192_50_artifacts.json) must be
+distinguished from the failed final model below. The periodic payload's saved
+iteration 50 establishes 51 completed updates; its adjacent `run.json` describes
+the subsequently completed 192-update run. The audit preserves that distinction.
+Measured arc progress does not move backwards, but maximum actual position
+deviation from the reference arc is 1.105 mm and orientation deviation is
+14.07 mrad. Task completion does not imply exact teacher-trajectory reproduction.
+More training did not preserve the selected checkpoint's result.
+
+Separate camera ablations used this same deterministic checkpoint, seed 123,
+eight canonical starts, numerical camera calibration and physical runtime:
+
+| Policy image input | Successful exits | First-episode outcome |
+| --- | ---: | --- |
+| [Normal stereo](validation/exit_stereo_guided192_50.json) | **8/8** | Success at step 217 |
+| [Both images blank](validation/exit_stereo_guided192_50_blank.json) | **0/8** | Task failures at step 458; valid initial entries, no target exit |
+| [Left/right swapped](validation/exit_stereo_guided192_50_swap.json) | **0/8** | Task failures at steps 331–360; valid initial entries, no target exit |
+
+Blank-input first-entry errors were 0.333471–0.335690 mm; swapped-input errors
+were 0.525193–0.525865 mm. Neither ablation accepted a goal exit, and neither
+ended through timeout. The [comparison manifest](validation/exit_stereo_guided192_50_ablations.json)
+hashes each raw report and verifies matching checkpoint, camera, runtime,
+episode limit and reset configuration. These results demonstrate image and
+eye-order sensitivity for this canonical scene. They do not prove metric stereo
+depth estimation, robustness to camera/geometry changes, or real-world transfer.
+
+A fresh [video evaluation](validation/exit_stereo_guided192_50_video.json)
+repeated **8/8** exits, all at step 217, with entry errors 0.150298–0.150548 mm
+and exit errors 0.667232–0.670070 mm. There were no failures or timeouts.
+The [learned entry/exit clip](media/exit_stereo_guided192_50.mp4) shows actual
+policy inputs from all eight worlds. Its 109 sampled frames at 30 fps provide
+3.633 seconds of playback, followed by a two-second outcome slate. Each physical
+episode lasts 3.617 seconds. The
+[contact sheet](media/exit_stereo_guided192_50_contact_sheet.png) contains enlarged
+world 0 left/right crops from five moments and the actual all-world result slate;
+it adds no renders. [Video provenance](validation/exit_stereo_guided192_50_video_artifacts.json)
+binds the exact checkpoint, raw report, MP4 and crop indices. This is learned
+entry/exit, distinct from the geometric-reference full-extraction video.
+
+## Guided stereo exit: later training collapse
+
+`logs/exit_stereo_guided192/model_final.pt` completed all **192 distillation
+updates**, collecting **49,152 physical transitions** in eight scenes. It
+initialized only its student weights from the successful stereo approach model;
+the fixed label/assistance teacher was the frozen-normalization PPO exit model
+above. Student input remained two consecutive left/right RGB pairs, with no
+privileged state or commanded pose. Training used a 32-update teacher warmup,
+64-update assistance decay, and student action noise standard deviation 0.01.
+All 192 updates completed in 854.84 seconds. This elapsed time is not an
+uncontended scaling benchmark.
+
+The final deterministic, **teacher-free** evaluation completed **0/8 exits**.
+Every world reached the 720-step, 12-second timeout without an entry, task
+failure or solver failure. Evaluation wall time was 59.52 seconds including
+startup, video encoding and cleanup. All worlds used the same canonical start.
+The [raw evaluation](validation/exit_stereo_guided192_final.json),
+[completed training metadata](validation/exit_stereo_guided192_run.json), and
+[artifact identities](validation/exit_stereo_guided192_artifacts.json) retain
+the exact failed checkpoint, teacher, initializer, trace and local failure video.
+This failed final checkpoint does not invalidate the separately evaluated
+51-update exit student above or the successful approach model. It demonstrates
+that choosing the final file solely because more updates completed would select
+a worse controller in this run.
+
+![Completed guided stereo training; final unassisted evaluation failed](media/exit_stereo_guided192_training.png)
+
+The [training-curve snapshot](media/exit_stereo_guided192_training.json) contains
+all update indices 0–191: 96 with recorded positive teacher assistance and 96
+with zero assistance. Eleven episode-success-rate records equal 1, all at or
+before update 70; all 16 later records equal 0. The other 165 updates have no
+episode-success record and remain gaps. Behavior loss was 0.000109 at update 31,
+0.21827 at update 96, and 0.18551 at update 191. Success during assistance was
+not evidence of independent student control. Episodes can also cross assistance
+phases; no missing observation is inferred from the schedule.
+
+The [CPU motion audit](validation/exit_stereo_guided192_final_trace_analysis.json)
+shows persistent wrong motion, rather than an immobile needle. All **5,760**
+first-episode actions are the same clipped vector:
+`[-0.492455, -0.998157, 0.991317, 1.0, 0.750144, -0.089657]`.
+The saved command translation reconstructs from those actions to numerical
+precision, and maximum measured position lag behind the command is 0.57 µm.
+
+| Pre-action quantity, world 0 | Initial sample | Last sample, 11.9833 s |
+| --- | ---: | ---: |
+| Needle body position, mm | (29.482, -38.584, 15.616) | (-5.925, -110.351, 86.892) |
+| Needle-tip height, mm | 2.223 | 99.021 |
+| Tip distance to configured entry, mm | 2.314 | 122.911 |
+| Unwrapped orientation projection relative to initial pose, rad | 0 | -8.593 |
+
+The needle body moves 107.165 mm from its initial position. This large off-path
+motion makes its orientation projection unsuitable as a distance travelled
+along the intended insertion arc; it rotates backwards relative to the planned
+direction instead. The last recorded pose precedes the terminal action, so it
+is not the exact timeout state. All eight recorded worlds show the same motion.
+
+An independent [CPU network probe](validation/exit_stereo_guided192_cnn_diagnosis.json)
+helps explain the constant actions. All checkpoint parameters are finite, but
+seven nonblack synthetic image patterns drive all 128 final hidden ELU outputs
+to exactly -1 in float32. Their preactivations range from -1257 to -17.425; the
+resulting clipped actions match the physical trace within 2.39e-7. A black image
+still produces a different output. This establishes severe saturation for the
+tested inputs, not universal input-independence or a complete audit of actual
+frame delivery. The [exact probe source](validation/exit_stereo_guided192_cnn_probe.py.txt)
+is archived unchanged. The next student experiment needs training stability and
+physical evaluation, rather than treating completed updates or early assisted
+success as task mastery.
+
+Reproduce the saved-trace audit without launching physics:
+
+```bash
+CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  .venv/bin/python scripts/analyze_student_trace.py \
+  --trace outputs/exit_stereo_guided192_final_trace.npz \
+  --evaluation outputs/exit_stereo_guided192_final.json \
+  --geometry-report outputs/feedback_exit_canonical.json \
+  --output outputs/exit_stereo_guided192_final_trace_analysis.json
+```
+
+## Earlier PPO configuration and slow rollout
+
+The earlier `logs/exit_teacher_feedback/model_25.pt` completed **8/8 canonical
 exit episodes** after **26 PPO updates and 6,656 PPO transitions** from the BC
 initialization above. The checkpoint's saved iteration index is zero-based 25.
 Every world accepted its first entry at step 37; seven reached the target exit
 at step 230 and one at step 231. There were no failures or timeouts.
 
-This preserves task completion but does **not** demonstrate an improvement over
-the BC initializer. Both evaluations use eight copies of the same canonical start:
-
-| Deterministic teacher | First-entry error | Target-exit error | Exit control step |
-| --- | ---: | ---: | ---: |
-| BC, zero PPO updates | 0.049415–0.049492 mm | 0.026472–0.026624 mm | 227 |
-| Selected PPO, 26 updates | 0.705803–0.705944 mm | 0.525497–0.535468 mm | 230–231 |
-
-The PPO errors remain below the configured 1 mm event-position tolerance, while
+That result preserved task completion but did **not** demonstrate an improvement
+over BC. Its errors remain below the configured 1 mm event-position tolerance, while
 being larger than the BC errors. The
 [actual trace comparison](validation/exit_teacher_25_trace_analysis.json) also
 shows a broader trajectory: maximum measured/commanded position error relative
@@ -188,16 +389,17 @@ they do not establish real-tissue safety or a calibrated damage measure. The
 success criterion checks the target events and does not require reproducing the
 reference arc or minimizing those diagnostics.
 
-![BC and selected PPO teacher physical traces](media/exit_teacher_25_comparison.png)
+![BC and earlier 26-update PPO teacher physical traces](media/exit_teacher_25_comparison.png)
 
 The original run requested 128 updates and was interrupted after 29 logged
 updates (indices 0–28). Its preserved
 [training metadata](validation/exit_teacher_feedback_interrupted_run.json) is
 correctly marked incomplete. `model_interrupted.pt` was saved for recovery;
-`model_25.pt` is the distinct checkpoint evaluated and selected here. The
+`model_25.pt` is the distinct checkpoint evaluated for this earlier run. The
 [raw evaluation](validation/exit_teacher_25.json) and
 [artifact manifest](validation/exit_teacher_25_artifacts.json) record the exact
-selected SHA-256 and both saved model identities.
+evaluated SHA-256 and both saved model identities. Neither replaces the selected
+completed frozen-normalization checkpoint above.
 
 At training iteration 24, collecting 32 steps per world took 298.093 seconds;
 the corresponding optimizer update took 0.056 seconds. The archived performance

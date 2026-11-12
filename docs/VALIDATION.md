@@ -1,9 +1,13 @@
 # What the validation establishes
 
-The latest full project suite passed **358 tests and 201 subtests** in 12.66
-seconds on 12 November 2026, with the stereo renderer tested on CUDA. This
-supersedes the earlier 330-test run and separate 28-test training-options check;
-it describes the tested revision, not subsequent pending changes. The pinned
+The latest full project suite passed **403 tests and 201 subtests** in 11.82
+seconds on 12 November 2026 at revision `b43f0b5`, using
+`SUTUREBOT_TEST_DEVICE=cuda:0 .venv/bin/python -m pytest -q` with the stereo
+renderer tested on CUDA. This supersedes the earlier 358-test run and includes
+the PSM trace IK, teacher-guidance CLI, and action-standard-deviation checks.
+The later trace-analysis dataset-lineage change separately passed **13 CPU
+tests**; it is not included in that full-suite count. These results describe
+the tested changes, not subsequent pending work. The pinned
 solver separately passed 612 tests with five existing expected failures. Lint
 and format checks passed for the verified changes.
 See [learning experiments](EXPERIMENTS.md) for actual teacher/student outcomes;
@@ -25,12 +29,26 @@ test counts alone are not evidence of task mastery.
   Its eight scene panes each contain left/right 192×144 views; completed panes
   hold their last sampled pre-action images.
 - The feedback-initialized BC state teacher completed 8/8 canonical entry/exit
-  episodes with zero PPO updates. Its selected PPO fine-tuning checkpoint also
-  completed 8/8 after 26 updates, with larger target errors and reference-arc
-  deviations. Both are state teachers, not camera-only exit policies.
-- **Learned stereo entry/exit remains unachieved.** The latest training attempt
-  stopped after a worker failure; there is no successful physical exit-student
-  evaluation to report. Existing approach results cannot substitute for it.
+  episodes with zero PPO updates. The selected PPO teacher, initialized from
+  that BC model with its observation normalization frozen, completed 8/8 in
+  205 steps after 32 updates (8,192 transitions). Its entry and exit errors were
+  about 46.5 and 24.3 micrometres, respectively. An earlier 26-update PPO
+  checkpoint also completed 8/8, in 230–231 steps. These are state teachers,
+  not camera-only exit policies; the identical canonical starts do not test
+  generalization.
+- The image-only stereo entry/exit checkpoint `model_50.pt` completed
+  [8/8 independent student-only evaluations](validation/exit_stereo_guided192_50.json)
+  in 217 steps per scene. Entry errors were 0.150393–0.150469 mm and exit errors
+  0.667904–0.671748 mm, within the declared 1 mm target tolerance. The
+  [checkpoint and trace audit](validation/exit_stereo_guided192_50_audit.json)
+  confirms 51 completed teacher-assisted training updates, but evaluation calls
+  the student directly without teacher control. Every scene began at the same
+  canonical pose. [Matched image ablations](validation/exit_stereo_guided192_50_ablations.json)
+  produced 0/8 successes for blank images and 0/8 for swapped eyes. This supports
+  image and eye-order sensitivity in this scene, not metric depth estimation or
+  broader generalization. The later 192-update final checkpoint produced
+  [0/8 successes](validation/exit_stereo_guided192_final.json); continued training
+  did not preserve the earlier result.
 - The geometric reference completed full-needle extraction in 8/8 scenes under
   the strict whole-shaft clearance check. This is physical reachability evidence,
   not learned extraction or thread pull-through.
@@ -41,6 +59,28 @@ evaluations use identical canonical starts and one configured pair; random seed
 changes alone do not test geometric robustness. A 298-second PPO collection
 batch and the later worker failure also prevent a sustained training-throughput
 claim. Their causes remain under investigation.
+
+The [selected stereo trace analysis](validation/exit_stereo_guided192_50_trace_analysis.json)
+contains 1,736 first-episode transitions with no backward arc increments. Its
+maximum measured needle deviation from the planned reference arc was 1.105 mm
+and 0.01407 radians; the commanded pose reached 1.123 mm and 0.01438 radians.
+This path error is distinct from the accepted entry/exit event errors and is
+substantially larger than the state teacher's. The final physical terminal
+pose is absent from the pre-action trace. The
+[artifact manifest](validation/exit_stereo_guided192_50_artifacts.json) binds
+the exact weights, trace, evaluation, CPU analysis scripts, and plot.
+
+For this periodic checkpoint, `infos` is null and its adjacent `run.json`
+describes the entire completed 192-update run. The selected checkpoint's own
+payload records iteration index 50 and **51 completed updates**: 13,056 training
+transitions, all under teacher assistance. Update 50 collected with teacher
+coefficient 0.71875; the saved coefficient 0.703125 applies to the next rollout.
+Neither coefficient is used during student evaluation. The archive preserves
+the original sidecar metadata and separately audits the selected payload,
+avoiding a claim that `model_50.pt` had already completed 192 updates.
+The [selected checkpoint manifest](validation/selected_checkpoints.json) lists
+the chosen approach and exit policies, exact file hashes, known training counts,
+and evidence paths; the failed final exit student is explicitly unselected.
 
 The scaling prerequisite is a measured run of at least eight independently owned
 MuJoCo needle/FEM tissue scenes. Commands are submitted to every worker before results
@@ -144,6 +184,11 @@ scaling evidence but does not by itself invalidate learned weights.
 
 Final checkpoints embed run metadata. RSL-RL's periodic checkpoints use the adjacent
 `run.json` when their `infos` field is empty. Keep that file beside periodic checkpoints.
+Validation additionally exposes `validated_checkpoint_training`: the metadata
+source, selected payload's iteration index, and its explicit guidance update
+counter when present. The sidecar's run history remains unchanged. An iteration
+label alone does not supply an exact completed PPO update count; unknown counts
+remain null rather than being inferred as `iteration + 1`.
 Resume into a new output directory: training rejects overwriting an existing
 run or checkpoint directory so older task metadata remains intact.
 Malformed metadata and model payloads inconsistent with their policy type are rejected.

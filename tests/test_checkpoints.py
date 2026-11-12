@@ -65,12 +65,105 @@ class CheckpointIdentityTests(unittest.TestCase):
         options.update(kwargs)
         return validate_checkpoint(self.path, **options)
 
-    def expected(self):
+    def expected(self, *, metadata_source="embedded_infos", iteration=None):
         return {
             **self.metadata,
             "validated_checkpoint_sha256": hashlib.sha256(self.path.read_bytes()).hexdigest(),
             "validated_checkpoint_filename": self.path.name,
+            "validated_replay_distillation_payload": False,
+            "validated_checkpoint_training": {
+                "metadata_source": metadata_source,
+                "iteration_index_zero_based": iteration,
+                "completed_updates": None,
+                "completed_updates_source": None,
+                "teacher_guidance": None,
+            },
         }
+
+    def test_periodic_checkpoint_training_progress_comes_from_payload_not_later_sidecar(self):
+        selected_guidance = {"schema_version": 1, "completed_updates": 51, "teacher_fraction": 0.703125}
+        later_run = {
+            **self.metadata,
+            "mode": "student",
+            "iterations_completed_this_run": 192,
+            "teacher_guidance": {"schema_version": 1, "completed_updates": 192, "teacher_fraction": 0.0},
+            "validated_checkpoint_training": {"completed_updates": 192},
+        }
+        self.save(
+            payload={
+                "infos": None,
+                "student_state_dict": {},
+                "teacher_state_dict": {},
+                "iter": 50,
+                "teacher_guidance": selected_guidance,
+            },
+            sidecar=later_run,
+        )
+        result = self.validate(controller="student")
+        selected = result["validated_checkpoint_training"]
+        self.assertEqual(selected["metadata_source"], "sidecar_run_json")
+        self.assertEqual(selected["iteration_index_zero_based"], 50)
+        self.assertEqual(selected["completed_updates"], 51)
+        self.assertEqual(selected["completed_updates_source"], "payload.teacher_guidance.completed_updates")
+        self.assertEqual(selected["teacher_guidance"], selected_guidance)
+        self.assertEqual(result["iterations_completed_this_run"], 192)
+        self.assertEqual(result["teacher_guidance"]["completed_updates"], 192)
+        self.assertEqual(json.loads((self.root / "run.json").read_text()), later_run)
+
+    def test_final_student_summary_identifies_embedded_metadata_and_actual_guidance(self):
+        guidance = {"schema_version": 1, "completed_updates": 192, "teacher_fraction": 0.0}
+        self.save(
+            payload={
+                "infos": {**self.metadata, "mode": "student", "teacher_guidance": guidance},
+                "student_state_dict": {},
+                "teacher_state_dict": {},
+                "iter": 191,
+                "teacher_guidance": guidance,
+            }
+        )
+        selected = self.validate(controller="student")["validated_checkpoint_training"]
+        self.assertEqual(selected["metadata_source"], "embedded_infos")
+        self.assertEqual(selected["iteration_index_zero_based"], 191)
+        self.assertEqual(selected["completed_updates"], 192)
+        self.assertEqual(selected["teacher_guidance"], guidance)
+
+    def test_ppo_iteration_label_does_not_invent_a_completed_update_count(self):
+        for iteration in (0, 125):
+            with self.subTest(iteration=iteration):
+                self.save(
+                    payload={"infos": None, "actor_state_dict": {}, "iter": iteration},
+                    sidecar={**self.metadata, "iterations_completed_this_run": 256},
+                )
+                selected = self.validate()["validated_checkpoint_training"]
+                self.assertEqual(selected["iteration_index_zero_based"], iteration)
+                self.assertIsNone(selected["completed_updates"])
+                self.assertIsNone(selected["completed_updates_source"])
+
+    def test_invalid_payload_training_counters_cannot_be_reported_as_validated_facts(self):
+        for field in ("iter", "completed_updates"):
+            for invalid in (True, -1, 1.5, "51"):
+                with self.subTest(field=field, invalid=invalid):
+                    payload = {"infos": self.metadata, "actor_state_dict": {}}
+                    if field == "iter":
+                        payload[field] = invalid
+                    else:
+                        payload["teacher_guidance"] = {field: invalid}
+                    self.save(payload=payload)
+                    with self.assertRaisesRegex(ValueError, "nonnegative integer"):
+                        self.validate()
+
+    def test_replay_payload_marker_is_detected_even_when_metadata_omits_or_denies_it(self):
+        for marker in ({"schema_version": 1}, None):
+            with self.subTest(marker=marker):
+                self.save(
+                    payload={
+                        "infos": {**self.metadata, "mode": "student", "validated_replay_distillation_payload": False},
+                        "student_state_dict": {},
+                        "teacher_state_dict": {},
+                        "replay_distillation": marker,
+                    }
+                )
+                self.assertTrue(self.validate(controller="student")["validated_replay_distillation_payload"])
 
     def test_matching_teacher_returns_provenance(self):
         self.save()
@@ -138,7 +231,7 @@ class CheckpointIdentityTests(unittest.TestCase):
 
     def test_periodic_runner_checkpoint_can_use_adjacent_run_metadata(self):
         self.save(payload={"infos": None, "actor_state_dict": {}}, sidecar=self.metadata)
-        self.assertEqual(self.validate(), self.expected())
+        self.assertEqual(self.validate(), self.expected(metadata_source="sidecar_run_json"))
 
     def test_missing_embedded_and_sidecar_metadata_is_rejected(self):
         self.save(payload={"infos": None, "actor_state_dict": {}})
@@ -228,7 +321,7 @@ class CheckpointIdentityTests(unittest.TestCase):
         )
         for controller in ("teacher", "student"):
             with self.subTest(controller=controller):
-                self.assertEqual(self.validate(controller=controller), self.expected())
+                self.assertEqual(self.validate(controller=controller), self.expected(iteration=128))
 
     def test_student_stage_transfer_is_rejected_even_when_flag_is_true(self):
         self.save({**self.metadata, "mode": "student", "stage": "insert"})

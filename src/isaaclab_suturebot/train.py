@@ -42,6 +42,56 @@ def validate_guidance_checkpoint(schedule, checkpoint_metadata):
         )
 
 
+def validate_replay_training_checkpoint(mode, enabled, checkpoint_metadata):
+    """Replay snapshots omit the image buffers; never silently resume without them."""
+    if enabled and mode != "student":
+        raise ValueError("Replay distillation requires --mode student")
+    if mode != "student" or not checkpoint_metadata or checkpoint_metadata.get("mode") != "student":
+        return
+    configuration = checkpoint_metadata.get("runner_configuration", {})
+    algorithm = configuration.get("algorithm", {}) if isinstance(configuration, dict) else {}
+    algorithm_class = algorithm.get("class_name", "") if isinstance(algorithm, dict) else ""
+    replay_checkpoint = (
+        checkpoint_metadata.get("validated_replay_distillation_payload", False)
+        or "replay_distillation" in checkpoint_metadata
+        or "ReplayTeacherDistillation" in str(algorithm_class)
+    )
+    if enabled or replay_checkpoint:
+        raise ValueError(
+            "Replay training cannot resume without its omitted image buffers. Use a primary teacher checkpoint "
+            "and --student-initial-checkpoint for an explicit fresh weights-only run."
+        )
+
+
+def configure_replay_algorithm(run_cfg, *, enabled, seed):
+    if not enabled:
+        return
+    run_cfg.algorithm.class_name = "isaaclab_suturebot.replay_distillation:ReplayTeacherDistillation"
+    for key, value in {
+        "replay_expert_capacity": 2048,
+        "replay_recent_capacity": 2048,
+        "replay_batches": 32,
+        "replay_batch_size": 32,
+        "replay_seed": seed,
+    }.items():
+        setattr(run_cfg.algorithm, key, value)
+
+
+def validate_replay_guidance(enabled, schedule):
+    """An expert ring needs an explicit period of unblended teacher actions."""
+    if enabled and (schedule is None or schedule[0] <= 0):
+        raise ValueError(
+            "Replay distillation requires --teacher-guidance with a positive warmup to populate "
+            "its expert buffer before blending student actions."
+        )
+
+
+def update_student_training_metadata(metadata, algorithm):
+    metadata["teacher_guidance"] = algorithm.guidance_metadata()
+    if hasattr(algorithm, "replay_metadata"):
+        metadata["replay_distillation"] = algorithm.replay_metadata()
+
+
 def parser():
     result = argparse.ArgumentParser(description=__doc__)
     result.add_argument("--mode", choices=("teacher", "student"), default="teacher")
@@ -50,6 +100,11 @@ def parser():
     result.add_argument("--device", default="cuda:0")
     result.add_argument("--iterations", type=int, default=1000)
     result.add_argument("--steps-per-env", type=int, default=32)
+    result.add_argument(
+        "--replay-distillation",
+        action="store_true",
+        help="Student-only: retain teacher trajectory images and train on mixed expert/recent replay minibatches",
+    )
     result.add_argument(
         "--action-std",
         type=float,
@@ -81,6 +136,11 @@ def parser():
     result.add_argument("--gate", type=Path, default=Path("outputs/scaling.json"))
     result.add_argument("--output", type=Path)
     result.add_argument("--seed", type=int, default=42)
+    result.add_argument(
+        "--reset-position-noise",
+        type=float,
+        help="Initial position perturbation in meters; default: 0.0007 for approach, 0 for other stages",
+    )
     result.add_argument("--camera-source", choices=("auto", "recording"), default="auto")
     result.add_argument("--image-size", nargs=2, type=int, metavar=("WIDTH", "HEIGHT"))
     result.add_argument("--camera-distance-scale", type=float)
@@ -96,7 +156,11 @@ def parser():
 
 def main():
     args = parser().parse_args()
+    validate_replay_training_checkpoint(args.mode, args.replay_distillation, None)
     validate_student_guidance(args.mode, args.teacher_guidance, args.iterations)
+    from isaaclab_suturebot.reset_options import reset_position_noise
+
+    initial_position_noise = reset_position_noise(args.stage, args.reset_position_noise)
     from isaaclab_suturebot.training_options import validate_action_std, validate_teacher_optimization_options
 
     validate_action_std(args.action_std)
@@ -136,6 +200,8 @@ def main():
             student_inputs=args.student_inputs if args.mode == "student" else None,
         )
         validate_guidance_checkpoint(args.teacher_guidance, checkpoint_info)
+    validate_replay_training_checkpoint(args.mode, args.replay_distillation, checkpoint_info)
+    validate_replay_guidance(args.replay_distillation, args.teacher_guidance)
     if args.mode == "teacher":
         from isaaclab_suturebot.training_options import resolve_teacher_normalization_freeze
 
@@ -183,13 +249,12 @@ def main():
     cfg.scene.num_envs, cfg.sim.device, cfg.seed = args.num_envs, args.device, args.seed
     cfg.stage, cfg.camera_source, cfg.episode_length_s = args.stage, args.camera_source, args.episode_seconds
     cfg.scaling_report = str(args.gate.resolve())
-    # Later stages start at a stable canonical pre-entry pose; approach learns
-    # recovery from small free-air perturbations first.
-    cfg.reset_position_noise_m = 0.0007 if args.stage == "approach" else 0.0
+    cfg.reset_position_noise_m = initial_position_noise
     stamp = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
     output = prepare_output_directory(args.output or Path("logs") / f"{stamp}_{args.mode}_{args.stage}")
     cfg.worker_log_dir = str(output / "workers")
     run_cfg = student_config(args.student_inputs) if args.mode == "student" else StatePPORunnerCfg()
+    configure_replay_algorithm(run_cfg, enabled=args.replay_distillation, seed=args.seed)
     if args.mode == "teacher":
         from isaaclab_suturebot.training_options import configure_teacher_optimization
 
@@ -302,7 +367,7 @@ def main():
             else:
                 if args.teacher_guidance is not None:
                     runner.alg.configure_guidance(*args.teacher_guidance)
-                metadata["teacher_guidance"] = runner.alg.guidance_metadata()
+                update_student_training_metadata(metadata, runner.alg)
                 metadata["teacher_guidance_requested"] = args.teacher_guidance
             metadata["iteration_start"] = int(runner.current_learning_iteration)
             # Periodic RSL checkpoints rely on this sidecar, including after
@@ -314,13 +379,15 @@ def main():
             metadata["iterations_completed_this_run"] = args.iterations
             metadata["iteration_end"] = int(runner.current_learning_iteration)
             if args.mode == "student":
-                metadata["teacher_guidance"] = runner.alg.guidance_metadata()
+                update_student_training_metadata(metadata, runner.alg)
             runner.save(str(output / "model_final.pt"), infos=metadata)
         except KeyboardInterrupt:
             metadata["training_interrupted"] = True
             metadata["training_completed"] = False
             if runner is not None:
                 metadata["iteration_end"] = int(runner.current_learning_iteration)
+                if args.mode == "student":
+                    update_student_training_metadata(metadata, runner.alg)
                 # RSL stores the last iteration index, initially also zero;
                 # it cannot distinguish interruption before/after update zero.
                 # Count fully logged updates separately and avoid inventing an
@@ -336,7 +403,7 @@ def main():
         finally:
             metadata["wall_seconds"] = time.perf_counter() - started
             if args.mode == "student" and runner is not None:
-                metadata["teacher_guidance"] = runner.alg.guidance_metadata()
+                update_student_training_metadata(metadata, runner.alg)
             (output / "run.json").write_text(json.dumps(metadata, indent=2) + "\n")
             env.close()
     print(json.dumps({"checkpoint": str(output / "model_final.pt"), "training_completed": True}))

@@ -1,18 +1,51 @@
 # Learned student evaluation video
 
+The [saved learned entry/exit clip](media/exit_stereo_guided192_50.mp4) shows the
+selected `model_50.pt` camera student completing **8/8 canonical first episodes**
+without a teacher or reference controller. Open it locally:
+
+```bash
+xdg-open docs/media/exit_stereo_guided192_50.mp4
+```
+
+The fresh [recorded evaluation](validation/exit_stereo_guided192_50_video.json)
+again completed all eight exits at control step 217, with no failures or
+timeouts. It took 70.18 seconds including startup, video encoding and cleanup.
+The 188 KiB clip has 109 sampled input frames at 30 fps (3.633 seconds), followed
+by a two-second real-outcome slate. Physical episodes lasted 217/60 = 3.617
+seconds; sampling and the appended slate explain the different playback length.
+It displays eight worlds, each with current left/right 192×144 images. It is
+the held-needle entry/exit primitive, not an articulated robot, full needle
+extraction, or thread handling. The later final checkpoint from this same run
+failed; this video identifies the separately validated earlier checkpoint.
+Separate blank-image and swapped-eye evaluations each completed 0/8 exits,
+supporting image and eye-order sensitivity in this scene; they do not establish
+generalization or metric depth estimation. See the
+[ablation reports](validation/exit_stereo_guided192_50_ablations.json).
+
+The [representative contact sheet](media/exit_stereo_guided192_50_contact_sheet.png)
+shows world 0 stereo crops at control steps 0, 54, 108, 162 and 216, enlarged
+twofold, plus the actual all-world outcome slate. The images were extracted
+from the saved MP4; no additional physics or renders were produced. The
+[artifact manifest](validation/exit_stereo_guided192_50_video_artifacts.json)
+records the exact video/report/image hashes, source frame indices and crop.
+The last sampled image precedes the terminal action; the task result comes from
+the report, not a claim that the picture alone proves a precise material event.
+
 Student evaluation can save the stereo observations already supplied to the
 policy, alongside the ordinary first-episode report:
 
 ```bash
 scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.evaluate \
   --controller student --stage exit \
-  --checkpoint logs/exit_stereo/model_final.pt \
+  --checkpoint logs/exit_stereo_guided192/model_50.pt \
   --output outputs/exit_stereo_evaluation.json \
   --video outputs/exit_stereo_evaluation.mp4 \
   --trace-output outputs/exit_stereo_evaluation_trace.npz
 ```
 
-The checkpoint path is an example; use a completed, compatible student checkpoint.
+Keep this periodic checkpoint's adjacent `run.json` when copying it. Use a
+compatible, separately evaluated student checkpoint for other stages.
 The option is restricted to `--controller student`, which already renders images.
 It does not render an extra camera view, advance physics, or expose privileged
 state to the policy. Without `--video`, evaluation behavior is unchanged.

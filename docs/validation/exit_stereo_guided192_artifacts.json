@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "scope": "Completed 192-update guided stereo distillation; final teacher-free evaluation achieved 0/8 successes, all 720-step timeouts with no entry. Training assistance is not student mastery.",
+  "artifacts": {
+    "evaluation": {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/exit_stereo_guided192_final.json",
+      "bytes": 319196,
+      "sha256": "dca712b30cf15afbc6859013b78cf4128ef613b11e81280bd4df6016bcb27385"
+    },
+    "training_metadata": {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/exit_stereo_guided192/run.json",
+      "bytes": 281945,
+      "sha256": "3145cb28d6098076ebf05cd7770dabf384053c49214e9160fd7ca7baa27d3a63"
+    },
+    "checkpoint": {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/exit_stereo_guided192/model_final.pt",
+      "bytes": 35801401,
+      "sha256": "6424260fb54002dd37241a3493316da30a1140864b2d8096ee29901d8a192ccf"
+    },
+    "trace": {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/exit_stereo_guided192_final_trace.npz",
+      "bytes": 234950,
+      "sha256": "421ee6aad64d164b559f95a9dd1955bb10a67dccfebcc826ac9f4e9cec52795d"
+    },
+    "video": {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/exit_stereo_guided192_final.mp4",
+      "bytes": 391816,
+      "sha256": "b5a0877f2e93c85db0c3a2d8085709f48707b588f5bd3be211831159d39336cb"
+    },
+    "selected_teacher_checkpoint": {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/exit_teacher_frozen32/model_final.pt",
+      "bytes": 2757383,
+      "sha256": "a2922fd05247a3f9d0255631794a163d7669af41dec516f9c463757ee8957ca3"
+    },
+    "student_initial_checkpoint": {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/approach_stereo_192/model_final.pt",
+      "bytes": 35714041,
+      "sha256": "bc80086f3bfae15e39b0962c4906590a0fa81f554f0dfe6df2980d9016d9ea23"
+    },
+    "geometry_report": {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/feedback_exit_canonical.json",
+      "bytes": 127679,
+      "sha256": "7195a90248e2f047215ed6e76feb542420fbf64d5bc5304df3a7169236e54a9b"
+    },
+    "analysis_script": {
+      "path": "/home/beer/Dev/Robotics/NewtonSolvers/isaaclab-suturebot-work/scripts/analyze_student_trace.py",
+      "bytes": 8637,
+      "sha256": "bc2ef61e789761f898c1f8c7c052fde8685be722bc397abe43e4b87742bc28dd"
+    },
+    "training_plot_script": {
+      "path": "/home/beer/Dev/Robotics/NewtonSolvers/isaaclab-suturebot-work/scripts/plot_training.py",
+      "bytes": 11415,
+      "sha256": "d084492c26484004d957528e3881fb10aacd3a4b1fac37c848d2b683009f5d17"
+    },
+    "analysis": {
+      "path": "/home/beer/Dev/Robotics/NewtonSolvers/isaaclab-suturebot-work/docs/validation/exit_stereo_guided192_final_trace_analysis.json",
+      "bytes": 32557,
+      "sha256": "f69c3e53d5f17c578e87c9490f7194a02896642c94503f29af64903bb3959cfb"
+    },
+    "training_plot": {
+      "path": "/home/beer/Dev/Robotics/NewtonSolvers/isaaclab-suturebot-work/docs/media/exit_stereo_guided192_training.png",
+      "bytes": 215917,
+      "sha256": "4e8d0f438296dcf6add48f064beab03c0c3aa48bbc17fd175fc79ed0f8262a1d"
+    },
+    "training_curve_snapshot": {
+      "path": "/home/beer/Dev/Robotics/NewtonSolvers/isaaclab-suturebot-work/docs/media/exit_stereo_guided192_training.json",
+      "bytes": 27974,
+      "sha256": "a2e6dfb12b67f225fa38743c001c86a3a30fa0d004d3b2a5fb8487539008847e"
+    },
+    "cnn_probe_exact_source": {
+      "path": "/home/beer/Dev/Robotics/NewtonSolvers/isaaclab-suturebot-work/docs/validation/exit_stereo_guided192_cnn_probe.py.txt",
+      "bytes": 5200,
+      "sha256": "a5684caa59c71f4dd214d3a2d6f9e47a7dfffb12dcc77a34b16398ba2e6ac26a"
+    },
+    "cnn_synthetic_diagnosis": {
+      "path": "/home/beer/Dev/Robotics/NewtonSolvers/isaaclab-suturebot-work/docs/validation/exit_stereo_guided192_cnn_diagnosis.json",
+      "bytes": 29006,
+      "sha256": "3abfbd1244949a08b86a960dc7ec72b27feedb4e3c60e03f360887e938935903"
+    }
+  },
+  "archived_copies": {
+    "evaluation": "docs/validation/exit_stereo_guided192_final.json",
+    "training_metadata": "docs/validation/exit_stereo_guided192_run.json"
+  },
+  "video_storage": "Failure video remains in local outputs; not promoted as a successful demo",
+  "earlier_checkpoint_evaluation": "Separate model_50.pt teacher-free evaluation passed 8/8; archived separately. This manifest binds the failed final 192-update checkpoint.",
+  "cpu_probe_runtime": {
+    "torch": "2.11.0+cu130",
+    "rsl-rl-lib": "5.5.1",
+    "numpy": "2.5.4"
+  }
+}

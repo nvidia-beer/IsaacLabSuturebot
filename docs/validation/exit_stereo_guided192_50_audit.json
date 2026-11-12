@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "scope": "Canonical fixed-pair simulator entry/exit, independent student-only evaluation; no extraction, robot articulation, randomized-start generalization, or real-world accuracy claim",
+  "checkpoint_sha256": "5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f",
+  "trace_sha256": "568b2ed9e470cdba2f8143dbf2e61d60c83fd5c789955ba40d3437bb8a4a31d5",
+  "script_sha256": "0c7e70137c114460893d5b0b596ffdd3d9e2c2f758ee788838fe5bbee3de3d52",
+  "selected_checkpoint_payload": {
+    "iter_zero_based": 50,
+    "infos": null,
+    "teacher_guidance": {
+      "schema_version": 1,
+      "warmup_updates": 32,
+      "decay_updates": 64,
+      "completed_updates": 51,
+      "teacher_fraction": 0.703125,
+      "scope": "training actions only; student inference receives no teacher action or state"
+    }
+  },
+  "completed_student_updates": 51,
+  "collected_training_transitions": 13056,
+  "last_collected_update_teacher_fraction": 0.71875,
+  "next_rollout_teacher_fraction_if_resumed": 0.703125,
+  "pure_student_training_updates_before_selection": 0,
+  "evaluation_uses_training_guidance": false,
+  "periodic_metadata_caveat": "infos is null; evaluation preserves run.json, which describes the completed 192-update run. Use the selected checkpoint payload above for this model\u2019s 51 updates and guidance progress.",
+  "sidecar_run_completed_updates": 192,
+  "checks": {
+    "trace_checkpoint_sha_matches_selected_bytes": true,
+    "evaluation_checkpoint_sha_matches_selected_bytes": true,
+    "evaluation_trace_sha_matches_selected_bytes": true,
+    "all_first_episode_samples": true,
+    "no_recorded_reset_during_episode": true,
+    "stable_world_ids": true,
+    "only_last_transition_done": true,
+    "all_final_success_no_failure_or_timeout": true,
+    "recorded_event_errors_match_evaluation": true,
+    "teacher_parameters_equal_selected_frozen32": true,
+    "image_only_student_contract": true
+  },
+  "evaluation_physical_transitions": 1736,
+  "episode_steps": [
+    217,
+    217,
+    217,
+    217,
+    217,
+    217,
+    217,
+    217
+  ],
+  "unique_initial_needle_poses": 1,
+  "unique_initial_commanded_poses": 1,
+  "unique_initial_teacher_states": 1,
+  "reset_position_noise_m": 0.0,
+  "maximum_initial_needle_position_spread_m": 0.0,
+  "entry_event_error_m": {
+    "min": 0.00015039327562158908,
+    "median": 0.00015043978975081502,
+    "p95": 0.0001504674038809928,
+    "max": 0.00015046893490914891
+  },
+  "exit_event_error_m": {
+    "min": 0.000667903728746874,
+    "median": 0.0006700769698240827,
+    "p95": 0.000671327122778311,
+    "max": 0.000671747685442201
+  },
+  "path_metrics": {
+    "measured_needle": {
+      "off_arc_position_error_m": {
+        "min": 1.7151637601189063e-09,
+        "median": 0.0006801759279671609,
+        "p95": 0.0011002061141122971,
+        "max": 0.0011047155851454664
+      },
+      "off_arc_orientation_error_rad": {
+        "min": 1.3890934767783373e-07,
+        "median": 0.011371806620358676,
+        "p95": 0.013894362407504125,
+        "max": 0.014068025755908528
+      }
+    },
+    "commanded_target": {
+      "off_arc_position_error_m": {
+        "min": 0.0,
+        "median": 0.0006860681162546036,
+        "p95": 0.0011181552945812242,
+        "max": 0.001122557657902091
+      },
+      "off_arc_orientation_error_rad": {
+        "min": 0.0,
+        "median": 0.011816848335088968,
+        "p95": 0.014255637535204785,
+        "max": 0.01438250778820857
+      }
+    }
+  },
+  "trace_convention": "All 217 pre-action frames per world; final physical terminal pose absent. Events/dones are post-action."
+}

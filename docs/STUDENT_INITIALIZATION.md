@@ -8,12 +8,13 @@ optimizer state, iteration counter, or success claim.
 ```bash
 scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.train \
   --mode student --stage exit --num-envs 8 --student-inputs stereo \
-  --checkpoint logs/exit_teacher_feedback/model_25.pt \
+  --checkpoint logs/exit_teacher_frozen32/model_final.pt \
   --student-initial-checkpoint logs/approach_stereo_192/model_final.pt \
-  --iterations 192 --output logs/exit_stereo_initialized
+  --iterations 192 --output logs/new_exit_stereo_initialized
 ```
 
 Use physically evaluated checkpoint filenames appropriate to the current run.
+Choose another unused output name if this example was already run.
 The example describes an available workflow, not a completed exit-student
 training result. A prior approach policy can provide a useful initial visual
 controller, but it has not thereby learned insertion or exit.

@@ -8,6 +8,8 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
+from isaaclab_suturebot.reset_options import reset_position_noise as evaluation_reset_position_noise
+
 
 def freeze_completed_actions(actions, results):
     """Leave first episodes active and preserve any policy-owned output buffer."""
@@ -83,6 +85,11 @@ def main():
     parser.add_argument("--num-envs", type=int, default=8)
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--seed", type=int, default=123)
+    parser.add_argument(
+        "--reset-position-noise",
+        type=float,
+        help="Initial position perturbation in meters; default: 0.0007 for approach, 0 for other stages",
+    )
     parser.add_argument("--gate", type=Path, default=Path("outputs/scaling.json"))
     parser.add_argument("--output", type=Path, default=Path("outputs/evaluation.json"))
     parser.add_argument(
@@ -108,6 +115,7 @@ def main():
         help="Student diagnostic: blank both images or swap left/right while preserving any configured command inputs",
     )
     args = parser.parse_args()
+    reset_position_noise = evaluation_reset_position_noise(args.stage, args.reset_position_noise)
     if args.episode_seconds is None:
         args.episode_seconds = 14.0 if args.stage == "extract" else 12.0
     if args.controller in ("teacher", "student") and args.checkpoint is None:
@@ -171,7 +179,7 @@ def main():
     cfg.stage, cfg.camera_source = args.stage, args.camera_source
     cfg.scaling_report = str(args.gate.resolve())
     cfg.episode_length_s = args.episode_seconds
-    cfg.reset_position_noise_m = 0.0007 if args.stage == "approach" else 0.0
+    cfg.reset_position_noise_m = reset_position_noise
     cfg.worker_log_dir = str(args.output.parent / "evaluation_workers")
     results = [None] * args.num_envs
     camera_metadata = None

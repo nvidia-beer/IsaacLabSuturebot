@@ -5,22 +5,24 @@ guide physical actions while a stereo student learns its bounded action labels.
 It is an assisted-training option, not a new student observation or an evaluated
 policy result. It is disabled by default.
 
-For the planned 192-update experiment:
+To start a fresh 192-update experiment:
 
 ```bash
 scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-train \
   --mode student --stage exit --iterations 192 --steps-per-env 32 \
-  --checkpoint logs/exit_teacher_feedback/model_25.pt \
+  --checkpoint logs/exit_teacher_frozen32/model_final.pt \
   --student-initial-checkpoint logs/approach_stereo_192/model_final.pt \
-  --teacher-guidance 32 64 \
-  --output logs/exit_stereo_guided
+  --teacher-guidance 32 64 --action-std 0.01 \
+  --output logs/new_exit_stereo_guided
 ```
 
 This command starts fresh optimizer and guidance progress, uses the selected
-exit teacher, and initializes only the stereo student's weights from the prior
-approach policy. Its camera contract and physics provenance must pass existing
-validation. Use a fresh output directory; this example is a planned configuration,
-not a claim that the run has completed or learned visual exit control.
+exit teacher, initializes only the stereo student's weights from the prior
+approach policy, and sets student exploration standard deviation to 0.01.
+Its camera contract and physics provenance must pass existing
+validation. Choose another unused output name if this example was already run.
+The command specifies a training configuration; it does not establish completed
+training or learned visual exit control.
 
 The coefficient is based on **completed distillation updates**, independent of
 physical episode resets. Each rollout contains 32 vector steps across eight
@@ -93,3 +95,5 @@ run using the exact checkpoint, with no teacher control. Use matching normal,
 blank-image and swapped-eye evaluations to examine visual dependence. Optional
 [evaluation videos](EVALUATION_VIDEO.md) show the actual student policy images
 and first-episode outcomes; they do not add guidance to evaluation.
+Use [recorded training curves](TRAINING_CURVES.md) to inspect observed guidance
+progress, losses, and rollout timing while the run is active.

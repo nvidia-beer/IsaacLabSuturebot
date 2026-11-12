@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "selection": "logs/exit_teacher_frozen32/model_final.pt; completed32 PPO updates from the physical-feedback BC initializer",
+  "selected_completed_ppo_updates": 32,
+  "selected_ppo_transitions": 8192,
+  "evaluation_first_episode_transitions": 1640,
+  "initialization": "behavior cloning followed by PPO; frozen loaded actor/critic observation normalization",
+  "scope": "Eight canonical noiseless starts of one fixed pair; repeated execution, not randomized-start or geometry generalization",
+  "analysis_lineage": {
+    "sha256": "927830afe4042c47e6f195274642f1052d76fa85e1f2477b9b8562b5a1988d5b",
+    "metadata_paths": [
+      [
+        "checkpoint_metadata",
+        "source_checkpoint_metadata"
+      ]
+    ]
+  },
+  "analysis_command": "scripts/analyze_feedback_trace.py --trace outputs/exit_teacher_frozen32_trace.npz --dataset outputs/feedback_exit_noise002.npz --feedback-report outputs/feedback_exit_canonical.json --output docs/validation/exit_teacher_frozen32_trace_analysis.json --plot docs/media/exit_teacher_frozen32_trace.png",
+  "artifacts": [
+    {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/exit_teacher_frozen32/model_final.pt",
+      "sha256": "a2922fd05247a3f9d0255631794a163d7669af41dec516f9c463757ee8957ca3",
+      "bytes": 2757383
+    },
+    {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/exit_teacher_frozen32_trace.npz",
+      "sha256": "825d74552a1ae1b2560a85805d397bfb127fd3be4fdabcc6e158b127370b23cf",
+      "bytes": 361995
+    },
+    {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/feedback_exit_bc_weighted/model_final.pt",
+      "sha256": "aefe4779926df83d77ca4fd7f4fd3696e3f3773dc007e6e01c24226c877366b6",
+      "bytes": 2745284
+    },
+    {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/feedback_exit_noise002.npz",
+      "sha256": "927830afe4042c47e6f195274642f1052d76fa85e1f2477b9b8562b5a1988d5b",
+      "bytes": 1292203
+    },
+    {
+      "path": "docs/validation/exit_teacher_frozen32.json",
+      "sha256": "c4d5b15a1b0c441fc5dc451d8024389aba84d705eef1d5626670702dce2a9980",
+      "bytes": 256409
+    },
+    {
+      "path": "docs/validation/exit_teacher_frozen32_run.json",
+      "sha256": "cfe5b51c4318d7d7dcfd2bf035ba234552bfd177d57e0c13d93fe073e3a22e3d",
+      "bytes": 230163
+    },
+    {
+      "path": "docs/validation/exit_teacher_frozen32_trace_analysis.json",
+      "sha256": "152e3b021688401f4bdb7533cc2b4faea39f0b5b42772651aa71d7b1de189ca4",
+      "bytes": 95148
+    },
+    {
+      "path": "docs/validation/analyze_exit_teacher_frozen32.py.txt",
+      "sha256": "c490ed2dc12e515989f766298762d458085166737e396761d6094cf9d2deedf4",
+      "bytes": 9517
+    },
+    {
+      "path": "docs/media/exit_teacher_frozen32_trace.png",
+      "sha256": "7c8627e98715ade0e5d8cb2011ac18faa13d4ff33e405cc0617c018634e8d6fa",
+      "bytes": 207457
+    },
+    {
+      "path": "docs/validation/exit_teacher_frozen32_audit.json",
+      "sha256": "1acdb629107cd84656ed20eec6677ca8f6702453ee5cdc8fb5c147b4557056c4",
+      "bytes": 6056
+    }
+  ]
+}

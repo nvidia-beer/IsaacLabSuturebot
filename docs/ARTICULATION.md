@@ -90,3 +90,12 @@ and third-party notices.
 
 The current held-needle task and its checkpoints remain useful for the existing
 primitive. This CPU diagnostic does not make them articulated robot policies.
+
+A subsequent [offline six-dimensional IK check](PSM_TRACE_IK.md) used the actual
+successful BC needle trace. Three of 36 fixed grasp choices reached every one of
+its 227 recorded entry/exit poses within the original PSM1 limits. The complete
+grid, grasp assumptions, joint margins and numerical trajectories are archived.
+Those three choices place their grasp center inside the undeformed pad for 55
+samples, reaching 1.357 mm depth. This narrows the next grasp/clearance experiment;
+it does not establish a physically usable grasp, dynamic tracking, tool-to-tissue
+clearance or full extraction.

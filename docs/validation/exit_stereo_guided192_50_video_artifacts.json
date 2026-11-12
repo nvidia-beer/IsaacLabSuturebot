@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "scope": "Actual recorded camera-only learned entry/exit evaluation, canonical single pair; no articulated robot or extraction claim",
+  "checkpoint_sha256": "5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f",
+  "video": {
+    "path": "docs/media/exit_stereo_guided192_50.mp4",
+    "bytes": 192360,
+    "sha256": "14e071256c2db00890f62270c7af1718a60fd6f6fb309a1477a033e374962459",
+    "source_path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/exit_stereo_guided192_50.mp4",
+    "source_sha256_verified": true
+  },
+  "evaluation": {
+    "path": "docs/validation/exit_stereo_guided192_50_video.json",
+    "sha256": "43a4c69621b374c07d3d910fa299ef61859c3eef25ac69377744012950b42b31"
+  },
+  "contact_sheet": {
+    "path": "docs/media/exit_stereo_guided192_50_contact_sheet.png",
+    "sha256": "7868112060dc21691fc46c5f1a6b6db7e04979c6c30b4f72b6700b2d45c2d85d",
+    "source_frame_indices": [
+      0,
+      27,
+      54,
+      81,
+      108,
+      120
+    ],
+    "frame_dimensions": [
+      768,
+      840
+    ],
+    "policy_pair_crop_xyxy": [
+      0,
+      120,
+      384,
+      264
+    ],
+    "resize": "2x nearest-neighbor for world0 stereo crops",
+    "final_tile": "Unscaled top768x288pixels of actual outcome slate atencodedframe120",
+    "extra_physics_or_renders": false
+  },
+  "ffmpeg_extraction_command": [
+    "ffmpeg",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-threads",
+    "1",
+    "-i",
+    "docs/media/exit_stereo_guided192_50.mp4",
+    "-vf",
+    "select=eq(n\\,0)+eq(n\\,27)+eq(n\\,54)+eq(n\\,81)+eq(n\\,108)+eq(n\\,120)",
+    "-fps_mode",
+    "passthrough",
+    "-frames:v",
+    "6",
+    "-f",
+    "rawvideo",
+    "-pix_fmt",
+    "rgb24",
+    "pipe:1"
+  ],
+  "sampled_video_seconds": 3.6333333333333333,
+  "outcome_slate_seconds": 2.0,
+  "physical_episode_seconds": 3.6166666666666667,
+  "video_seconds": 5.633333333333334
+}
