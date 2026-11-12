@@ -1,0 +1,67 @@
+Warp 1.17.0 initialized:
+   CUDA Toolkit 13.0, Driver 13.0
+   Devices:
+     "cpu"      : "aarch64"
+     "cuda:0"   : "NVIDIA GB10" (120 GiB, sm_121, mempool enabled)
+   Kernel cache:
+     /home/beer/.cache/warp/1.17.0
+Module newton._src.geometry.inertia 060c986 load on device 'cuda:0' took 1.17 ms  (cached)
+Module newton._src.utils.mesh 92b663b load on device 'cpu' took 1.05 ms  (cached)
+Module validate_and_correct_inertia_kernel_5f6549e0 5f6549e load on device 'cuda:0' took 0.45 ms  (cached)
+Module compute_body_inverses_kernel_ec4671e6 ec4671e load on device 'cuda:0' took 0.26 ms  (cached)
+Module newton._src.geometry.bvh 531c5cd load on device 'cuda:0' took 0.58 ms  (cached)
+Module newton._src.viewer.kernels 5c7ec33 load on device 'cuda:0' took 2.34 ms  (cached)
+Module newton_solver_suturebot._src.solvers.fem.kernels 9bbb81e load on device 'cuda:0' took 7.56 ms  (cached)
+Module _bsr_accumulate_triplet_values_5520c14c a398b74 load on device 'cuda:0' took 0.40 ms  (cached)
+[phantom regions] active=[1]: 29,160/413,405 tetrahedra, 7,205 nodes, 1,841 fixed
+Module newton._src.solvers.mujoco.kernels e0002a9 load on device 'cuda:0' took 7.52 ms  (cached)
+Module newton._src.sim.articulation 224953d load on device 'cuda:0' took 5.08 ms  (cached)
+Module _create_tiled_dot_kernels__locals__block_dot_kernel_7cdd1072 6c375b5 load on device 'cuda:0' took 0.44 ms  (cached)
+Module _create_tiled_dot_kernels__locals__block_sum_kernel_85ad7d89 c0cec86 load on device 'cuda:0' took 0.32 ms  (cached)
+[phantom regions] active=[1]: 29,160/413,405 tetrahedra, 7,205 nodes, 1,841 fixed
+Timeout (0:02:00)!
+Thread 0x0000ecaf4e177020 (most recent call first):
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/.venv/lib/python3.12/site-packages/warp/_src/context.py", line 14099 in copy
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/.venv/lib/python3.12/site-packages/warp/_src/context.py", line 9832 in clone
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/.venv/lib/python3.12/site-packages/warp/_src/types.py", line 4617 in to
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/.venv/lib/python3.12/site-packages/warp/_src/types.py", line 4518 in numpy
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/third_party/newton-solver-suturebot/src/newton_solver_suturebot/_src/mujoco_free_body.py", line 140 in step
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/third_party/newton-solver-suturebot/src/newton_solver_suturebot/_src/coupling.py", line 643 in _solve_host
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/third_party/newton-solver-suturebot/src/newton_solver_suturebot/_src/coupling.py", line 741 in step
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/third_party/newton-solver-suturebot/src/newton_solver_suturebot/examples/example_fem_needle_insertion.py", line 557 in simulate
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/third_party/newton-solver-suturebot/src/newton_solver_suturebot/examples/example_fem_needle_insertion.py", line 631 in step
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/third_party/newton-solver-suturebot/src/newton_solver_suturebot/parallel.py", line 251 in _worker
+  File "/home/beer/.local/share/uv/python/cpython-3.12.12-linux-aarch64-gnu/lib/python3.12/multiprocessing/process.py", line 108 in run
+  File "/home/beer/.local/share/uv/python/cpython-3.12.12-linux-aarch64-gnu/lib/python3.12/multiprocessing/process.py", line 314 in _bootstrap
+  File "/home/beer/.local/share/uv/python/cpython-3.12.12-linux-aarch64-gnu/lib/python3.12/multiprocessing/spawn.py", line 135 in _main
+  File "/home/beer/.local/share/uv/python/cpython-3.12.12-linux-aarch64-gnu/lib/python3.12/multiprocessing/spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>
+Module newton_solver_suturebot._src.solvers.fem.fixed_particles 483d0f3 load on device 'cuda:0' took 0.59 ms  (cached)
+Module newton_solver_suturebot._src.solvers.fem.sparse_update 9bf97fa load on device 'cuda:0' took 9.24 ms  (cached)
+Module newton_solver_suturebot.examples._needle_insertion_drive f498ecc load on device 'cuda:0' took 0.26 ms  (cached)
+Module newton_solver_suturebot._src.coupling f483e14 load on device 'cuda:0' took 0.36 ms  (cached)
+Module newton_solver_suturebot._src.solvers.fem.solver bb5258a load on device 'cuda:0' took 0.28 ms  (cached)
+Module newton_solver_suturebot._src.solvers.fem.implicit_predictor 7099689 load on device 'cuda:0' took 0.27 ms  (cached)
+Module warp.sparse 628f4a0 load on device 'cuda:0' took 54.24 ms  (cached)
+Module newton_solver_suturebot._src.solvers.fem.chebyshev 3bcf583 load on device 'cuda:0' took 0.39 ms  (cached)
+Module warp.optim.linear 7055af3 load on device 'cuda:0' took 1.13 ms  (cached)
+Module make_bsr_mv_kernel__locals__bsr_mv_kernel_4173b1de 618d9ec load on device 'cuda:0' took 0.29 ms  (cached)
+Module _create_update_condition_kernel__locals___update_condition_bba29a29 9aa1266 load on device 'cuda:0' took 0.31 ms  (cached)
+Module warp.optim.linear 296b21d load on device 'cuda:0' took 1.22 ms  (cached)
+Module warp.optim.linear a86933b load on device 'cuda:0' took 1.29 ms  (cached)
+Module newton_solver_suturebot._src.mujoco_free_body 8b3dbbb load on device 'cuda:0' took 0.30 ms  (cached)
+Module newton_solver_suturebot._src.insertion e46a919 load on device 'cuda:0' took 0.87 ms  (cached)
+Module newton_solver_suturebot._src.geometry.needle_queries 855b4be load on device 'cuda:0' took 0.43 ms  (cached)
+Module newton_solver_suturebot._src.insertion 01b3775 load on device 'cuda:0' took 0.87 ms  (cached)
+Module newton_solver_suturebot.examples.example_fem_needle_insertion 45a8941 load on device 'cuda:0' took 0.51 ms  (cached)
+Module newton_solver_suturebot._src.tunnel_alm a7f0df5 load on device 'cuda:0' took 0.42 ms  (cached)
+Module newton_solver_suturebot._src.geometry.mesh_refit b29de7c load on device 'cuda:0' took 0.53 ms  (cached)
+Module newton_solver_suturebot._src.coupling_graph 6b218ce load on device 'cuda:0' took 0.41 ms  (cached)
+Module newton_solver_suturebot._src.mujoco_free_body_gpu e02688a load on device 'cuda:0' took 0.52 ms  (cached)
+Module newton_solver_suturebot._src.needle_trial_forces 9c10f20 load on device 'cuda:0' took 1.17 ms  (cached)
+Module newton_solver_suturebot._src.needle_trial_forces bea2f8b load on device 'cuda:0' took 1.13 ms  (cached)
+Module newton_solver_suturebot._src.shaft_preconditioner a7ff5d4 load on device 'cuda:0' took 0.88 ms  (cached)
+[phantom regions] active=[1]: 29,160/413,405 tetrahedra, 7,205 nodes, 1,841 fixed
+Timeout (0:02:00)!
+Thread 0x0000ecaf4e177020 (most recent call first):
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py"

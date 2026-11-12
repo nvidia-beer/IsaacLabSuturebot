@@ -212,6 +212,78 @@ class AgentContractTests(unittest.TestCase):
         for camera in ("left", "right"):
             self.assertEqual(recording.camera_transform(camera, cfg.recording_frame).shape, (4, 4))
 
+    def test_teacher_guidance_blends_only_executed_training_actions(self):
+        cfg = runner_config(StereoDistillationRunnerCfg())
+        student = build_model(cfg, "student", self.obs)
+        teacher = build_model(cfg, "teacher", self.obs)
+        storage = RolloutStorage("distillation", 2, 1, self.obs, [6], "cpu")
+        alg = BoundedTeacherDistillation(student, teacher, storage, gradient_length=1)
+        alg.configure_guidance(2, 4)
+        student_action = torch.full((2, 6), -2.0)
+        teacher_action = torch.full((2, 6), 2.0)
+        for update, fraction in ((0, 1.0), (2, 1.0), (3, 0.75), (4, 0.5), (6, 0.0), (12, 0.0)):
+            with self.subTest(update=update):
+                alg.num_updates = update
+                with patch.object(student, "forward", return_value=student_action):
+                    with patch.object(teacher, "forward", return_value=teacher_action):
+                        actual = alg.act(self.obs)
+                expected = 2 * fraction - 1 if fraction else -2
+                torch.testing.assert_close(actual, torch.full_like(actual, expected))
+                torch.testing.assert_close(alg.transition.actions, actual)
+                torch.testing.assert_close(alg.transition.privileged_actions, teacher_action.clamp(-1, 1))
+        # Deployment accesses the ordinary student model directly. Guidance
+        # cannot expose teacher channels or replace its prediction.
+        alg.num_updates = 0
+        with patch.object(teacher, "forward", side_effect=AssertionError("teacher used at inference")):
+            with torch.no_grad():
+                torch.testing.assert_close(alg.get_policy()(self.obs), student(self.obs))
+
+    def test_teacher_guidance_trains_student_and_resumes_its_exact_schedule(self):
+        cfg = runner_config(StereoDistillationRunnerCfg())
+
+        def algorithm():
+            student = build_model(cfg, "student", self.obs)
+            teacher = build_model(cfg, "teacher", self.obs)
+            storage = RolloutStorage("distillation", 2, 1, self.obs, [6], "cpu")
+            return BoundedTeacherDistillation(student, teacher, storage, gradient_length=1)
+
+        alg = algorithm()
+        alg.configure_guidance(2, 4)
+        before = {key: value.clone() for key, value in alg.student.state_dict().items()}
+        teacher_before = {key: value.clone() for key, value in alg.teacher.state_dict().items()}
+        with torch.inference_mode():
+            action = alg.act(self.obs)
+            torch.testing.assert_close(action, alg.teacher(self.obs).clamp(-1, 1))
+            alg.process_env_step(self.obs, torch.zeros(2), torch.zeros(2, dtype=torch.long), {})
+        losses = alg.update()
+        self.assertEqual(losses["teacher_fraction"], 1.0)
+        self.assertTrue(any(not torch.equal(before[k], v) for k, v in alg.student.state_dict().items()))
+        for key, value in alg.teacher.state_dict().items():
+            torch.testing.assert_close(value, teacher_before[key], rtol=0, atol=0)
+        alg.num_updates = 4
+        payload = alg.save()
+        resumed = algorithm()
+        self.assertTrue(resumed.load(payload, None, strict=True))
+        self.assertEqual(resumed.guidance_metadata(), alg.guidance_metadata())
+        self.assertEqual(resumed.teacher_fraction, 0.5)
+        fresh = algorithm()
+        self.assertFalse(fresh.load(payload, {"student": True, "iteration": False}, strict=True))
+        self.assertEqual(fresh.teacher_fraction, 0.0)
+        self.assertEqual(fresh.num_updates, 0)
+
+    def test_teacher_guidance_rejects_invalid_or_permanent_teacher_schedule(self):
+        cfg = runner_config(StereoDistillationRunnerCfg())
+        alg = BoundedTeacherDistillation(
+            build_model(cfg, "student", self.obs),
+            build_model(cfg, "teacher", self.obs),
+            RolloutStorage("distillation", 2, 1, self.obs, [6], "cpu"),
+            gradient_length=1,
+        )
+        for warmup, decay in ((1, 0), (-1, 4), (2, -1), (True, 2), (0, 1.5)):
+            with self.subTest(warmup=warmup, decay=decay):
+                with self.assertRaises(ValueError):
+                    alg.configure_guidance(warmup, decay)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,10 +1,26 @@
 # Optional feedback reference
 
-`FeedbackReferenceController` is an experimental geometric controller. CPU tests
-establish its observation and action contracts; they do **not** establish contact
-stability, physical success, or learned performance. The existing, physically
-tested `ReferenceController` is unchanged. Collection and evaluation do not select
-the feedback variant automatically.
+`FeedbackReferenceController` is an experimental geometric controller. Its first
+physical canonical-start check completed entry and exit in **8/8 independent
+scenes**, each at step 229, with no task failures or timeouts. The run took 54.37 s;
+the full configuration and terminal evidence are in
+[`validation/feedback_exit_canonical.json`](validation/feedback_exit_canonical.json).
+This establishes that one fixed-geometry reference rollout, not learned-policy
+performance or recovery from perturbations. CPU tests separately establish its
+observation and action contracts. Collection and evaluation do not select the
+feedback variant automatically.
+
+A subsequent physical collection executed independent Gaussian action noise
+with standard deviation 0.02 in normalized servo units. It retained **31/32
+successful entry/exit episodes** and 7,149 actual transitions across eight scenes
+in 258.49 s. One episode failed at step 58 because needle/tissue coupling did not
+converge within its existing 160-trial limit (force residual 0.00064 N); none timed
+out. The solver tolerances were unchanged. The
+[collection report](validation/feedback_exit_noise002_collection.json) preserves
+all outcomes and source hashes. Clean feedback commands are imitation labels;
+noisy executed commands determine the real trajectory, rewards and action history.
+This collection still starts at the canonical pose and does not establish
+recovery from arbitrary resets or learned-policy success.
 
 ```python
 from isaaclab_suturebot.feedback_reference import (

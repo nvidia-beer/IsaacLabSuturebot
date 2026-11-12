@@ -59,6 +59,51 @@ iteration counter of zero because no PPO rollout/update has occurred. `run.json`
 records dataset hashes, collection provenance, fit losses and the explicit training
 method. `--fit-only` does not create physics workers or require CUDA.
 
+Optional early-episode weighting addresses the imbalance between a short initial
+recovery and many steady insertion actions:
+
+```bash
+python -m isaaclab_suturebot.pretrain --fit-only \
+  --dataset outputs/feedback_exit_exploration.npz --output logs/feedback_exit_bc \
+  --initial-steps 30 --initial-weight 10
+```
+
+Each actual recorded transition with zero-based episode `steps < initial_steps`
+receives the specified actor-loss weight; other transitions have weight one. The
+six-axis squared errors are averaged per transition, multiplied by these weights,
+then divided by the batch's sum of weights. This does not synthesize observations,
+alter labels or returns, or weight the critic loss. The default
+`--initial-weight 1` preserves the ordinary actor MSE objective exactly;
+`--initial-steps 0` also disables weighting. Increasing a weight is an optional
+fitting choice and does not establish successful physical control.
+
+Checkpoint metadata retains ordinary full-dataset `bc_action_mse_before/after`
+and adds weighted, initial and remaining action MSE, partition counts, and both
+weighting parameters. An empty partition has JSON `null` error. Epoch history
+reports ordinary and weighted actor losses separately; these are averages over
+the successive optimizer batches. `fitting_source_sha256` hashes the fitting
+module and teacher architecture configuration independently of the original
+collection's `task_reference_source_sha256`. Collection provenance remains intact
+when fitting code changes after a physical dataset was recorded.
+
+For schema 2 feedback demonstrations, `--velocity-dropout-probability 0.5` also
+provides an optional actor-only observation augmentation. It zeros raw velocity
+columns 7–12 in half the fitting examples on average, retains their feedback
+labels, and leaves critic observations/targets unchanged. These modified actor
+inputs are synthetic observations, not additional physical transitions. See
+[BC_AUGMENTATION.md](BC_AUGMENTATION.md) for the assumption and limitations.
+The default probability is zero. Final full-dataset and partitioned MSE still use
+unaltered recorded states after the checkpoint's observation mask; epoch actor
+losses instead describe the actual augmented fitting inputs. The helper's source
+hash is included in `fitting_source_sha256`.
+
+`--initial-action-std 0.05` optionally sets the checkpoint's initial stochastic
+PPO exploration standard deviation. The default remains `0.2`, and accepted
+values lie within the existing PPO range `[0.05, 0.3]`. This changes the saved
+Gaussian exploration parameter, not the deterministic actor means, fitting
+labels or physical action limits. PPO may subsequently learn that parameter.
+It does not guarantee that exploratory physical rollouts remain stable.
+
 To test whether cloning relies on copying the previous action, add
 `--mask-action-history` during fitting. This zeros only teacher-state columns
 30–35 before actor/critic normalization and fitting, retaining the 43-value
@@ -87,7 +132,8 @@ scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.pretrain \
   --dataset outputs/feedback_exit_exploration.npz --collect-only
 ```
 
-`0.02` is an illustrative exploration setting, not a validated gain. Noise is
+`0.02` is the setting used by the local collection reported below; it is not a
+general stability guarantee. Noise is
 independent seeded Gaussian noise in normalized six-axis action units, applied
 before clipping to `[-1, 1]`. Nonzero action noise requires the feedback reference;
 the clock reference is not used to label off-trajectory recovery states.
@@ -155,3 +201,117 @@ The 100-epoch checkpoint subsequently completed **0/8** exit episodes in a new
 reaching the exit. All eight timed out. See the
 [raw evaluation](validation/reference_initialized_teacher_100.json). The
 500-epoch fit has not established physical success either.
+
+## Feedback initialization with measured learned-policy success
+
+A separate feedback collection used canonical starts, eight worlds, four episodes
+per world, and action-noise standard deviation 0.02. It recorded 7,149 physical
+transitions: **31/32 successful demonstrations**, one failed episode and no timeouts.
+The failed episode remains in fitting. The
+[collection metadata](validation/feedback_exit_noise002_collection.json) records
+the actual source/configuration and events. This differs from the older clock
+dataset above; the following commands name the feedback dataset explicitly:
+
+```bash
+scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.pretrain \
+  --reference feedback --stage exit --num-envs 8 --episodes-per-env 4 \
+  --reset-position-noise 0 --action-noise-std 0.02 --seed 42 \
+  --dataset outputs/feedback_exit_noise002.npz --collect-only
+
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  .venv/bin/python -m isaaclab_suturebot.pretrain --fit-only \
+  --dataset outputs/feedback_exit_noise002.npz \
+  --output logs/feedback_exit_bc_weighted --epochs 500 --mask-action-history \
+  --initial-steps 30 --initial-weight 10 --velocity-dropout-probability 0.5 \
+  --initial-action-std 0.05
+
+scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.evaluate \
+  --controller teacher --stage exit \
+  --checkpoint logs/feedback_exit_bc_weighted/model_final.pt \
+  --output outputs/feedback_exit_bc_weighted.json \
+  --trace-output outputs/feedback_exit_bc_weighted_trace.npz
+```
+
+This learned checkpoint completed **8/8 canonical exit episodes**, each in 227
+control steps. The first entry occurred at step 60. Target errors were
+49.415–49.492 µm at first entry and 26.472–26.624 µm at the exit. Evaluation ran
+the deterministic MLP directly through the physical simulation; it did not use
+feedback-reference commands. It is a successful learned behavior-cloning teacher
+with **zero PPO updates**, not a PPO-trained teacher. The full
+[evaluation report](validation/feedback_exit_bc_weighted.json) and
+[fit metadata](validation/feedback_exit_bc_weighted_fit.json) bind this result to
+its exact checkpoint. Eight identical canonical starts establish repeatability
+across workers; disturbed starts and new geometry remain untested.
+
+The 500-epoch fit took 101.1 seconds on CPU and reached ordinary action MSE
+0.00013652, first-30-step MSE 0.00014524, and later MSE 0.00013517. Actor-only
+velocity augmentation, early-step weights and feedback exploration all changed
+relative to the failed clock fits. This experiment does not isolate their
+individual causal contributions. The default workflow remains ordinary PPO;
+reference initialization and these fitting settings are optional.
+
+Run the CPU preflight and trace comparison without starting physics workers:
+
+```bash
+CUDA_VISIBLE_DEVICES='' .venv/bin/python scripts/diagnose_reference_bc.py \
+  --dataset outputs/feedback_exit_noise002.npz \
+  --checkpoint logs/feedback_exit_bc_weighted/model_final.pt \
+  --feedback-report outputs/feedback_exit_canonical.json \
+  --output outputs/feedback_exit_bc_weighted_cpu_diagnosis.json
+
+CUDA_VISIBLE_DEVICES='' .venv/bin/python scripts/analyze_feedback_trace.py \
+  --trace outputs/feedback_exit_bc_weighted_trace.npz \
+  --dataset outputs/feedback_exit_noise002.npz \
+  --feedback-report outputs/feedback_exit_canonical.json \
+  --output outputs/feedback_exit_bc_weighted_trace_analysis.json \
+  --plot outputs/feedback_exit_bc_weighted_trace.png
+```
+
+The first script reports synthetic pose/velocity counterfactuals, including
+±0.2 mrad commanded-orientation probes; it does not simulate a closed loop or
+declare success. Its optional `--find-fixed-point` searches a synthetic ideal-servo
+model only. The second script audits actual physical trajectories and evaluates
+the reference offline for comparison. The learned rollout stayed below 12.66 µm
+off-arc position error and 0.686 mrad orientation error, without triggering the
+reference's recovery gates. Small command-orientation recovery was weak in the
+synthetic preflight, so the canonical success does not demonstrate disturbance
+rejection. [Trace analysis](validation/feedback_exit_bc_weighted_trace_analysis.json)
+and [waveforms](media/feedback_exit_bc_weighted_trace.png) retain these limits.
+
+## Evaluated PPO fine-tuning checkpoint
+
+The local teacher fine-tuning run started from the successful BC checkpoint:
+
+```bash
+scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.train \
+  --mode teacher --stage exit --num-envs 8 --iterations 128 --steps-per-env 32 \
+  --checkpoint logs/feedback_exit_bc_weighted/model_final.pt \
+  --output logs/exit_teacher_feedback
+```
+
+The 128-update request was interrupted after 29 logged updates, with both periodic
+and interruption checkpoints retained. It was not a completed 128-update run.
+The selected periodic `model_25.pt` has completed 26 PPO updates, corresponding
+to 6,656 physical rollout transitions (26 × 32 × 8). Its zero-based saved iteration
+index is 25. The selected checkpoint is separate from the later
+`model_interrupted.pt`; evaluation and downstream distillation must name the
+intended file explicitly.
+
+The selected teacher completed **8/8 canonical exit episodes** in 230–231 steps,
+with no failures or timeouts. Entry errors were 0.705803–0.705944 mm and exit errors
+0.525497–0.535468 mm, within the configured 1 mm tolerance. Both target errors were
+larger than the BC initializer's, and the trace shows larger deviations from
+the original arc and larger deformation/force diagnostics. Thus this checkpoint
+establishes successful task execution after PPO fine-tuning, **not an improvement
+over BC**, minimum tissue damage, or robustness to disturbed starts. The
+[evaluation](validation/exit_teacher_25.json),
+[interrupted training provenance](validation/exit_teacher_feedback_interrupted_run.json),
+[trace comparison](validation/exit_teacher_25_trace_analysis.json), and
+[exact artifact hashes](validation/exit_teacher_25_artifacts.json) preserve the
+distinction between initializer, selected checkpoint and interrupted run.
+
+One 32-step-per-world training collection took 298.093 seconds, with a 0.056-second
+optimizer update. The available saved states do not identify the cause or count
+adaptive/internal solver iterations; no sustained training-speed claim is made.
+The full comparison and reproduction command appear in [EXPERIMENTS.md](EXPERIMENTS.md).
+Stereo distillation remains a separate training and physical evaluation step.

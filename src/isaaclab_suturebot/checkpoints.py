@@ -187,6 +187,8 @@ def checkpoint_metadata(path):
     )
     if any(not isinstance(payload.get(key), dict) for key in model_keys):
         raise ValueError("Checkpoint model payload does not match its declared policy type")
+    if metadata["mode"] == "teacher" and any(key in payload for key in ("student_state_dict", "teacher_state_dict")):
+        raise ValueError("Teacher checkpoint contains an ambiguous distillation model payload")
     if metadata["mode"] == "student" and "actor_state_dict" in payload:
         raise ValueError("Student checkpoint contains an ambiguous teacher actor payload")
     with path.open("rb") as stream:

@@ -1,0 +1,48 @@
+{
+  "scope": "Native192 lifecycle check and geometric-reference physical extraction with strict whole-needle clearance; not learned extraction",
+  "target_repository_revision": "881df98",
+  "artifacts": {
+    "docs/validation/native_stereo_192.json": {
+      "original_path": "outputs/native_stereo_192/report.json",
+      "bytes": 2110,
+      "sha256": "8f383fc71554c7f4eff8c0aa1a7aca6ce018ff47abb9825e46ed456459188de8"
+    },
+    "docs/media/stereo_eight_scenes_192.png": {
+      "original_path": "outputs/native_stereo_192/stereo.png",
+      "bytes": 134716,
+      "sha256": "da7d1dfe143cd0948f97f48c1a82107886c31bf68f50668cca50c4c1c7975132"
+    },
+    "docs/validation/reference_extraction_certified.json": {
+      "original_path": "outputs/reference/extraction_certified.json",
+      "bytes": 2307305,
+      "sha256": "d95d7e9d8d53f64edd51ca8d2a28815ae3daa6a0daeb875ae6e30c4ac71b6124"
+    },
+    "docs/validation/reference_extraction_certified_clearance.json": {
+      "original_path": "outputs/reference/extraction_certified.clearance.json",
+      "bytes": 7566,
+      "sha256": "121c07e28e296fc071c32e990616c0abd28936af3897fa6cc9ab4727f3bfb1b7"
+    },
+    "docs/media/reference_extraction_certified.mp4": {
+      "original_path": "outputs/reference/extraction_certified.mp4",
+      "bytes": 294744,
+      "sha256": "06c444ca44b4b4ad863ec37961e2b0d80521f838034db72a18857cae92d1ee67"
+    },
+    "docs/media/reference_extraction_certified_final.png": {
+      "original_path": "outputs/reference/extraction_certified.final.png",
+      "bytes": 87603,
+      "sha256": "b9235b7028f1011bb548365480b45ce023dac7b970a1e445e0553243086d1896"
+    }
+  },
+  "task_implementation_sha256": {
+    "curriculum.py": "9d9d01e745b1017e233acad8d16862f54775a13e0074070f0ae4153280fe0a59",
+    "clearance.py": "11fd480c8df4979bba35214d008814b41581f335d91cd59b04e14f44c22f0b13",
+    "reference.py": "c3077cf575229f7162531562dc98742c2fe5ef3a4e12e98be2a487c84e11219b",
+    "rendering.py": "2f983b6aee7181b7ca510f4f67d5c6df8887defdc1670b1e15effbf8c4e31dc6"
+  },
+  "final_state_archive": {
+    "original_path": "outputs/reference/extraction_certified.final_state.npz",
+    "bytes": 4367268,
+    "sha256": "5f8851879dfff7cb62f33959ef4834efc629c172ea1631b2c041e2daae51f894",
+    "tracked_in_docs": false
+  }
+}

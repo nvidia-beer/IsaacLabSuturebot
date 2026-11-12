@@ -77,8 +77,12 @@ new online bound gives:
 | Step 840 pose | Actual saved deformed pad | +0.867066249 mm |
 
 The new rule rejects step 672 even with zero tissue displacement, and certifies
-the actual final state. A new physical run is needed to determine the first
-success step with the new rule and actual per-step deformation. These bounds
+the actual final state. A subsequent fresh physical run with actual per-step
+deformation first succeeded at step 700 in all eight scenes, with an online
+bound of 0.03211 mm; its [full trace](validation/reference_extraction_certified.json)
+and [final-state certificate](validation/reference_extraction_certified_clearance.json)
+retain the evidence. The older run's exact first certified step cannot be
+recovered without its intermediate tissue states. These bounds
 are conservative rather than exact distances. The raw check, input SHA256s,
 exact endpoint, and implementation hashes are in
 [the CPU regression report](validation/extraction_guard_archive_check.json).

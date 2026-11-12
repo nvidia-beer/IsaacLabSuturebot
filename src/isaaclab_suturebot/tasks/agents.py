@@ -60,12 +60,74 @@ class StatePPORunnerCfg(RslRlOnPolicyRunnerCfg):
 
 
 class BoundedTeacherDistillation(Distillation):
-    """Teacher labels match the bounded actions actually executed by the servo."""
+    """Bounded labels, with optional training-only teacher action guidance."""
+
+    guidance_warmup_updates = 0
+    guidance_decay_updates = 0
+
+    def configure_guidance(self, warmup_updates=0, decay_updates=0):
+        """Start a fresh action-guidance schedule; zero/zero is ordinary distillation."""
+        for value in (warmup_updates, decay_updates):
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                raise ValueError("Teacher guidance update counts must be nonnegative integers")
+        if warmup_updates and not decay_updates:
+            raise ValueError("Teacher guidance requires a positive decay count")
+        self.guidance_warmup_updates = warmup_updates
+        self.guidance_decay_updates = decay_updates
+        self.num_updates = 0
+
+    @property
+    def teacher_fraction(self):
+        if not self.guidance_decay_updates:
+            return 0.0
+        elapsed = max(0, self.num_updates - self.guidance_warmup_updates)
+        return max(0.0, 1.0 - elapsed / self.guidance_decay_updates)
+
+    def guidance_metadata(self):
+        return {
+            "schema_version": 1,
+            "warmup_updates": self.guidance_warmup_updates,
+            "decay_updates": self.guidance_decay_updates,
+            "completed_updates": self.num_updates,
+            "teacher_fraction": self.teacher_fraction,
+            "scope": "training actions only; student inference receives no teacher action or state",
+        }
 
     def act(self, obs):
         actions = super().act(obs)
         self.transition.privileged_actions = self.transition.privileged_actions.clamp(-1, 1)
+        fraction = self.teacher_fraction
+        if fraction:
+            # Blend bounded servo increments, not poses. The normal environment
+            # still executes the resulting action through the physical solver.
+            actions = (1 - fraction) * actions.clamp(-1, 1) + fraction * self.transition.privileged_actions
+            self.transition.actions = actions.detach()
         return actions
+
+    def update(self):
+        fraction = self.teacher_fraction
+        losses = super().update()
+        if self.guidance_decay_updates:
+            losses["teacher_fraction"] = fraction
+        return losses
+
+    def save(self):
+        payload = super().save()
+        payload["teacher_guidance"] = self.guidance_metadata()
+        return payload
+
+    def load(self, loaded_dict, load_cfg, strict):
+        resume_iteration = super().load(loaded_dict, load_cfg, strict)
+        guidance = loaded_dict.get("teacher_guidance")
+        if resume_iteration and guidance is not None:
+            if guidance.get("schema_version") != 1:
+                raise ValueError("Unsupported teacher guidance checkpoint schema")
+            self.configure_guidance(guidance["warmup_updates"], guidance["decay_updates"])
+            count = guidance["completed_updates"]
+            if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+                raise ValueError("Invalid teacher guidance checkpoint update count")
+            self.num_updates = count
+        return resume_iteration
 
 
 @configclass

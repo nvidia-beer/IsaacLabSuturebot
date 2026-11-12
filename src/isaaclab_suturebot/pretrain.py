@@ -322,7 +322,9 @@ def collect_reference(
     return metadata
 
 
-def teacher_algorithm(states, *, seed=42, learning_rate=3e-4, gamma=0.995, teacher_action_history=True):
+def teacher_algorithm(
+    states, *, seed=42, learning_rate=3e-4, gamma=0.995, teacher_action_history=True, initial_action_std=0.2
+):
     """Construct the actual configured PPO models/storage/optimizer on CPU."""
     import torch
     from rsl_rl.storage import RolloutStorage
@@ -331,11 +333,14 @@ def teacher_algorithm(states, *, seed=42, learning_rate=3e-4, gamma=0.995, teach
 
     from isaaclab_suturebot.tasks.agents import StatePPORunnerCfg, runner_config
 
+    if not np.isfinite(initial_action_std) or not 0.05 <= initial_action_std <= 0.3:
+        raise ValueError("Initial action standard deviation must lie in [0.05,0.3]")
     torch.manual_seed(seed)
     run_cfg = StatePPORunnerCfg()
     run_cfg.seed, run_cfg.device = seed, "cpu"
     run_cfg.algorithm.learning_rate = learning_rate
     run_cfg.algorithm.gamma = gamma
+    run_cfg.actor.distribution_cfg.init_std = float(initial_action_std)
     cfg = runner_config(run_cfg)
     values = torch.as_tensor(teacher_states(states, action_history=teacher_action_history), dtype=torch.float32)
     obs = TensorDict({"policy": values, "critic": values}, batch_size=[len(values)])
@@ -350,6 +355,39 @@ def teacher_algorithm(states, *, seed=42, learning_rate=3e-4, gamma=0.995, teach
     return algorithm, obs, cfg
 
 
+def initial_action_weights(steps, *, initial_steps=30, initial_weight=1.0):
+    """Weight actual early-episode labels without changing data or critic targets."""
+    if type(initial_steps) is not int or initial_steps < 0:
+        raise ValueError("Initial step count must be a nonnegative integer")
+    if not np.isfinite(initial_weight) or initial_weight <= 0 or initial_weight > float(np.finfo(np.float32).max):
+        raise ValueError("Initial action weight must be positive, finite and representable as float32")
+    steps = np.asarray(steps)
+    if steps.ndim != 1 or steps.dtype.kind not in "iu" or np.any(steps < 0):
+        raise ValueError("Episode steps must be a vector of nonnegative integers")
+    weights = np.where(steps < initial_steps, initial_weight, 1.0).astype(np.float32)
+    if np.any(weights <= 0):
+        raise ValueError("Initial action weight must be representable as positive float32")
+    return weights
+
+
+def weighted_action_mse(prediction, labels, weights):
+    """Mean six-axis squared error, normalized by the transition weights' sum."""
+    per_transition = (prediction - labels).square().mean(dim=-1)
+    return (per_transition * weights).sum() / weights.sum()
+
+
+def _action_mse_metrics(prediction, labels, weights, initial_mask):
+    import torch
+
+    per_transition = (prediction - labels).square().mean(dim=-1)
+    return {
+        "action_mse": float(torch.nn.functional.mse_loss(prediction, labels)),
+        "weighted_action_mse": float(weighted_action_mse(prediction, labels, weights)),
+        "initial_action_mse": float(per_transition[initial_mask].mean()) if initial_mask.any() else None,
+        "remaining_action_mse": float(per_transition[~initial_mask].mean()) if (~initial_mask).any() else None,
+    }
+
+
 def fit_teacher(
     dataset,
     output,
@@ -360,36 +398,57 @@ def fit_teacher(
     learning_rate=3e-4,
     fit_critic=True,
     mask_action_history=False,
+    initial_steps=30,
+    initial_weight=1.0,
+    velocity_dropout_probability=0.0,
+    initial_action_std=0.2,
 ):
     """Fit bounded reference labels, then save a genuine PPO-compatible checkpoint."""
     import torch
+
+    from isaaclab_suturebot.augmentation import actor_velocity_dropout, validate_velocity_dropout
 
     if epochs < 1 or batch_size < 1 or not np.isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("Fitting requires positive epochs, batch size and learning rate")
     if type(mask_action_history) is not bool:
         raise ValueError("mask_action_history must be boolean")
     arrays, provenance = load_dataset(dataset)
+    validate_velocity_dropout(velocity_dropout_probability, provenance=provenance)
+    weights = torch.as_tensor(
+        initial_action_weights(arrays["steps"], initial_steps=initial_steps, initial_weight=initial_weight)
+    )
+    initial_mask = torch.as_tensor(arrays["steps"] < initial_steps)
     algorithm, obs, configuration = teacher_algorithm(
         arrays["states"],
         seed=seed,
         learning_rate=learning_rate,
         gamma=provenance["discount"],
         teacher_action_history=not mask_action_history,
+        initial_action_std=initial_action_std,
     )
     algorithm.actor.update_normalization(obs)
     algorithm.critic.update_normalization(obs)
     labels = torch.as_tensor(arrays["actions"])
     returns = torch.as_tensor(arrays["returns"]).unsqueeze(-1)
     generator = torch.Generator().manual_seed(seed)
+    augmentation_generator = torch.Generator().manual_seed(seed)
     with torch.no_grad():
-        before = float(torch.nn.functional.mse_loss(algorithm.actor(obs), labels))
+        before = _action_mse_metrics(algorithm.actor(obs), labels, weights, initial_mask)
     history = []
     started = time.perf_counter()
     for epoch in range(epochs):
-        total_action_loss = total_value_loss = 0.0
+        total_action_loss = total_weighted_action_loss = total_value_loss = 0.0
         for indices in torch.randperm(len(labels), generator=generator).split(batch_size):
-            prediction = algorithm.actor(obs[indices])
-            actor_loss = torch.nn.functional.mse_loss(prediction, labels[indices])
+            actor_observations = actor_velocity_dropout(
+                obs[indices], velocity_dropout_probability, generator=augmentation_generator
+            )
+            prediction = algorithm.actor(actor_observations)
+            ordinary_actor_loss = torch.nn.functional.mse_loss(prediction, labels[indices])
+            actor_loss = (
+                ordinary_actor_loss
+                if initial_weight == 1.0 or initial_steps == 0
+                else weighted_action_mse(prediction, labels[indices], weights[indices])
+            )
             critic_loss = (
                 torch.nn.functional.mse_loss(algorithm.critic(obs[indices]), returns[indices])
                 if fit_critic
@@ -403,17 +462,19 @@ def fit_teacher(
                 list(algorithm.actor.parameters()) + list(algorithm.critic.parameters()), 1.0
             )
             algorithm.optimizer.step()
-            total_action_loss += float(actor_loss.detach()) * len(indices)
+            total_action_loss += float(ordinary_actor_loss.detach()) * len(indices)
+            total_weighted_action_loss += float(actor_loss.detach()) * float(weights[indices].sum())
             total_value_loss += float(critic_loss.detach()) * len(indices)
         history.append(
             {
                 "epoch": epoch + 1,
                 "action_mse": total_action_loss / len(labels),
+                "weighted_action_mse": total_weighted_action_loss / float(weights.sum()),
                 "return_mse": total_value_loss / len(labels),
             }
         )
     with torch.no_grad():
-        after = float(torch.nn.functional.mse_loss(algorithm.actor(obs), labels))
+        after = _action_mse_metrics(algorithm.actor(obs), labels, weights, initial_mask)
     with Path(dataset).open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
     metadata = {
@@ -429,6 +490,21 @@ def fit_teacher(
         "behavior_cloning_epochs": epochs,
         "fit_critic": fit_critic,
         "teacher_action_history": not mask_action_history,
+        "initial_steps": initial_steps,
+        "initial_weight": float(initial_weight),
+        "initial_transition_count": int(initial_mask.sum()),
+        "remaining_transition_count": int((~initial_mask).sum()),
+        "actor_loss_weighting": "per-transition weight for steps < initial_steps, normalized by batch weight sum",
+        "velocity_dropout_probability": float(velocity_dropout_probability),
+        "initial_action_std": float(initial_action_std),
+        "actor_observation_augmentation": {
+            "kind": "velocity_dropout",
+            "probability": float(velocity_dropout_probability),
+            "raw_state_columns": list(range(7, 13)),
+            "seed": seed if velocity_dropout_probability else None,
+            "scope": "synthetic actor observations with feedback labels; not physical transitions",
+            "critic_observations": "unaltered recorded observations after checkpoint observation mask",
+        },
         "iterations_completed_this_run": 0,
         "iteration_start": 0,
         "iteration_end": 0,
@@ -438,6 +514,10 @@ def fit_teacher(
         "demonstration_provenance": provenance,
         "dataset": str(Path(dataset).resolve()),
         "dataset_sha256": digest,
+        "fitting_source_sha256": {
+            name: hashlib.sha256(Path(__file__).parent.joinpath(name).read_bytes()).hexdigest()
+            for name in ("pretrain.py", "tasks/agents.py", "augmentation.py")
+        },
         "runner_configuration": configuration,
         "dataset_transitions": len(labels),
         "behavior_cloning_label_array": "actions",
@@ -452,8 +532,10 @@ def fit_teacher(
             "task_tolerance_m": provenance.get("task_tolerance_m"),
             "task_reference_source_sha256": provenance.get("task_reference_source_sha256"),
         },
-        "bc_action_mse_before": before,
-        "bc_action_mse_after": after,
+        **{f"bc_{name}_before": value for name, value in before.items()},
+        **{f"bc_{name}_after": value for name, value in after.items()},
+        "bc_metric_observations": "recorded states after checkpoint observation mask, without fitting augmentation",
+        "loss_history_observations": "actor fitting observations, including any requested velocity dropout",
         "loss_history": history,
         "evaluation_success_rate": None,
         "wall_seconds": time.perf_counter() - started,
@@ -499,6 +581,22 @@ def main():
     parser.add_argument("--epochs", type=int, default=100)
     parser.add_argument("--batch-size", type=int, default=256)
     parser.add_argument("--learning-rate", type=float, default=3e-4)
+    parser.add_argument("--initial-steps", type=int, default=30, help="Weight actor labels below this episode step")
+    parser.add_argument(
+        "--initial-weight", type=float, default=1.0, help="Positive early-episode actor loss weight; 1 is unchanged"
+    )
+    parser.add_argument(
+        "--velocity-dropout-probability",
+        type=float,
+        default=0.0,
+        help="Actor-only dropout of raw velocity columns 7:13; nonzero requires feedback demonstrations",
+    )
+    parser.add_argument(
+        "--initial-action-std",
+        type=float,
+        default=0.2,
+        help="Initial stochastic PPO action standard deviation in [0.05,0.3]; deterministic fitting is unchanged",
+    )
     parser.add_argument("--cpu-threads", type=int, default=4)
     parser.add_argument("--no-critic-fit", action="store_true")
     parser.add_argument(
@@ -544,6 +642,10 @@ def main():
             learning_rate=args.learning_rate,
             fit_critic=not args.no_critic_fit,
             mask_action_history=args.mask_action_history,
+            initial_steps=args.initial_steps,
+            initial_weight=args.initial_weight,
+            velocity_dropout_probability=args.velocity_dropout_probability,
+            initial_action_std=args.initial_action_std,
         )
         print(
             json.dumps(

@@ -1,10 +1,46 @@
 # What the validation establishes
 
-The installed project passed **258 tests and 163 subtests** on 12 November 2026,
-with the stereo renderer tested on CUDA. The pinned solver separately passed
-612 tests with five existing expected failures. Lint and format checks passed.
+The latest full project suite passed **358 tests and 201 subtests** in 12.66
+seconds on 12 November 2026, with the stereo renderer tested on CUDA. This
+supersedes the earlier 330-test run and separate 28-test training-options check;
+it describes the tested revision, not subsequent pending changes. The pinned
+solver separately passed 612 tests with five existing expected failures. Lint
+and format checks passed for the verified changes.
 See [learning experiments](EXPERIMENTS.md) for actual teacher/student outcomes;
 test counts alone are not evidence of task mastery.
+
+## Current physical and learned outcomes
+
+- The required eight-scene gate passed before curriculum training. A later
+  sixteen-scene free-space gate also passed; its contact/reset benchmark did
+  not complete. Eight scenes remain the training default.
+- The PPO approach teacher completed 8/8 evaluations from independently perturbed
+  free-air starts. The image-only two-frame stereo student also completed 8/8;
+  blank and swapped image inputs each produced 0/8. These establish image and
+  eye-order sensitivity for this scene, not general stereo depth estimation.
+  A fresh [video evaluation](validation/approach_stereo_video.json) repeated 8/8
+  approach successes in 13–22 control steps. The
+  [saved learned-policy clip](media/approach_stereo_evaluation.mp4) contains 11
+  sampled frames at 30 fps (0.367 seconds), followed by a two-second result slate.
+  Its eight scene panes each contain left/right 192×144 views; completed panes
+  hold their last sampled pre-action images.
+- The feedback-initialized BC state teacher completed 8/8 canonical entry/exit
+  episodes with zero PPO updates. Its selected PPO fine-tuning checkpoint also
+  completed 8/8 after 26 updates, with larger target errors and reference-arc
+  deviations. Both are state teachers, not camera-only exit policies.
+- **Learned stereo entry/exit remains unachieved.** The latest training attempt
+  stopped after a worker failure; there is no successful physical exit-student
+  evaluation to report. Existing approach results cannot substitute for it.
+- The geometric reference completed full-needle extraction in 8/8 scenes under
+  the strict whole-shaft clearance check. This is physical reachability evidence,
+  not learned extraction or thread pull-through.
+
+The [experiment reports](EXPERIMENTS.md) retain exact model identities, episode
+outcomes, numerical traces and the interrupted PPO run's metadata. Contact-stage
+evaluations use identical canonical starts and one configured pair; random seed
+changes alone do not test geometric robustness. A 298-second PPO collection
+batch and the later worker failure also prevent a sustained training-throughput
+claim. Their causes remain under investigation.
 
 The scaling prerequisite is a measured run of at least eight independently owned
 MuJoCo needle/FEM tissue scenes. Commands are submitted to every worker before results
@@ -111,6 +147,11 @@ Final checkpoints embed run metadata. RSL-RL's periodic checkpoints use the adja
 Resume into a new output directory: training rejects overwriting an existing
 run or checkpoint directory so older task metadata remains intact.
 Malformed metadata and model payloads inconsistent with their policy type are rejected.
+An explicitly requested [student weight transfer](STUDENT_INITIALIZATION.md)
+can initialize a new stage from a prior student's weights. It separately validates
+the prior camera/input/physics contract, loads the new requested-stage teacher,
+and retains a fresh student optimizer and iteration counter. This is distinct
+from ordinary same-stage resumption and carries no prior success claim forward.
 Older student input contracts are inferred only from their recorded runner observation
 groups. Older single-frame camera metadata implies one frame and cannot silently load
 into the two-frame default. Training metadata records the restored iteration index and
@@ -128,6 +169,13 @@ configurations, seed, episode outcomes and the actual rendered camera calibratio
 State/reference controllers record a null camera and explicitly mark camera
 observations disabled. Incomplete episodes remain null and count against the requested
 episode denominator; they are never silently omitted from the reported success rate.
+The optional [numerical trace](EVALUATION_TRACES.md) records pre-action snapshots
+and executed actions with post-step task metrics. Its first-episode mask excludes
+later automatic resets. Optional [student video](EVALUATION_VIDEO.md) records
+the actual post-ablation newest left/right policy images, with completed panes
+held and explicitly labeled as sampled pre-action views. Encoder cleanup and
+atomic publication are tested, including a short real ffmpeg encode. These
+recording contracts do not themselves establish policy success.
 
 For a learned student, repeat evaluation with the same seed/checkpoint and
 `--stereo-ablation blank` or `--stereo-ablation swap`. These diagnostics replace only

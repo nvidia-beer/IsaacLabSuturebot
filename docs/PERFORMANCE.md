@@ -39,6 +39,34 @@ records the private daemon, eight active scene contexts, and successful shutdown
 MPS preserves the physical model and solver settings. Floating point summation
 order can change: runs were physically consistent, but were not bitwise identical.
 
+## Sixteen-scene trial
+
+A separate [sixteen-scene scaling gate](validation/scaling16.json) passed all
+checks with the unchanged physical model: sixteen distinct worker processes,
+overlapping worker execution intervals on every measured step, finite states,
+positive tetrahedral volumes, fixed boundaries, independent action responses,
+and selective reset isolation. It measured 161.71 aggregate environment steps
+per second, or 10.107 vector steps per second, during 120 free-space steps after
+eight warmup steps. Startup took 17.72 seconds. This proves sixteen concurrent
+scenes for that workload; it does not establish the same throughput in contact.
+
+The subsequent 340-step contact trial reached the selected-scene reset timing
+block before its 160-second time limit interrupted it. At the last printed
+sample, zero-based frame 320, all sixteen scenes were outside tissue with three
+entries, three exits, and no reported physical failure. That version of the
+script wrote its JSON only after resets, so the full per-frame timings, final validation flags,
+and reset results were lost. The [raw log](validation/contact16_incomplete.log)
+and [explicitly incomplete diagnostic](validation/contact16_incomplete.json)
+are retained; there is no completed contact-throughput result for sixteen.
+A concurrent CPU fitting job was permitted, so this was also not an isolated
+CPU performance comparison. The two bounded commands took about 202 seconds
+including startup and cleanup. Eight scenes remain the training default.
+
+The original `outputs/scaling.json` is unchanged. The new gate is
+`outputs/scaling16.json`; a future sixteen-scene training run would need to
+select it explicitly with `--gate outputs/scaling16.json`. No contact or solver
+tolerance was relaxed for this trial.
+
 ## Use MPS
 
 The optional launcher starts a daemon in a fresh private temporary directory,
@@ -72,6 +100,38 @@ To reproduce the contact workload and reset checks:
 scripts/with_mps.sh uv run --locked python scripts/benchmark_contact.py \
   --envs 8 --frames 340 --reset-timing --output logs/contact_8_mps.json
 ```
+
+The benchmark now atomically checkpoints its versioned JSON report immediately
+after physical stepping, before any reset call. It then checkpoints every
+validated selected reset, the all-scene reset, and final cleanup. The physical
+measurements and per-frame timings therefore survive an interrupted reset test.
+An atomic replacement prevents a partial write from corrupting the previous
+checkpoint; nonfinite failure metadata is represented as JSON `null`.
+
+Inspect completion fields before interpreting a result:
+
+- `physical_complete` says all requested frames ran. `physical_passed` also
+  requires finite state, entry and exit in every scene, and no physical failure.
+- `reset.requested` distinguishes an omitted reset test. `reset.completed` is
+  true only after all three selected resets, neighbor isolation, and the
+  all-scene reset have been validated. The selected trial count and timing list
+  show partial progress; unverified checks and timings remain `null`.
+- `status=complete` and `phase=finished` require successful physical validation
+  and completed cleanup. A caught interruption records `status=interrupted`
+  with its active phase. A hard termination can leave `status=running`; its
+  saved physics data remains usable, but later phases are not established.
+
+Exact reset comparisons cover observed needle pose, commanded target pose,
+needle velocity, tissue positions, and tissue velocities. Entry/exit counts and
+physical time must return to zero; reported failure reason and interaction
+status, when present, must match initialization. Neighbor checks compare those
+same observed arrays plus their diagnostics and event histories. These checks
+do not establish equality of every hidden nonlinear-solver buffer; the report
+records this observation scope explicitly.
+
+The CLI returns a nonzero status for failed physical validation and propagates
+interruptions. The old incomplete sixteen-scene artifact above cannot be
+recovered by this reporting change; it requires a fresh benchmark.
 
 ## Reset cost and remaining bottlenecks
 
@@ -139,7 +199,27 @@ criterion and does **not** establish whole-shaft clearance at step 672. A later
 CPU check found a negative rest-pad capsule bound at that pose. The certificate
 above applies to the saved final state at step 840. The current online guard
 rejects step 672 and certifies the actual saved final state in all eight scenes;
-its first success time requires a new physical run with per-step tissue state.
+the archived intermediate tissue state is insufficient to recover its exact
+first certified success time retrospectively.
+
+A fresh run with the strict online guard completed **8/8 scenes**, first
+succeeding at step 700 (11.6667 s) with an online lower bound of 0.03211 mm in
+each scene. At the saved final step 840, every scene had zero engagement,
+unchanged fixed nodes, and a direct whole-capsule clearance bound of at least
+0.867072 mm. The minimum tetrahedral volume ratio was 0.999984974. The CPU checker
+verified the new archive's SHA256 and embedded metadata against its report.
+See the [new physical trace](validation/reference_extraction_certified.json),
+[clearance certificate](validation/reference_extraction_certified_clearance.json),
+and [stereo video](media/reference_extraction_certified.mp4). These establish
+reference reachability, not learned-policy extraction.
+
+The run simulated 14 seconds in 118.83 seconds including worker startup,
+rendering, and video encoding: approximately 56.55 aggregate environment steps
+per wall second. Its 421-frame video includes the initial state and plays at
+30 fps, so the encoded duration is 14.033 seconds. The saved state remains in
+`outputs/reference/extraction_certified.final_state.npz`; the
+[artifact manifest](validation/extraction_certified_artifacts.json) records its
+hash alongside the tracked reports, video, preview, and task implementation.
 
 Record a new video and preserve its actual final state with:
 
@@ -167,8 +247,8 @@ The checker reconstructs the entire pad using the final active tissue positions
 and the unchanged inactive regions. It verifies a closed, consistently oriented
 surface and tests the full authored needle capsule chain. Exact point-to-triangle
 distances at polyline samples give a conservative continuous clearance bound
-after subtracting the capsule radius, half the maximum sample gap, and a 1 nm
-numerical margin. A winding-number test distinguishes an outside needle from one
+after subtracting the capsule radius, half the maximum sample gap, a raw
+quaternion normalization allowance, and a 1 nm numerical margin. A winding-number test distinguishes an outside needle from one
 fully embedded inside tissue. Positive tetrahedral volumes, finite state, exact
 fixed positions, physical completion evidence, and shaft release are also required.
 Exit status is zero only when every scene passes; failed checks return one and

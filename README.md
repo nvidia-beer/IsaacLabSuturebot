@@ -5,7 +5,7 @@ stereo cameras**. A privileged state policy learns with PPO, then a camera stude
 learns from that teacher on the states the student visits, following the
 [NVIDIA tutorial](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/2026-10.0/train-a-robot-arm/index.html).
 
-![Eight physical scenes: left and right camera in each row](docs/media/stereo_eight_scenes.png)
+![Eight physical scenes: left and right camera in each row](docs/media/stereo_eight_scenes_192.png)
 
 The current primitive is a curved needle driven by a finite Cartesian force/torque
 servo through deformable FEM tissue: the held-needle part of the
@@ -17,6 +17,49 @@ The original bundled `suturebot_rig.usda` also contains two actual PSM joint
 chains with finite drives. A [CPU actuation diagnostic](docs/ARTICULATION.md)
 verifies those available articulations; they are not connected to this training
 backend's needle or tissue.
+
+## Verified results and remaining work
+
+Eight physical scenes passed the scaling gate before curriculum work began.
+The following learned-policy results use the implemented single-pair simulator:
+
+| Evaluated controller | Result | Selected local checkpoint |
+| --- | --- | --- |
+| PPO state approach teacher | 8/8 approaches from 0.7 mm reset perturbations | `logs/approach_teacher/model_125.pt` |
+| Image-only stereo approach student | 8/8 approaches; blank and swapped inputs each 0/8 | `logs/approach_stereo_192/model_final.pt` |
+| State entry/exit teacher, behavior cloning | 8/8 canonical exits; zero PPO updates | `logs/feedback_exit_bc_weighted/model_final.pt` |
+| State entry/exit teacher, PPO fine-tuning | 8/8 canonical exits after 26 PPO updates | `logs/exit_teacher_feedback/model_25.pt` |
+| Stereo entry/exit student | **Not yet achieved or evaluated successfully** | No validated exit-student checkpoint |
+
+The latest stereo exit training attempt stopped after a worker failure and is
+under diagnosis. The evaluated PPO exit teacher has larger target errors than
+its BC initializer, although both satisfy the 1 mm task tolerance. Later-stage
+trials all use the canonical start; they do not establish robustness to new
+starts, anatomy or cameras. The camera approach results do not establish learned
+insertion/exit, and the existing extraction video uses a geometric reference.
+See [complete experiments and raw evidence](docs/EXPERIMENTS.md) for exact
+checkpoints, errors, interrupted runs and limits.
+
+Open the existing local previews without launching physics:
+
+```bash
+cd /home/beer/Dev/Robotics/IsaacLabSuturebot
+xdg-open docs/media/stereo_eight_scenes_192.png
+# Learned stereo approach: 8/8 successful first episodes, then the outcome slate.
+xdg-open docs/media/approach_stereo_evaluation.mp4
+# Geometric reference, not a learned policy: full needle extraction in eight scenes.
+xdg-open docs/media/reference_extraction_certified.mp4
+```
+
+The [learned approach clip](docs/media/approach_stereo_evaluation.mp4) is about
+98 KiB: 0.367 seconds of sampled policy input plus a two-second outcome slate.
+It shows eight scenes with two 192×144 eye views each, not learned insertion or
+exit. Its [fresh evaluation report](docs/validation/approach_stereo_video.json)
+records 8/8 successes in 13–22 control steps and 34.21 seconds of wall time.
+The stereo preview is about 132 KiB and the certified reference video about
+288 KiB. Selected weights and numerical traces remain in ignored `logs/` and
+`outputs/` directories; keep each periodic checkpoint's adjacent `run.json` when
+copying it. The current stereo approach checkpoint is approximately 34 MiB.
 
 ## Install
 
@@ -71,8 +114,11 @@ scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-train --mode teac
 These are independently owned process scenes. Contact, host synchronization and
 physical resets remain bottlenecks. See [performance and reproducible
 benchmarks](docs/PERFORMANCE.md) and [validation](docs/VALIDATION.md).
+These benchmark rates are not sustained training throughput: a later PPO rollout
+collection took 298 seconds, and sixteen-scene contact/reset timing remains
+incomplete despite a successful sixteen-scene free-space gate.
 
-The [eight-scene stereo reference video](docs/media/reference_extraction.mp4)
+The [eight-scene stereo reference video](docs/media/reference_extraction_certified.mp4)
 shows physical insertion and complete needle extraction. It uses a geometric
 reference controller. [Learning experiments](docs/EXPERIMENTS.md) separately
 report the evaluated PPO and camera policies.
@@ -100,12 +146,43 @@ Resume with `--checkpoint` and a fresh `--output` directory. Existing run
 directories are protected because periodic checkpoints depend on their original
 `run.json` for task and observation metadata.
 
+Optional workflows are documented separately:
+
+- [Reference-informed teacher initialization](docs/REFERENCE_INITIALIZATION.md):
+  real physical demonstrations, CPU behavior cloning, then optional PPO.
+- [Student weight transfer between stages](docs/STUDENT_INITIALIZATION.md):
+  `--student-initial-checkpoint` transfers a prior student's weights while using
+  the new stage's separately selected teacher and a fresh optimizer.
+- [Teacher action guidance](docs/TEACHER_GUIDANCE.md): optional warmup and decay
+  of teacher control during student training; evaluation uses the student alone.
+- [Teacher optimizer settings](docs/TRAINING_OPTIONS.md): explicit learning-rate
+  and schedule overrides applied after checkpoint loading.
+- [Numerical evaluation traces](docs/EVALUATION_TRACES.md) and
+  [student evaluation video](docs/EVALUATION_VIDEO.md): optional recordings with
+  first-episode accounting and exact checkpoint provenance.
+
+Evaluate the existing learned stereo **approach** checkpoint and record its actual
+policy images, including the newest left/right pair from its temporal input:
+
+```bash
+scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-evaluate \
+  --controller student --stage approach \
+  --checkpoint logs/approach_stereo_192/model_final.pt \
+  --output outputs/approach_student_video.json \
+  --video outputs/approach_student_video.mp4
+xdg-open outputs/approach_student_video.mp4
+```
+
+This command requires ffmpeg with libx264 and performs a fresh physical evaluation.
+Completed panes hold their last sampled pre-action view and are labeled; they
+are not presented as exact terminal states. A final slate reports actual outcomes.
+
 | Stage | Completion condition |
 | --- | --- |
 | `approach` | Recover the canonical pre-entry pose from a small free-air reset perturbation; any puncture fails the trial. |
 | `insert` | First accepted physical entry lies within 1 mm of the material entry goal. |
 | `exit` | Valid entry followed by an accepted outward exit within 1 mm of the exit goal. |
-| `extract` | Valid entry/exit, needle outside, negligible shaft engagement, low speed; this does not certify thread pull-through. |
+| `extract` | Valid entry/exit, certified clearance of the entire needle from the deformed pad, negligible shaft engagement and low speed; this does not certify thread pull-through. |
 
 Select later stages with `--stage insert`, `exit`, or `extract`. Promotion is
 explicit, not based on an iteration counter. Later stages start at the canonical
@@ -116,6 +193,9 @@ permanently fails the episode. Run a physical reachability reference separately:
 ```bash
 uv run --locked --extra isaaclab suturebot-evaluate --controller reference --stage exit --output outputs/reference_exit.json
 ```
+
+The extraction criterion uses a conservative geometric bound over the entire
+needle capsule and full pad. See the [clearance proof and archive checker](docs/EXTRACTION_CLEARANCE.md).
 
 ## Observations and controls
 

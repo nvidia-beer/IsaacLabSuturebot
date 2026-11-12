@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -18,10 +19,12 @@ from isaaclab_suturebot.pretrain import (
     discounted_returns,
     exploration_actions,
     fit_teacher,
+    initial_action_weights,
     load_dataset,
     save_dataset,
     teacher_algorithm,
     validate_dataset,
+    weighted_action_mse,
 )
 
 
@@ -270,6 +273,147 @@ class ReferenceDatasetTests(unittest.TestCase):
 
 
 class ReferenceFittingTests(unittest.TestCase):
+    def test_initial_action_std_changes_exploration_without_changing_actor_means(self):
+        arrays, _ = synthetic_dataset()
+        default, obs, _ = teacher_algorithm(arrays["states"])
+        low_noise, _, configuration = teacher_algorithm(arrays["states"], initial_action_std=0.05)
+        with torch.no_grad():
+            torch.testing.assert_close(default.actor(obs), low_noise.actor(obs), rtol=0, atol=0)
+        torch.testing.assert_close(low_noise.actor.distribution.log_std_param.exp(), torch.full((6,), 0.05))
+        self.assertEqual(configuration["actor"]["distribution_cfg"]["init_std"], 0.05)
+        for value in (0.049, 0.301, np.nan, np.inf):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                teacher_algorithm(arrays["states"], initial_action_std=value)
+
+    def test_initial_weights_follow_episode_steps_and_normalize_by_weight_sum(self):
+        weights = initial_action_weights(np.array([0, 0, 1, 1, 2, 2]), initial_steps=2, initial_weight=10)
+        np.testing.assert_array_equal(weights, [10, 10, 10, 10, 1, 1])
+        prediction = torch.tensor([[1.0] * 6, [3.0] * 6], requires_grad=True)
+        labels = torch.zeros_like(prediction)
+        weight = torch.tensor([10.0, 1.0])
+        loss = weighted_action_mse(prediction, labels, weight)
+        self.assertAlmostEqual(float(loss.detach()), 19 / 11, places=6)
+        torch.testing.assert_close(loss, weighted_action_mse(prediction, labels, weight * 7))
+        loss.backward()
+        torch.testing.assert_close(prediction.grad[0], torch.full((6,), 20 / 66))
+        torch.testing.assert_close(prediction.grad[1], torch.full((6,), 6 / 66))
+        uniform = torch.full_like(prediction, 2)
+        self.assertEqual(float(weighted_action_mse(uniform, labels, weight)), 4)
+
+    def test_initial_weight_options_reject_invalid_or_unrepresentable_values(self):
+        for steps in (-1, 1.5, True):
+            with self.subTest(steps=steps), self.assertRaises(ValueError):
+                initial_action_weights(np.array([0, 1]), initial_steps=steps)
+        for weight in (0, -1, np.nan, np.inf, 1e40, 1e-50):
+            with self.subTest(weight=weight), self.assertRaises(ValueError):
+                initial_action_weights(np.array([0, 1]), initial_weight=weight)
+
+    def test_weighted_fit_reports_unweighted_partition_metrics_and_separate_source_hashes(self):
+        import isaaclab_suturebot.pretrain as pretrain
+
+        previous_threads = torch.get_num_threads()
+        torch.set_num_threads(1)
+        self.addCleanup(torch.set_num_threads, previous_threads)
+        arrays, metadata = synthetic_schema2()
+        metadata["task_reference_source_sha256"] = {"pretrain.py": "old-collection-source"}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            save_dataset(root / "data.npz", arrays, metadata)
+            report = fit_teacher(
+                root / "data.npz", root / "fit", epochs=2, batch_size=64, initial_steps=5, initial_weight=10
+            )
+            payload = torch.load(root / "fit/model_final.pt", map_location="cpu", weights_only=False)
+            algorithm, obs, _ = teacher_algorithm(arrays["states"])
+            algorithm.load(payload, None, strict=True)
+            with torch.no_grad():
+                error = (algorithm.actor(obs) - torch.as_tensor(arrays["actions"])).square().mean(dim=-1)
+            initial = arrays["steps"] < 5
+            expected_weighted = float((10 * error[initial].sum() + error[~initial].sum()) / (10 * 40 + 88))
+        self.assertAlmostEqual(report["bc_action_mse_after"], float(error.mean()), places=8)
+        self.assertAlmostEqual(report["bc_weighted_action_mse_after"], expected_weighted, places=8)
+        self.assertAlmostEqual(report["bc_initial_action_mse_after"], float(error[initial].mean()), places=8)
+        self.assertAlmostEqual(report["bc_remaining_action_mse_after"], float(error[~initial].mean()), places=8)
+        self.assertEqual(report["initial_transition_count"], 40)
+        self.assertEqual(report["remaining_transition_count"], 88)
+        self.assertEqual(report["initial_steps"], 5)
+        self.assertEqual(report["initial_weight"], 10)
+        self.assertEqual(report["demonstration_provenance"], metadata)
+        self.assertEqual(
+            report["environment_configuration"]["task_reference_source_sha256"]["pretrain.py"], "old-collection-source"
+        )
+        for name in ("pretrain.py", "tasks/agents.py", "augmentation.py"):
+            expected = hashlib.sha256(Path(pretrain.__file__).parent.joinpath(name).read_bytes()).hexdigest()
+            self.assertEqual(report["fitting_source_sha256"][name], expected)
+        self.assertIn("weighted_action_mse", report["loss_history"][0])
+
+    def test_velocity_dropout_fitting_keeps_real_critic_targets_and_reports_real_state_mse(self):
+        previous_threads = torch.get_num_threads()
+        torch.set_num_threads(1)
+        self.addCleanup(torch.set_num_threads, previous_threads)
+        arrays, metadata = synthetic_schema2()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            dataset = root / "data.npz"
+            save_dataset(dataset, arrays, metadata)
+            original_dataset = dataset.read_bytes()
+            baseline = fit_teacher(dataset, root / "baseline", epochs=1, batch_size=128)
+            report = fit_teacher(dataset, root / "dropout", epochs=1, batch_size=128, velocity_dropout_probability=1)
+            self.assertEqual(dataset.read_bytes(), original_dataset)
+            payload = torch.load(root / "dropout/model_final.pt", map_location="cpu", weights_only=False)
+            algorithm, obs, _ = teacher_algorithm(arrays["states"])
+            algorithm.load(payload, None, strict=True)
+            with torch.no_grad():
+                actual_mse = float(
+                    torch.nn.functional.mse_loss(algorithm.actor(obs), torch.as_tensor(arrays["actions"]))
+                )
+        self.assertEqual(baseline["loss_history"][0]["return_mse"], report["loss_history"][0]["return_mse"])
+        self.assertNotEqual(baseline["loss_history"][0]["action_mse"], report["loss_history"][0]["action_mse"])
+        self.assertAlmostEqual(report["bc_action_mse_after"], actual_mse, places=8)
+        self.assertEqual(report["velocity_dropout_probability"], 1)
+        self.assertEqual(report["actor_observation_augmentation"]["raw_state_columns"], list(range(7, 13)))
+        self.assertEqual(report["demonstration_provenance"], metadata)
+        self.assertIn("without fitting augmentation", report["bc_metric_observations"])
+
+    def test_fitting_rejects_velocity_dropout_before_models_for_legacy_clock_labels(self):
+        arrays, metadata = synthetic_dataset()
+        with tempfile.TemporaryDirectory() as directory:
+            dataset = Path(directory) / "data.npz"
+            save_dataset(dataset, arrays, metadata)
+            with patch("isaaclab_suturebot.pretrain.teacher_algorithm") as construct:
+                with self.assertRaises(ValueError):
+                    fit_teacher(dataset, Path(directory) / "fit", velocity_dropout_probability=0.5)
+                construct.assert_not_called()
+
+    def test_default_weight_is_unchanged_and_critic_loss_remains_unweighted(self):
+        previous_threads = torch.get_num_threads()
+        torch.set_num_threads(1)
+        self.addCleanup(torch.set_num_threads, previous_threads)
+        arrays, metadata = synthetic_dataset()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            save_dataset(root / "data.npz", arrays, metadata)
+            reports, payloads = [], []
+            for index, options in enumerate(
+                ({}, {"initial_steps": 0, "initial_weight": 10}, {"initial_steps": 5, "initial_weight": 10})
+            ):
+                output = root / str(index)
+                reports.append(fit_teacher(root / "data.npz", output, epochs=1, batch_size=128, **options))
+                payloads.append(torch.load(output / "model_final.pt", map_location="cpu", weights_only=False))
+        # The default branch uses the original F.mse_loss expression exactly.
+        for name in ("actor_state_dict", "critic_state_dict"):
+            for key, tensor in payloads[0][name].items():
+                torch.testing.assert_close(tensor, payloads[1][name][key], rtol=0, atol=0)
+        self.assertEqual(reports[0]["initial_steps"], 30)
+        self.assertEqual(reports[0]["initial_weight"], 1)
+        self.assertIsNone(reports[0]["bc_remaining_action_mse_after"])
+        self.assertIsNone(reports[1]["bc_initial_action_mse_after"])
+        # One full-dataset batch sees identical critic predictions/returns before
+        # the first update, even though the third fit weights its actor errors.
+        self.assertEqual(reports[0]["loss_history"][0]["return_mse"], reports[2]["loss_history"][0]["return_mse"])
+        self.assertNotEqual(
+            reports[2]["loss_history"][0]["action_mse"], reports[2]["loss_history"][0]["weighted_action_mse"]
+        )
+
     def test_schema2_actor_loss_uses_clean_labels_not_noisy_execution(self):
         previous_threads = torch.get_num_threads()
         torch.set_num_threads(1)
@@ -345,7 +489,9 @@ class ReferenceFittingTests(unittest.TestCase):
             root = Path(directory)
             dataset = root / "synthetic.npz"
             save_dataset(dataset, arrays, metadata)
-            report = fit_teacher(dataset, root / "fit", epochs=24, batch_size=64, fit_critic=True)
+            report = fit_teacher(
+                dataset, root / "fit", epochs=24, batch_size=64, fit_critic=True, initial_action_std=0.05
+            )
             self.assertLess(report["bc_action_mse_after"], report["bc_action_mse_before"] * 0.3)
             checkpoint = root / "fit/model_final.pt"
             validated = validate_checkpoint(
@@ -362,6 +508,8 @@ class ReferenceFittingTests(unittest.TestCase):
             self.assertTrue(payload["optimizer_state_dict"]["state"])
             restored, obs, _ = teacher_algorithm(arrays["states"], seed=99)
             self.assertTrue(restored.load(payload, None, strict=True))
+            self.assertEqual(report["initial_action_std"], 0.05)
+            torch.testing.assert_close(restored.actor.distribution.log_std_param.exp(), torch.full((6,), 0.05))
             with torch.no_grad():
                 prediction = restored.actor(obs)
                 loss = float(torch.nn.functional.mse_loss(prediction, torch.as_tensor(arrays["actions"])))

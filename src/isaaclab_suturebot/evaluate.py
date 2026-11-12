@@ -88,6 +88,9 @@ def main():
     parser.add_argument(
         "--trace-output", type=Path, help="Optional numerical state/action/outcome .npz archive; no images are stored"
     )
+    parser.add_argument(
+        "--video", type=Path, help="Optional student policy-input .mp4; samples every two control steps"
+    )
     parser.add_argument("--episode-seconds", type=float, help="Default: 14 for extraction, 12 for other stages")
     parser.add_argument("--camera-source", choices=("auto", "recording"), default="auto")
     parser.add_argument("--image-size", nargs=2, type=int, metavar=("WIDTH", "HEIGHT"))
@@ -115,6 +118,19 @@ def main():
         args.trace_output.suffix.lower() != ".npz" or args.trace_output.resolve() == args.output.resolve()
     ):
         raise SystemExit("Trace output must be a separate .npz file")
+    ffmpeg = None
+    if args.video:
+        if args.controller != "student":
+            raise SystemExit("Evaluation video requires --controller student")
+        if args.video.suffix.lower() != ".mp4" or args.video.resolve() in {
+            args.output.resolve(),
+            args.checkpoint.resolve(),
+            args.trace_output.resolve() if args.trace_output else None,
+        }:
+            raise SystemExit("Video output must be a separate .mp4 file")
+        from isaaclab_suturebot.evaluation_video import require_ffmpeg
+
+        ffmpeg = require_ffmpeg()
     from isaaclab_suturebot.scaling import validate_gate
 
     gate = validate_gate(args.gate, num_envs=args.num_envs)
@@ -161,9 +177,11 @@ def main():
     camera_metadata = None
     runner_configuration = None
     trace = None
-    if args.trace_output:
+    video = video_metadata = None
+    if args.trace_output or args.video:
         from isaaclab_suturebot.evaluation_trace import EvaluationTrace, file_sha256
 
+    if args.trace_output:
         trace = EvaluationTrace(args.num_envs)
     started = time.perf_counter()
     with launch_simulation(cfg, {"visualizer": ["none"], "device": args.device}):
@@ -185,14 +203,31 @@ def main():
                 runner_cls = DistillationRunner if args.controller == "student" else OnPolicyRunner
                 runner = runner_cls(env, runner_configuration, log_dir=None, device=args.device)
                 runner.load(str(args.checkpoint))
-                if trace is not None and file_sha256(args.checkpoint) != checkpoint_info["validated_checkpoint_sha256"]:
+                if (trace is not None or args.video) and file_sha256(args.checkpoint) != checkpoint_info[
+                    "validated_checkpoint_sha256"
+                ]:
                     raise ValueError("Checkpoint changed between provenance validation and loading")
                 policy = runner.get_inference_policy(device=args.device)
             reference = ReferenceController(base.geometry, base.pool.config, stage=args.stage)
+            if args.video:
+                from isaaclab_suturebot.evaluation_video import EvaluationVideo
+
+                video = EvaluationVideo(
+                    args.video,
+                    num_envs=args.num_envs,
+                    frame_dt=base.pool.config.frame_dt,
+                    checkpoint=args.checkpoint,
+                    stage=args.stage,
+                    ablation=args.stereo_ablation,
+                    ffmpeg=ffmpeg,
+                )
             for step in range(base.max_episode_length + 2):
                 with torch.inference_mode():
                     if args.controller in ("teacher", "student"):
-                        actions = policy(ablate_stereo_observations(obs, args.stereo_ablation))
+                        policy_observations = ablate_stereo_observations(obs, args.stereo_ablation)
+                        if video is not None:
+                            video.capture(policy_observations["stereo_rgb"], step=step, results=results)
+                        actions = policy(policy_observations)
                     elif args.controller == "reference":
                         actions = torch.as_tensor(reference(base.snapshots), device=args.device)
                     else:
@@ -217,8 +252,14 @@ def main():
                         }
                 if all(item is not None for item in results):
                     break
+            if video is not None:
+                video_metadata = video.finish(results)
         finally:
-            env.close()
+            try:
+                if video is not None:
+                    video.abort()
+            finally:
+                env.close()
     report = evaluation_report(
         args=args,
         gate=gate,
@@ -229,6 +270,8 @@ def main():
         results=results,
         wall_seconds=time.perf_counter() - started,
     )
+    if video_metadata is not None:
+        report["video"] = video_metadata
     if trace is not None:
         report["trace"] = trace.save(args.trace_output, report)
     args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,61 @@
+# Learned student evaluation video
+
+Student evaluation can save the stereo observations already supplied to the
+policy, alongside the ordinary first-episode report:
+
+```bash
+scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.evaluate \
+  --controller student --stage exit \
+  --checkpoint logs/exit_stereo/model_final.pt \
+  --output outputs/exit_stereo_evaluation.json \
+  --video outputs/exit_stereo_evaluation.mp4 \
+  --trace-output outputs/exit_stereo_evaluation_trace.npz
+```
+
+The checkpoint path is an example; use a completed, compatible student checkpoint.
+The option is restricted to `--controller student`, which already renders images.
+It does not render an extra camera view, advance physics, or expose privileged
+state to the policy. Without `--video`, evaluation behavior is unchanged.
+`ffmpeg` with its `libx264` encoder and the existing Pillow dependency are required;
+encoder availability is checked before launching the simulation.
+
+The video samples the **actual post-ablation policy input before each action**,
+every two control steps, starting with step zero. It shows the newest left RGB
+and right RGB from the temporal observation; older history frames remain policy
+inputs but are not displayed. At a 60 Hz control rate the encoded rate is 30 fps.
+The normalized image values are rounded back to RGB bytes at native eye resolution.
+Labels are drawn outside the image panes, and H.264 introduces ordinary lossy
+compression. The video is a visual record, not a bit-exact archive of policy tensors.
+
+`--stereo-ablation blank` records the blank images actually seen by the policy.
+`--stereo-ablation swap` records the swapped eye slots actually seen by the policy.
+The caption identifies checkpoint filename, stage and ablation. “LEFT input” and
+“RIGHT input” refer to the policy's slots, so their physical camera origins are
+reversed in a swap experiment. No diagnostic labels are passed into the policy.
+
+Each world contributes only its first episode. When a world completes, its pane
+holds the last sampled **pre-action** view and is labeled with its first success,
+failure or timeout and terminal control step. Automatic-reset images never replace
+that pane. The held image may precede termination by up to two control steps; it
+is **not an exact terminal-state render**. Other worlds continue until their first
+episodes complete or the evaluation loop ends. A two-second final slate lists the
+real per-world outcomes, including incomplete episodes, without displaying a
+new simulation state. It adds presentation time after the sampled simulation video.
+
+The evaluation JSON's `video` section records the MP4 SHA-256, total frame count,
+sample count and indices, fps, control timestep, final-slate duration, last sampled
+step per world, first-episode outcomes and these sampling/holding conventions.
+The enclosing report records exact checkpoint identity, calibration, environment
+configuration and physics provenance. Optional numerical traces retain their
+existing pre-action/post-step conventions and include the video metadata.
+
+Encoding uses a private temporary directory beside the destination. The MP4 is
+published atomically only after ffmpeg exits successfully. Encoding or evaluation
+exceptions terminate and reap the encoder and remove unpublished temporary files;
+an existing destination is preserved on failed replacement. Video encoding adds
+CPU and transfer overhead to wall-clock performance measurements.
+
+CPU tests check current-eye channel order, actual blank/swap inputs, held first
+episodes across later reset observations, failure cleanup, and a short real MP4
+encode when ffmpeg is available. Those tests establish the recording contract;
+only a physical learned-policy evaluation can establish task success.

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "scope": "Canonical learned BC exit evaluation; zero PPO updates; files under logs/outputs stay local and are not embedded in Git",
+  "artifacts": [
+    {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/feedback_exit_bc_weighted_trace.npz",
+      "bytes": 391800,
+      "sha256": "f12d1e94a1b6173125d9190112b674d73634ac5bd1420733b779ede7637fde9b"
+    },
+    {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/feedback_exit_bc_weighted/model_final.pt",
+      "bytes": 2745284,
+      "sha256": "aefe4779926df83d77ca4fd7f4fd3696e3f3773dc007e6e01c24226c877366b6"
+    },
+    {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/feedback_exit_noise002.npz",
+      "bytes": 1292203,
+      "sha256": "927830afe4042c47e6f195274642f1052d76fa85e1f2477b9b8562b5a1988d5b"
+    },
+    {
+      "path": "docs/validation/feedback_exit_bc_weighted.json",
+      "bytes": 231161,
+      "sha256": "7106d2f0d3741dcbb5fa4c5e64c7e7be6acbf9ee7581b109039488925e8fe9b2"
+    },
+    {
+      "path": "docs/validation/feedback_exit_bc_weighted_fit.json",
+      "bytes": 205528,
+      "sha256": "da17504d2310f28418a1fb06e48231cd6e6f7dc125f36360513b758c7a1316be"
+    },
+    {
+      "path": "docs/validation/feedback_exit_bc_weighted_cpu_diagnosis.json",
+      "bytes": 49281,
+      "sha256": "636bc60139c56af20f7f3d6bdc34a0999a75279a9ab48fe8256f6471679db097"
+    },
+    {
+      "path": "docs/validation/feedback_exit_bc_weighted_trace_analysis.json",
+      "bytes": 101753,
+      "sha256": "397f31f9211f7cd08e58cfe78bad172ee2b9d5dab6409831e8beb48e4fcc10e2"
+    },
+    {
+      "path": "docs/media/feedback_exit_bc_weighted_trace.png",
+      "bytes": 212456,
+      "sha256": "1003df12925743ad3ad7ddaf65c11f7022074f14c85290c1bff36b61a2bcfbff"
+    },
+    {
+      "path": "scripts/diagnose_reference_bc.py",
+      "bytes": 12057,
+      "sha256": "8de32fa357cd609ad4331b35f5a32a02f2766c290bc6e849ea0d510208f8ca77"
+    },
+    {
+      "path": "scripts/analyze_feedback_trace.py",
+      "bytes": 7883,
+      "sha256": "a65eb8e32e080f8de88aeb55f0b3317b2eb812b9e326182452d4abe01d64e489"
+    }
+  ]
+}

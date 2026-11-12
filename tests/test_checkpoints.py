@@ -201,6 +201,35 @@ class CheckpointIdentityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ambiguous"):
             self.validate(controller="student")
 
+    def test_teacher_rejects_competing_distillation_keys_even_when_empty(self):
+        for key in ("student_state_dict", "teacher_state_dict"):
+            for value in (None, {}, {"weight": torch.tensor([2.0])}):
+                for controller in ("teacher", "student"):
+                    with self.subTest(key=key, value=value, controller=controller):
+                        self.save(
+                            payload={
+                                "infos": self.metadata,
+                                "actor_state_dict": {"weight": torch.tensor([1.0])},
+                                key: value,
+                            }
+                        )
+                        with self.assertRaisesRegex(ValueError, "ambiguous"):
+                            self.validate(controller=controller)
+
+    def test_ordinary_ppo_teacher_retains_critic_and_optimizer_payloads(self):
+        self.save(
+            payload={
+                "infos": self.metadata,
+                "actor_state_dict": {"weight": torch.tensor([1.0])},
+                "critic_state_dict": {"weight": torch.tensor([2.0])},
+                "optimizer_state_dict": {"state": {}, "param_groups": []},
+                "iter": 128,
+            }
+        )
+        for controller in ("teacher", "student"):
+            with self.subTest(controller=controller):
+                self.assertEqual(self.validate(controller=controller), self.expected())
+
     def test_student_stage_transfer_is_rejected_even_when_flag_is_true(self):
         self.save({**self.metadata, "mode": "student", "stage": "insert"})
         with self.assertRaisesRegex(ValueError, "Only a state teacher"):

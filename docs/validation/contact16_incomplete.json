@@ -1,0 +1,1761 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-12T01:34:51.441173+00:00",
+  "scope": "Bounded16-scene contact benchmark diagnostic; incomplete reset benchmark, not a completed performance report",
+  "status": "time_budget_exceeded_during_selected_reset",
+  "exit_code": 124,
+  "num_envs": 16,
+  "requested_physical_frames": 340,
+  "completed_physical_frames": null,
+  "physical_loop_completion_evidence": "Traceback at reset-timing block after physical loop; no logged failure break. Final in-memory report was not persisted.",
+  "initialization_s": 17.91901209799107,
+  "command_time_limit_s": 160,
+  "command_and_mps_cleanup_wall_s": 162.307902183,
+  "measured_env_steps_per_s": null,
+  "reset_timing": null,
+  "final_finite_state_validation": null,
+  "all_logged_scenes_entered_and_exited": true,
+  "any_logged_physical_failure": false,
+  "samples_are_every_20_frames_not_full_timings": true,
+  "samples": [
+    {
+      "zero_based_frame": 0,
+      "printed_step_wall_s": 0.418,
+      "scenes": [
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 20,
+      "printed_step_wall_s": 0.103,
+      "scenes": [
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 40,
+      "printed_step_wall_s": 0.102,
+      "scenes": [
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "approach",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 60,
+      "printed_step_wall_s": 2.311,
+      "scenes": [
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 0,
+          "exit_count": 0,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 80,
+      "printed_step_wall_s": 0.474,
+      "scenes": [
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 100,
+      "printed_step_wall_s": 0.413,
+      "scenes": [
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 120,
+      "printed_step_wall_s": 0.566,
+      "scenes": [
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 1,
+          "exit_count": 0,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 140,
+      "printed_step_wall_s": 0.437,
+      "scenes": [
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 160,
+      "printed_step_wall_s": 1.234,
+      "scenes": [
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        },
+        {
+          "status": "contact",
+          "entry_count": 1,
+          "exit_count": 1,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 180,
+      "printed_step_wall_s": 0.499,
+      "scenes": [
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 200,
+      "printed_step_wall_s": 0.542,
+      "scenes": [
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 220,
+      "printed_step_wall_s": 0.509,
+      "scenes": [
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        },
+        {
+          "status": "inserted",
+          "entry_count": 3,
+          "exit_count": 2,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 240,
+      "printed_step_wall_s": 0.522,
+      "scenes": [
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 260,
+      "printed_step_wall_s": 0.203,
+      "scenes": [
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 280,
+      "printed_step_wall_s": 0.164,
+      "scenes": [
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 300,
+      "printed_step_wall_s": 0.173,
+      "scenes": [
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "zero_based_frame": 320,
+      "printed_step_wall_s": 0.173,
+      "scenes": [
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        },
+        {
+          "status": "outside",
+          "entry_count": 3,
+          "exit_count": 3,
+          "failure_reason": null
+        }
+      ]
+    }
+  ],
+  "concurrent_cpu_work": "A separate CPU fitting job was permitted during this batch; this was not a controlled CPU-isolated performance comparison.",
+  "raw_log_sha256": "85be326292c08184e177229480347940121f762064e9945ea035b760764271e5",
+  "scaling16_report_sha256": "e8219973f0b7ad28ea453714477dfaa7dc384bbc59ff9f06a57022b388d128aa",
+  "preserved_scaling8_report_sha256": "300c5b8463735ce6a9e367ad0cb59beb8c13fd6810be776bb720efff79c4d25d",
+  "command": "scripts/with_mps.sh timeout --signal=INT --kill-after=10s 160s .venv/bin/python scripts/benchmark_contact.py --envs 16 --frames 340 --reset-timing --output outputs/contact16.json"
+}

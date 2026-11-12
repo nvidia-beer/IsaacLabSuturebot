@@ -1,4 +1,8 @@
-"""Optional geometric feedback reference; physical reachability is unvalidated.
+"""Optional geometric feedback reference for the single entry/exit trajectory.
+
+The canonical exit trajectory has passed eight-scene physical evaluation.
+Large-disturbance recovery and extraction require separate validation; see
+``docs/FEEDBACK_REFERENCE.md`` for the measured scope and noisy-rollout failures.
 
 Unlike :mod:`isaaclab_suturebot.reference`, phase advancement depends on the
 observed needle and commanded tool poses. No elapsed clock, previous call, or

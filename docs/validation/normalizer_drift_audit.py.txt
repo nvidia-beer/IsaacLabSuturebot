@@ -1,0 +1,96 @@
+"""CPU normalizer/weight counterfactuals; not simulated counterfactual rollouts."""
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from isaaclab_suturebot.checkpoints import checkpoint_metadata, teacher_action_history_contract
+from isaaclab_suturebot.pretrain import load_dataset, teacher_algorithm
+
+torch.set_num_threads(1)
+root=Path('/home/beer/Dev/Robotics/IsaacLabSuturebot')
+dataset=root/'outputs/feedback_exit_noise002.npz'
+paths={'bc':root/'logs/feedback_exit_bc_weighted/model_final.pt','ppo':root/'logs/exit_teacher_feedback/model_25.pt'}
+arrays,provenance=load_dataset(dataset)
+infos={k:checkpoint_metadata(p) for k,p in paths.items()}
+assert all(teacher_action_history_contract(v) is False for v in infos.values())
+states={k:torch.load(p,map_location='cpu',weights_only=False)['actor_state_dict'] for k,p in paths.items()}
+normalizer_keys=[k for k in states['bc'] if k.startswith('obs_normalizer.')]
+algorithm,obs,_=teacher_algorithm(arrays['states'],teacher_action_history=False)
+axis=np.asarray(json.loads((root/'outputs/feedback_exit_canonical.json').read_text())['insertion_plan']['axis'])
+rotation_step=provenance['physical_scene_configuration']['rotation_step']
+translation_step=provenance['physical_scene_configuration']['translation_step']
+initial=arrays['steps']<30
+canonical_rows=np.flatnonzero(arrays['steps']==0)
+assert np.max(np.abs(arrays['states'][canonical_rows]-arrays['states'][canonical_rows[0]])) == 0
+labels=arrays['actions'].astype(float)
+predictions={}
+cases={}
+for weight_source,norm_source in [('bc','bc'),('bc','ppo'),('ppo','bc'),('ppo','ppo')]:
+    key=f'{weight_source}_weights_{norm_source}_norm'
+    values={k:v.clone() for k,v in states[weight_source].items()}
+    values.update({k:states[norm_source][k].clone() for k in normalizer_keys})
+    algorithm.actor.load_state_dict(values,strict=True)
+    algorithm.actor.eval()
+    with torch.inference_mode():
+        prediction=algorithm.actor(obs).numpy().astype(float)
+    predictions[key]=prediction
+    error=prediction-labels
+    canonical=prediction[canonical_rows[0]]
+    cases[key]={
+        'action_mse':float(np.square(error).mean()),
+        'clipped_action_mse':float(np.square(np.clip(prediction,-1,1)-labels).mean()),
+        'initial30_action_mse':float(np.square(error[initial]).mean()),
+        'remaining_action_mse':float(np.square(error[~initial]).mean()),
+        'canonical_action':canonical.tolist(),
+        'canonical_action_error_mse':float(np.square(error[canonical_rows]).mean()),
+        'canonical_phase_increment_rad':float(canonical[3:]@axis*rotation_step),
+        'canonical_translation_increment_um':(canonical[:3]*translation_step*1e6).tolist(),
+        'fraction_actions_clipped':float((np.abs(prediction)>1).any(axis=1).mean()),
+    }
+bb=predictions['bc_weights_bc_norm']; bp=predictions['bc_weights_ppo_norm']
+pb=predictions['ppo_weights_bc_norm']; pp=predictions['ppo_weights_ppo_norm']
+def attribution(mask,clipped=False):
+    a,b,c,d=[np.clip(v[mask],-1,1) if clipped else v[mask] for v in (bb,bp,pb,pp)]
+    total=d-a
+    norm=.5*((b-a)+(d-c))
+    weights=.5*((c-a)+(d-b))
+    interaction=d-c-b+a
+    den=float(np.square(total).sum())
+    return {
+        'observed_action_change_rms':float(np.sqrt(np.square(total).mean())),
+        'symmetric_normalizer_contribution_rms':float(np.sqrt(np.square(norm).mean())),
+        'symmetric_weight_contribution_rms':float(np.sqrt(np.square(weights).mean())),
+        'normalizer_projection_fraction_of_total_change':float((norm*total).sum()/den),
+        'weight_projection_fraction_of_total_change':float((weights*total).sum()/den),
+        'nonlinear_interaction_rms':float(np.sqrt(np.square(interaction).mean())),
+        'normalizer_change_with_bc_weights_rms':float(np.sqrt(np.square(b-a).mean())),
+        'normalizer_change_with_ppo_weights_rms':float(np.sqrt(np.square(d-c).mean())),
+        'weight_change_with_bc_normalizer_rms':float(np.sqrt(np.square(c-a).mean())),
+        'weight_change_with_ppo_normalizer_rms':float(np.sqrt(np.square(d-b).mean())),
+        'attribution_sum_max_error':float(np.max(np.abs(norm+weights-total))),
+    }
+groups={'body_position':(0,3),'body_quaternion':(3,7),'linear_velocity':(7,10),'angular_velocity':(10,13),'tip_to_entry':(13,16),'exit_to_entry':(16,19),'command_position':(19,22),'command_quaternion':(22,26),'interaction_flags':(26,30),'previous_actions_masked':(30,36),'stage':(36,40),'deformation':(40,41),'max_interface_force':(41,42),'engaged_length':(42,43)}
+mean={k:v['obs_normalizer._mean'].numpy().ravel() for k,v in states.items()}
+std={k:v['obs_normalizer._std'].numpy().ravel() for k,v in states.items()}
+raw=obs['policy'].numpy()
+normalized={k:(raw-mean[k])/(std[k]+.01) for k in states}
+norm_delta=normalized['ppo']-normalized['bc']
+feature_rms=np.sqrt(np.square(norm_delta).mean(axis=0))
+normalizer={
+    'buffer_keys':normalizer_keys,
+    'counts':{k:int(v['obs_normalizer.count']) for k,v in states.items()},
+    'mean':{k:v.tolist() for k,v in mean.items()},'std':{k:v.tolist() for k,v in std.items()},
+    'largest_normalized_feature_drifts':[{'column':int(i),'rms':float(feature_rms[i]),'bc_mean':float(mean['bc'][i]),'ppo_mean':float(mean['ppo'][i]),'bc_std':float(std['bc'][i]),'ppo_std':float(std['ppo'][i])} for i in np.argsort(feature_rms)[-12:][::-1]],
+    'groups':{k:{'normalized_change_rms':float(np.sqrt(np.square(norm_delta[:,a:b]).mean())),'canonical_normalized_change':norm_delta[canonical_rows[0],a:b].tolist()} for k,(a,b) in groups.items()},
+}
+result={'scope':__doc__,'checkpoint_sha256':{k:v['validated_checkpoint_sha256'] for k,v in infos.items()},'dataset_sha256':hashlib.sha256(dataset.read_bytes()).hexdigest(),
+    'states':len(labels),'canonical_reset_rows':len(canonical_rows),'canonical_states_identical':True,'teacher_action_history':False,
+    'canonical_clean_reference_action':labels[canonical_rows[0]].tolist(),'canonical_clean_phase_increment_rad':float(labels[canonical_rows[0],3:]@axis*rotation_step),
+    'cases':cases,'attribution':{k:attribution(mask) for k,mask in [('all',slice(None)),('initial30',initial),('canonical',canonical_rows)]},
+    'clipped_action_attribution_all':attribution(slice(None),clipped=True),'normalizer':normalizer,
+    'attribution_method':'Symmetric two-order output decomposition: norm=0.5*((BCw,PPOn)-(BCw,BCn)+(PPOw,PPOn)-(PPOw,BCn)); weights is complementary. Projection fractions can be negative; they are not physical causal effect estimates.'}
+Path('/tmp/normalizer_drift_audit.json').write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps({'cases':cases,'attribution':result['attribution'],'normalizer_counts':normalizer['counts'],'largest_normalized_feature_drifts':normalizer['largest_normalized_feature_drifts']},indent=2))
