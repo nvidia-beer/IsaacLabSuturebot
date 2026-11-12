@@ -243,10 +243,13 @@ def main():
                     actions = freeze_completed_actions(actions, results)
                     if trace is not None:
                         trace.before_step(base.snapshots, obs["teacher_state"], actions.clamp(-1, 1))
+                    step_started = time.perf_counter()
                     obs, rewards, dones, extras = env.step(actions)
+                    step_wall_seconds = time.perf_counter() - step_started
                 metrics = extras["suturebot"]
                 if trace is not None:
                     trace.after_step(rewards, dones, extras["time_outs"], metrics)
+                completed_before = sum(item is not None for item in results)
                 for index in np.flatnonzero(dones.cpu().numpy()):
                     if results[index] is None:
                         results[index] = {
@@ -258,6 +261,20 @@ def main():
                             "entry_error_m": finite_or_none(metrics["first_entry_error_m"][index]),
                             "exit_error_m": finite_or_none(metrics["final_exit_error_m"][index]),
                         }
+                completed = sum(item is not None for item in results)
+                if (step + 1) % 60 == 0 or completed != completed_before:
+                    print(
+                        json.dumps(
+                            {
+                                "evaluation_step": step + 1,
+                                "episodes_completed": completed,
+                                "successes": sum(item is not None and item["success"] for item in results),
+                                "step_wall_seconds": step_wall_seconds,
+                                "wall_seconds": time.perf_counter() - started,
+                            }
+                        ),
+                        flush=True,
+                    )
                 if all(item is not None for item in results):
                     break
             if video is not None:

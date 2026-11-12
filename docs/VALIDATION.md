@@ -1,12 +1,13 @@
 # What the validation establishes
 
-The latest full project suite passed **509 tests and 213 subtests** in 11.93
-seconds on 12 November 2026 at revision `cd1ea07`, using
+The latest full project suite passed **536 tests and 217 subtests** in 11.58
+seconds on 12 November 2026 at revision `973b5f0`, using
 `SUTUREBOT_TEST_DEVICE=cuda:0 .venv/bin/python -m pytest -q` with the stereo
-renderer tested on CUDA. The [captured output](validation/project_validation_cd1ea07.log)
-and [command/runtime record](validation/project_validation_cd1ea07.json) identify
-this run. It supersedes the earlier 403-test suite and later focused checks,
-including dataset lineage, replay preflight, and selected-checkpoint metadata.
+renderer tested on CUDA. The [captured output](validation/project_validation_973b5f0.log)
+and [command/runtime record](validation/project_validation_973b5f0.json) identify
+this run. The earlier [509-test record](validation/project_validation_cd1ea07.json)
+remains archived. The suite includes dataset lineage, replay preflight,
+selected-checkpoint metadata, reset-variation configuration and extraction metrics.
 These results describe the tested revision, not subsequent pending changes. The pinned
 solver separately passed 612 tests with five existing expected failures. Lint
 and format checks passed for the verified changes.
@@ -54,14 +55,22 @@ test counts alone are not evidence of task mastery.
   broader generalization. The later 192-update final checkpoint produced
   [0/8 successes](validation/exit_stereo_guided192_final.json); continued training
   did not preserve the earlier result.
+- Separate [translation-reset tests](RESET_VARIATION.md) gave the selected
+  stereo student 8/8 successes with 0.1 mm per-axis variation and 5/8 with
+  0.3 mm. The state teacher achieved 2/8 at exactly matching 0.3 mm starts;
+  six episodes timed out without entry. Every trial had eight distinct poses,
+  with `x,y` sampled from `[-a,a]` and `z` from `[0,a]`, not a norm ball of radius
+  `a`. The two amplitudes reused the same eight normalized draws. This is
+  limited reset-translation evidence on the same geometry and camera.
 - The geometric reference completed full-needle extraction in 8/8 scenes under
   the strict whole-shaft clearance check. This is physical reachability evidence,
   not learned extraction or thread pull-through.
 
 The [experiment reports](EXPERIMENTS.md) retain exact model identities, episode
-outcomes, numerical traces and the interrupted PPO run's metadata. Contact-stage
-evaluations use identical canonical starts and one configured pair; random seed
-changes alone do not test geometric robustness. A 298-second PPO collection
+outcomes, numerical traces and the interrupted PPO run's metadata. The baseline
+contact evaluations use identical canonical starts; the separately labeled
+translation probes vary the initial pose only. All use one configured pair,
+and random seed changes alone do not test geometric robustness. A 298-second PPO collection
 batch and the later worker failure also prevent a sustained training-throughput
 claim. Their causes remain under investigation.
 

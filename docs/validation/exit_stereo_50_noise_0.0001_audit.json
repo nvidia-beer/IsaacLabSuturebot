@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "scope": "Actual independently perturbed translation resets of the same fixed pair/camera; no new anatomy, camera, orientation, articulation, or real-world transfer claim",
+  "scope": "Actual independently perturbed translation resets of the same fixed physical scene; no new anatomy, camera, orientation, articulation, or real-world transfer claim",
   "report_sha256": "27cabd021e917f8878d8f33a0e4b327fd7e598f426c7b9aceac23cb6c761b9e3",
   "trace_sha256": "df8ee1b419af417ce6a942fa719bfa440a8fdfbff4aeb976bc7cbacd34651ca1",
   "canonical_trace_sha256": "568b2ed9e470cdba2f8143dbf2e61d60c83fd5c789955ba40d3437bb8a4a31d5",
-  "script_sha256": "2b7b58ed131ed503008b012afc0eb7790ba459443dcfd38c5ae554d1c59e7781",
+  "script_sha256": "d118c462475e63e97c50a774a0d91e3ebb1465715fc638d8c7b08934f4adce6b",
   "checkpoint_sha256": "5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f",
   "controller": "student",
   "stage": "exit",

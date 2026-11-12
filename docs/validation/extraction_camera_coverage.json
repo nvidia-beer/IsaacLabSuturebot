@@ -183,7 +183,12 @@
     "/home/beer/Dev/Robotics/NewtonSolvers/newton-solver-suturebot/src/newton_solver_suturebot/examples/assets/needle_insertion/needle.usda": "e7a1c64b7c8e6798845ee1f7e238e9af36936a192edd9fee08f4661cef299b21"
   },
   "source_sha256": {
-    "probe": "f4a51ed337ea6fad919440556cf32a3326b56b9c5c4db9f6c7a25e198ea2b395",
-    "reference.py": "c3077cf575229f7162531562dc98742c2fe5ef3a4e12e98be2a487c84e11219b"
+    "probe": "44d7d3169955ee437b9909f9383d352f98cd63190c8229a6232a41ae652c333d",
+    "reference.py": "c3077cf575229f7162531562dc98742c2fe5ef3a4e12e98be2a487c84e11219b",
+    "needle_geometry": "1fd31fa6101f0ee609780cd24eaf041eac31d75d743b86e7143c0e5ffcfdd950"
+  },
+  "libraries": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
   }
 }

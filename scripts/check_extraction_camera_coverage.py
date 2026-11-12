@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import inspect
 import json
 import os
 from pathlib import Path
 
 import numpy as np
+import scipy
 from scipy.spatial.transform import Rotation
 
 
@@ -33,7 +35,7 @@ def screen_capsules(points, intrinsics, width, height, radius):
         or not np.allclose(k, [[k[0, 0], 0, k[0, 2]], [0, k[1, 1], k[1, 2]], [0, 0, 1]])
     ):
         raise ValueError("Expected finite zero-skew pinhole intrinsics")
-    if min(width, height) < 2 or min(k[0, 0], k[1, 1], radius) <= 0:
+    if not np.isfinite(radius) or min(width, height) < 2 or min(k[0, 0], k[1, 1], radius) <= 0:
         raise ValueError("Image dimensions, focal lengths and capsule radius must be positive")
     depth = -points[..., 2]
     if np.any(depth <= radius):
@@ -111,7 +113,12 @@ def main():
         "camera": camera,
         "eyes": eyes,
         "inputs": {str(path): sha256(path) for path in (args.camera_report, args.plan_report, needle.asset_path)},
-        "source_sha256": {"probe": sha256(__file__), "reference.py": sha256(reference.__file__)},
+        "source_sha256": {
+            "probe": sha256(__file__),
+            "reference.py": sha256(reference.__file__),
+            "needle_geometry": sha256(inspect.getfile(NeedleGeometry)),
+        },
+        "libraries": {"numpy": np.__version__, "scipy": scipy.__version__},
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")

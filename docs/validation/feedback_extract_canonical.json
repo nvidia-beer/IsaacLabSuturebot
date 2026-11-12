@@ -1,0 +1,3890 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-12T03:00:37.453867+00:00",
+  "reference": "feedback",
+  "controller": "isaaclab_suturebot.feedback_reference:FeedbackReferenceController",
+  "controller_configuration": {
+    "speed_m_s": 0.003,
+    "ramp_time_s": 0.5,
+    "max_lookahead_m": 0.0001,
+    "recovery_position_start_m": 2.5e-05,
+    "recovery_position_stop_m": 0.0001,
+    "recovery_orientation_start_rad": 0.0025,
+    "recovery_orientation_stop_rad": 0.01
+  },
+  "stage": "extract",
+  "num_envs": 8,
+  "seed": 42,
+  "episode_seconds": 16.0,
+  "max_episode_steps": 960,
+  "scene_steps_executed": 700,
+  "episodes_completed": 8,
+  "successes": 8,
+  "failures": 0,
+  "timeouts": 0,
+  "success_rate": 1.0,
+  "episodes": [
+    {
+      "env_id": 0,
+      "steps": 700,
+      "physical_time_s": 11.666666666666325,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "valid_entry": true,
+      "valid_exit": true,
+      "first_entry_error_m": 5.2654429584155894e-05,
+      "final_exit_error_m": 3.429789039205483e-05,
+      "failure_reason": null,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.030016899015982666,
+            -0.04014771476198423,
+            0.0011611353703067095
+          ],
+          "reused": false,
+          "entry_error_m": 6.320447050107252e-05,
+          "exit_error_m": 0.007926680318904056
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.030001338571310043,
+            -0.04007013514637947,
+            0.0012212703004479408
+          ],
+          "reused": false,
+          "entry_error_m": 5.2654429584155894e-05,
+          "exit_error_m": 0.007993947515182192
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.03002946637570858,
+            -0.04296868294477463,
+            0.0007811868563294411
+          ],
+          "reused": false,
+          "entry_error_m": 0.002994189947250344,
+          "exit_error_m": 0.005243398380938847
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.770833333333366,
+          "position_m": [
+            0.0300606110911844,
+            -0.045294475141777375,
+            0.0010132264836809777
+          ],
+          "reused": false,
+          "entry_error_m": 0.005289870228339199,
+          "exit_error_m": 0.0030508276083727917
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.03002912551164627,
+            -0.045201752334833145,
+            0.0010583484545350075
+          ],
+          "reused": false,
+          "entry_error_m": 0.0051960204747759945,
+          "exit_error_m": 0.003078726490850021
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.030029568821191788,
+            -0.04520626738667488,
+            0.0010586166754364967
+          ],
+          "reused": false,
+          "entry_error_m": 0.005200638894785978,
+          "exit_error_m": 0.003074878469525912
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.030029678717255592,
+            -0.04520720988512039,
+            0.0010585375130176544
+          ],
+          "reused": true,
+          "entry_error_m": 0.005200399223108741,
+          "exit_error_m": 0.0030546303020753743
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.029998978599905968,
+            -0.04802945628762245,
+            0.002277879975736141
+          ],
+          "reused": false,
+          "entry_error_m": 0.008083120959414271,
+          "exit_error_m": 3.429789039205483e-05
+        }
+      ],
+      "terminal_needle_pose": [
+        0.029820594936609268,
+        -0.049278903752565384,
+        0.007462485693395138,
+        -0.6537389755249023,
+        -0.23431016504764557,
+        -0.6784417629241943,
+        -0.23966825008392334
+      ],
+      "terminal_target_pose": [
+        0.029820590787527513,
+        -0.04927895785794378,
+        0.007462612706999881,
+        -0.6537381320772556,
+        -0.23431250131040676,
+        -0.6784409191371216,
+        -0.23967066077886728
+      ],
+      "terminal_diagnostics": {
+        "outcome": "Tip outside tissue",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 2800,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.030016899015982666,
+              -0.04014771476198423,
+              0.0011611353703067095
+            ],
+            "reused": false,
+            "entry_error_m": 6.320447050107252e-05,
+            "exit_error_m": 0.007926680318904056
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0416666666666643,
+            "position_m": [
+              0.030001338571310043,
+              -0.04007013514637947,
+              0.0012212703004479408
+            ],
+            "reused": false,
+            "entry_error_m": 5.2654429584155894e-05,
+            "exit_error_m": 0.007993947515182192
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0208333333333286,
+            "position_m": [
+              0.03002946637570858,
+              -0.04296868294477463,
+              0.0007811868563294411
+            ],
+            "reused": false,
+            "entry_error_m": 0.002994189947250344,
+            "exit_error_m": 0.005243398380938847
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.770833333333366,
+            "position_m": [
+              0.0300606110911844,
+              -0.045294475141777375,
+              0.0010132264836809777
+            ],
+            "reused": false,
+            "entry_error_m": 0.005289870228339199,
+            "exit_error_m": 0.0030508276083727917
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7750000000000328,
+            "position_m": [
+              0.03002912551164627,
+              -0.045201752334833145,
+              0.0010583484545350075
+            ],
+            "reused": false,
+            "entry_error_m": 0.0051960204747759945,
+            "exit_error_m": 0.003078726490850021
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.7791666666666996,
+            "position_m": [
+              0.030029568821191788,
+              -0.04520626738667488,
+              0.0010586166754364967
+            ],
+            "reused": false,
+            "entry_error_m": 0.005200638894785978,
+            "exit_error_m": 0.003074878469525912
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7833333333333665,
+            "position_m": [
+              0.030029678717255592,
+              -0.04520720988512039,
+              0.0010585375130176544
+            ],
+            "reused": true,
+            "entry_error_m": 0.005200399223108741,
+            "exit_error_m": 0.0030546303020753743
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8041666666667506,
+            "position_m": [
+              0.029998978599905968,
+              -0.04802945628762245,
+              0.002277879975736141
+            ],
+            "reused": false,
+            "entry_error_m": 0.008083120959414271,
+            "exit_error_m": 3.429789039205483e-05
+          }
+        ],
+        "entry_count": 3,
+        "exit_count": 3,
+        "physical_time_s": 11.666666666666325,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 2,
+        "track_samples": 24,
+        "track_section_count": 2,
+        "track_length_m": 0.0056672203151514455,
+        "maximum_interface_force_N": 0.003317478020581823,
+        "maximum_deformation_m": 0.00020459128473841168,
+        "maximum_deformation_time_s": 1.0374999999999976,
+        "maximum_force_balance_error_N": 4.665698955615924e-10,
+        "maximum_torque_balance_error_Nm": 1.8550124927397645e-11,
+        "maximum_coupling_iterations": 47,
+        "maximum_coupling_residual_N": 5.174884672566908e-06,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 106,
+        "fem_graph_launches": 1690,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "replaying",
+        "coupling_graph_captures": 90,
+        "coupling_graph_launches": 2550,
+        "coupling_graph_fallbacks": 254,
+        "coupling_graph_verifications": 2296,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 1191,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "outside",
+        "calibrated": false
+      },
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 3.252562413841364e-05,
+        "linear_speed_m_s": 0.00012311722320698478,
+        "angular_speed_rad_s": 0.00877529931468364,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      },
+      "first_pre_action_feedback": {
+        "target_pose": [
+          0.029482298727722536,
+          -0.03858381160952444,
+          0.015616344662079475,
+          -0.0710543692111969,
+          0.6907564401626587,
+          -0.07047849148511887,
+          0.7161282896995544
+        ],
+        "stage": "extract",
+        "measured_phase_rad": -0.24553544842032313,
+        "command_phase_rad": -0.24553544842032313,
+        "desired_phase_rad": -0.24552966692147174,
+        "position_error_m": 1.7151637601189063e-09,
+        "orientation_error_rad": 3.1646225226420963e-16,
+        "servo_position_lag_m": 1.7151637601189063e-09,
+        "servo_orientation_lag_rad": 0.0,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      },
+      "last_pre_action_feedback": {
+        "target_pose": [
+          0.02982059078754006,
+          -0.0492789578579051,
+          0.007462612707313095,
+          0.6537382006645203,
+          0.2343125194311142,
+          0.6784409284591675,
+          0.23967069387435913
+        ],
+        "stage": "extract",
+        "measured_phase_rad": 3.3738919498213074,
+        "command_phase_rad": 3.373899111813938,
+        "desired_phase_rad": 3.3791906531321074,
+        "position_error_m": 8.956623426555884e-08,
+        "orientation_error_rad": 1.709069158401906e-07,
+        "servo_position_lag_m": 1.3908244141538036e-07,
+        "servo_orientation_lag_rad": 7.162056392756382e-06,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      }
+    },
+    {
+      "env_id": 1,
+      "steps": 700,
+      "physical_time_s": 11.666666666666325,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "valid_entry": true,
+      "valid_exit": true,
+      "first_entry_error_m": 5.266469716751925e-05,
+      "final_exit_error_m": 3.429697092746924e-05,
+      "failure_reason": null,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.03001689771779926,
+            -0.04014773987472844,
+            0.0011611189720356985
+          ],
+          "reused": false,
+          "entry_error_m": 6.321692624036654e-05,
+          "exit_error_m": 0.007926653929244108
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.030001336708664894,
+            -0.04007013514637947,
+            0.0012212693691253662
+          ],
+          "reused": false,
+          "entry_error_m": 5.266469716751925e-05,
+          "exit_error_m": 0.007993947693939735
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.03002946451306343,
+            -0.04296868294477463,
+            0.0007811868563294411
+          ],
+          "reused": false,
+          "entry_error_m": 0.002994180885407628,
+          "exit_error_m": 0.0052433983136730145
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.770833333333366,
+          "position_m": [
+            0.03006061401963095,
+            -0.04529448171105079,
+            0.0010132233820823438
+          ],
+          "reused": false,
+          "entry_error_m": 0.0052898706892861485,
+          "exit_error_m": 0.0030508300177283752
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.03002912364900112,
+            -0.045201752334833145,
+            0.0010583484545350075
+          ],
+          "reused": false,
+          "entry_error_m": 0.00519601330787786,
+          "exit_error_m": 0.0030787267113421323
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.030029572546482086,
+            -0.04520626366138458,
+            0.0010586157441139221
+          ],
+          "reused": false,
+          "entry_error_m": 0.005200628032050497,
+          "exit_error_m": 0.0030748878655767055
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.030029678717255592,
+            -0.04520720988512039,
+            0.0010585375130176544
+          ],
+          "reused": true,
+          "entry_error_m": 0.0052003912368844135,
+          "exit_error_m": 0.003054628523748241
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.029998978599905968,
+            -0.04802945628762245,
+            0.0022778790444135666
+          ],
+          "reused": false,
+          "entry_error_m": 0.008083109616008647,
+          "exit_error_m": 3.429697092746924e-05
+        }
+      ],
+      "terminal_needle_pose": [
+        0.029820594936609268,
+        -0.049278903752565384,
+        0.007462486624717712,
+        -0.6537389755249023,
+        -0.23431015014648438,
+        -0.6784417629241943,
+        -0.23966829478740692
+      ],
+      "terminal_target_pose": [
+        0.029820590749393885,
+        -0.04927895835117225,
+        0.0074626138417233055,
+        -0.6537381181210017,
+        -0.23431251120937374,
+        -0.678440904653503,
+        -0.2396707301680889
+      ],
+      "terminal_diagnostics": {
+        "outcome": "Tip outside tissue",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 2800,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.03001689771779926,
+              -0.04014773987472844,
+              0.0011611189720356985
+            ],
+            "reused": false,
+            "entry_error_m": 6.321692624036654e-05,
+            "exit_error_m": 0.007926653929244108
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0416666666666643,
+            "position_m": [
+              0.030001336708664894,
+              -0.04007013514637947,
+              0.0012212693691253662
+            ],
+            "reused": false,
+            "entry_error_m": 5.266469716751925e-05,
+            "exit_error_m": 0.007993947693939735
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0208333333333286,
+            "position_m": [
+              0.03002946451306343,
+              -0.04296868294477463,
+              0.0007811868563294411
+            ],
+            "reused": false,
+            "entry_error_m": 0.002994180885407628,
+            "exit_error_m": 0.0052433983136730145
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.770833333333366,
+            "position_m": [
+              0.03006061401963095,
+              -0.04529448171105079,
+              0.0010132233820823438
+            ],
+            "reused": false,
+            "entry_error_m": 0.0052898706892861485,
+            "exit_error_m": 0.0030508300177283752
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7750000000000328,
+            "position_m": [
+              0.03002912364900112,
+              -0.045201752334833145,
+              0.0010583484545350075
+            ],
+            "reused": false,
+            "entry_error_m": 0.00519601330787786,
+            "exit_error_m": 0.0030787267113421323
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.7791666666666996,
+            "position_m": [
+              0.030029572546482086,
+              -0.04520626366138458,
+              0.0010586157441139221
+            ],
+            "reused": false,
+            "entry_error_m": 0.005200628032050497,
+            "exit_error_m": 0.0030748878655767055
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7833333333333665,
+            "position_m": [
+              0.030029678717255592,
+              -0.04520720988512039,
+              0.0010585375130176544
+            ],
+            "reused": true,
+            "entry_error_m": 0.0052003912368844135,
+            "exit_error_m": 0.003054628523748241
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8041666666667506,
+            "position_m": [
+              0.029998978599905968,
+              -0.04802945628762245,
+              0.0022778790444135666
+            ],
+            "reused": false,
+            "entry_error_m": 0.008083109616008647,
+            "exit_error_m": 3.429697092746924e-05
+          }
+        ],
+        "entry_count": 3,
+        "exit_count": 3,
+        "physical_time_s": 11.666666666666325,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 2,
+        "track_samples": 24,
+        "track_section_count": 2,
+        "track_length_m": 0.005667211790796702,
+        "maximum_interface_force_N": 0.0033166018757384242,
+        "maximum_deformation_m": 0.00020462249740675384,
+        "maximum_deformation_time_s": 1.0374999999999976,
+        "maximum_force_balance_error_N": 2.6041423797393917e-10,
+        "maximum_torque_balance_error_Nm": 1.543463690584498e-11,
+        "maximum_coupling_iterations": 39,
+        "maximum_coupling_residual_N": 5.144573174456625e-06,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 108,
+        "fem_graph_launches": 1668,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "replaying",
+        "coupling_graph_captures": 90,
+        "coupling_graph_launches": 2550,
+        "coupling_graph_fallbacks": 254,
+        "coupling_graph_verifications": 2296,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 1188,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "outside",
+        "calibrated": false
+      },
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 3.252679256880301e-05,
+        "linear_speed_m_s": 0.0001231171632319137,
+        "angular_speed_rad_s": 0.008770143537521114,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      },
+      "first_pre_action_feedback": {
+        "target_pose": [
+          0.029482298727722536,
+          -0.03858381160952444,
+          0.015616344662079475,
+          -0.0710543692111969,
+          0.6907564401626587,
+          -0.07047849148511887,
+          0.7161282896995544
+        ],
+        "stage": "extract",
+        "measured_phase_rad": -0.24553544842032313,
+        "command_phase_rad": -0.24553544842032313,
+        "desired_phase_rad": -0.24552966692147174,
+        "position_error_m": 1.7151637601189063e-09,
+        "orientation_error_rad": 3.1646225226420963e-16,
+        "servo_position_lag_m": 1.7151637601189063e-09,
+        "servo_orientation_lag_rad": 0.0,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      },
+      "last_pre_action_feedback": {
+        "target_pose": [
+          0.0298205907494345,
+          -0.049278958351192885,
+          0.007462613840983401,
+          0.6537381410598755,
+          0.2343125343322754,
+          0.6784408688545227,
+          0.2396707385778427
+        ],
+        "stage": "extract",
+        "measured_phase_rad": 3.3738921365886596,
+        "command_phase_rad": 3.3738992903633127,
+        "desired_phase_rad": 3.3791908316814823,
+        "position_error_m": 8.9590993048798e-08,
+        "orientation_error_rad": 8.571939713540706e-08,
+        "servo_position_lag_m": 1.3904852777454233e-07,
+        "servo_orientation_lag_rad": 7.154018759808364e-06,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      }
+    },
+    {
+      "env_id": 2,
+      "steps": 700,
+      "physical_time_s": 11.666666666666325,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "valid_entry": true,
+      "valid_exit": true,
+      "first_entry_error_m": 5.2641376181973734e-05,
+      "final_exit_error_m": 3.429779564833809e-05,
+      "failure_reason": null,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.030016903493741313,
+            -0.040147727343918166,
+            0.001161127597864116
+          ],
+          "reused": false,
+          "entry_error_m": 6.322310486445349e-05,
+          "exit_error_m": 0.00792666820756769
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.030001338571310043,
+            -0.04007013514637947,
+            0.0012212693691253662
+          ],
+          "reused": false,
+          "entry_error_m": 5.2641376181973734e-05,
+          "exit_error_m": 0.0079939450864004
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.03002946451306343,
+            -0.04296868294477463,
+            0.0007811868563294411
+          ],
+          "reused": false,
+          "entry_error_m": 0.0029941868442243855,
+          "exit_error_m": 0.0052433983792186025
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.770833333333366,
+          "position_m": [
+            0.03006061056224757,
+            -0.045294479186837655,
+            0.0010132248019222528
+          ],
+          "reused": false,
+          "entry_error_m": 0.005289870783555708,
+          "exit_error_m": 0.0030508257323929437
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.03002912551164627,
+            -0.045201752334833145,
+            0.0010583484545350075
+          ],
+          "reused": false,
+          "entry_error_m": 0.005196016893525131,
+          "exit_error_m": 0.0030787252570570354
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.030029568821191788,
+            -0.04520626738667488,
+            0.0010586166754364967
+          ],
+          "reused": false,
+          "entry_error_m": 0.00520063527445061,
+          "exit_error_m": 0.003074882808160251
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.030029678717255592,
+            -0.04520720988512039,
+            0.0010585375130176544
+          ],
+          "reused": true,
+          "entry_error_m": 0.005200393995915589,
+          "exit_error_m": 0.003054629516659595
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.029998978599905968,
+            -0.04802945628762245,
+            0.002277879975736141
+          ],
+          "reused": false,
+          "entry_error_m": 0.008083117742295231,
+          "exit_error_m": 3.429779564833809e-05
+        }
+      ],
+      "terminal_needle_pose": [
+        0.029820594936609268,
+        -0.049278903752565384,
+        0.007462486624717712,
+        -0.6537389755249023,
+        -0.23431015014648438,
+        -0.6784417629241943,
+        -0.23966829478740692
+      ],
+      "terminal_target_pose": [
+        0.029820590749390252,
+        -0.04927895835117224,
+        0.007462613841723304,
+        -0.6537381181210017,
+        -0.23431251120937374,
+        -0.678440904653503,
+        -0.2396707301680889
+      ],
+      "terminal_diagnostics": {
+        "outcome": "Tip outside tissue",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 2800,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.030016903493741313,
+              -0.040147727343918166,
+              0.001161127597864116
+            ],
+            "reused": false,
+            "entry_error_m": 6.322310486445349e-05,
+            "exit_error_m": 0.00792666820756769
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0416666666666643,
+            "position_m": [
+              0.030001338571310043,
+              -0.04007013514637947,
+              0.0012212693691253662
+            ],
+            "reused": false,
+            "entry_error_m": 5.2641376181973734e-05,
+            "exit_error_m": 0.0079939450864004
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0208333333333286,
+            "position_m": [
+              0.03002946451306343,
+              -0.04296868294477463,
+              0.0007811868563294411
+            ],
+            "reused": false,
+            "entry_error_m": 0.0029941868442243855,
+            "exit_error_m": 0.0052433983792186025
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.770833333333366,
+            "position_m": [
+              0.03006061056224757,
+              -0.045294479186837655,
+              0.0010132248019222528
+            ],
+            "reused": false,
+            "entry_error_m": 0.005289870783555708,
+            "exit_error_m": 0.0030508257323929437
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7750000000000328,
+            "position_m": [
+              0.03002912551164627,
+              -0.045201752334833145,
+              0.0010583484545350075
+            ],
+            "reused": false,
+            "entry_error_m": 0.005196016893525131,
+            "exit_error_m": 0.0030787252570570354
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.7791666666666996,
+            "position_m": [
+              0.030029568821191788,
+              -0.04520626738667488,
+              0.0010586166754364967
+            ],
+            "reused": false,
+            "entry_error_m": 0.00520063527445061,
+            "exit_error_m": 0.003074882808160251
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7833333333333665,
+            "position_m": [
+              0.030029678717255592,
+              -0.04520720988512039,
+              0.0010585375130176544
+            ],
+            "reused": true,
+            "entry_error_m": 0.005200393995915589,
+            "exit_error_m": 0.003054629516659595
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8041666666667506,
+            "position_m": [
+              0.029998978599905968,
+              -0.04802945628762245,
+              0.002277879975736141
+            ],
+            "reused": false,
+            "entry_error_m": 0.008083117742295231,
+            "exit_error_m": 3.429779564833809e-05
+          }
+        ],
+        "entry_count": 3,
+        "exit_count": 3,
+        "physical_time_s": 11.666666666666325,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 2,
+        "track_samples": 24,
+        "track_section_count": 2,
+        "track_length_m": 0.005667239350837816,
+        "maximum_interface_force_N": 0.0033174827802985624,
+        "maximum_deformation_m": 0.00020460914519743518,
+        "maximum_deformation_time_s": 1.0374999999999976,
+        "maximum_force_balance_error_N": 4.835091451484521e-10,
+        "maximum_torque_balance_error_Nm": 1.5273013217435313e-11,
+        "maximum_coupling_iterations": 50,
+        "maximum_coupling_residual_N": 5.170093369540594e-06,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 106,
+        "fem_graph_launches": 1689,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "replaying",
+        "coupling_graph_captures": 90,
+        "coupling_graph_launches": 2550,
+        "coupling_graph_fallbacks": 254,
+        "coupling_graph_verifications": 2296,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 1189,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "outside",
+        "calibrated": false
+      },
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 3.252679256880301e-05,
+        "linear_speed_m_s": 0.0001231171632319137,
+        "angular_speed_rad_s": 0.008770143537521114,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      },
+      "first_pre_action_feedback": {
+        "target_pose": [
+          0.029482298727722536,
+          -0.03858381160952444,
+          0.015616344662079475,
+          -0.0710543692111969,
+          0.6907564401626587,
+          -0.07047849148511887,
+          0.7161282896995544
+        ],
+        "stage": "extract",
+        "measured_phase_rad": -0.24553544842032313,
+        "command_phase_rad": -0.24553544842032313,
+        "desired_phase_rad": -0.24552966692147174,
+        "position_error_m": 1.7151637601189063e-09,
+        "orientation_error_rad": 3.1646225226420963e-16,
+        "servo_position_lag_m": 1.7151637601189063e-09,
+        "servo_orientation_lag_rad": 0.0,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      },
+      "last_pre_action_feedback": {
+        "target_pose": [
+          0.0298205907494345,
+          -0.049278958351192885,
+          0.007462613840983401,
+          0.6537381410598755,
+          0.2343125343322754,
+          0.6784408688545227,
+          0.2396707385778427
+        ],
+        "stage": "extract",
+        "measured_phase_rad": 3.3738921365886596,
+        "command_phase_rad": 3.3738992903633127,
+        "desired_phase_rad": 3.3791908316814823,
+        "position_error_m": 8.9590993048798e-08,
+        "orientation_error_rad": 8.571939713540706e-08,
+        "servo_position_lag_m": 1.3904852786303763e-07,
+        "servo_orientation_lag_rad": 7.154018759808364e-06,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      }
+    },
+    {
+      "env_id": 3,
+      "steps": 700,
+      "physical_time_s": 11.666666666666325,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "valid_entry": true,
+      "valid_exit": true,
+      "first_entry_error_m": 5.2634976422528834e-05,
+      "final_exit_error_m": 3.431106268308392e-05,
+      "failure_reason": null,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.030016898682250544,
+            -0.040147728752979096,
+            0.001161127216481207
+          ],
+          "reused": false,
+          "entry_error_m": 6.32171181084034e-05,
+          "exit_error_m": 0.007926666891398213
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.030001338571310043,
+            -0.04007013514637947,
+            0.0012212684378027916
+          ],
+          "reused": false,
+          "entry_error_m": 5.2634976422528834e-05,
+          "exit_error_m": 0.00799394517199093
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.03002946451306343,
+            -0.04296868294477463,
+            0.0007811868563294411
+          ],
+          "reused": false,
+          "entry_error_m": 0.002994183353778122,
+          "exit_error_m": 0.005243398324092285
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.770833333333366,
+          "position_m": [
+            0.030060616530435798,
+            -0.04529446380760227,
+            0.0010132423243035184
+          ],
+          "reused": false,
+          "entry_error_m": 0.005289944946024409,
+          "exit_error_m": 0.003050872920138121
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.03002912923693657,
+            -0.04520174860954285,
+            0.0010583419352769852
+          ],
+          "reused": false,
+          "entry_error_m": 0.005196001169143265,
+          "exit_error_m": 0.0030787606097719368
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.030029570683836937,
+            -0.04520626366138458,
+            0.0010586157441139221
+          ],
+          "reused": false,
+          "entry_error_m": 0.005200662540992265,
+          "exit_error_m": 0.0030748960913292603
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.03002968057990074,
+            -0.045207224786281586,
+            0.001058538444340229
+          ],
+          "reused": true,
+          "entry_error_m": 0.005200407578371188,
+          "exit_error_m": 0.0030546320774722455
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.02999897673726082,
+            -0.04802945628762245,
+            0.0022778832353651524
+          ],
+          "reused": false,
+          "entry_error_m": 0.008083114205433577,
+          "exit_error_m": 3.431106268308392e-05
+        }
+      ],
+      "terminal_needle_pose": [
+        0.029820594936609268,
+        -0.049278903752565384,
+        0.007462488953024149,
+        -0.6537388563156128,
+        -0.2343103289604187,
+        -0.6784417629241943,
+        -0.23966847360134125
+      ],
+      "terminal_target_pose": [
+        0.029820590667035417,
+        -0.04927895941809542,
+        0.0074626162929643325,
+        -0.6537380324042702,
+        -0.23431265732421439,
+        -0.6784408798069999,
+        -0.2396708914586053
+      ],
+      "terminal_diagnostics": {
+        "outcome": "Tip outside tissue",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 2800,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.030016898682250544,
+              -0.040147728752979096,
+              0.001161127216481207
+            ],
+            "reused": false,
+            "entry_error_m": 6.32171181084034e-05,
+            "exit_error_m": 0.007926666891398213
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0416666666666643,
+            "position_m": [
+              0.030001338571310043,
+              -0.04007013514637947,
+              0.0012212684378027916
+            ],
+            "reused": false,
+            "entry_error_m": 5.2634976422528834e-05,
+            "exit_error_m": 0.00799394517199093
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0208333333333286,
+            "position_m": [
+              0.03002946451306343,
+              -0.04296868294477463,
+              0.0007811868563294411
+            ],
+            "reused": false,
+            "entry_error_m": 0.002994183353778122,
+            "exit_error_m": 0.005243398324092285
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.770833333333366,
+            "position_m": [
+              0.030060616530435798,
+              -0.04529446380760227,
+              0.0010132423243035184
+            ],
+            "reused": false,
+            "entry_error_m": 0.005289944946024409,
+            "exit_error_m": 0.003050872920138121
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7750000000000328,
+            "position_m": [
+              0.03002912923693657,
+              -0.04520174860954285,
+              0.0010583419352769852
+            ],
+            "reused": false,
+            "entry_error_m": 0.005196001169143265,
+            "exit_error_m": 0.0030787606097719368
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.7791666666666996,
+            "position_m": [
+              0.030029570683836937,
+              -0.04520626366138458,
+              0.0010586157441139221
+            ],
+            "reused": false,
+            "entry_error_m": 0.005200662540992265,
+            "exit_error_m": 0.0030748960913292603
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7833333333333665,
+            "position_m": [
+              0.03002968057990074,
+              -0.045207224786281586,
+              0.001058538444340229
+            ],
+            "reused": true,
+            "entry_error_m": 0.005200407578371188,
+            "exit_error_m": 0.0030546320774722455
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8041666666667506,
+            "position_m": [
+              0.02999897673726082,
+              -0.04802945628762245,
+              0.0022778832353651524
+            ],
+            "reused": false,
+            "entry_error_m": 0.008083114205433577,
+            "exit_error_m": 3.431106268308392e-05
+          }
+        ],
+        "entry_count": 3,
+        "exit_count": 3,
+        "physical_time_s": 11.666666666666325,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 2,
+        "track_samples": 24,
+        "track_section_count": 2,
+        "track_length_m": 0.005667259552356636,
+        "maximum_interface_force_N": 0.0033173040340333535,
+        "maximum_deformation_m": 0.0002046067554897512,
+        "maximum_deformation_time_s": 1.0374999999999976,
+        "maximum_force_balance_error_N": 4.701867705852349e-10,
+        "maximum_torque_balance_error_Nm": 1.4665161412810538e-11,
+        "maximum_coupling_iterations": 42,
+        "maximum_coupling_residual_N": 4.9507578300978135e-06,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 104,
+        "fem_graph_launches": 1681,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "replaying",
+        "coupling_graph_captures": 90,
+        "coupling_graph_launches": 2550,
+        "coupling_graph_fallbacks": 254,
+        "coupling_graph_verifications": 2296,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 1193,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "outside",
+        "calibrated": false
+      },
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 3.253571986563252e-05,
+        "linear_speed_m_s": 0.00012311721738292002,
+        "angular_speed_rad_s": 0.008772479140599108,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      },
+      "first_pre_action_feedback": {
+        "target_pose": [
+          0.029482298727722536,
+          -0.03858381160952444,
+          0.015616344662079475,
+          -0.0710543692111969,
+          0.6907564401626587,
+          -0.07047849148511887,
+          0.7161282896995544
+        ],
+        "stage": "extract",
+        "measured_phase_rad": -0.24553544842032313,
+        "command_phase_rad": -0.24553544842032313,
+        "desired_phase_rad": -0.24552966692147174,
+        "position_error_m": 1.7151637601189063e-09,
+        "orientation_error_rad": 3.1646225226420963e-16,
+        "servo_position_lag_m": 1.7151637601189063e-09,
+        "servo_orientation_lag_rad": 0.0,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      },
+      "last_pre_action_feedback": {
+        "target_pose": [
+          0.029820590667031754,
+          -0.049278959417920126,
+          0.0074626162925298676,
+          0.6537381410598755,
+          0.23431268334388733,
+          0.6784408688545227,
+          0.23967090249061584
+        ],
+        "stage": "extract",
+        "measured_phase_rad": 3.3738925226993426,
+        "command_phase_rad": 3.3738996764738367,
+        "desired_phase_rad": 3.3791912177920063,
+        "position_error_m": 8.904866511742089e-08,
+        "orientation_error_rad": 1.8845820723171808e-07,
+        "servo_position_lag_m": 1.3809512226403577e-07,
+        "servo_orientation_lag_rad": 7.154018600381977e-06,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      }
+    },
+    {
+      "env_id": 4,
+      "steps": 700,
+      "physical_time_s": 11.666666666666325,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "valid_entry": true,
+      "valid_exit": true,
+      "first_entry_error_m": 5.267277519966317e-05,
+      "final_exit_error_m": 3.429825636699277e-05,
+      "failure_reason": null,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.03001690031885692,
+            -0.04014773417156762,
+            0.0011611243526191252
+          ],
+          "reused": false,
+          "entry_error_m": 6.322898907007668e-05,
+          "exit_error_m": 0.007926659442408142
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.030001338571310043,
+            -0.04007013514637947,
+            0.0012212703004479408
+          ],
+          "reused": false,
+          "entry_error_m": 5.267277519966317e-05,
+          "exit_error_m": 0.00799394763013247
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.03002946451306343,
+            -0.04296868294477463,
+            0.0007811868563294411
+          ],
+          "reused": false,
+          "entry_error_m": 0.002994185736887497,
+          "exit_error_m": 0.0052433983136730145
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.770833333333366,
+          "position_m": [
+            0.0300606104091477,
+            -0.04529447950721,
+            0.0010132250538425036
+          ],
+          "reused": false,
+          "entry_error_m": 0.005289869457148641,
+          "exit_error_m": 0.003050824955536767
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.03002912551164627,
+            -0.045201752334833145,
+            0.0010583484545350075
+          ],
+          "reused": false,
+          "entry_error_m": 0.005196016030932272,
+          "exit_error_m": 0.003078725796435396
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.030029568821191788,
+            -0.04520626738667488,
+            0.0010586166754364967
+          ],
+          "reused": false,
+          "entry_error_m": 0.005200635318475066,
+          "exit_error_m": 0.003074881922381496
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.030029678717255592,
+            -0.04520720988512039,
+            0.0010585375130176544
+          ],
+          "reused": true,
+          "entry_error_m": 0.0052003940251020685,
+          "exit_error_m": 0.0030546297606473915
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.029998978599905968,
+            -0.04802945628762245,
+            0.002277879975736141
+          ],
+          "reused": false,
+          "entry_error_m": 0.008083113847761478,
+          "exit_error_m": 3.429825636699277e-05
+        }
+      ],
+      "terminal_needle_pose": [
+        0.029820594936609268,
+        -0.049278903752565384,
+        0.007462486624717712,
+        -0.6537389755249023,
+        -0.23431015014648438,
+        -0.6784417629241943,
+        -0.23966829478740692
+      ],
+      "terminal_target_pose": [
+        0.0298205907493899,
+        -0.04927895835117224,
+        0.007462613842095833,
+        -0.6537381181210017,
+        -0.23431251120937374,
+        -0.678440904653503,
+        -0.2396707301680889
+      ],
+      "terminal_diagnostics": {
+        "outcome": "Tip outside tissue",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 2800,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.03001690031885692,
+              -0.04014773417156762,
+              0.0011611243526191252
+            ],
+            "reused": false,
+            "entry_error_m": 6.322898907007668e-05,
+            "exit_error_m": 0.007926659442408142
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0416666666666643,
+            "position_m": [
+              0.030001338571310043,
+              -0.04007013514637947,
+              0.0012212703004479408
+            ],
+            "reused": false,
+            "entry_error_m": 5.267277519966317e-05,
+            "exit_error_m": 0.00799394763013247
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0208333333333286,
+            "position_m": [
+              0.03002946451306343,
+              -0.04296868294477463,
+              0.0007811868563294411
+            ],
+            "reused": false,
+            "entry_error_m": 0.002994185736887497,
+            "exit_error_m": 0.0052433983136730145
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.770833333333366,
+            "position_m": [
+              0.0300606104091477,
+              -0.04529447950721,
+              0.0010132250538425036
+            ],
+            "reused": false,
+            "entry_error_m": 0.005289869457148641,
+            "exit_error_m": 0.003050824955536767
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7750000000000328,
+            "position_m": [
+              0.03002912551164627,
+              -0.045201752334833145,
+              0.0010583484545350075
+            ],
+            "reused": false,
+            "entry_error_m": 0.005196016030932272,
+            "exit_error_m": 0.003078725796435396
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.7791666666666996,
+            "position_m": [
+              0.030029568821191788,
+              -0.04520626738667488,
+              0.0010586166754364967
+            ],
+            "reused": false,
+            "entry_error_m": 0.005200635318475066,
+            "exit_error_m": 0.003074881922381496
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7833333333333665,
+            "position_m": [
+              0.030029678717255592,
+              -0.04520720988512039,
+              0.0010585375130176544
+            ],
+            "reused": true,
+            "entry_error_m": 0.0052003940251020685,
+            "exit_error_m": 0.0030546297606473915
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8041666666667506,
+            "position_m": [
+              0.029998978599905968,
+              -0.04802945628762245,
+              0.002277879975736141
+            ],
+            "reused": false,
+            "entry_error_m": 0.008083113847761478,
+            "exit_error_m": 3.429825636699277e-05
+          }
+        ],
+        "entry_count": 3,
+        "exit_count": 3,
+        "physical_time_s": 11.666666666666325,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 2,
+        "track_samples": 24,
+        "track_section_count": 2,
+        "track_length_m": 0.005667200094210709,
+        "maximum_interface_force_N": 0.0033168661767016545,
+        "maximum_deformation_m": 0.0002046203801357008,
+        "maximum_deformation_time_s": 1.0374999999999976,
+        "maximum_force_balance_error_N": 4.799926683327254e-10,
+        "maximum_torque_balance_error_Nm": 1.6671313260142924e-11,
+        "maximum_coupling_iterations": 43,
+        "maximum_coupling_residual_N": 5.106001858274007e-06,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 108,
+        "fem_graph_launches": 1683,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "replaying",
+        "coupling_graph_captures": 90,
+        "coupling_graph_launches": 2550,
+        "coupling_graph_fallbacks": 254,
+        "coupling_graph_verifications": 2296,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 1190,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "outside",
+        "calibrated": false
+      },
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 3.252679256880301e-05,
+        "linear_speed_m_s": 0.0001231171632319137,
+        "angular_speed_rad_s": 0.008770143537521114,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      },
+      "first_pre_action_feedback": {
+        "target_pose": [
+          0.029482298727722536,
+          -0.03858381160952444,
+          0.015616344662079475,
+          -0.0710543692111969,
+          0.6907564401626587,
+          -0.07047849148511887,
+          0.7161282896995544
+        ],
+        "stage": "extract",
+        "measured_phase_rad": -0.24553544842032313,
+        "command_phase_rad": -0.24553544842032313,
+        "desired_phase_rad": -0.24552966692147174,
+        "position_error_m": 1.7151637601189063e-09,
+        "orientation_error_rad": 3.1646225226420963e-16,
+        "servo_position_lag_m": 1.7151637601189063e-09,
+        "servo_orientation_lag_rad": 0.0,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      },
+      "last_pre_action_feedback": {
+        "target_pose": [
+          0.0298205907494345,
+          -0.049278958351192885,
+          0.007462613840983401,
+          0.6537381410598755,
+          0.2343125343322754,
+          0.6784408688545227,
+          0.2396707385778427
+        ],
+        "stage": "extract",
+        "measured_phase_rad": 3.3738921365886596,
+        "command_phase_rad": 3.3738992903633127,
+        "desired_phase_rad": 3.3791908316814823,
+        "position_error_m": 8.9590993048798e-08,
+        "orientation_error_rad": 8.571939713540706e-08,
+        "servo_position_lag_m": 1.390488667510476e-07,
+        "servo_orientation_lag_rad": 7.154018759808364e-06,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      }
+    },
+    {
+      "env_id": 5,
+      "steps": 700,
+      "physical_time_s": 11.666666666666325,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "valid_entry": true,
+      "valid_exit": true,
+      "first_entry_error_m": 5.267365363256983e-05,
+      "final_exit_error_m": 3.431068608053311e-05,
+      "failure_reason": null,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.03001689919020771,
+            -0.040147730486118256,
+            0.001161123264342773
+          ],
+          "reused": false,
+          "entry_error_m": 6.319225735263307e-05,
+          "exit_error_m": 0.007926662664953203
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.030001338571310043,
+            -0.04007013514637947,
+            0.0012212703004479408
+          ],
+          "reused": false,
+          "entry_error_m": 5.267365363256983e-05,
+          "exit_error_m": 0.007993947573901943
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.03002946637570858,
+            -0.04296868294477463,
+            0.0007811868563294411
+          ],
+          "reused": false,
+          "entry_error_m": 0.0029941872453879527,
+          "exit_error_m": 0.005243398334563982
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.770833333333366,
+          "position_m": [
+            0.030060615822617685,
+            -0.045294464801845714,
+            0.0010132427708695847
+          ],
+          "reused": false,
+          "entry_error_m": 0.005289945101305799,
+          "exit_error_m": 0.0030508728785038322
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.03002912923693657,
+            -0.04520174860954285,
+            0.0010583419352769852
+          ],
+          "reused": false,
+          "entry_error_m": 0.005196000321629579,
+          "exit_error_m": 0.003078762082440325
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.030029570683836937,
+            -0.04520626366138458,
+            0.0010586157441139221
+          ],
+          "reused": false,
+          "entry_error_m": 0.005200662577644086,
+          "exit_error_m": 0.0030748970505164374
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.03002968057990074,
+            -0.045207224786281586,
+            0.001058538444340229
+          ],
+          "reused": true,
+          "entry_error_m": 0.00520040757496174,
+          "exit_error_m": 0.00305463108897413
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.02999897673726082,
+            -0.04802945628762245,
+            0.0022778823040425777
+          ],
+          "reused": false,
+          "entry_error_m": 0.00808311005302664,
+          "exit_error_m": 3.431068608053311e-05
+        }
+      ],
+      "terminal_needle_pose": [
+        0.029820594936609268,
+        -0.049278903752565384,
+        0.007462490815669298,
+        -0.6537388563156128,
+        -0.23431041836738586,
+        -0.6784417033195496,
+        -0.23966851830482483
+      ],
+      "terminal_target_pose": [
+        0.029820590605905722,
+        -0.049278960209347016,
+        0.0074626181094158825,
+        -0.6537380381407648,
+        -0.23431274878725705,
+        -0.6784408261556135,
+        -0.2396709382651813
+      ],
+      "terminal_diagnostics": {
+        "outcome": "Tip outside tissue",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 2800,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.03001689919020771,
+              -0.040147730486118256,
+              0.001161123264342773
+            ],
+            "reused": false,
+            "entry_error_m": 6.319225735263307e-05,
+            "exit_error_m": 0.007926662664953203
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0416666666666643,
+            "position_m": [
+              0.030001338571310043,
+              -0.04007013514637947,
+              0.0012212703004479408
+            ],
+            "reused": false,
+            "entry_error_m": 5.267365363256983e-05,
+            "exit_error_m": 0.007993947573901943
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0208333333333286,
+            "position_m": [
+              0.03002946637570858,
+              -0.04296868294477463,
+              0.0007811868563294411
+            ],
+            "reused": false,
+            "entry_error_m": 0.0029941872453879527,
+            "exit_error_m": 0.005243398334563982
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.770833333333366,
+            "position_m": [
+              0.030060615822617685,
+              -0.045294464801845714,
+              0.0010132427708695847
+            ],
+            "reused": false,
+            "entry_error_m": 0.005289945101305799,
+            "exit_error_m": 0.0030508728785038322
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7750000000000328,
+            "position_m": [
+              0.03002912923693657,
+              -0.04520174860954285,
+              0.0010583419352769852
+            ],
+            "reused": false,
+            "entry_error_m": 0.005196000321629579,
+            "exit_error_m": 0.003078762082440325
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.7791666666666996,
+            "position_m": [
+              0.030029570683836937,
+              -0.04520626366138458,
+              0.0010586157441139221
+            ],
+            "reused": false,
+            "entry_error_m": 0.005200662577644086,
+            "exit_error_m": 0.0030748970505164374
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7833333333333665,
+            "position_m": [
+              0.03002968057990074,
+              -0.045207224786281586,
+              0.001058538444340229
+            ],
+            "reused": true,
+            "entry_error_m": 0.00520040757496174,
+            "exit_error_m": 0.00305463108897413
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8041666666667506,
+            "position_m": [
+              0.02999897673726082,
+              -0.04802945628762245,
+              0.0022778823040425777
+            ],
+            "reused": false,
+            "entry_error_m": 0.00808311005302664,
+            "exit_error_m": 3.431068608053311e-05
+          }
+        ],
+        "entry_count": 3,
+        "exit_count": 3,
+        "physical_time_s": 11.666666666666325,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 2,
+        "track_samples": 24,
+        "track_section_count": 2,
+        "track_length_m": 0.005667225269394431,
+        "maximum_interface_force_N": 0.003316780773798505,
+        "maximum_deformation_m": 0.00020461654900480857,
+        "maximum_deformation_time_s": 1.0374999999999976,
+        "maximum_force_balance_error_N": 7.081267575614875e-10,
+        "maximum_torque_balance_error_Nm": 1.626953582672133e-11,
+        "maximum_coupling_iterations": 40,
+        "maximum_coupling_residual_N": 4.842652569221003e-06,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 103,
+        "fem_graph_launches": 1664,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "replaying",
+        "coupling_graph_captures": 90,
+        "coupling_graph_launches": 2550,
+        "coupling_graph_fallbacks": 254,
+        "coupling_graph_verifications": 2296,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 1193,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "outside",
+        "calibrated": false
+      },
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 3.2540678327558806e-05,
+        "linear_speed_m_s": 0.00012311721738292002,
+        "angular_speed_rad_s": 0.008771777535251156,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      },
+      "first_pre_action_feedback": {
+        "target_pose": [
+          0.029482298727722536,
+          -0.03858381160952444,
+          0.015616344662079475,
+          -0.0710543692111969,
+          0.6907564401626587,
+          -0.07047849148511887,
+          0.7161282896995544
+        ],
+        "stage": "extract",
+        "measured_phase_rad": -0.24553544842032313,
+        "command_phase_rad": -0.24553544842032313,
+        "desired_phase_rad": -0.24552966692147174,
+        "position_error_m": 1.7151637601189063e-09,
+        "orientation_error_rad": 3.1646225226420963e-16,
+        "servo_position_lag_m": 1.7151637601189063e-09,
+        "servo_orientation_lag_rad": 0.0,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      },
+      "last_pre_action_feedback": {
+        "target_pose": [
+          0.029820590605930355,
+          -0.049278960208894475,
+          0.007462618110344299,
+          0.6537380814552307,
+          0.2343127727508545,
+          0.6784408688545227,
+          0.23967096209526062
+        ],
+        "stage": "extract",
+        "measured_phase_rad": 3.373892836623823,
+        "command_phase_rad": 3.373899962773603,
+        "desired_phase_rad": 3.3791915040917724,
+        "position_error_m": 8.951455960038928e-08,
+        "orientation_error_rad": 4.892879853065355e-08,
+        "servo_position_lag_m": 1.3847611662980354e-07,
+        "servo_orientation_lag_rad": 7.126236672519702e-06,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      }
+    },
+    {
+      "env_id": 6,
+      "steps": 700,
+      "physical_time_s": 11.666666666666325,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "valid_entry": true,
+      "valid_exit": true,
+      "first_entry_error_m": 5.266090160840158e-05,
+      "final_exit_error_m": 3.431009690690989e-05,
+      "failure_reason": null,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.030016902747773782,
+            -0.040147736358323693,
+            0.00116111883195674
+          ],
+          "reused": false,
+          "entry_error_m": 6.322358220731079e-05,
+          "exit_error_m": 0.007926657902804465
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.030001338571310043,
+            -0.04007013514637947,
+            0.0012212703004479408
+          ],
+          "reused": false,
+          "entry_error_m": 5.266090160840158e-05,
+          "exit_error_m": 0.007993947604794974
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.03002946637570858,
+            -0.04296868294477463,
+            0.0007811868563294411
+          ],
+          "reused": false,
+          "entry_error_m": 0.0029941835674731306,
+          "exit_error_m": 0.005243398324144712
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.770833333333366,
+          "position_m": [
+            0.030060615811099825,
+            -0.0452944647012502,
+            0.0010132423051905151
+          ],
+          "reused": false,
+          "entry_error_m": 0.00528994505720147,
+          "exit_error_m": 0.0030508737213346486
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.03002912923693657,
+            -0.04520174860954285,
+            0.0010583419352769852
+          ],
+          "reused": false,
+          "entry_error_m": 0.005196000327204674,
+          "exit_error_m": 0.0030787626284109115
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.030029570683836937,
+            -0.04520626366138458,
+            0.0010586157441139221
+          ],
+          "reused": false,
+          "entry_error_m": 0.005200662593902399,
+          "exit_error_m": 0.0030748974486830933
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.030029678717255592,
+            -0.045207228511571884,
+            0.001058538444340229
+          ],
+          "reused": true,
+          "entry_error_m": 0.005200573367408116,
+          "exit_error_m": 0.0030546282475260034
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.02999897673726082,
+            -0.04802945628762245,
+            0.0022778823040425777
+          ],
+          "reused": false,
+          "entry_error_m": 0.008083112208303093,
+          "exit_error_m": 3.431009690690989e-05
+        }
+      ],
+      "terminal_needle_pose": [
+        0.029820594936609268,
+        -0.049278903752565384,
+        0.007462486624717712,
+        -0.6537389755249023,
+        -0.23431015014648438,
+        -0.6784417629241943,
+        -0.23966829478740692
+      ],
+      "terminal_target_pose": [
+        0.02982059074939317,
+        -0.049278958351172256,
+        0.007462613841723306,
+        -0.6537381181210017,
+        -0.23431251120937374,
+        -0.678440904653503,
+        -0.2396707301680889
+      ],
+      "terminal_diagnostics": {
+        "outcome": "Tip outside tissue",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 2800,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.030016902747773782,
+              -0.040147736358323693,
+              0.00116111883195674
+            ],
+            "reused": false,
+            "entry_error_m": 6.322358220731079e-05,
+            "exit_error_m": 0.007926657902804465
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0416666666666643,
+            "position_m": [
+              0.030001338571310043,
+              -0.04007013514637947,
+              0.0012212703004479408
+            ],
+            "reused": false,
+            "entry_error_m": 5.266090160840158e-05,
+            "exit_error_m": 0.007993947604794974
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0208333333333286,
+            "position_m": [
+              0.03002946637570858,
+              -0.04296868294477463,
+              0.0007811868563294411
+            ],
+            "reused": false,
+            "entry_error_m": 0.0029941835674731306,
+            "exit_error_m": 0.005243398324144712
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.770833333333366,
+            "position_m": [
+              0.030060615811099825,
+              -0.0452944647012502,
+              0.0010132423051905151
+            ],
+            "reused": false,
+            "entry_error_m": 0.00528994505720147,
+            "exit_error_m": 0.0030508737213346486
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7750000000000328,
+            "position_m": [
+              0.03002912923693657,
+              -0.04520174860954285,
+              0.0010583419352769852
+            ],
+            "reused": false,
+            "entry_error_m": 0.005196000327204674,
+            "exit_error_m": 0.0030787626284109115
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.7791666666666996,
+            "position_m": [
+              0.030029570683836937,
+              -0.04520626366138458,
+              0.0010586157441139221
+            ],
+            "reused": false,
+            "entry_error_m": 0.005200662593902399,
+            "exit_error_m": 0.0030748974486830933
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7833333333333665,
+            "position_m": [
+              0.030029678717255592,
+              -0.045207228511571884,
+              0.001058538444340229
+            ],
+            "reused": true,
+            "entry_error_m": 0.005200573367408116,
+            "exit_error_m": 0.0030546282475260034
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8041666666667506,
+            "position_m": [
+              0.02999897673726082,
+              -0.04802945628762245,
+              0.0022778823040425777
+            ],
+            "reused": false,
+            "entry_error_m": 0.008083112208303093,
+            "exit_error_m": 3.431009690690989e-05
+          }
+        ],
+        "entry_count": 3,
+        "exit_count": 3,
+        "physical_time_s": 11.666666666666325,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 2,
+        "track_samples": 24,
+        "track_section_count": 2,
+        "track_length_m": 0.005667220943100682,
+        "maximum_interface_force_N": 0.003316738142779729,
+        "maximum_deformation_m": 0.00020462471370414178,
+        "maximum_deformation_time_s": 1.0374999999999976,
+        "maximum_force_balance_error_N": 7.045291385677529e-10,
+        "maximum_torque_balance_error_Nm": 2.1865735616613724e-11,
+        "maximum_coupling_iterations": 37,
+        "maximum_coupling_residual_N": 5.1547096241665285e-06,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 106,
+        "fem_graph_launches": 1676,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "replaying",
+        "coupling_graph_captures": 90,
+        "coupling_graph_launches": 2550,
+        "coupling_graph_fallbacks": 254,
+        "coupling_graph_verifications": 2296,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 1190,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "outside",
+        "calibrated": false
+      },
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 3.252679256880301e-05,
+        "linear_speed_m_s": 0.0001231171632319137,
+        "angular_speed_rad_s": 0.008770143537521114,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      },
+      "first_pre_action_feedback": {
+        "target_pose": [
+          0.029482298727722536,
+          -0.03858381160952444,
+          0.015616344662079475,
+          -0.0710543692111969,
+          0.6907564401626587,
+          -0.07047849148511887,
+          0.7161282896995544
+        ],
+        "stage": "extract",
+        "measured_phase_rad": -0.24553544842032313,
+        "command_phase_rad": -0.24553544842032313,
+        "desired_phase_rad": -0.24552966692147174,
+        "position_error_m": 1.7151637601189063e-09,
+        "orientation_error_rad": 3.1646225226420963e-16,
+        "servo_position_lag_m": 1.7151637601189063e-09,
+        "servo_orientation_lag_rad": 0.0,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      },
+      "last_pre_action_feedback": {
+        "target_pose": [
+          0.0298205907494345,
+          -0.049278958351192885,
+          0.007462613840983401,
+          0.6537381410598755,
+          0.2343125343322754,
+          0.6784408688545227,
+          0.2396707385778427
+        ],
+        "stage": "extract",
+        "measured_phase_rad": 3.3738921365886596,
+        "command_phase_rad": 3.3738992903633127,
+        "desired_phase_rad": 3.3791908316814823,
+        "position_error_m": 8.9590993048798e-08,
+        "orientation_error_rad": 8.571939713540706e-08,
+        "servo_position_lag_m": 1.390485277964959e-07,
+        "servo_orientation_lag_rad": 7.154018759808364e-06,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      }
+    },
+    {
+      "env_id": 7,
+      "steps": 700,
+      "physical_time_s": 11.666666666666325,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "valid_entry": true,
+      "valid_exit": true,
+      "first_entry_error_m": 5.2669573015061385e-05,
+      "final_exit_error_m": 3.429798513630107e-05,
+      "failure_reason": null,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.030016900994653047,
+            -0.04014773832651866,
+            0.0011611240455033022
+          ],
+          "reused": false,
+          "entry_error_m": 6.319411924740217e-05,
+          "exit_error_m": 0.00792665479582473
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.030001338571310043,
+            -0.04007013514637947,
+            0.0012212703004479408
+          ],
+          "reused": false,
+          "entry_error_m": 5.2669573015061385e-05,
+          "exit_error_m": 0.00799394757869091
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.03002946637570858,
+            -0.04296868294477463,
+            0.0007811868563294411
+          ],
+          "reused": false,
+          "entry_error_m": 0.0029941841778907043,
+          "exit_error_m": 0.005243397846879417
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.770833333333366,
+          "position_m": [
+            0.03006061019516734,
+            -0.04529447737079869,
+            0.0010132241953755275
+          ],
+          "reused": false,
+          "entry_error_m": 0.005289869033414242,
+          "exit_error_m": 0.003050826966349368
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.03002912551164627,
+            -0.045201752334833145,
+            0.0010583484545350075
+          ],
+          "reused": false,
+          "entry_error_m": 0.005196016024738935,
+          "exit_error_m": 0.003078726181970582
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.030029572546482086,
+            -0.04520626738667488,
+            0.0010586157441139221
+          ],
+          "reused": false,
+          "entry_error_m": 0.005200635387286022,
+          "exit_error_m": 0.003074882665726368
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.030029678717255592,
+            -0.04520720988512039,
+            0.0010585375130176544
+          ],
+          "reused": true,
+          "entry_error_m": 0.005200394026502522,
+          "exit_error_m": 0.0030546299715085265
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.029998978599905968,
+            -0.04802945628762245,
+            0.002277879975736141
+          ],
+          "reused": false,
+          "entry_error_m": 0.008083113790826572,
+          "exit_error_m": 3.429798513630107e-05
+        }
+      ],
+      "terminal_needle_pose": [
+        0.029820594936609268,
+        -0.049278903752565384,
+        0.007462486624717712,
+        -0.6537389755249023,
+        -0.23431015014648438,
+        -0.6784417629241943,
+        -0.23966829478740692
+      ],
+      "terminal_target_pose": [
+        0.029820590749445524,
+        -0.049278958351172256,
+        0.007462613841723304,
+        -0.6537381181210017,
+        -0.23431251120937374,
+        -0.678440904653503,
+        -0.2396707301680889
+      ],
+      "terminal_diagnostics": {
+        "outcome": "Tip outside tissue",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 2800,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.030016900994653047,
+              -0.04014773832651866,
+              0.0011611240455033022
+            ],
+            "reused": false,
+            "entry_error_m": 6.319411924740217e-05,
+            "exit_error_m": 0.00792665479582473
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0416666666666643,
+            "position_m": [
+              0.030001338571310043,
+              -0.04007013514637947,
+              0.0012212703004479408
+            ],
+            "reused": false,
+            "entry_error_m": 5.2669573015061385e-05,
+            "exit_error_m": 0.00799394757869091
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0208333333333286,
+            "position_m": [
+              0.03002946637570858,
+              -0.04296868294477463,
+              0.0007811868563294411
+            ],
+            "reused": false,
+            "entry_error_m": 0.0029941841778907043,
+            "exit_error_m": 0.005243397846879417
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.770833333333366,
+            "position_m": [
+              0.03006061019516734,
+              -0.04529447737079869,
+              0.0010132241953755275
+            ],
+            "reused": false,
+            "entry_error_m": 0.005289869033414242,
+            "exit_error_m": 0.003050826966349368
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7750000000000328,
+            "position_m": [
+              0.03002912551164627,
+              -0.045201752334833145,
+              0.0010583484545350075
+            ],
+            "reused": false,
+            "entry_error_m": 0.005196016024738935,
+            "exit_error_m": 0.003078726181970582
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.7791666666666996,
+            "position_m": [
+              0.030029572546482086,
+              -0.04520626738667488,
+              0.0010586157441139221
+            ],
+            "reused": false,
+            "entry_error_m": 0.005200635387286022,
+            "exit_error_m": 0.003074882665726368
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7833333333333665,
+            "position_m": [
+              0.030029678717255592,
+              -0.04520720988512039,
+              0.0010585375130176544
+            ],
+            "reused": true,
+            "entry_error_m": 0.005200394026502522,
+            "exit_error_m": 0.0030546299715085265
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8041666666667506,
+            "position_m": [
+              0.029998978599905968,
+              -0.04802945628762245,
+              0.002277879975736141
+            ],
+            "reused": false,
+            "entry_error_m": 0.008083113790826572,
+            "exit_error_m": 3.429798513630107e-05
+          }
+        ],
+        "entry_count": 3,
+        "exit_count": 3,
+        "physical_time_s": 11.666666666666325,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 2,
+        "track_samples": 24,
+        "track_section_count": 2,
+        "track_length_m": 0.005667206965737932,
+        "maximum_interface_force_N": 0.0033167019261774017,
+        "maximum_deformation_m": 0.00020461696221443914,
+        "maximum_deformation_time_s": 1.0374999999999976,
+        "maximum_force_balance_error_N": 2.6041423797393917e-10,
+        "maximum_torque_balance_error_Nm": 2.9103830456733704e-11,
+        "maximum_coupling_iterations": 39,
+        "maximum_coupling_residual_N": 5.126946197377602e-06,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 107,
+        "fem_graph_launches": 1687,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "replaying",
+        "coupling_graph_captures": 90,
+        "coupling_graph_launches": 2550,
+        "coupling_graph_fallbacks": 254,
+        "coupling_graph_verifications": 2296,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 1190,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "outside",
+        "calibrated": false
+      },
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 3.252679256880301e-05,
+        "linear_speed_m_s": 0.0001231171632319137,
+        "angular_speed_rad_s": 0.008770143537521114,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      },
+      "first_pre_action_feedback": {
+        "target_pose": [
+          0.029482298727722536,
+          -0.03858381160952444,
+          0.015616344662079475,
+          -0.0710543692111969,
+          0.6907564401626587,
+          -0.07047849148511887,
+          0.7161282896995544
+        ],
+        "stage": "extract",
+        "measured_phase_rad": -0.24553544842032313,
+        "command_phase_rad": -0.24553544842032313,
+        "desired_phase_rad": -0.24552966692147174,
+        "position_error_m": 1.7151637601189063e-09,
+        "orientation_error_rad": 3.1646225226420963e-16,
+        "servo_position_lag_m": 1.7151637601189063e-09,
+        "servo_orientation_lag_rad": 0.0,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      },
+      "last_pre_action_feedback": {
+        "target_pose": [
+          0.0298205907494345,
+          -0.049278958351192885,
+          0.007462613840983401,
+          0.6537381410598755,
+          0.2343125343322754,
+          0.6784408688545227,
+          0.2396707385778427
+        ],
+        "stage": "extract",
+        "measured_phase_rad": 3.3738921365886596,
+        "command_phase_rad": 3.3738992903633127,
+        "desired_phase_rad": 3.3791908316814823,
+        "position_error_m": 8.9590993048798e-08,
+        "orientation_error_rad": 8.571939713540706e-08,
+        "servo_position_lag_m": 1.390485288375336e-07,
+        "servo_orientation_lag_rad": 7.154018759808364e-06,
+        "recovery_gate": 1.0,
+        "servo_lag_gate": 1.0
+      }
+    }
+  ],
+  "wall_seconds": 113.19871905400942,
+  "physical_scene_configuration": {
+    "device": "cuda:0",
+    "asset": null,
+    "region": 1,
+    "entry_xy": [
+      0.03,
+      -0.04
+    ],
+    "exit_xy": [
+      0.03,
+      -0.048
+    ],
+    "substeps": 4,
+    "frame_dt": 0.016666666666666666,
+    "translation_step": 0.0001,
+    "rotation_step": 0.01,
+    "reset_position_noise_m": 0.0,
+    "seed": 42,
+    "needle_solver": "partitioned",
+    "example_arguments": []
+  },
+  "entry_position_m": [
+    0.03,
+    -0.04000000000000001,
+    0.0012432925146905831
+  ],
+  "exit_position_m": [
+    0.03,
+    -0.048,
+    0.0022573126450199615
+  ],
+  "insertion_plan": {
+    "center": [
+      0.02969375793550046,
+      -0.0429261112107449,
+      0.01022262976260089
+    ],
+    "axis": [
+      -0.9993576767291406,
+      -0.004506274702975698,
+      -0.03555175735228797
+    ],
+    "radial": [
+      0.03240985075321654,
+      0.3096727674643085,
+      -0.9502906811419075
+    ],
+    "tangent": [
+      0.01529168194440591,
+      -0.9508325144731314,
+      -0.3093278097488381
+    ],
+    "local_basis": [
+      [
+        0.7242643463207538,
+        0.6895224108522923,
+        -3.976196846875105e-05
+      ],
+      [
+        0.6895224034867194,
+        -0.7242643452366362,
+        -0.00011536396588297621
+      ],
+      [
+        -0.000108344215939451,
+        5.6137239273267115e-05,
+        -0.9999999925550707
+      ]
+    ],
+    "arc_center_local": [
+      0.0061543406339166955,
+      -0.003180649711460898,
+      1.2196809600015834e-07
+    ],
+    "radius": 0.009449042725664084,
+    "initial_angle": -0.24553544842032313,
+    "exit_angle": 0.8817044315485357,
+    "finish_angle": 1.0453947304954179,
+    "expected_passages": 2
+  },
+  "task_tolerance_m": 0.001,
+  "extraction_success_requirements": {
+    "applies_to_stage": "extract",
+    "accepted_entry_then_exit_required": true,
+    "accepted_entry_error_m": {
+      "operator": "<=",
+      "limit": 0.001
+    },
+    "accepted_exit_error_m": {
+      "operator": "<=",
+      "limit": 0.001
+    },
+    "no_task_failure_required": true,
+    "finite_state_and_nonnegative_engagement_required": true,
+    "status": "outside",
+    "engaged_track_length_m": {
+      "operator": "<",
+      "limit": 1e-05
+    },
+    "linear_speed_m_s": {
+      "operator": "<",
+      "limit": 0.01
+    },
+    "extraction_clearance_lower_bound_m": {
+      "operator": ">",
+      "limit": 0.0
+    },
+    "angular_speed_rad_s": null,
+    "dwell_time_s": null
+  },
+  "terminal_evidence_timing": "post-action at the first outcome, before subsequent physics steps; null means unavailable or nonfinite",
+  "source_sha256": {
+    "scripts/check_feedback_reference.py": "ef3b1d69762895fb0982b656504648e49d326e2febb6dc38a773848662afd068",
+    "isaaclab_suturebot/curriculum.py": "9d9d01e745b1017e233acad8d16862f54775a13e0074070f0ae4153280fe0a59",
+    "isaaclab_suturebot/clearance.py": "11fd480c8df4979bba35214d008814b41581f335d91cd59b04e14f44c22f0b13",
+    "isaaclab_suturebot/reference.py": "c3077cf575229f7162531562dc98742c2fe5ef3a4e12e98be2a487c84e11219b",
+    "isaaclab_suturebot/terminal_evidence.py": "d3fe5c1726a41857543037533f851bce153a67129ef7c440fa75fe56c24493ca",
+    "isaaclab_suturebot/feedback_reference.py": "4b7f888a101a8203060ec77c2f72af3d10f1ec4f2095859e34e9746d070c284c"
+  },
+  "scaling_evidence": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/scaling.json",
+  "scaling_evidence_sha256": "300c5b8463735ce6a9e367ad0cb59beb8c13fd6810be776bb720efff79c4d25d",
+  "scaling_gate": {
+    "schema_version": 2,
+    "created_utc": "2026-11-11T23:33:43.838517+00:00",
+    "passed": true,
+    "checks": {
+      "eight_or_more_scenes": true,
+      "distinct_worker_processes": true,
+      "concurrent_worker_intervals": true,
+      "finite_state": true,
+      "positive_tetrahedral_volumes": true,
+      "fixed_boundaries_preserved": true,
+      "all_scenes_advanced": true,
+      "distinct_action_response": true,
+      "selective_reset_restores_time": true,
+      "selective_reset_preserves_neighbors": true,
+      "reset_restores_needle": true,
+      "runtime_unchanged": true
+    },
+    "num_envs": 8,
+    "device": "cuda:0",
+    "platform": "Linux-6.14.0-1015-nvidia-aarch64-with-glibc2.39",
+    "solver_fingerprint": "d115d9751a6f03688c04a614b22cdee2a5918d16a7d8cb50a7c8e804b71e8ca4",
+    "runtime_identity": {
+      "physical_configuration": {
+        "device": "cuda:0",
+        "asset": null,
+        "region": 1,
+        "entry_xy": [
+          0.03,
+          -0.04
+        ],
+        "exit_xy": [
+          0.03,
+          -0.048
+        ],
+        "substeps": 4,
+        "frame_dt": 0.016666666666666666,
+        "translation_step": 0.0001,
+        "rotation_step": 0.01,
+        "needle_solver": "partitioned",
+        "example_arguments": []
+      },
+      "dependencies": {
+        "newton": "1.8.0",
+        "warp-lang": "1.17.0+cu13",
+        "mujoco": "3.17.0",
+        "mujoco-warp": "3.17.0",
+        "numpy": "2.5.4",
+        "newton-usd-schemas": "0.6.0",
+        "usd-exchange": "3.0.1",
+        "python": "3.12.12"
+      },
+      "hardware": {
+        "machine": "aarch64",
+        "system": "Linux",
+        "host": "spark-9ff2",
+        "cpu_count": 20,
+        "device": "cuda:0",
+        "device_name": "NVIDIA GB10",
+        "is_cuda": true,
+        "gpu_uuid": "GPU-5e5ac15c-90f3-9cd4-d150-7b619c20702e",
+        "gpu_arch": 121,
+        "gpu_memory_bytes": 128524087296,
+        "cuda_driver": [
+          13,
+          0
+        ]
+      },
+      "assets": {
+        "files": {
+          "phantom/phantom_regions.usd": "45218965fe8b3eef6d0492f79317a5a42c154b29b2b96bf7e937fc197d415324",
+          "phantom/phantom_regions_payloads/region_000_base_and_lettering.usdc": "e1d67af37a3cb6d2c0dff2bb1b39d773f1197f7bc2db9fdd883d78267b5a48c7",
+          "phantom/phantom_regions_payloads/region_001_feature_01.usdc": "9a8460b85b0af05a05fb0f556231361649261f06e73a508f9daa3580ac03e7cc",
+          "phantom/phantom_regions_payloads/region_002_feature_02.usdc": "ffd338ba156b14d2391d8f48c8c903bd8084dde8ce675fa9b34a79fcecc3b013",
+          "phantom/phantom_regions_payloads/region_003_feature_03.usdc": "76c7cb1fbfeb72e61bb4402a27b5d1f10eaecb15b115efa100d1d7f0d3026ed4",
+          "phantom/phantom_regions_payloads/region_004_feature_04.usdc": "638a2728bb203b7f7ccc2c10e5d2fc17ca662d3763bc16cf65f2f6de73b5fd7a",
+          "phantom/phantom_regions_payloads/region_005_feature_05.usdc": "38824c34a68a6788146982b08192ccaf556eef5ecd6f9791ed3632d7aedc19d3",
+          "phantom/phantom_regions_payloads/region_006_feature_06.usdc": "b8ac9e3d67ca515e74a2e7495683716637911b650a7ba2c1c39918bb1de1cae3",
+          "phantom/phantom_regions_payloads/region_007_feature_07.usdc": "28763d6c606ac323169c395bfb7059e5d9d6f1f7c9c0da69dff35409bf888567",
+          "phantom/phantom_regions_payloads/region_008_feature_08.usdc": "3f11004229357330d068099eefd0e457f3bd60c0b7cd543b555348a0fc1d5fe1",
+          "phantom/phantom_regions_payloads/region_009_upper_paired_strips.usdc": "2356925ad8eed756a7a2181bc3891e8175149e8fcae05d99da97ed6013cb0040",
+          "phantom/phantom_regions_payloads/region_010_wound_5_slit_patch.usdc": "9a25df1b3f2de927f520f4f8e11c72ed348a0cb723f0d395e0149c27f12390ba",
+          "phantom/phantom_regions_payloads/region_011_upper_narrow_slit.usdc": "e0dc91b6bf07edb5e60ce765d6f78015b6727c9533390e68d549642644cac249",
+          "phantom/suturebot_region_map.json": "b922b82dd66230963601f2fa05b186c94296ea795557157d18883b83663949ac",
+          "needle/needle.usda": "e7a1c64b7c8e6798845ee1f7e238e9af36936a192edd9fee08f4661cef299b21"
+        },
+        "sha256": "08dcaaa956fbcee5f981a7019c554b62ac31e0220447fb52d3d695cef8b135b4"
+      }
+    },
+    "scope": "FEM tissue + freely simulated MuJoCo needle; no thread or articulated robot",
+    "workload": "physical finite-force needle motion above full-resolution Wound 1 FEM; no insertion certificate",
+    "config": {
+      "device": "cuda:0",
+      "asset": null,
+      "region": 1,
+      "entry_xy": [
+        0.03,
+        -0.04
+      ],
+      "exit_xy": [
+        0.03,
+        -0.048
+      ],
+      "substeps": 4,
+      "frame_dt": 0.016666666666666666,
+      "translation_step": 0.0001,
+      "rotation_step": 0.01,
+      "reset_position_noise_m": 0.0,
+      "seed": 0,
+      "needle_solver": "partitioned",
+      "example_arguments": []
+    },
+    "vertices_per_scene": 7205,
+    "tetrahedra_per_scene": 29160,
+    "measured_steps": 120,
+    "warmup_steps": 8,
+    "startup_seconds": 14.658724110006006,
+    "measured_seconds": 11.02072407399828,
+    "environment_steps_per_second": 87.10861405785249,
+    "vector_steps_per_second": 10.888576757231561,
+    "per_scene_realtime_factor": 0.18147627928719268,
+    "step_seconds_median": 0.0917842924973229,
+    "step_seconds_p95": 0.09377107259279001,
+    "overlap_fraction": 1.0,
+    "minimum_volume_ratios": [
+      0.9999852019060443,
+      0.9999852019060443,
+      0.9999854636476573,
+      0.9999849401644361,
+      0.9999853448723032,
+      0.9999852019060443,
+      0.9999853448723032,
+      0.9999853114880811
+    ],
+    "maximum_fixed_displacement_m": 0.0,
+    "rest_to_state_rounding_m": 3.5865826142345014e-09,
+    "scene_diagnostics": [
+      {
+        "outcome": "Approach",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 512,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [],
+        "entry_count": 0,
+        "exit_count": 0,
+        "physical_time_s": 2.133333333333334,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 0,
+        "track_samples": 0,
+        "track_section_count": 0,
+        "track_length_m": 0.0,
+        "maximum_interface_force_N": 0.0,
+        "maximum_deformation_m": 3.885641242796533e-09,
+        "maximum_deformation_time_s": 0.004166666666666667,
+        "maximum_force_balance_error_N": 0.0,
+        "maximum_torque_balance_error_Nm": 0.0,
+        "maximum_coupling_iterations": 1,
+        "maximum_coupling_residual_N": 0.0,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 2,
+        "fem_graph_launches": 511,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "surface event preparation",
+        "coupling_graph_captures": 0,
+        "coupling_graph_launches": 0,
+        "coupling_graph_fallbacks": 0,
+        "coupling_graph_verifications": 0,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 0,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "approach",
+        "calibrated": false
+      },
+      {
+        "outcome": "Approach",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 512,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [],
+        "entry_count": 0,
+        "exit_count": 0,
+        "physical_time_s": 2.133333333333334,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 0,
+        "track_samples": 0,
+        "track_section_count": 0,
+        "track_length_m": 0.0,
+        "maximum_interface_force_N": 0.0,
+        "maximum_deformation_m": 3.885641242796533e-09,
+        "maximum_deformation_time_s": 0.004166666666666667,
+        "maximum_force_balance_error_N": 0.0,
+        "maximum_torque_balance_error_Nm": 0.0,
+        "maximum_coupling_iterations": 1,
+        "maximum_coupling_residual_N": 0.0,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 2,
+        "fem_graph_launches": 511,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "surface event preparation",
+        "coupling_graph_captures": 0,
+        "coupling_graph_launches": 0,
+        "coupling_graph_fallbacks": 0,
+        "coupling_graph_verifications": 0,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 0,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "approach",
+        "calibrated": false
+      },
+      {
+        "outcome": "Approach",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 512,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [],
+        "entry_count": 0,
+        "exit_count": 0,
+        "physical_time_s": 2.133333333333334,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 0,
+        "track_samples": 0,
+        "track_section_count": 0,
+        "track_length_m": 0.0,
+        "maximum_interface_force_N": 0.0,
+        "maximum_deformation_m": 3.885641242796533e-09,
+        "maximum_deformation_time_s": 0.004166666666666667,
+        "maximum_force_balance_error_N": 0.0,
+        "maximum_torque_balance_error_Nm": 0.0,
+        "maximum_coupling_iterations": 1,
+        "maximum_coupling_residual_N": 0.0,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 2,
+        "fem_graph_launches": 511,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "surface event preparation",
+        "coupling_graph_captures": 0,
+        "coupling_graph_launches": 0,
+        "coupling_graph_fallbacks": 0,
+        "coupling_graph_verifications": 0,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 0,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "approach",
+        "calibrated": false
+      },
+      {
+        "outcome": "Approach",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 512,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [],
+        "entry_count": 0,
+        "exit_count": 0,
+        "physical_time_s": 2.133333333333334,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 0,
+        "track_samples": 0,
+        "track_section_count": 0,
+        "track_length_m": 0.0,
+        "maximum_interface_force_N": 0.0,
+        "maximum_deformation_m": 3.885641242796533e-09,
+        "maximum_deformation_time_s": 0.004166666666666667,
+        "maximum_force_balance_error_N": 0.0,
+        "maximum_torque_balance_error_Nm": 0.0,
+        "maximum_coupling_iterations": 1,
+        "maximum_coupling_residual_N": 0.0,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 2,
+        "fem_graph_launches": 511,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "surface event preparation",
+        "coupling_graph_captures": 0,
+        "coupling_graph_launches": 0,
+        "coupling_graph_fallbacks": 0,
+        "coupling_graph_verifications": 0,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 0,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "approach",
+        "calibrated": false
+      },
+      {
+        "outcome": "Approach",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 512,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [],
+        "entry_count": 0,
+        "exit_count": 0,
+        "physical_time_s": 2.133333333333334,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 0,
+        "track_samples": 0,
+        "track_section_count": 0,
+        "track_length_m": 0.0,
+        "maximum_interface_force_N": 0.0,
+        "maximum_deformation_m": 3.885641242796533e-09,
+        "maximum_deformation_time_s": 0.004166666666666667,
+        "maximum_force_balance_error_N": 0.0,
+        "maximum_torque_balance_error_Nm": 0.0,
+        "maximum_coupling_iterations": 1,
+        "maximum_coupling_residual_N": 0.0,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 2,
+        "fem_graph_launches": 511,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "surface event preparation",
+        "coupling_graph_captures": 0,
+        "coupling_graph_launches": 0,
+        "coupling_graph_fallbacks": 0,
+        "coupling_graph_verifications": 0,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 0,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "approach",
+        "calibrated": false
+      },
+      {
+        "outcome": "Approach",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 512,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [],
+        "entry_count": 0,
+        "exit_count": 0,
+        "physical_time_s": 2.133333333333334,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 0,
+        "track_samples": 0,
+        "track_section_count": 0,
+        "track_length_m": 0.0,
+        "maximum_interface_force_N": 0.0,
+        "maximum_deformation_m": 3.885641242796533e-09,
+        "maximum_deformation_time_s": 0.004166666666666667,
+        "maximum_force_balance_error_N": 0.0,
+        "maximum_torque_balance_error_Nm": 0.0,
+        "maximum_coupling_iterations": 1,
+        "maximum_coupling_residual_N": 0.0,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 2,
+        "fem_graph_launches": 511,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "surface event preparation",
+        "coupling_graph_captures": 0,
+        "coupling_graph_launches": 0,
+        "coupling_graph_fallbacks": 0,
+        "coupling_graph_verifications": 0,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 0,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "approach",
+        "calibrated": false
+      },
+      {
+        "outcome": "Approach",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 512,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [],
+        "entry_count": 0,
+        "exit_count": 0,
+        "physical_time_s": 2.133333333333334,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 0,
+        "track_samples": 0,
+        "track_section_count": 0,
+        "track_length_m": 0.0,
+        "maximum_interface_force_N": 0.0,
+        "maximum_deformation_m": 3.885641242796533e-09,
+        "maximum_deformation_time_s": 0.004166666666666667,
+        "maximum_force_balance_error_N": 0.0,
+        "maximum_torque_balance_error_Nm": 0.0,
+        "maximum_coupling_iterations": 1,
+        "maximum_coupling_residual_N": 0.0,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 2,
+        "fem_graph_launches": 511,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "surface event preparation",
+        "coupling_graph_captures": 0,
+        "coupling_graph_launches": 0,
+        "coupling_graph_fallbacks": 0,
+        "coupling_graph_verifications": 0,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 0,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "approach",
+        "calibrated": false
+      },
+      {
+        "outcome": "Approach",
+        "success": false,
+        "task_status": "running",
+        "needle_solver_requested": "partitioned",
+        "needle_solver_class": "NeedleTissueCoupler",
+        "simultaneous_steps": 0,
+        "simultaneous_iterations": 0,
+        "control_mode": "sliders",
+        "manual_position_m": [
+          0.0,
+          0.0
+        ],
+        "manual_target_m": [
+          0.0,
+          0.0
+        ],
+        "step_refinements": 0,
+        "accepted_physics_steps": 512,
+        "minimum_step_dt_s": 0.004166666666666667,
+        "current_deformation_m": 3.885641242796533e-09,
+        "engaged_track_length_m": 0.0,
+        "failure_reason": null,
+        "interaction_events": [],
+        "entry_count": 0,
+        "exit_count": 0,
+        "physical_time_s": 2.133333333333334,
+        "exit_error_m": null,
+        "exit_tolerance_m": 0.001,
+        "puncture_count": 0,
+        "track_samples": 0,
+        "track_section_count": 0,
+        "track_length_m": 0.0,
+        "maximum_interface_force_N": 0.0,
+        "maximum_deformation_m": 3.885641242796533e-09,
+        "maximum_deformation_time_s": 0.004166666666666667,
+        "maximum_force_balance_error_N": 0.0,
+        "maximum_torque_balance_error_Nm": 0.0,
+        "maximum_coupling_iterations": 1,
+        "maximum_coupling_residual_N": 0.0,
+        "last_coupling_attempt_iterations": 1,
+        "last_coupling_attempt_residual_N": 0.0,
+        "fem_graph_captures": 2,
+        "fem_graph_launches": 511,
+        "fem_graph_status": "replaying",
+        "coupling_graph_status": "surface event preparation",
+        "coupling_graph_captures": 0,
+        "coupling_graph_launches": 0,
+        "coupling_graph_fallbacks": 0,
+        "coupling_graph_verifications": 0,
+        "shaft_preconditioner_status": "enabled",
+        "coupling_absolute_tolerance_N": 2e-06,
+        "coupling_relative_tolerance": 0.001,
+        "coupling_iteration_cap": 160,
+        "fem_iteration_cap": 160,
+        "fem_relative_tolerance": 0.003,
+        "young_modulus_Pa": 25000.0,
+        "poisson_ratio": 0.35,
+        "density_kg_per_m3": 1000.0,
+        "cutting_resistance_omitted": true,
+        "last_interface_load_on_fixed_nodes_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dt_s": 0.004166666666666667,
+        "track_spacing_m": 0.00025,
+        "shaft_spacing_m": 0.00014,
+        "shaft_stiffness_N_per_m2": 60000.0,
+        "tunnel_model": "alm",
+        "tunnel_clearance_m": 2e-05,
+        "tunnel_compliance_m2_per_N": 3.3333333333333333e-06,
+        "tunnel_penalty_N_per_m2": 60000.0,
+        "tunnel_tolerance_m": 2e-06,
+        "tunnel_alm_dual_updates": 0,
+        "tunnel_alm_last_normal_error_m": 0.0,
+        "tunnel_alm_last_dual_residual_N": 0.0,
+        "drive_stiffness_N_per_m": 400.0,
+        "angular_drive_stiffness_Nm_per_rad": 0.05,
+        "implicit_drive_spring": true,
+        "status": "approach",
+        "calibrated": false
+      }
+    ]
+  },
+  "solver_fingerprint": "d115d9751a6f03688c04a614b22cdee2a5918d16a7d8cb50a7c8e804b71e8ca4",
+  "runtime_identity": {
+    "physical_configuration": {
+      "device": "cuda:0",
+      "asset": null,
+      "region": 1,
+      "entry_xy": [
+        0.03,
+        -0.04
+      ],
+      "exit_xy": [
+        0.03,
+        -0.048
+      ],
+      "substeps": 4,
+      "frame_dt": 0.016666666666666666,
+      "translation_step": 0.0001,
+      "rotation_step": 0.01,
+      "needle_solver": "partitioned",
+      "example_arguments": []
+    },
+    "dependencies": {
+      "newton": "1.8.0",
+      "warp-lang": "1.17.0+cu13",
+      "mujoco": "3.17.0",
+      "mujoco-warp": "3.17.0",
+      "numpy": "2.5.4",
+      "newton-usd-schemas": "0.6.0",
+      "usd-exchange": "3.0.1",
+      "python": "3.12.12"
+    },
+    "hardware": {
+      "machine": "aarch64",
+      "system": "Linux",
+      "host": "spark-9ff2",
+      "cpu_count": 20,
+      "device": "cuda:0",
+      "device_name": "NVIDIA GB10",
+      "is_cuda": true,
+      "gpu_uuid": "GPU-5e5ac15c-90f3-9cd4-d150-7b619c20702e",
+      "gpu_arch": 121,
+      "gpu_memory_bytes": 128524087296,
+      "cuda_driver": [
+        13,
+        0
+      ]
+    },
+    "assets": {
+      "files": {
+        "phantom/phantom_regions.usd": "45218965fe8b3eef6d0492f79317a5a42c154b29b2b96bf7e937fc197d415324",
+        "phantom/phantom_regions_payloads/region_000_base_and_lettering.usdc": "e1d67af37a3cb6d2c0dff2bb1b39d773f1197f7bc2db9fdd883d78267b5a48c7",
+        "phantom/phantom_regions_payloads/region_001_feature_01.usdc": "9a8460b85b0af05a05fb0f556231361649261f06e73a508f9daa3580ac03e7cc",
+        "phantom/phantom_regions_payloads/region_002_feature_02.usdc": "ffd338ba156b14d2391d8f48c8c903bd8084dde8ce675fa9b34a79fcecc3b013",
+        "phantom/phantom_regions_payloads/region_003_feature_03.usdc": "76c7cb1fbfeb72e61bb4402a27b5d1f10eaecb15b115efa100d1d7f0d3026ed4",
+        "phantom/phantom_regions_payloads/region_004_feature_04.usdc": "638a2728bb203b7f7ccc2c10e5d2fc17ca662d3763bc16cf65f2f6de73b5fd7a",
+        "phantom/phantom_regions_payloads/region_005_feature_05.usdc": "38824c34a68a6788146982b08192ccaf556eef5ecd6f9791ed3632d7aedc19d3",
+        "phantom/phantom_regions_payloads/region_006_feature_06.usdc": "b8ac9e3d67ca515e74a2e7495683716637911b650a7ba2c1c39918bb1de1cae3",
+        "phantom/phantom_regions_payloads/region_007_feature_07.usdc": "28763d6c606ac323169c395bfb7059e5d9d6f1f7c9c0da69dff35409bf888567",
+        "phantom/phantom_regions_payloads/region_008_feature_08.usdc": "3f11004229357330d068099eefd0e457f3bd60c0b7cd543b555348a0fc1d5fe1",
+        "phantom/phantom_regions_payloads/region_009_upper_paired_strips.usdc": "2356925ad8eed756a7a2181bc3891e8175149e8fcae05d99da97ed6013cb0040",
+        "phantom/phantom_regions_payloads/region_010_wound_5_slit_patch.usdc": "9a25df1b3f2de927f520f4f8e11c72ed348a0cb723f0d395e0149c27f12390ba",
+        "phantom/phantom_regions_payloads/region_011_upper_narrow_slit.usdc": "e0dc91b6bf07edb5e60ce765d6f78015b6727c9533390e68d549642644cac249",
+        "phantom/suturebot_region_map.json": "b922b82dd66230963601f2fa05b186c94296ea795557157d18883b83663949ac",
+        "needle/needle.usda": "e7a1c64b7c8e6798845ee1f7e238e9af36936a192edd9fee08f4661cef299b21"
+      },
+      "sha256": "08dcaaa956fbcee5f981a7019c554b62ac31e0220447fb52d3d695cef8b135b4"
+    }
+  },
+  "zero_actions_after_first_outcome": true,
+  "automatic_resets": false,
+  "learned_policy": false,
+  "camera": null,
+  "scope": "geometric physical reference; held needle only; no learned policy, robot, thread or knot"
+}

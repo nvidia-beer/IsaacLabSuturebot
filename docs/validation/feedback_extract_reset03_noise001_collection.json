@@ -1,0 +1,2057 @@
+{
+  "schema_version": 2,
+  "created_utc": "2026-11-12T03:04:39.508480+00:00",
+  "collection_method": "finite_servo_geometric_reference",
+  "physical_collection": true,
+  "stage": "extract",
+  "num_envs": 8,
+  "episodes_per_env": 2,
+  "episode_seconds": 16.0,
+  "seed": 42,
+  "discount": 0.995,
+  "return_estimator": "finite-horizon discounted rewards; zero bootstrap at terminal/time limit",
+  "scaling_evidence": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/scaling.json",
+  "solver_fingerprint": "d115d9751a6f03688c04a614b22cdee2a5918d16a7d8cb50a7c8e804b71e8ca4",
+  "runtime_identity": {
+    "physical_configuration": {
+      "device": "cuda:0",
+      "asset": null,
+      "region": 1,
+      "entry_xy": [
+        0.03,
+        -0.04
+      ],
+      "exit_xy": [
+        0.03,
+        -0.048
+      ],
+      "substeps": 4,
+      "frame_dt": 0.016666666666666666,
+      "translation_step": 0.0001,
+      "rotation_step": 0.01,
+      "needle_solver": "partitioned",
+      "example_arguments": []
+    },
+    "dependencies": {
+      "newton": "1.8.0",
+      "warp-lang": "1.17.0+cu13",
+      "mujoco": "3.17.0",
+      "mujoco-warp": "3.17.0",
+      "numpy": "2.5.4",
+      "newton-usd-schemas": "0.6.0",
+      "usd-exchange": "3.0.1",
+      "python": "3.12.12"
+    },
+    "hardware": {
+      "machine": "aarch64",
+      "system": "Linux",
+      "host": "spark-9ff2",
+      "cpu_count": 20,
+      "device": "cuda:0",
+      "device_name": "NVIDIA GB10",
+      "is_cuda": true,
+      "gpu_uuid": "GPU-5e5ac15c-90f3-9cd4-d150-7b619c20702e",
+      "gpu_arch": 121,
+      "gpu_memory_bytes": 128524087296,
+      "cuda_driver": [
+        13,
+        0
+      ]
+    },
+    "assets": {
+      "files": {
+        "phantom/phantom_regions.usd": "45218965fe8b3eef6d0492f79317a5a42c154b29b2b96bf7e937fc197d415324",
+        "phantom/phantom_regions_payloads/region_000_base_and_lettering.usdc": "e1d67af37a3cb6d2c0dff2bb1b39d773f1197f7bc2db9fdd883d78267b5a48c7",
+        "phantom/phantom_regions_payloads/region_001_feature_01.usdc": "9a8460b85b0af05a05fb0f556231361649261f06e73a508f9daa3580ac03e7cc",
+        "phantom/phantom_regions_payloads/region_002_feature_02.usdc": "ffd338ba156b14d2391d8f48c8c903bd8084dde8ce675fa9b34a79fcecc3b013",
+        "phantom/phantom_regions_payloads/region_003_feature_03.usdc": "76c7cb1fbfeb72e61bb4402a27b5d1f10eaecb15b115efa100d1d7f0d3026ed4",
+        "phantom/phantom_regions_payloads/region_004_feature_04.usdc": "638a2728bb203b7f7ccc2c10e5d2fc17ca662d3763bc16cf65f2f6de73b5fd7a",
+        "phantom/phantom_regions_payloads/region_005_feature_05.usdc": "38824c34a68a6788146982b08192ccaf556eef5ecd6f9791ed3632d7aedc19d3",
+        "phantom/phantom_regions_payloads/region_006_feature_06.usdc": "b8ac9e3d67ca515e74a2e7495683716637911b650a7ba2c1c39918bb1de1cae3",
+        "phantom/phantom_regions_payloads/region_007_feature_07.usdc": "28763d6c606ac323169c395bfb7059e5d9d6f1f7c9c0da69dff35409bf888567",
+        "phantom/phantom_regions_payloads/region_008_feature_08.usdc": "3f11004229357330d068099eefd0e457f3bd60c0b7cd543b555348a0fc1d5fe1",
+        "phantom/phantom_regions_payloads/region_009_upper_paired_strips.usdc": "2356925ad8eed756a7a2181bc3891e8175149e8fcae05d99da97ed6013cb0040",
+        "phantom/phantom_regions_payloads/region_010_wound_5_slit_patch.usdc": "9a25df1b3f2de927f520f4f8e11c72ed348a0cb723f0d395e0149c27f12390ba",
+        "phantom/phantom_regions_payloads/region_011_upper_narrow_slit.usdc": "e0dc91b6bf07edb5e60ce765d6f78015b6727c9533390e68d549642644cac249",
+        "phantom/suturebot_region_map.json": "b922b82dd66230963601f2fa05b186c94296ea795557157d18883b83663949ac",
+        "needle/needle.usda": "e7a1c64b7c8e6798845ee1f7e238e9af36936a192edd9fee08f4661cef299b21"
+      },
+      "sha256": "08dcaaa956fbcee5f981a7019c554b62ac31e0220447fb52d3d695cef8b135b4"
+    }
+  },
+  "physical_scene_configuration": {
+    "device": "cuda:0",
+    "asset": null,
+    "region": 1,
+    "entry_xy": [
+      0.03,
+      -0.04
+    ],
+    "exit_xy": [
+      0.03,
+      -0.048
+    ],
+    "substeps": 4,
+    "frame_dt": 0.016666666666666666,
+    "translation_step": 0.0001,
+    "rotation_step": 0.01,
+    "reset_position_noise_m": 0.0003,
+    "seed": 42,
+    "needle_solver": "partitioned",
+    "example_arguments": []
+  },
+  "reference": "feedback",
+  "reference_controller": "isaaclab_suturebot.feedback_reference:FeedbackReferenceController",
+  "reference_parameters": {
+    "speed_m_s": 0.003,
+    "ramp_time_s": 0.5,
+    "max_lookahead_m": 0.0001,
+    "recovery_position_start_m": 2.5e-05,
+    "recovery_position_stop_m": 0.0001,
+    "recovery_orientation_start_rad": 0.0025,
+    "recovery_orientation_stop_rad": 0.01
+  },
+  "action_noise_std": 0.01,
+  "action_noise_seed": 42,
+  "action_noise_generator": "PCG64",
+  "action_noise_distribution": "independent Gaussian per world/step/axis, before componentwise clipping",
+  "action_semantics": {
+    "actions": "clean_reference_labels",
+    "executed_actions": "actual_clipped_solver_commands",
+    "previous_action_features": "previous_executed_actions",
+    "rewards_and_returns": "executed_actions"
+  },
+  "task_reference_source_sha256": {
+    "curriculum.py": "9d9d01e745b1017e233acad8d16862f54775a13e0074070f0ae4153280fe0a59",
+    "clearance.py": "11fd480c8df4979bba35214d008814b41581f335d91cd59b04e14f44c22f0b13",
+    "reference.py": "c3077cf575229f7162531562dc98742c2fe5ef3a4e12e98be2a487c84e11219b",
+    "pretrain.py": "636c68db71f018bf435fdefc96a5fc9bcf2753701f4f14b9d53babc872357fd0",
+    "terminal_evidence.py": "d3fe5c1726a41857543037533f851bce153a67129ef7c440fa75fe56c24493ca",
+    "feedback_reference.py": "4b7f888a101a8203060ec77c2f72af3d10f1ec4f2095859e34e9746d070c284c"
+  },
+  "task_tolerance_m": 0.001,
+  "extraction_success_requirements": {
+    "applies_to_stage": "extract",
+    "accepted_entry_then_exit_required": true,
+    "accepted_entry_error_m": {
+      "operator": "<=",
+      "limit": 0.001
+    },
+    "accepted_exit_error_m": {
+      "operator": "<=",
+      "limit": 0.001
+    },
+    "no_task_failure_required": true,
+    "finite_state_and_nonnegative_engagement_required": true,
+    "status": "outside",
+    "engaged_track_length_m": {
+      "operator": "<",
+      "limit": 1e-05
+    },
+    "linear_speed_m_s": {
+      "operator": "<",
+      "limit": 0.01
+    },
+    "extraction_clearance_lower_bound_m": {
+      "operator": ">",
+      "limit": 0.0
+    },
+    "angular_speed_rad_s": null,
+    "dwell_time_s": null
+  },
+  "terminal_evidence_timing": "post-action at each episode outcome, before reset or subsequent physics steps; null means unavailable or nonfinite",
+  "entry_position_m": [
+    0.03,
+    -0.04000000000000001,
+    0.0012432925146905831
+  ],
+  "exit_position_m": [
+    0.03,
+    -0.048,
+    0.0022573126450199615
+  ],
+  "ready_pose_xyzw": [
+    0.029482297975721772,
+    -0.0385838428167873,
+    0.015616369756373111,
+    -0.07105237245559692,
+    0.6907566785812378,
+    -0.07047642767429352,
+    0.7161284685134888
+  ],
+  "camera_observations": false,
+  "camera": null,
+  "observations": "TaskProgress.features,43D, before the executed action",
+  "actions": "clean bounded reference labels at the stored physical state; actor fitting targets",
+  "executed_actions": "clipped noisy Cartesian servo increments actually passed to solver and task",
+  "episodes": [
+    {
+      "episode_id": 6,
+      "env_id": 3,
+      "steps": 700,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.666666666666325,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0249999999999977,
+          "position_m": [
+            0.030020604298733287,
+            -0.04012952653724284,
+            0.0011632868427827337
+          ],
+          "reused": false,
+          "entry_error_m": 6.343767458512909e-05,
+          "exit_error_m": 0.007944684232468645
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0291666666666643,
+          "position_m": [
+            0.030004022642970085,
+            -0.04003734886646271,
+            0.0012307921424508095
+          ],
+          "reused": false,
+          "entry_error_m": 3.469131329843665e-05,
+          "exit_error_m": 0.008025393371716082
+        },
+        {
+          "kind": "exit",
+          "time_s": 1.033333333333331,
+          "position_m": [
+            0.030004030093550682,
+            -0.040040742605924606,
+            0.0012299688532948494
+          ],
+          "reused": false,
+          "entry_error_m": 2.940506828215778e-05,
+          "exit_error_m": 0.008021844012767667
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.030000891536474228,
+            -0.040077779442071915,
+            0.0012188935652375221
+          ],
+          "reused": true,
+          "entry_error_m": 6.551438067248923e-05,
+          "exit_error_m": 0.007987730718182099
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.03003198839724064,
+            -0.04297376051545143,
+            0.0007814830169081688
+          ],
+          "reused": false,
+          "entry_error_m": 0.0029985248932371685,
+          "exit_error_m": 0.005238460367168539
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.770833333333366,
+          "position_m": [
+            0.030059435828915668,
+            -0.0452991969621767,
+            0.001016085216036243
+          ],
+          "reused": false,
+          "entry_error_m": 0.005294565134019842,
+          "exit_error_m": 0.0030470864016392623
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.030028507113456726,
+            -0.045209839940071106,
+            0.0010604774579405785
+          ],
+          "reused": false,
+          "entry_error_m": 0.0052040800969842425,
+          "exit_error_m": 0.0030713289731740348
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.030028924345970154,
+            -0.0452144518494606,
+            0.00106077641248703
+          ],
+          "reused": false,
+          "entry_error_m": 0.005208900302893417,
+          "exit_error_m": 0.003067357987344302
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.03002903051674366,
+            -0.045215439051389694,
+            0.0010607242584228516
+          ],
+          "reused": true,
+          "entry_error_m": 0.00520864951724032,
+          "exit_error_m": 0.003046586486766901
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.79166666666675,
+          "position_m": [
+            0.030002087354660034,
+            -0.048008326441049576,
+            0.0022612116299569607
+          ],
+          "reused": false,
+          "entry_error_m": 0.008060516911750285,
+          "exit_error_m": 7.416128762814356e-06
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 6.690305877483253e-05,
+        "linear_speed_m_s": 0.00013132616610784744,
+        "angular_speed_rad_s": 0.0086930403741489,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    },
+    {
+      "episode_id": 14,
+      "env_id": 7,
+      "steps": 700,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.666666666666325,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.03001713111968682,
+            -0.04014327436594499,
+            0.0011608742012738193
+          ],
+          "reused": false,
+          "entry_error_m": 6.297471371105633e-05,
+          "exit_error_m": 0.007931180944762717
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.030000949278473854,
+            -0.04006306082010269,
+            0.001222057268023491
+          ],
+          "reused": false,
+          "entry_error_m": 4.910302014739218e-05,
+          "exit_error_m": 0.008000943321679862
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.03003113530576229,
+            -0.042966194450855255,
+            0.0007822941988706589
+          ],
+          "reused": false,
+          "entry_error_m": 0.002990855756528388,
+          "exit_error_m": 0.005245483029399791
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.770833333333366,
+          "position_m": [
+            0.03006298017585687,
+            -0.04529374246315692,
+            0.0010137147648066583
+          ],
+          "reused": false,
+          "entry_error_m": 0.00528761656270885,
+          "exit_error_m": 0.003051197859818047
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.030031392350792885,
+            -0.04520105570554733,
+            0.0010587889701128006
+          ],
+          "reused": false,
+          "entry_error_m": 0.005193859823292732,
+          "exit_error_m": 0.0030790990636490635
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.030031805858016014,
+            -0.045205626636743546,
+            0.001058977097272873
+          ],
+          "reused": false,
+          "entry_error_m": 0.005198580511669954,
+          "exit_error_m": 0.00307530226241645
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.03003191575407982,
+            -0.04520660638809204,
+            0.0010589025914669037
+          ],
+          "reused": true,
+          "entry_error_m": 0.005198355643902749,
+          "exit_error_m": 0.0030549921197108127
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.030001772567629814,
+            -0.04803057760000229,
+            0.0022787004709243774
+          ],
+          "reused": false,
+          "entry_error_m": 0.008084478112511544,
+          "exit_error_m": 3.617651118121097e-05
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 1.642079610087591e-06,
+        "linear_speed_m_s": 0.00013904939196050464,
+        "angular_speed_rad_s": 0.008695587657805698,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    },
+    {
+      "episode_id": 0,
+      "env_id": 0,
+      "steps": 701,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.68333333333299,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.030016853253885263,
+            -0.04013895636466602,
+            0.0011606565316812443
+          ],
+          "reused": false,
+          "entry_error_m": 6.34042342339225e-05,
+          "exit_error_m": 0.007935503001896067
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.030000779777765274,
+            -0.040055472403764725,
+            0.0012238351628184319
+          ],
+          "reused": false,
+          "entry_error_m": 4.4397938004518136e-05,
+          "exit_error_m": 0.008008292035975506
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0249999999999955,
+          "position_m": [
+            0.030029086396098137,
+            -0.042956139892339706,
+            0.0007810452952980995
+          ],
+          "reused": false,
+          "entry_error_m": 0.0029815163652586536,
+          "exit_error_m": 0.005255489669787919
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.7875000000000334,
+          "position_m": [
+            0.03005621459422197,
+            -0.04531155132459399,
+            0.0010249181080040522
+          ],
+          "reused": false,
+          "entry_error_m": 0.005305942145121255,
+          "exit_error_m": 0.0030365843180126424
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7916666666667003,
+          "position_m": [
+            0.030026875436306,
+            -0.045229896903038025,
+            0.0010674884542822838
+          ],
+          "reused": false,
+          "entry_error_m": 0.005223203326256791,
+          "exit_error_m": 0.003052391522616692
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.029999295249581337,
+            -0.04801410064101219,
+            0.002268705517053604
+          ],
+          "reused": false,
+          "entry_error_m": 0.00806616043221105,
+          "exit_error_m": 1.6508268226661204e-05
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 9.592437507880249e-05,
+        "linear_speed_m_s": 0.00011748811901851143,
+        "angular_speed_rad_s": 0.00875584105488306,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    },
+    {
+      "episode_id": 4,
+      "env_id": 2,
+      "steps": 701,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.68333333333299,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.030019059676757023,
+            -0.04013397473832341,
+            0.0011623465912782972
+          ],
+          "reused": false,
+          "entry_error_m": 6.336747501162162e-05,
+          "exit_error_m": 0.007940291788524397
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.03000197559595108,
+            -0.04004635289311409,
+            0.0012279674410820007
+          ],
+          "reused": false,
+          "entry_error_m": 3.779963066851031e-05,
+          "exit_error_m": 0.00801693065610652
+        },
+        {
+          "kind": "exit",
+          "time_s": 1.045833333333331,
+          "position_m": [
+            0.03000185452401638,
+            -0.04005081206560135,
+            0.0012262295931577682
+          ],
+          "reused": false,
+          "entry_error_m": 2.538253719690638e-05,
+          "exit_error_m": 0.00801229508964073
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0499999999999976,
+          "position_m": [
+            0.03000182844698429,
+            -0.04005168750882149,
+            0.001225767657160759
+          ],
+          "reused": true,
+          "entry_error_m": 4.4133890205350846e-05,
+          "exit_error_m": 0.008012773686452423
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.030031094327569008,
+            -0.04295533150434494,
+            0.0007821302860975266
+          ],
+          "reused": false,
+          "entry_error_m": 0.0029810433690670656,
+          "exit_error_m": 0.005255973608141969
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.03005980474773506,
+            -0.04528831510148685,
+            0.0010110704957130318
+          ],
+          "reused": false,
+          "entry_error_m": 0.005284611621246317,
+          "exit_error_m": 0.0030560473270521884
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.030028143897652626,
+            -0.045187704265117645,
+            0.0010548373684287071
+          ],
+          "reused": false,
+          "entry_error_m": 0.0051827908304679475,
+          "exit_error_m": 0.0030942117429284084
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.030028510838747025,
+            -0.045190662145614624,
+            0.001055186614394188
+          ],
+          "reused": false,
+          "entry_error_m": 0.005185615353078271,
+          "exit_error_m": 0.0030896946964858204
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7875000000000334,
+          "position_m": [
+            0.03002910688519478,
+            -0.04522787779569626,
+            0.0010664751753211021
+          ],
+          "reused": true,
+          "entry_error_m": 0.005220435689637535,
+          "exit_error_m": 0.0030332530975862235
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.030000340193510056,
+            -0.04800928384065628,
+            0.002264539711177349
+          ],
+          "reused": false,
+          "entry_error_m": 0.00806230175620658,
+          "exit_error_m": 1.0336391291178696e-05
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 7.515853619857442e-05,
+        "linear_speed_m_s": 0.00012104139198424802,
+        "angular_speed_rad_s": 0.008589850617648937,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    },
+    {
+      "episode_id": 10,
+      "env_id": 5,
+      "steps": 701,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.68333333333299,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0249999999999977,
+          "position_m": [
+            0.030017798904941637,
+            -0.04012577112620571,
+            0.0011625100172975226
+          ],
+          "reused": false,
+          "entry_error_m": 6.410337284443503e-05,
+          "exit_error_m": 0.007948582021400828
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0291666666666643,
+          "position_m": [
+            0.030000347644090652,
+            -0.04003141075372696,
+            0.0012310594320297241
+          ],
+          "reused": false,
+          "entry_error_m": 3.615283725392732e-05,
+          "exit_error_m": 0.008031328197388707
+        },
+        {
+          "kind": "exit",
+          "time_s": 1.033333333333331,
+          "position_m": [
+            0.030000226572155952,
+            -0.04003474861383438,
+            0.0012301933020353317
+          ],
+          "reused": false,
+          "entry_error_m": 3.3945543617202666e-05,
+          "exit_error_m": 0.008027846228780652
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.029997244477272034,
+            -0.04007278010249138,
+            0.0012209629639983177
+          ],
+          "reused": true,
+          "entry_error_m": 6.109448615429792e-05,
+          "exit_error_m": 0.007992480449700847
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.03003043867647648,
+            -0.04298107326030731,
+            0.0007805898785591125
+          ],
+          "reused": false,
+          "entry_error_m": 0.0030055554672464044,
+          "exit_error_m": 0.0052316754466707315
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.770833333333366,
+          "position_m": [
+            0.030058397023726292,
+            -0.04529916836796716,
+            0.0010156703050352557
+          ],
+          "reused": false,
+          "entry_error_m": 0.005294246028155021,
+          "exit_error_m": 0.0030471953553156766
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.03002786450088024,
+            -0.045209504663944244,
+            0.0010598208755254745
+          ],
+          "reused": false,
+          "entry_error_m": 0.005203437953166883,
+          "exit_error_m": 0.0030718639513727464
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.03002840280532837,
+            -0.04521411284804344,
+            0.0010600928217172623
+          ],
+          "reused": false,
+          "entry_error_m": 0.005208248882273658,
+          "exit_error_m": 0.0030678788685139595
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.030028529465198517,
+            -0.045215100049972534,
+            0.0010600173845887184
+          ],
+          "reused": true,
+          "entry_error_m": 0.005208151447371011,
+          "exit_error_m": 0.0030471741727777944
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.030001305043697357,
+            -0.04802612587809563,
+            0.0022768182680010796
+          ],
+          "reused": false,
+          "entry_error_m": 0.008079132165042083,
+          "exit_error_m": 3.072606167068417e-05
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 5.529941540866902e-05,
+        "linear_speed_m_s": 0.00012009103080094911,
+        "angular_speed_rad_s": 0.008869224550079326,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    },
+    {
+      "episode_id": 2,
+      "env_id": 1,
+      "steps": 702,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.699999999999656,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0541666666666643,
+          "position_m": [
+            0.030016118865578725,
+            -0.040143700931507736,
+            0.0011603722670627383
+          ],
+          "reused": false,
+          "entry_error_m": 6.36571655607238e-05,
+          "exit_error_m": 0.00793079108886135
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.058333333333331,
+          "position_m": [
+            0.029999932274222374,
+            -0.04006360471248627,
+            0.0012216903269290924
+          ],
+          "reused": false,
+          "entry_error_m": 4.964259338658533e-05,
+          "exit_error_m": 0.008000420943435149
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.041666666666663,
+          "position_m": [
+            0.030029647052288055,
+            -0.042960189282894135,
+            0.0007803095504641533
+          ],
+          "reused": false,
+          "entry_error_m": 0.0029854786867512992,
+          "exit_error_m": 0.005251803841590253
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.7916666666667003,
+          "position_m": [
+            0.03006135832923926,
+            -0.04528710812645786,
+            0.0010088443750561995
+          ],
+          "reused": false,
+          "entry_error_m": 0.00528269297479866,
+          "exit_error_m": 0.00305800361527423
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.795833333333367,
+          "position_m": [
+            0.030029868707060814,
+            -0.04518647864460945,
+            0.0010524066165089607
+          ],
+          "reused": false,
+          "entry_error_m": 0.005180912471371499,
+          "exit_error_m": 0.0030962578509749084
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.800000000000034,
+          "position_m": [
+            0.03003026731312275,
+            -0.045189447700977325,
+            0.0010527316480875015
+          ],
+          "reused": false,
+          "entry_error_m": 0.005183728846148345,
+          "exit_error_m": 0.003091749144211595
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.804166666666701,
+          "position_m": [
+            0.030028613284230232,
+            -0.045225970447063446,
+            0.0010640854015946388
+          ],
+          "reused": true,
+          "entry_error_m": 0.005218064704876825,
+          "exit_error_m": 0.0030359213549664326
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.820833333333418,
+          "position_m": [
+            0.030000317841768265,
+            -0.04801131784915924,
+            0.0022668917663395405
+          ],
+          "reused": false,
+          "entry_error_m": 0.008062412994985285,
+          "exit_error_m": 1.2796682911664876e-05
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 9.569564878291719e-05,
+        "linear_speed_m_s": 0.00012658957656908057,
+        "angular_speed_rad_s": 0.008763044359456884,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    },
+    {
+      "episode_id": 8,
+      "env_id": 4,
+      "steps": 702,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.699999999999656,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0708333333333309,
+          "position_m": [
+            0.03001898009956818,
+            -0.04014937045781712,
+            0.0011622993126299546
+          ],
+          "reused": false,
+          "entry_error_m": 6.29535882803501e-05,
+          "exit_error_m": 0.007924869319624285
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0749999999999975,
+          "position_m": [
+            0.03000381961464882,
+            -0.040072403848171234,
+            0.0012223422527313232
+          ],
+          "reused": false,
+          "entry_error_m": 5.2478593924891094e-05,
+          "exit_error_m": 0.007991549431805085
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0541666666666636,
+          "position_m": [
+            0.03003052808344364,
+            -0.04297174885869026,
+            0.0007819412276148796
+          ],
+          "reused": false,
+          "entry_error_m": 0.0029976993607239598,
+          "exit_error_m": 0.005240257057004026
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.804166666666701,
+          "position_m": [
+            0.0300603768832496,
+            -0.045295558028632686,
+            0.0010134747697248447
+          ],
+          "reused": false,
+          "entry_error_m": 0.005292029811141395,
+          "exit_error_m": 0.0030505810478339795
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.8083333333333678,
+          "position_m": [
+            0.030029084533452988,
+            -0.045203130692243576,
+            0.0010573910549283028
+          ],
+          "reused": false,
+          "entry_error_m": 0.005198860151203653,
+          "exit_error_m": 0.003078349254086406
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.8125000000000346,
+          "position_m": [
+            0.030029527842998505,
+            -0.045207541435956955,
+            0.001057470217347145
+          ],
+          "reused": false,
+          "entry_error_m": 0.00520349846214765,
+          "exit_error_m": 0.0030745534227064448
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.8166666666667015,
+          "position_m": [
+            0.03002963587641716,
+            -0.04520846903324127,
+            0.0010573538020253181
+          ],
+          "reused": true,
+          "entry_error_m": 0.005203339155563038,
+          "exit_error_m": 0.003054188506292272
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.825000000000085,
+          "position_m": [
+            0.029998894780874252,
+            -0.0480077899992466,
+            0.0022626742720603943
+          ],
+          "reused": false,
+          "entry_error_m": 0.008060988573201016,
+          "exit_error_m": 7.493792427075436e-06
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 7.989597954202995e-05,
+        "linear_speed_m_s": 0.00012053959413812655,
+        "angular_speed_rad_s": 0.008607757126101814,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    },
+    {
+      "episode_id": 12,
+      "env_id": 6,
+      "steps": 702,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.699999999999656,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0541666666666643,
+          "position_m": [
+            0.030018405240382042,
+            -0.0401437454661446,
+            0.001163219986229109
+          ],
+          "reused": false,
+          "entry_error_m": 6.32625675121074e-05,
+          "exit_error_m": 0.00793038557713584
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.058333333333331,
+          "position_m": [
+            0.03000260889530182,
+            -0.040062353014945984,
+            0.0012259483337402344
+          ],
+          "reused": false,
+          "entry_error_m": 4.462711528730005e-05,
+          "exit_error_m": 0.00800117142756965
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.041666666666663,
+          "position_m": [
+            0.030031802132725716,
+            -0.04295451566576958,
+            0.0007801009342074394
+          ],
+          "reused": false,
+          "entry_error_m": 0.002982243467056887,
+          "exit_error_m": 0.005257336283334395
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.804166666666701,
+          "position_m": [
+            0.030058189823804628,
+            -0.045309196027609494,
+            0.001021213729809993
+          ],
+          "reused": false,
+          "entry_error_m": 0.0053066223442960634,
+          "exit_error_m": 0.0030401322916604597
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.8083333333333678,
+          "position_m": [
+            0.030028844252228737,
+            -0.045226939022541046,
+            0.0010628048330545425
+          ],
+          "reused": false,
+          "entry_error_m": 0.005223671014074651,
+          "exit_error_m": 0.0030568863326678776
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.820833333333418,
+          "position_m": [
+            0.03000284731388092,
+            -0.04801708459854126,
+            0.0022697439417243004
+          ],
+          "reused": false,
+          "entry_error_m": 0.008072023254328091,
+          "exit_error_m": 1.87540123431444e-05
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 1.3095450321667152e-05,
+        "linear_speed_m_s": 0.00012418698921973047,
+        "angular_speed_rad_s": 0.008748423509721793,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    },
+    {
+      "episode_id": 7,
+      "env_id": 3,
+      "steps": 700,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.666666666666325,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0541666666666643,
+          "position_m": [
+            0.030015312994954736,
+            -0.04014956950589608,
+            0.0011601711627128428
+          ],
+          "reused": false,
+          "entry_error_m": 6.301748275819577e-05,
+          "exit_error_m": 0.007924944277962758
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.058333333333331,
+          "position_m": [
+            0.029999705031514168,
+            -0.04007302597165108,
+            0.001219090074300766
+          ],
+          "reused": false,
+          "entry_error_m": 5.6137894833328625e-05,
+          "exit_error_m": 0.007991300823316658
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.037499999999996,
+          "position_m": [
+            0.030029334127902985,
+            -0.0429786816239357,
+            0.0007817251607775688
+          ],
+          "reused": false,
+          "entry_error_m": 0.003002666306732028,
+          "exit_error_m": 0.0052336359543121444
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.7875000000000334,
+          "position_m": [
+            0.030059457493786957,
+            -0.04530243021029022,
+            0.0010182818231789068
+          ],
+          "reused": false,
+          "entry_error_m": 0.005296237193909337,
+          "exit_error_m": 0.0030445644812967456
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7916666666667003,
+          "position_m": [
+            0.03002920374274254,
+            -0.04521527141332626,
+            0.0010615317150950432
+          ],
+          "reused": false,
+          "entry_error_m": 0.005208227409704263,
+          "exit_error_m": 0.003066564808967725
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8083333333334175,
+          "position_m": [
+            0.030000703409314156,
+            -0.04800843074917793,
+            0.0022613494656980038
+          ],
+          "reused": false,
+          "entry_error_m": 0.00805917146916587,
+          "exit_error_m": 7.522267207134982e-06
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 7.354107555282763e-05,
+        "linear_speed_m_s": 0.00012419279328848773,
+        "angular_speed_rad_s": 0.00862560391043394,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    },
+    {
+      "episode_id": 15,
+      "env_id": 7,
+      "steps": 700,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.666666666666325,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.03001883500841273,
+            -0.04014398386080934,
+            0.001162415966808013
+          ],
+          "reused": false,
+          "entry_error_m": 6.233553929089957e-05,
+          "exit_error_m": 0.007930258212254786
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.030003271996974945,
+            -0.04006369039416313,
+            0.001224324107170105
+          ],
+          "reused": false,
+          "entry_error_m": 4.675356117950937e-05,
+          "exit_error_m": 0.008000039157646271
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.03002920188009739,
+            -0.04295799136161804,
+            0.0007817745208740234
+          ],
+          "reused": false,
+          "entry_error_m": 0.0029844561934386027,
+          "exit_error_m": 0.0052535033384005355
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.030059735403070328,
+            -0.04528999208971944,
+            0.0010106170979977507
+          ],
+          "reused": false,
+          "entry_error_m": 0.005287484274157749,
+          "exit_error_m": 0.003055425648381044
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.03002864308655262,
+            -0.04519146308302879,
+            0.00105363130569458
+          ],
+          "reused": false,
+          "entry_error_m": 0.005187807179292263,
+          "exit_error_m": 0.0030915323407816734
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.030029047280550003,
+            -0.04519449174404144,
+            0.0010539647191762924
+          ],
+          "reused": false,
+          "entry_error_m": 0.005190713086116418,
+          "exit_error_m": 0.0030869922765979023
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7875000000000334,
+          "position_m": [
+            0.03002968430519104,
+            -0.04523230716586113,
+            0.001066833734512329
+          ],
+          "reused": true,
+          "entry_error_m": 0.005225460160755734,
+          "exit_error_m": 0.003029177783251766
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.02999960072338581,
+            -0.04800982400774956,
+            0.0022653420455753803
+          ],
+          "reused": false,
+          "entry_error_m": 0.008063504588993194,
+          "exit_error_m": 1.0845730713778597e-05
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 1.5082236939205668e-05,
+        "linear_speed_m_s": 0.00012494527677411744,
+        "angular_speed_rad_s": 0.008654361843307593,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    },
+    {
+      "episode_id": 1,
+      "env_id": 0,
+      "steps": 700,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.666666666666325,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.0300181455279103,
+            -0.040132457581007905,
+            0.0011621977676964286
+          ],
+          "reused": false,
+          "entry_error_m": 6.40963182040188e-05,
+          "exit_error_m": 0.00794185516395816
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.03000139445066452,
+            -0.040044210851192474,
+            0.0012282216921448708
+          ],
+          "reused": false,
+          "entry_error_m": 3.720716780229065e-05,
+          "exit_error_m": 0.008019076490715168
+        },
+        {
+          "kind": "exit",
+          "time_s": 1.045833333333331,
+          "position_m": [
+            0.030001400038599968,
+            -0.04004868492484093,
+            0.0012264596298336983
+          ],
+          "reused": false,
+          "entry_error_m": 2.641453781145208e-05,
+          "exit_error_m": 0.008014417245075752
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0499999999999976,
+          "position_m": [
+            0.03000139817595482,
+            -0.040049560368061066,
+            0.0012259911745786667
+          ],
+          "reused": true,
+          "entry_error_m": 4.2789512217931955e-05,
+          "exit_error_m": 0.008014888353338684
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0249999999999955,
+          "position_m": [
+            0.030028117820620537,
+            -0.04295508190989494,
+            0.0007799109444022179
+          ],
+          "reused": false,
+          "entry_error_m": 0.0029818969985309133,
+          "exit_error_m": 0.005256804923601431
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.7875000000000334,
+          "position_m": [
+            0.030057857529724123,
+            -0.045309719597371075,
+            0.0010219259630227537
+          ],
+          "reused": false,
+          "entry_error_m": 0.005306040342557913,
+          "exit_error_m": 0.0030394350184671775
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7916666666667003,
+          "position_m": [
+            0.030028855428099632,
+            -0.045227400958538055,
+            0.0010632537305355072
+          ],
+          "reused": false,
+          "entry_error_m": 0.005223187551072752,
+          "exit_error_m": 0.0030563455377269674
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.029999716207385063,
+            -0.04801119118928909,
+            0.0022652954794466496
+          ],
+          "reused": false,
+          "entry_error_m": 0.00806496756266177,
+          "exit_error_m": 1.1590922284561504e-05
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 2.0628209223404304e-05,
+        "linear_speed_m_s": 0.00012293451085639283,
+        "angular_speed_rad_s": 0.008929975763839693,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    },
+    {
+      "episode_id": 5,
+      "env_id": 2,
+      "steps": 700,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.666666666666325,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.030017934446619477,
+            -0.04014607129227951,
+            0.0011619610464963794
+          ],
+          "reused": false,
+          "entry_error_m": 6.245266367735148e-05,
+          "exit_error_m": 0.007928225341490295
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.030001899227499962,
+            -0.0400678776204586,
+            0.0012228013947606087
+          ],
+          "reused": false,
+          "entry_error_m": 5.045781790674832e-05,
+          "exit_error_m": 0.007996043595143722
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.030026327818632126,
+            -0.042968492954969406,
+            0.0007810024544596672
+          ],
+          "reused": false,
+          "entry_error_m": 0.0029949486066172273,
+          "exit_error_m": 0.005243629963091646
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.770833333333366,
+          "position_m": [
+            0.03005771681005853,
+            -0.04529838225612295,
+            0.001016949816160601
+          ],
+          "reused": false,
+          "entry_error_m": 0.005293977216287668,
+          "exit_error_m": 0.0030469279224322092
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.030025653541088104,
+            -0.04520699381828308,
+            0.0010614441707730293
+          ],
+          "reused": false,
+          "entry_error_m": 0.005201759630283021,
+          "exit_error_m": 0.00307330044828596
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.030025895684957504,
+            -0.04521147161722183,
+            0.0010616285726428032
+          ],
+          "reused": false,
+          "entry_error_m": 0.005206460124212407,
+          "exit_error_m": 0.0030694747565475993
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.030025962740182877,
+            -0.04521240293979645,
+            0.0010615251958370209
+          ],
+          "reused": true,
+          "entry_error_m": 0.005206264762556762,
+          "exit_error_m": 0.003048934930720515
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.787500000000083,
+          "position_m": [
+            0.029997721314430237,
+            -0.047999367117881775,
+            0.00226009264588356
+          ],
+          "reused": false,
+          "entry_error_m": 0.008051512027617993,
+          "exit_error_m": 3.879761445938783e-06
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 9.515885227300586e-05,
+        "linear_speed_m_s": 0.00012549765811621609,
+        "angular_speed_rad_s": 0.008861363496107767,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    },
+    {
+      "episode_id": 3,
+      "env_id": 1,
+      "steps": 700,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.666666666666325,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0374999999999976,
+          "position_m": [
+            0.03001661509206607,
+            -0.04013758042321064,
+            0.001162892862078315
+          ],
+          "reused": false,
+          "entry_error_m": 6.334647055021964e-05,
+          "exit_error_m": 0.007936646829479478
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0416666666666643,
+          "position_m": [
+            0.02999912016093731,
+            -0.04005243629217148,
+            0.0012270398437976837
+          ],
+          "reused": false,
+          "entry_error_m": 4.124298570005898e-05,
+          "exit_error_m": 0.008010996631727838
+        },
+        {
+          "kind": "exit",
+          "time_s": 1.045833333333331,
+          "position_m": [
+            0.029998840764164925,
+            -0.04005713760852814,
+            0.0012251418083906174
+          ],
+          "reused": false,
+          "entry_error_m": 2.3982312430418585e-05,
+          "exit_error_m": 0.008006116688076798
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0499999999999976,
+          "position_m": [
+            0.02999877743422985,
+            -0.04005806893110275,
+            0.0012246426194906235
+          ],
+          "reused": true,
+          "entry_error_m": 4.958712312407049e-05,
+          "exit_error_m": 0.008006565602413203
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0208333333333286,
+          "position_m": [
+            0.030029168352484703,
+            -0.04295624792575836,
+            0.0007818127050995827
+          ],
+          "reused": false,
+          "entry_error_m": 0.002982552490247621,
+          "exit_error_m": 0.005255150800345898
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.770833333333366,
+          "position_m": [
+            0.030060016231853566,
+            -0.0452921487133625,
+            0.0010110732349001637
+          ],
+          "reused": false,
+          "entry_error_m": 0.005288369849071062,
+          "exit_error_m": 0.0030529037832952685
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7750000000000328,
+          "position_m": [
+            0.030027737841010094,
+            -0.0451977476477623,
+            0.001056208275258541
+          ],
+          "reused": false,
+          "entry_error_m": 0.005193054690047254,
+          "exit_error_m": 0.0030826905861711367
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.7791666666666996,
+          "position_m": [
+            0.030028073117136955,
+            -0.04520222544670105,
+            0.0010563582181930542
+          ],
+          "reused": false,
+          "entry_error_m": 0.0051977622963408476,
+          "exit_error_m": 0.0030790096454669496
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7833333333333665,
+          "position_m": [
+            0.03002815693616867,
+            -0.045203160494565964,
+            0.001056252047419548
+          ],
+          "reused": true,
+          "entry_error_m": 0.005197598308787388,
+          "exit_error_m": 0.0030589715680926304
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8041666666667506,
+          "position_m": [
+            0.029997989535331726,
+            -0.04802078381180763,
+            0.002272509504109621
+          ],
+          "reused": false,
+          "entry_error_m": 0.008074635780069212,
+          "exit_error_m": 2.3818987539133945e-05
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 2.1135917342686005e-05,
+        "linear_speed_m_s": 0.00013761310166192389,
+        "angular_speed_rad_s": 0.00865138962071635,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    },
+    {
+      "episode_id": 11,
+      "env_id": 5,
+      "steps": 702,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.699999999999656,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0708333333333309,
+          "position_m": [
+            0.030016368721400764,
+            -0.040147733319745534,
+            0.0011617564187160283
+          ],
+          "reused": false,
+          "entry_error_m": 6.270783374622105e-05,
+          "exit_error_m": 0.007926578334372483
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0749999999999975,
+          "position_m": [
+            0.030000634491443634,
+            -0.04006991162896156,
+            0.001222236081957817
+          ],
+          "reused": false,
+          "entry_error_m": 5.176159049426409e-05,
+          "exit_error_m": 0.007994053296061603
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0541666666666636,
+          "position_m": [
+            0.03002909943461418,
+            -0.042958665639162064,
+            0.0007806653156876564
+          ],
+          "reused": false,
+          "entry_error_m": 0.0029849985458097034,
+          "exit_error_m": 0.0052531631216174565
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.8083333333333678,
+          "position_m": [
+            0.03006152179709553,
+            -0.045292009230662345,
+            0.0010138339676456186
+          ],
+          "reused": false,
+          "entry_error_m": 0.00528791623815781,
+          "exit_error_m": 0.0030532471772035017
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.8125000000000346,
+          "position_m": [
+            0.030030807480216026,
+            -0.045194219797849655,
+            0.0010569412261247635
+          ],
+          "reused": false,
+          "entry_error_m": 0.005188836552157548,
+          "exit_error_m": 0.0030883160895591568
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.8166666666667015,
+          "position_m": [
+            0.030031241476535797,
+            -0.04519721493124962,
+            0.0010573472827672958
+          ],
+          "reused": false,
+          "entry_error_m": 0.005191573224162045,
+          "exit_error_m": 0.003083682687079026
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.8208333333333684,
+          "position_m": [
+            0.030028002336621284,
+            -0.04523312672972679,
+            0.0010674959048628807
+          ],
+          "reused": true,
+          "entry_error_m": 0.005225918590049358,
+          "exit_error_m": 0.003028441702773313
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.8375000000000856,
+          "position_m": [
+            0.029997872188687325,
+            -0.04803219065070152,
+            0.0022779973223805428
+          ],
+          "reused": false,
+          "entry_error_m": 0.008086560623328486,
+          "exit_error_m": 3.677083904511042e-05
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 9.187737941753049e-05,
+        "linear_speed_m_s": 0.00012962791634519682,
+        "angular_speed_rad_s": 0.008868932513448599,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    },
+    {
+      "episode_id": 13,
+      "env_id": 6,
+      "steps": 701,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.68333333333299,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0541666666666643,
+          "position_m": [
+            0.030017138486270384,
+            -0.040148939535562006,
+            0.0011593215437119431
+          ],
+          "reused": false,
+          "entry_error_m": 6.339838959752867e-05,
+          "exit_error_m": 0.007925681626676267
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.058333333333331,
+          "position_m": [
+            0.03000171296298504,
+            -0.04007197916507721,
+            0.001217944547533989
+          ],
+          "reused": false,
+          "entry_error_m": 5.634123060657744e-05,
+          "exit_error_m": 0.007992473024986152
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.037499999999996,
+          "position_m": [
+            0.030029738321900368,
+            -0.04296942800283432,
+            0.0007812632247805595
+          ],
+          "reused": false,
+          "entry_error_m": 0.0029932363493486037,
+          "exit_error_m": 0.005242650876318138
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.7875000000000334,
+          "position_m": [
+            0.030057550514091255,
+            -0.04529883257468038,
+            0.0010145779321924094
+          ],
+          "reused": false,
+          "entry_error_m": 0.005293029799682999,
+          "exit_error_m": 0.003047784899340851
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.7916666666667003,
+          "position_m": [
+            0.030026119202375412,
+            -0.04520910605788231,
+            0.001059090718626976
+          ],
+          "reused": false,
+          "entry_error_m": 0.00520210317296069,
+          "exit_error_m": 0.003072376424682398
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.795833333333367,
+          "position_m": [
+            0.03002641163766384,
+            -0.04521367698907852,
+            0.001059453934431076
+          ],
+          "reused": false,
+          "entry_error_m": 0.005206818478848192,
+          "exit_error_m": 0.003068426290624337
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.800000000000034,
+          "position_m": [
+            0.03002648614346981,
+            -0.04521465674042702,
+            0.0010593952611088753
+          ],
+          "reused": true,
+          "entry_error_m": 0.005206730340387094,
+          "exit_error_m": 0.0030477333430725725
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.820833333333418,
+          "position_m": [
+            0.02999814972281456,
+            -0.04802415519952774,
+            0.0022737067192792892
+          ],
+          "reused": false,
+          "entry_error_m": 0.00807518139483909,
+          "exit_error_m": 2.729192015652574e-05
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 3.8622601446978705e-05,
+        "linear_speed_m_s": 0.00011937963711447051,
+        "angular_speed_rad_s": 0.008601218114930052,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    },
+    {
+      "episode_id": 9,
+      "env_id": 4,
+      "steps": 703,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "physical_time_s": 11.716666666666322,
+      "interaction_events": [
+        {
+          "kind": "puncture",
+          "time_s": 1.0916666666666641,
+          "position_m": [
+            0.030019905470323363,
+            -0.0401331019723042,
+            0.0011624895424896618
+          ],
+          "reused": false,
+          "entry_error_m": 6.348460707963675e-05,
+          "exit_error_m": 0.007941186106829793
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.0958333333333308,
+          "position_m": [
+            0.03000357747077942,
+            -0.04004325717687607,
+            0.00122850202023983
+          ],
+          "reused": false,
+          "entry_error_m": 3.6716611165254864e-05,
+          "exit_error_m": 0.008019732323046768
+        },
+        {
+          "kind": "exit",
+          "time_s": 1.0999999999999974,
+          "position_m": [
+            0.030003545805811882,
+            -0.04004668816924095,
+            0.0012276526540517807
+          ],
+          "reused": false,
+          "entry_error_m": 2.7120795560507105e-05,
+          "exit_error_m": 0.008016153144728795
+        },
+        {
+          "kind": "entry",
+          "time_s": 1.104166666666664,
+          "position_m": [
+            0.030002504587173462,
+            -0.04008492827415466,
+            0.001219484955072403
+          ],
+          "reused": true,
+          "entry_error_m": 7.0408945634142e-05,
+          "exit_error_m": 0.007980500887212413
+        },
+        {
+          "kind": "exit",
+          "time_s": 2.0874999999999986,
+          "position_m": [
+            0.03003072366118431,
+            -0.042986948043107986,
+            0.0007805069908499718
+          ],
+          "reused": false,
+          "entry_error_m": 0.0030114569423054455,
+          "exit_error_m": 0.005226069551983781
+        },
+        {
+          "kind": "puncture",
+          "time_s": 2.837500000000036,
+          "position_m": [
+            0.030060074962457484,
+            -0.045307742921074874,
+            0.0010221137711942144
+          ],
+          "reused": false,
+          "entry_error_m": 0.005302307050931204,
+          "exit_error_m": 0.0030404743332206985
+        },
+        {
+          "kind": "entry",
+          "time_s": 2.8416666666667028,
+          "position_m": [
+            0.030031252652406693,
+            -0.04522419720888138,
+            0.0010648565366864204
+          ],
+          "reused": false,
+          "entry_error_m": 0.00521755075033936,
+          "exit_error_m": 0.0030584157891986622
+        },
+        {
+          "kind": "exit",
+          "time_s": 3.854166666666753,
+          "position_m": [
+            0.030000312253832817,
+            -0.04800838977098465,
+            0.0022657988592982292
+          ],
+          "reused": false,
+          "entry_error_m": 0.008059273105206204,
+          "exit_error_m": 1.0178918694336989e-05
+        }
+      ],
+      "failure_reason": null,
+      "terminal_evidence": {
+        "extraction_clearance_lower_bound_m": 3.72742917783769e-05,
+        "linear_speed_m_s": 0.00012957015512698252,
+        "angular_speed_rad_s": 0.008712957431248286,
+        "engaged_track_length_m": 0.0,
+        "status": "outside"
+      }
+    }
+  ],
+  "transitions": 11215,
+  "demonstration_success_rate": 1.0,
+  "wall_seconds": 212.5668745599978,
+  "scope": "geometric reference demonstrations; not learned-policy evaluation"
+}

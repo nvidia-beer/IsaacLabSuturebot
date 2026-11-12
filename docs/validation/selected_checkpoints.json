@@ -118,7 +118,17 @@
       "evidence": [
         "docs/validation/exit_teacher_frozen32.json",
         "docs/validation/exit_teacher_frozen32_audit.json",
-        "docs/validation/exit_teacher_frozen32_trace_analysis.json"
+        "docs/validation/exit_teacher_frozen32_trace_analysis.json",
+        "docs/validation/exit_teacher_frozen32_noise_0003.json",
+        "docs/validation/reset_variation_comparison.json"
+      ],
+      "reset_translation_probes": [
+        {
+          "per_axis_amplitude_m": 0.0003,
+          "successes": 2,
+          "timeouts": 6,
+          "episodes": 8
+        }
       ]
     },
     {
@@ -158,9 +168,24 @@
         "docs/validation/exit_stereo_guided192_50_trace_analysis.json",
         "docs/validation/exit_stereo_guided192_50_blank.json",
         "docs/validation/exit_stereo_guided192_50_swap.json",
-        "docs/validation/exit_stereo_guided192_50_ablations.json"
+        "docs/validation/exit_stereo_guided192_50_ablations.json",
+        "docs/validation/exit_stereo_50_noise_0.0001.json",
+        "docs/validation/exit_stereo_50_noise_0.0003.json",
+        "docs/validation/reset_variation_comparison.json"
       ],
-      "metadata_sidecar_sha256": "3145cb28d6098076ebf05cd7770dabf384053c49214e9160fd7ca7baa27d3a63"
+      "metadata_sidecar_sha256": "3145cb28d6098076ebf05cd7770dabf384053c49214e9160fd7ca7baa27d3a63",
+      "reset_translation_probes": [
+        {
+          "per_axis_amplitude_m": 0.0001,
+          "successes": 8,
+          "episodes": 8
+        },
+        {
+          "per_axis_amplitude_m": 0.0003,
+          "successes": 5,
+          "episodes": 8
+        }
+      ]
     }
   ],
   "not_selected": [

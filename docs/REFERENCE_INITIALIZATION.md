@@ -1,6 +1,6 @@
 # Optional reference-informed initialization
 
-`python -m isaaclab_suturebot.pretrain` provides an optional initialization for the
+`uv run --locked --extra isaaclab python -m isaaclab_suturebot.pretrain` provides an optional initialization for the
 privileged state teacher. It collects finite Cartesian servo commands through the
 actual MuJoCo/FEM workers, then fits the PPO actor and optionally its critic on CPU.
 This is geometric-reference behavior cloning, with zero PPO updates. Demonstration
@@ -13,7 +13,7 @@ fine-tuning, especially when the policy has rarely reached physical contact.
 Collect a dataset after the eight-scene scaling prerequisite has passed:
 
 ```bash
-python -m isaaclab_suturebot.pretrain --stage exit --dataset outputs/reference_exit.npz --collect-only
+uv run --locked --extra isaaclab python -m isaaclab_suturebot.pretrain --stage exit --dataset outputs/new_reference_exit.npz --collect-only
 ```
 
 Collection defaults to eight simultaneous physical worlds and four episodes per
@@ -36,6 +36,14 @@ for every episode, target positions, noise/configuration, task/reference source 
 and the validated physics gate. Returns are finite-horizon Monte Carlo estimates with
 zero bootstrap at episode end, including time limits.
 
+New collections also save each episode's post-action `terminal_evidence` before
+reset: extraction clearance bound, linear and angular speed, engaged length and
+status. The top-level `extraction_success_requirements` describes the actual
+extract-stage limits. Linear speed must be below 10 mm/s; there is no angular-speed
+limit or dwell requirement. Unavailable/nonfinite measurements are JSON `null`.
+These additive metadata fields do not change dataset arrays, task termination or
+legacy schema 1/2 loading. See [EXTRACTION_CLEARANCE.md](EXTRACTION_CLEARANCE.md).
+
 The NPZ file is self-contained and loads without Python pickle. Its adjacent JSON
 file provides the same metadata for inspection. Collection records failures and time
 limits as well as successes; fitting uses all stored transitions. Inspect the episode
@@ -45,9 +53,16 @@ used during collection or teacher fitting, and their provenance is explicitly nu
 Fit the teacher on CPU, then use its genuine PPO-compatible checkpoint for fine-tuning:
 
 ```bash
-python -m isaaclab_suturebot.pretrain --dataset outputs/reference_exit.npz --fit-only --epochs 100 --output logs/reference_exit_bc
-python -m isaaclab_suturebot.train --mode teacher --stage exit --checkpoint logs/reference_exit_bc/model_final.pt --output logs/exit_teacher
+uv run --locked --extra isaaclab python -m isaaclab_suturebot.pretrain --dataset outputs/new_reference_exit.npz --fit-only --epochs 100 --output logs/new_reference_exit_bc
+uv run --locked --extra isaaclab python -m isaaclab_suturebot.train --mode teacher --stage exit --checkpoint logs/new_reference_exit_bc/model_final.pt --output logs/new_exit_teacher
 ```
+
+Use fresh paths for each experiment. Collection rejects an existing NPZ **or**
+its adjacent JSON before starting workers. Dataset saving repeats that check and
+creates both files exclusively. Fitting rejects an output directory containing
+`run.json` or any `.pt` file before loading data or optimizing; the combined
+collection/fitting command checks its fit output before collecting. Existing
+datasets and selected checkpoints are never replaced by these commands.
 
 The supervised actor learns the clean bounded reference labels in `actions`.
 Optional critic fitting uses the dataset's discounted returns; disable it with
@@ -63,8 +78,8 @@ Optional early-episode weighting addresses the imbalance between a short initial
 recovery and many steady insertion actions:
 
 ```bash
-python -m isaaclab_suturebot.pretrain --fit-only \
-  --dataset outputs/feedback_exit_exploration.npz --output logs/feedback_exit_bc \
+uv run --locked --extra isaaclab python -m isaaclab_suturebot.pretrain --fit-only \
+  --dataset outputs/new_feedback_exit_exploration.npz --output logs/new_feedback_exit_bc \
   --initial-steps 30 --initial-weight 10
 ```
 
@@ -129,7 +144,7 @@ be requested explicitly:
 scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.pretrain \
   --reference feedback --stage exit --num-envs 8 --episodes-per-env 4 \
   --reset-position-noise 0 --action-noise-std 0.02 --seed 42 \
-  --dataset outputs/feedback_exit_exploration.npz --collect-only
+  --dataset outputs/new_feedback_exit_exploration.npz --collect-only
 ```
 
 `0.02` is the setting used by the local collection reported below; it is not a
@@ -210,7 +225,10 @@ transitions: **31/32 successful demonstrations**, one failed episode and no time
 The failed episode remains in fitting. The
 [collection metadata](validation/feedback_exit_noise002_collection.json) records
 the actual source/configuration and events. This differs from the older clock
-dataset above; the following commands name the feedback dataset explicitly:
+dataset above. The following commands are a **historical transcript**, naming
+the original dataset and selected checkpoint. To repeat the experiment, replace
+all dataset, checkpoint-output and evaluation-output paths with fresh names;
+existing collection and fit outputs are protected:
 
 ```bash
 scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.pretrain \

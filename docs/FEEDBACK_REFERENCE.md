@@ -10,6 +10,43 @@ performance or recovery from perturbations. CPU tests separately establish its
 observation and action contracts. Collection and evaluation do not select the
 feedback variant automatically.
 
+A subsequent **clean full-extraction check also passed 8/8**, at step 700
+(11.6667 simulated seconds), with zero reset noise, no action exploration and no
+failures/timeouts. The live complete-needle clearance bound was positive in every
+world: **32.526–32.541 micrometres**. All had zero engaged track, terminal linear
+speed 0.123117 mm/s and angular speed 8.770–8.775 mrad/s. Accepted entry errors were
+52.635–52.674 micrometres and goal-exit errors 34.297–34.311 micrometres. The
+[physical report](validation/feedback_extract_canonical.json) and
+[terminal/source audit](validation/feedback_extract_canonical_analysis.json)
+bind the exact controller, task, gate and source commit. See
+[the extraction evidence](EXTRACTION_CLEARANCE.md#feedback-reference-extraction).
+This validates the canonical geometric controller in eight separate physical
+workers; it does not establish perturbed-start recovery, learned extraction,
+settled dwell or stereo observability. No video was recorded for this run.
+
+An extraction collection then exercised **16 distinct perturbed starts across
+eight worlds, two episodes each**, plus Gaussian action noise of standard
+deviation 0.01 in normalized servo units. All **16/16 episodes succeeded** in
+700–703 control steps, retaining 11,215 actual transitions over 1,405 vector
+steps. The reset bound was 0.3 mm per coordinate: X/Y were drawn uniformly from
+±0.3 mm, while Z used the absolute draw to remain above the tissue. Actual initial
+translation norms ranged from 0.175292 to 0.437278 mm; orientation was unchanged.
+
+Every recorded terminal clearance bound was positive, from **+1.642 to
++95.924 µm**, and engagement was zero. Accepted first-entry errors ranged from
+34.691–56.341 µm and goal-exit errors from 3.880–36.771 µm. There were no failures
+or timeouts; collection took 212.57 s. The [raw metadata](validation/feedback_extract_reset03_noise001_collection.json),
+[CPU dataset audit](validation/feedback_extract_reset03_noise001_analysis.json)
+and [hash manifest](validation/feedback_extract_reset03_noise001_artifacts.json)
+preserve all outcomes and identify the local NPZ dataset. The audit reconstructs
+every executed action exactly from the clean labels, seeded Gaussian draws and
+clipping, and checks that subsequent action-history features contain the actual
+executed commands. It also reproduces the 16 seeded reset offsets within
+2.457 nm of float32 feature reconstruction. These are recorded physical recovery
+transitions, not synthetic state augmentation. Demonstration success does not
+establish learned extraction, stereo control or generalization beyond this small
+fixed-scene reset distribution.
+
 A subsequent physical collection executed independent Gaussian action noise
 with standard deviation 0.02 in normalized servo units. It retained **31/32
 successful entry/exit episodes** and 7,149 actual transitions across eight scenes
@@ -55,7 +92,8 @@ All outputs remain finite Cartesian servo increments; no physical pose is set.
 Default provisional parameters are 0.1 mm maximum arc lookahead, position-error
 attenuation from 25 to 100 micrometres, and orientation-error attenuation from
 2.5 to 10 milliradians. The same thresholds gate servo lag. These thresholds need
-physical validation: sustained tissue deflection could stop progression. Large
+validation beyond the documented fixed-scene runs: sustained tissue deflection
+could stop progression. Large
 rotation errors, rotations beyond the planned range, contact recovery, force
 limits, moving material targets and tissue damage are not solved by this local
 controller. A radial axis perpendicular to the planned plane is rejected because
@@ -92,6 +130,12 @@ captures terminal metrics immediately. Completed worlds receive zero subsequent
 actions and are never reset. It prints a compact summary and writes the full
 report, including accepted entry/exit errors, physical interaction events,
 feedback decisions, configuration, source hashes and the validated scaling gate.
+New reports also retain post-action `terminal_evidence`: complete-needle clearance
+bound, separate linear/angular speeds, engaged length and status. Their
+`extraction_success_requirements` exposes the existing strict linear-speed limit
+of 10 mm/s and engaged-length limit of 10 micrometres. There is no angular-speed
+limit or dwell requirement, so an extraction pass is not a settling guarantee.
+See [the certificate and nominal camera screen](EXTRACTION_CLEARANCE.md).
 Source files and gate evidence must stay unchanged throughout the run. A completed
 command means the report was written; inspect successes/failures/timeouts to
 judge reachability. Even an eight-world pass is only preliminary physical

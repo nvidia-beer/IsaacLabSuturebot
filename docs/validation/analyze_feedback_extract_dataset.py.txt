@@ -1,0 +1,121 @@
+"""CPU audit of real reference transitions; no new training or simulated evidence."""
+
+import argparse
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+
+import numpy as np
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--dataset", type=Path, required=True)
+parser.add_argument("--repo", type=Path, required=True)
+parser.add_argument("--commit", required=True)
+parser.add_argument("--output", type=Path, required=True)
+args = parser.parse_args()
+with np.load(args.dataset, allow_pickle=False) as archive:
+    data = {key: archive[key].copy() for key in archive.files if key != "metadata"}
+    meta = json.loads(str(archive["metadata"]))
+assert meta == json.loads(args.dataset.with_suffix(".json").read_text())
+assert meta["physical_collection"] is True and meta["stage"] == "extract" and meta["reference"] == "feedback"
+assert meta["schema_version"] == 2 and meta["num_envs"] == 8 and meta["episodes_per_env"] == 2
+assert meta["seed"] == 42 and meta["physical_scene_configuration"]["reset_position_noise_m"] == 0.0003
+assert meta["camera"] is None and meta["camera_observations"] is False
+count = len(data["states"])
+assert count == meta["transitions"] and data["states"].shape == (count, 43)
+assert all(np.isfinite(data[key]).all() for key in ("states", "actions", "executed_actions", "returns", "rewards"))
+assert all(data[key].shape == (count, 6) and np.max(np.abs(data[key])) <= 1 for key in ("actions", "executed_actions"))
+commit = subprocess.check_output(["git", "-C", str(args.repo), "rev-parse", args.commit], text=True).strip()
+sources = {}
+for name, expected in meta["task_reference_source_sha256"].items():
+    source = subprocess.check_output(["git", "-C", str(args.repo), "show", f"{commit}:src/isaaclab_suturebot/{name}"])
+    sources[name] = hashlib.sha256(source).hexdigest() == expected
+assert all(sources.values())
+outcomes = {item["episode_id"]: item for item in meta["episodes"]}
+assert len(outcomes) == len(meta["episodes"]) == 16
+vector_steps = np.empty(count, dtype=int)
+episodes = []
+ready, entry = np.asarray(meta["ready_pose_xyzw"]), np.asarray(meta["entry_position_m"])
+reset_draws = {world: np.random.default_rng(np.random.SeedSequence([meta["seed"], world])).uniform(-0.0003, 0.0003, (2, 3)) for world in range(8)}
+for values in reset_draws.values():
+    values[:, 2] = np.abs(values[:, 2])
+for episode_id in sorted(outcomes):
+    item = outcomes[episode_id]
+    world = item["env_id"]
+    rows = np.flatnonzero(data["episode_ids"] == episode_id)
+    assert len(rows) == item["steps"] and np.array_equal(data["steps"][rows], np.arange(len(rows)))
+    assert np.all(data["env_ids"][rows] == world)
+    assert data["dones"][rows[-1]] and not data["dones"][rows[:-1]].any()
+    assert not data["states"][rows[0], 30:36].any()
+    assert np.array_equal(data["states"][rows[1:], 30:36], data["executed_actions"][rows[:-1]])
+    running = 0.0
+    for row in rows[::-1]:
+        running = float(data["rewards"][row]) + meta["discount"] * running
+        assert np.isclose(data["returns"][row], running, atol=1e-5, rtol=1e-5)
+    episode_in_world = episode_id % meta["episodes_per_env"]
+    preceding = sum(outcomes[world * 2 + previous]["steps"] for previous in range(episode_in_world))
+    vector_steps[rows] = preceding + data["steps"][rows]
+    # Reset goal is undeformed. Stored coordinates have already been rounded to
+    # float32, so reconstructed world positions are reported with that caveat.
+    pose = np.r_[data["states"][rows[0], :3].astype(float) * 0.01 + entry, data["states"][rows[0], 3:7]]
+    offset = pose[:3] - ready[:3]
+    reset_error = float(np.max(np.abs(offset - reset_draws[world][episode_in_world])))
+    assert reset_error < 5e-9
+    terminal = item["terminal_evidence"]
+    assert item["success"] and not item["failure"] and not item["timeout"] and item["failure_reason"] is None
+    assert terminal["extraction_clearance_lower_bound_m"] > 0
+    assert terminal["status"] == "outside" and 0 <= terminal["engaged_track_length_m"] < 1e-5
+    assert 0 <= terminal["linear_speed_m_s"] < 0.01
+    entry_event = next(event for event in item["interaction_events"] if event["kind"] == "entry")
+    exit_event = next(event for event in item["interaction_events"] if event["kind"] == "exit" and event["time_s"] > entry_event["time_s"] and event["exit_error_m"] <= meta["task_tolerance_m"])
+    assert entry_event["entry_error_m"] <= meta["task_tolerance_m"]
+    episodes.append({
+        "episode_id": episode_id, "env_id": world, "steps": len(rows),
+        "initial_pose_xyzw_reconstructed": pose.tolist(), "reset_offset_m_reconstructed": offset.tolist(),
+        "reset_offset_norm_m": float(np.linalg.norm(offset)), "seeded_reset_reconstruction_max_error_m": reset_error,
+        "first_entry_error_m": entry_event["entry_error_m"], "accepted_goal_exit_error_m": exit_event["exit_error_m"],
+        "first_entry_time_s": entry_event["time_s"], "accepted_goal_exit_time_s": exit_event["time_s"],
+        "entry_events": sum(event["kind"] == "entry" for event in item["interaction_events"]),
+        "exit_events": sum(event["kind"] == "exit" for event in item["interaction_events"]),
+        **terminal,
+    })
+total_vector_steps = int(vector_steps.max()) + 1
+all_noise = np.random.default_rng(meta["action_noise_seed"]).normal(0, meta["action_noise_std"], (total_vector_steps, 8, 6))
+noise = all_noise[vector_steps, data["env_ids"]]
+reconstructed = np.clip(data["actions"] + noise, -1, 1).astype(np.float32)
+assert np.array_equal(reconstructed, data["executed_actions"])
+delta = data["executed_actions"] - data["actions"]
+numeric = [key for key, value in episodes[0].items() if isinstance(value, (float, int)) and key not in ("episode_id", "env_id")]
+result = {
+    "schema_version": 1, "scope": "Audit of collected physical reference demonstrations, not learned extraction or synthetic physical transitions",
+    "dataset": str(args.dataset.resolve()), "dataset_sha256": digest(args.dataset), "dataset_bytes": args.dataset.stat().st_size,
+    "metadata_sha256": digest(args.dataset.with_suffix(".json")), "analysis_source_sha256": digest(__file__),
+    "source_commit": commit, "source_hash_matches": sources,
+    "num_envs": 8, "episodes": episodes, "successful_episodes": 16, "transitions": count, "vector_steps": total_vector_steps,
+    "wall_seconds": meta["wall_seconds"], "seed": meta["seed"],
+    "unique_initial_poses": len(np.unique(data["states"][data["steps"] == 0, :7], axis=0)),
+    "reset_distribution": "Independent per-world SeedSequence([42, env_id]); x/y uniform +/-0.3 mm, z absolute value of a uniform +/-0.3 mm draw; no orientation perturbation",
+    "initial_position_reconstruction": "0.01 * teacher state columns0:3 + undeformed entry_position_m; float32 feature precision",
+    "array_contracts_verified": ["finite states/rewards/returns", "finite bounded clean labels and executed commands", "exact episode boundaries and per-world identity", "zero reset action history", "subsequent history equals actual previous executed command", "discounted returns match physical rewards", "sidecar equals embedded metadata"],
+    "noise": {
+        "normalized_standard_deviation_requested": meta["action_noise_std"], "seed": meta["action_noise_seed"],
+        "generator": meta["action_noise_generator"], "exact_executed_action_reproduction": True,
+        "reconstruction_semantics": "Draw six Gaussian components for all eight worlds every vector step, including inactive worlds, then select stored active rows and clip clean labels plus noise to [-1,1] as float32",
+        "execution_minus_label_mean_per_axis": delta.mean(axis=0).tolist(),
+        "execution_minus_label_std_per_axis": delta.std(axis=0).tolist(),
+        "executed_components_at_action_limit": int(np.count_nonzero(np.abs(data["executed_actions"]) == 1)),
+        "clean_label_components_at_action_limit": int(np.count_nonzero(np.abs(data["actions"]) == 1)),
+        "total_action_components": int(delta.size),
+    },
+    "ranges": {key: {"min": min(item[key] for item in episodes), "max": max(item[key] for item in episodes)} for key in numeric},
+    "camera_observations": False,
+    "limitations": ["One geometry and fixed target pair", "16 distinct starts are within one small configured free-air perturbation distribution", "No independent full-surface clearance recomputation: only recorded terminal bounds are available", "No learned extraction evaluation is implied by demonstration success or fitting loss"],
+}
+args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+print(json.dumps({key: result[key] for key in ("transitions", "vector_steps", "unique_initial_poses", "noise", "ranges")}, indent=2))

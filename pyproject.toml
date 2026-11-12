@@ -30,6 +30,7 @@ isaaclab_suturebot = "isaaclab_suturebot.tasks"
 suturebot-scale = "isaaclab_suturebot.scaling:main"
 suturebot-train = "isaaclab_suturebot.train:main"
 suturebot-evaluate = "isaaclab_suturebot.evaluate:main"
+suturebot-play = "isaaclab_suturebot.play:main"
 suturebot-data = "isaaclab_suturebot.data:main"
 
 [dependency-groups]

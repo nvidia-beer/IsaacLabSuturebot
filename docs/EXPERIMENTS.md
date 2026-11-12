@@ -69,6 +69,47 @@ The earlier recording's step-672 status-only success is superseded by this new
 criterion. [Artifact hashes](validation/extraction_certified_artifacts.json)
 bind the saved video, reports, previews, final archive, and task implementation.
 
+The optional **stateless feedback reference** subsequently completed a separate
+clean extraction check: **8/8 first episodes at step 700 (11.6667 s)**, no failures
+or timeouts, 113.20 s wall time. Each world started at the same canonical pose;
+there was no reset or action noise. The actual terminal whole-needle clearance
+lower bounds were +32.526–32.541 µm, with zero engagement, linear speed
+0.123117 mm/s and angular speed 8.770–8.775 mrad/s. Accepted entry/goal-exit errors
+were 52.635–52.674 µm and 34.297–34.311 µm. The strict clearance rule, not tip
+status alone, produced completion. There is no angular-speed or dwell requirement.
+
+The [feedback extraction report](validation/feedback_extract_canonical.json),
+[terminal/source audit](validation/feedback_extract_canonical_analysis.json) and
+[artifact manifest](validation/feedback_extract_canonical_artifacts.json) bind
+source commit `973b5f0489ae9fbf7a8a0a8c9d37bf5817bddaf7` and the eight-scene gate.
+The run accepted all 2,800 physical substeps per world without refinement. It
+provides canonical geometric-controller evidence, not learned extraction,
+randomized-start performance or stereo visibility evidence. It has no new video;
+the preceding clock-reference clip is a separate recording. Detailed limits are
+in [EXTRACTION_CLEARANCE.md](EXTRACTION_CLEARANCE.md#feedback-reference-extraction).
+
+A following feedback extraction dataset retained **16/16 successful episodes**
+from eight worlds × two episodes, **11,215 physical transitions**, and no failures
+or timeouts. Each reset had independently sampled X/Y offsets within ±0.3 mm and
+an upward Z offset within 0–0.3 mm; there were 16 distinct initial poses with
+translation norms 0.175292–0.437278 mm. Each actual command added seeded Gaussian
+noise with standard deviation 0.01 to the clean feedback label before clipping.
+All episodes ended in 700–703 steps, with positive full-needle clearance bounds
+of **1.642–95.924 µm**, zero engagement and accepted entry/exit errors of
+34.691–56.341 µm / 3.880–36.771 µm. Collection took 212.57 s.
+
+The [collection metadata](validation/feedback_extract_reset03_noise001_collection.json),
+[dataset audit](validation/feedback_extract_reset03_noise001_analysis.json) and
+[hash manifest](validation/feedback_extract_reset03_noise001_artifacts.json)
+separate clean labels from noisy executed commands. All 67,290 executed action
+components are reproduced bit-for-bit from the recorded seed and clipping rule;
+23 components reach an action limit. Stored histories use those executed actions,
+and returns agree with the episode rewards and boundaries. The NPZ contains no
+camera images. These results establish successful reference demonstrations in
+this small reset distribution. A behavior-cloned or PPO teacher still requires
+its own independent physical extraction evaluation before any learned-extraction
+claim.
+
 ## Stereo approach student
 
 `logs/approach_stereo_192/model_final.pt` completed 128 distillation updates

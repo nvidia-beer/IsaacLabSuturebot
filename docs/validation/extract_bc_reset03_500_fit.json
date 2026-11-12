@@ -1,0 +1,5306 @@
+{
+  "mode": "teacher",
+  "stage": "extract",
+  "seed": 42,
+  "num_envs": 8,
+  "camera": null,
+  "camera_source": null,
+  "training_method": "geometric_reference_behavior_cloning",
+  "ppo_updates": 0,
+  "training_completed": true,
+  "behavior_cloning_epochs": 500,
+  "fit_critic": true,
+  "teacher_action_history": false,
+  "initial_steps": 30,
+  "initial_weight": 10.0,
+  "initial_transition_count": 480,
+  "remaining_transition_count": 10735,
+  "actor_loss_weighting": "per-transition weight for steps < initial_steps, normalized by batch weight sum",
+  "velocity_dropout_probability": 0.5,
+  "initial_action_std": 0.05,
+  "actor_observation_augmentation": {
+    "kind": "velocity_dropout",
+    "probability": 0.5,
+    "raw_state_columns": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "seed": 42,
+    "scope": "synthetic actor observations with feedback labels; not physical transitions",
+    "critic_observations": "unaltered recorded observations after checkpoint observation mask"
+  },
+  "iterations_completed_this_run": 0,
+  "iteration_start": 0,
+  "iteration_end": 0,
+  "solver_fingerprint": "d115d9751a6f03688c04a614b22cdee2a5918d16a7d8cb50a7c8e804b71e8ca4",
+  "runtime_identity": {
+    "physical_configuration": {
+      "device": "cuda:0",
+      "asset": null,
+      "region": 1,
+      "entry_xy": [
+        0.03,
+        -0.04
+      ],
+      "exit_xy": [
+        0.03,
+        -0.048
+      ],
+      "substeps": 4,
+      "frame_dt": 0.016666666666666666,
+      "translation_step": 0.0001,
+      "rotation_step": 0.01,
+      "needle_solver": "partitioned",
+      "example_arguments": []
+    },
+    "dependencies": {
+      "newton": "1.8.0",
+      "warp-lang": "1.17.0+cu13",
+      "mujoco": "3.17.0",
+      "mujoco-warp": "3.17.0",
+      "numpy": "2.5.4",
+      "newton-usd-schemas": "0.6.0",
+      "usd-exchange": "3.0.1",
+      "python": "3.12.12"
+    },
+    "hardware": {
+      "machine": "aarch64",
+      "system": "Linux",
+      "host": "spark-9ff2",
+      "cpu_count": 20,
+      "device": "cuda:0",
+      "device_name": "NVIDIA GB10",
+      "is_cuda": true,
+      "gpu_uuid": "GPU-5e5ac15c-90f3-9cd4-d150-7b619c20702e",
+      "gpu_arch": 121,
+      "gpu_memory_bytes": 128524087296,
+      "cuda_driver": [
+        13,
+        0
+      ]
+    },
+    "assets": {
+      "files": {
+        "phantom/phantom_regions.usd": "45218965fe8b3eef6d0492f79317a5a42c154b29b2b96bf7e937fc197d415324",
+        "phantom/phantom_regions_payloads/region_000_base_and_lettering.usdc": "e1d67af37a3cb6d2c0dff2bb1b39d773f1197f7bc2db9fdd883d78267b5a48c7",
+        "phantom/phantom_regions_payloads/region_001_feature_01.usdc": "9a8460b85b0af05a05fb0f556231361649261f06e73a508f9daa3580ac03e7cc",
+        "phantom/phantom_regions_payloads/region_002_feature_02.usdc": "ffd338ba156b14d2391d8f48c8c903bd8084dde8ce675fa9b34a79fcecc3b013",
+        "phantom/phantom_regions_payloads/region_003_feature_03.usdc": "76c7cb1fbfeb72e61bb4402a27b5d1f10eaecb15b115efa100d1d7f0d3026ed4",
+        "phantom/phantom_regions_payloads/region_004_feature_04.usdc": "638a2728bb203b7f7ccc2c10e5d2fc17ca662d3763bc16cf65f2f6de73b5fd7a",
+        "phantom/phantom_regions_payloads/region_005_feature_05.usdc": "38824c34a68a6788146982b08192ccaf556eef5ecd6f9791ed3632d7aedc19d3",
+        "phantom/phantom_regions_payloads/region_006_feature_06.usdc": "b8ac9e3d67ca515e74a2e7495683716637911b650a7ba2c1c39918bb1de1cae3",
+        "phantom/phantom_regions_payloads/region_007_feature_07.usdc": "28763d6c606ac323169c395bfb7059e5d9d6f1f7c9c0da69dff35409bf888567",
+        "phantom/phantom_regions_payloads/region_008_feature_08.usdc": "3f11004229357330d068099eefd0e457f3bd60c0b7cd543b555348a0fc1d5fe1",
+        "phantom/phantom_regions_payloads/region_009_upper_paired_strips.usdc": "2356925ad8eed756a7a2181bc3891e8175149e8fcae05d99da97ed6013cb0040",
+        "phantom/phantom_regions_payloads/region_010_wound_5_slit_patch.usdc": "9a25df1b3f2de927f520f4f8e11c72ed348a0cb723f0d395e0149c27f12390ba",
+        "phantom/phantom_regions_payloads/region_011_upper_narrow_slit.usdc": "e0dc91b6bf07edb5e60ce765d6f78015b6727c9533390e68d549642644cac249",
+        "phantom/suturebot_region_map.json": "b922b82dd66230963601f2fa05b186c94296ea795557157d18883b83663949ac",
+        "needle/needle.usda": "e7a1c64b7c8e6798845ee1f7e238e9af36936a192edd9fee08f4661cef299b21"
+      },
+      "sha256": "08dcaaa956fbcee5f981a7019c554b62ac31e0220447fb52d3d695cef8b135b4"
+    }
+  },
+  "scaling_evidence": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/scaling.json",
+  "demonstration_provenance": {
+    "schema_version": 2,
+    "created_utc": "2026-11-12T03:04:39.508480+00:00",
+    "collection_method": "finite_servo_geometric_reference",
+    "physical_collection": true,
+    "stage": "extract",
+    "num_envs": 8,
+    "episodes_per_env": 2,
+    "episode_seconds": 16.0,
+    "seed": 42,
+    "discount": 0.995,
+    "return_estimator": "finite-horizon discounted rewards; zero bootstrap at terminal/time limit",
+    "scaling_evidence": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/scaling.json",
+    "solver_fingerprint": "d115d9751a6f03688c04a614b22cdee2a5918d16a7d8cb50a7c8e804b71e8ca4",
+    "runtime_identity": {
+      "physical_configuration": {
+        "device": "cuda:0",
+        "asset": null,
+        "region": 1,
+        "entry_xy": [
+          0.03,
+          -0.04
+        ],
+        "exit_xy": [
+          0.03,
+          -0.048
+        ],
+        "substeps": 4,
+        "frame_dt": 0.016666666666666666,
+        "translation_step": 0.0001,
+        "rotation_step": 0.01,
+        "needle_solver": "partitioned",
+        "example_arguments": []
+      },
+      "dependencies": {
+        "newton": "1.8.0",
+        "warp-lang": "1.17.0+cu13",
+        "mujoco": "3.17.0",
+        "mujoco-warp": "3.17.0",
+        "numpy": "2.5.4",
+        "newton-usd-schemas": "0.6.0",
+        "usd-exchange": "3.0.1",
+        "python": "3.12.12"
+      },
+      "hardware": {
+        "machine": "aarch64",
+        "system": "Linux",
+        "host": "spark-9ff2",
+        "cpu_count": 20,
+        "device": "cuda:0",
+        "device_name": "NVIDIA GB10",
+        "is_cuda": true,
+        "gpu_uuid": "GPU-5e5ac15c-90f3-9cd4-d150-7b619c20702e",
+        "gpu_arch": 121,
+        "gpu_memory_bytes": 128524087296,
+        "cuda_driver": [
+          13,
+          0
+        ]
+      },
+      "assets": {
+        "files": {
+          "phantom/phantom_regions.usd": "45218965fe8b3eef6d0492f79317a5a42c154b29b2b96bf7e937fc197d415324",
+          "phantom/phantom_regions_payloads/region_000_base_and_lettering.usdc": "e1d67af37a3cb6d2c0dff2bb1b39d773f1197f7bc2db9fdd883d78267b5a48c7",
+          "phantom/phantom_regions_payloads/region_001_feature_01.usdc": "9a8460b85b0af05a05fb0f556231361649261f06e73a508f9daa3580ac03e7cc",
+          "phantom/phantom_regions_payloads/region_002_feature_02.usdc": "ffd338ba156b14d2391d8f48c8c903bd8084dde8ce675fa9b34a79fcecc3b013",
+          "phantom/phantom_regions_payloads/region_003_feature_03.usdc": "76c7cb1fbfeb72e61bb4402a27b5d1f10eaecb15b115efa100d1d7f0d3026ed4",
+          "phantom/phantom_regions_payloads/region_004_feature_04.usdc": "638a2728bb203b7f7ccc2c10e5d2fc17ca662d3763bc16cf65f2f6de73b5fd7a",
+          "phantom/phantom_regions_payloads/region_005_feature_05.usdc": "38824c34a68a6788146982b08192ccaf556eef5ecd6f9791ed3632d7aedc19d3",
+          "phantom/phantom_regions_payloads/region_006_feature_06.usdc": "b8ac9e3d67ca515e74a2e7495683716637911b650a7ba2c1c39918bb1de1cae3",
+          "phantom/phantom_regions_payloads/region_007_feature_07.usdc": "28763d6c606ac323169c395bfb7059e5d9d6f1f7c9c0da69dff35409bf888567",
+          "phantom/phantom_regions_payloads/region_008_feature_08.usdc": "3f11004229357330d068099eefd0e457f3bd60c0b7cd543b555348a0fc1d5fe1",
+          "phantom/phantom_regions_payloads/region_009_upper_paired_strips.usdc": "2356925ad8eed756a7a2181bc3891e8175149e8fcae05d99da97ed6013cb0040",
+          "phantom/phantom_regions_payloads/region_010_wound_5_slit_patch.usdc": "9a25df1b3f2de927f520f4f8e11c72ed348a0cb723f0d395e0149c27f12390ba",
+          "phantom/phantom_regions_payloads/region_011_upper_narrow_slit.usdc": "e0dc91b6bf07edb5e60ce765d6f78015b6727c9533390e68d549642644cac249",
+          "phantom/suturebot_region_map.json": "b922b82dd66230963601f2fa05b186c94296ea795557157d18883b83663949ac",
+          "needle/needle.usda": "e7a1c64b7c8e6798845ee1f7e238e9af36936a192edd9fee08f4661cef299b21"
+        },
+        "sha256": "08dcaaa956fbcee5f981a7019c554b62ac31e0220447fb52d3d695cef8b135b4"
+      }
+    },
+    "physical_scene_configuration": {
+      "device": "cuda:0",
+      "asset": null,
+      "region": 1,
+      "entry_xy": [
+        0.03,
+        -0.04
+      ],
+      "exit_xy": [
+        0.03,
+        -0.048
+      ],
+      "substeps": 4,
+      "frame_dt": 0.016666666666666666,
+      "translation_step": 0.0001,
+      "rotation_step": 0.01,
+      "reset_position_noise_m": 0.0003,
+      "seed": 42,
+      "needle_solver": "partitioned",
+      "example_arguments": []
+    },
+    "reference": "feedback",
+    "reference_controller": "isaaclab_suturebot.feedback_reference:FeedbackReferenceController",
+    "reference_parameters": {
+      "speed_m_s": 0.003,
+      "ramp_time_s": 0.5,
+      "max_lookahead_m": 0.0001,
+      "recovery_position_start_m": 2.5e-05,
+      "recovery_position_stop_m": 0.0001,
+      "recovery_orientation_start_rad": 0.0025,
+      "recovery_orientation_stop_rad": 0.01
+    },
+    "action_noise_std": 0.01,
+    "action_noise_seed": 42,
+    "action_noise_generator": "PCG64",
+    "action_noise_distribution": "independent Gaussian per world/step/axis, before componentwise clipping",
+    "action_semantics": {
+      "actions": "clean_reference_labels",
+      "executed_actions": "actual_clipped_solver_commands",
+      "previous_action_features": "previous_executed_actions",
+      "rewards_and_returns": "executed_actions"
+    },
+    "task_reference_source_sha256": {
+      "curriculum.py": "9d9d01e745b1017e233acad8d16862f54775a13e0074070f0ae4153280fe0a59",
+      "clearance.py": "11fd480c8df4979bba35214d008814b41581f335d91cd59b04e14f44c22f0b13",
+      "reference.py": "c3077cf575229f7162531562dc98742c2fe5ef3a4e12e98be2a487c84e11219b",
+      "pretrain.py": "636c68db71f018bf435fdefc96a5fc9bcf2753701f4f14b9d53babc872357fd0",
+      "terminal_evidence.py": "d3fe5c1726a41857543037533f851bce153a67129ef7c440fa75fe56c24493ca",
+      "feedback_reference.py": "4b7f888a101a8203060ec77c2f72af3d10f1ec4f2095859e34e9746d070c284c"
+    },
+    "task_tolerance_m": 0.001,
+    "extraction_success_requirements": {
+      "applies_to_stage": "extract",
+      "accepted_entry_then_exit_required": true,
+      "accepted_entry_error_m": {
+        "operator": "<=",
+        "limit": 0.001
+      },
+      "accepted_exit_error_m": {
+        "operator": "<=",
+        "limit": 0.001
+      },
+      "no_task_failure_required": true,
+      "finite_state_and_nonnegative_engagement_required": true,
+      "status": "outside",
+      "engaged_track_length_m": {
+        "operator": "<",
+        "limit": 1e-05
+      },
+      "linear_speed_m_s": {
+        "operator": "<",
+        "limit": 0.01
+      },
+      "extraction_clearance_lower_bound_m": {
+        "operator": ">",
+        "limit": 0.0
+      },
+      "angular_speed_rad_s": null,
+      "dwell_time_s": null
+    },
+    "terminal_evidence_timing": "post-action at each episode outcome, before reset or subsequent physics steps; null means unavailable or nonfinite",
+    "entry_position_m": [
+      0.03,
+      -0.04000000000000001,
+      0.0012432925146905831
+    ],
+    "exit_position_m": [
+      0.03,
+      -0.048,
+      0.0022573126450199615
+    ],
+    "ready_pose_xyzw": [
+      0.029482297975721772,
+      -0.0385838428167873,
+      0.015616369756373111,
+      -0.07105237245559692,
+      0.6907566785812378,
+      -0.07047642767429352,
+      0.7161284685134888
+    ],
+    "camera_observations": false,
+    "camera": null,
+    "observations": "TaskProgress.features,43D, before the executed action",
+    "actions": "clean bounded reference labels at the stored physical state; actor fitting targets",
+    "executed_actions": "clipped noisy Cartesian servo increments actually passed to solver and task",
+    "episodes": [
+      {
+        "episode_id": 6,
+        "env_id": 3,
+        "steps": 700,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.666666666666325,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0249999999999977,
+            "position_m": [
+              0.030020604298733287,
+              -0.04012952653724284,
+              0.0011632868427827337
+            ],
+            "reused": false,
+            "entry_error_m": 6.343767458512909e-05,
+            "exit_error_m": 0.007944684232468645
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0291666666666643,
+            "position_m": [
+              0.030004022642970085,
+              -0.04003734886646271,
+              0.0012307921424508095
+            ],
+            "reused": false,
+            "entry_error_m": 3.469131329843665e-05,
+            "exit_error_m": 0.008025393371716082
+          },
+          {
+            "kind": "exit",
+            "time_s": 1.033333333333331,
+            "position_m": [
+              0.030004030093550682,
+              -0.040040742605924606,
+              0.0012299688532948494
+            ],
+            "reused": false,
+            "entry_error_m": 2.940506828215778e-05,
+            "exit_error_m": 0.008021844012767667
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.030000891536474228,
+              -0.040077779442071915,
+              0.0012188935652375221
+            ],
+            "reused": true,
+            "entry_error_m": 6.551438067248923e-05,
+            "exit_error_m": 0.007987730718182099
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0208333333333286,
+            "position_m": [
+              0.03003198839724064,
+              -0.04297376051545143,
+              0.0007814830169081688
+            ],
+            "reused": false,
+            "entry_error_m": 0.0029985248932371685,
+            "exit_error_m": 0.005238460367168539
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.770833333333366,
+            "position_m": [
+              0.030059435828915668,
+              -0.0452991969621767,
+              0.001016085216036243
+            ],
+            "reused": false,
+            "entry_error_m": 0.005294565134019842,
+            "exit_error_m": 0.0030470864016392623
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7750000000000328,
+            "position_m": [
+              0.030028507113456726,
+              -0.045209839940071106,
+              0.0010604774579405785
+            ],
+            "reused": false,
+            "entry_error_m": 0.0052040800969842425,
+            "exit_error_m": 0.0030713289731740348
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.7791666666666996,
+            "position_m": [
+              0.030028924345970154,
+              -0.0452144518494606,
+              0.00106077641248703
+            ],
+            "reused": false,
+            "entry_error_m": 0.005208900302893417,
+            "exit_error_m": 0.003067357987344302
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7833333333333665,
+            "position_m": [
+              0.03002903051674366,
+              -0.045215439051389694,
+              0.0010607242584228516
+            ],
+            "reused": true,
+            "entry_error_m": 0.00520864951724032,
+            "exit_error_m": 0.003046586486766901
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.79166666666675,
+            "position_m": [
+              0.030002087354660034,
+              -0.048008326441049576,
+              0.0022612116299569607
+            ],
+            "reused": false,
+            "entry_error_m": 0.008060516911750285,
+            "exit_error_m": 7.416128762814356e-06
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 6.690305877483253e-05,
+          "linear_speed_m_s": 0.00013132616610784744,
+          "angular_speed_rad_s": 0.0086930403741489,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      },
+      {
+        "episode_id": 14,
+        "env_id": 7,
+        "steps": 700,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.666666666666325,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.03001713111968682,
+              -0.04014327436594499,
+              0.0011608742012738193
+            ],
+            "reused": false,
+            "entry_error_m": 6.297471371105633e-05,
+            "exit_error_m": 0.007931180944762717
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0416666666666643,
+            "position_m": [
+              0.030000949278473854,
+              -0.04006306082010269,
+              0.001222057268023491
+            ],
+            "reused": false,
+            "entry_error_m": 4.910302014739218e-05,
+            "exit_error_m": 0.008000943321679862
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0208333333333286,
+            "position_m": [
+              0.03003113530576229,
+              -0.042966194450855255,
+              0.0007822941988706589
+            ],
+            "reused": false,
+            "entry_error_m": 0.002990855756528388,
+            "exit_error_m": 0.005245483029399791
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.770833333333366,
+            "position_m": [
+              0.03006298017585687,
+              -0.04529374246315692,
+              0.0010137147648066583
+            ],
+            "reused": false,
+            "entry_error_m": 0.00528761656270885,
+            "exit_error_m": 0.003051197859818047
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7750000000000328,
+            "position_m": [
+              0.030031392350792885,
+              -0.04520105570554733,
+              0.0010587889701128006
+            ],
+            "reused": false,
+            "entry_error_m": 0.005193859823292732,
+            "exit_error_m": 0.0030790990636490635
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.7791666666666996,
+            "position_m": [
+              0.030031805858016014,
+              -0.045205626636743546,
+              0.001058977097272873
+            ],
+            "reused": false,
+            "entry_error_m": 0.005198580511669954,
+            "exit_error_m": 0.00307530226241645
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7833333333333665,
+            "position_m": [
+              0.03003191575407982,
+              -0.04520660638809204,
+              0.0010589025914669037
+            ],
+            "reused": true,
+            "entry_error_m": 0.005198355643902749,
+            "exit_error_m": 0.0030549921197108127
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8041666666667506,
+            "position_m": [
+              0.030001772567629814,
+              -0.04803057760000229,
+              0.0022787004709243774
+            ],
+            "reused": false,
+            "entry_error_m": 0.008084478112511544,
+            "exit_error_m": 3.617651118121097e-05
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 1.642079610087591e-06,
+          "linear_speed_m_s": 0.00013904939196050464,
+          "angular_speed_rad_s": 0.008695587657805698,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      },
+      {
+        "episode_id": 0,
+        "env_id": 0,
+        "steps": 701,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.68333333333299,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.030016853253885263,
+              -0.04013895636466602,
+              0.0011606565316812443
+            ],
+            "reused": false,
+            "entry_error_m": 6.34042342339225e-05,
+            "exit_error_m": 0.007935503001896067
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0416666666666643,
+            "position_m": [
+              0.030000779777765274,
+              -0.040055472403764725,
+              0.0012238351628184319
+            ],
+            "reused": false,
+            "entry_error_m": 4.4397938004518136e-05,
+            "exit_error_m": 0.008008292035975506
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0249999999999955,
+            "position_m": [
+              0.030029086396098137,
+              -0.042956139892339706,
+              0.0007810452952980995
+            ],
+            "reused": false,
+            "entry_error_m": 0.0029815163652586536,
+            "exit_error_m": 0.005255489669787919
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.7875000000000334,
+            "position_m": [
+              0.03005621459422197,
+              -0.04531155132459399,
+              0.0010249181080040522
+            ],
+            "reused": false,
+            "entry_error_m": 0.005305942145121255,
+            "exit_error_m": 0.0030365843180126424
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7916666666667003,
+            "position_m": [
+              0.030026875436306,
+              -0.045229896903038025,
+              0.0010674884542822838
+            ],
+            "reused": false,
+            "entry_error_m": 0.005223203326256791,
+            "exit_error_m": 0.003052391522616692
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8041666666667506,
+            "position_m": [
+              0.029999295249581337,
+              -0.04801410064101219,
+              0.002268705517053604
+            ],
+            "reused": false,
+            "entry_error_m": 0.00806616043221105,
+            "exit_error_m": 1.6508268226661204e-05
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 9.592437507880249e-05,
+          "linear_speed_m_s": 0.00011748811901851143,
+          "angular_speed_rad_s": 0.00875584105488306,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      },
+      {
+        "episode_id": 4,
+        "env_id": 2,
+        "steps": 701,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.68333333333299,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.030019059676757023,
+              -0.04013397473832341,
+              0.0011623465912782972
+            ],
+            "reused": false,
+            "entry_error_m": 6.336747501162162e-05,
+            "exit_error_m": 0.007940291788524397
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0416666666666643,
+            "position_m": [
+              0.03000197559595108,
+              -0.04004635289311409,
+              0.0012279674410820007
+            ],
+            "reused": false,
+            "entry_error_m": 3.779963066851031e-05,
+            "exit_error_m": 0.00801693065610652
+          },
+          {
+            "kind": "exit",
+            "time_s": 1.045833333333331,
+            "position_m": [
+              0.03000185452401638,
+              -0.04005081206560135,
+              0.0012262295931577682
+            ],
+            "reused": false,
+            "entry_error_m": 2.538253719690638e-05,
+            "exit_error_m": 0.00801229508964073
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0499999999999976,
+            "position_m": [
+              0.03000182844698429,
+              -0.04005168750882149,
+              0.001225767657160759
+            ],
+            "reused": true,
+            "entry_error_m": 4.4133890205350846e-05,
+            "exit_error_m": 0.008012773686452423
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0208333333333286,
+            "position_m": [
+              0.030031094327569008,
+              -0.04295533150434494,
+              0.0007821302860975266
+            ],
+            "reused": false,
+            "entry_error_m": 0.0029810433690670656,
+            "exit_error_m": 0.005255973608141969
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.7750000000000328,
+            "position_m": [
+              0.03005980474773506,
+              -0.04528831510148685,
+              0.0010110704957130318
+            ],
+            "reused": false,
+            "entry_error_m": 0.005284611621246317,
+            "exit_error_m": 0.0030560473270521884
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7791666666666996,
+            "position_m": [
+              0.030028143897652626,
+              -0.045187704265117645,
+              0.0010548373684287071
+            ],
+            "reused": false,
+            "entry_error_m": 0.0051827908304679475,
+            "exit_error_m": 0.0030942117429284084
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.7833333333333665,
+            "position_m": [
+              0.030028510838747025,
+              -0.045190662145614624,
+              0.001055186614394188
+            ],
+            "reused": false,
+            "entry_error_m": 0.005185615353078271,
+            "exit_error_m": 0.0030896946964858204
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7875000000000334,
+            "position_m": [
+              0.03002910688519478,
+              -0.04522787779569626,
+              0.0010664751753211021
+            ],
+            "reused": true,
+            "entry_error_m": 0.005220435689637535,
+            "exit_error_m": 0.0030332530975862235
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8041666666667506,
+            "position_m": [
+              0.030000340193510056,
+              -0.04800928384065628,
+              0.002264539711177349
+            ],
+            "reused": false,
+            "entry_error_m": 0.00806230175620658,
+            "exit_error_m": 1.0336391291178696e-05
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 7.515853619857442e-05,
+          "linear_speed_m_s": 0.00012104139198424802,
+          "angular_speed_rad_s": 0.008589850617648937,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      },
+      {
+        "episode_id": 10,
+        "env_id": 5,
+        "steps": 701,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.68333333333299,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0249999999999977,
+            "position_m": [
+              0.030017798904941637,
+              -0.04012577112620571,
+              0.0011625100172975226
+            ],
+            "reused": false,
+            "entry_error_m": 6.410337284443503e-05,
+            "exit_error_m": 0.007948582021400828
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0291666666666643,
+            "position_m": [
+              0.030000347644090652,
+              -0.04003141075372696,
+              0.0012310594320297241
+            ],
+            "reused": false,
+            "entry_error_m": 3.615283725392732e-05,
+            "exit_error_m": 0.008031328197388707
+          },
+          {
+            "kind": "exit",
+            "time_s": 1.033333333333331,
+            "position_m": [
+              0.030000226572155952,
+              -0.04003474861383438,
+              0.0012301933020353317
+            ],
+            "reused": false,
+            "entry_error_m": 3.3945543617202666e-05,
+            "exit_error_m": 0.008027846228780652
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.029997244477272034,
+              -0.04007278010249138,
+              0.0012209629639983177
+            ],
+            "reused": true,
+            "entry_error_m": 6.109448615429792e-05,
+            "exit_error_m": 0.007992480449700847
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0208333333333286,
+            "position_m": [
+              0.03003043867647648,
+              -0.04298107326030731,
+              0.0007805898785591125
+            ],
+            "reused": false,
+            "entry_error_m": 0.0030055554672464044,
+            "exit_error_m": 0.0052316754466707315
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.770833333333366,
+            "position_m": [
+              0.030058397023726292,
+              -0.04529916836796716,
+              0.0010156703050352557
+            ],
+            "reused": false,
+            "entry_error_m": 0.005294246028155021,
+            "exit_error_m": 0.0030471953553156766
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7750000000000328,
+            "position_m": [
+              0.03002786450088024,
+              -0.045209504663944244,
+              0.0010598208755254745
+            ],
+            "reused": false,
+            "entry_error_m": 0.005203437953166883,
+            "exit_error_m": 0.0030718639513727464
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.7791666666666996,
+            "position_m": [
+              0.03002840280532837,
+              -0.04521411284804344,
+              0.0010600928217172623
+            ],
+            "reused": false,
+            "entry_error_m": 0.005208248882273658,
+            "exit_error_m": 0.0030678788685139595
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7833333333333665,
+            "position_m": [
+              0.030028529465198517,
+              -0.045215100049972534,
+              0.0010600173845887184
+            ],
+            "reused": true,
+            "entry_error_m": 0.005208151447371011,
+            "exit_error_m": 0.0030471741727777944
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8041666666667506,
+            "position_m": [
+              0.030001305043697357,
+              -0.04802612587809563,
+              0.0022768182680010796
+            ],
+            "reused": false,
+            "entry_error_m": 0.008079132165042083,
+            "exit_error_m": 3.072606167068417e-05
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 5.529941540866902e-05,
+          "linear_speed_m_s": 0.00012009103080094911,
+          "angular_speed_rad_s": 0.008869224550079326,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      },
+      {
+        "episode_id": 2,
+        "env_id": 1,
+        "steps": 702,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.699999999999656,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0541666666666643,
+            "position_m": [
+              0.030016118865578725,
+              -0.040143700931507736,
+              0.0011603722670627383
+            ],
+            "reused": false,
+            "entry_error_m": 6.36571655607238e-05,
+            "exit_error_m": 0.00793079108886135
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.058333333333331,
+            "position_m": [
+              0.029999932274222374,
+              -0.04006360471248627,
+              0.0012216903269290924
+            ],
+            "reused": false,
+            "entry_error_m": 4.964259338658533e-05,
+            "exit_error_m": 0.008000420943435149
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.041666666666663,
+            "position_m": [
+              0.030029647052288055,
+              -0.042960189282894135,
+              0.0007803095504641533
+            ],
+            "reused": false,
+            "entry_error_m": 0.0029854786867512992,
+            "exit_error_m": 0.005251803841590253
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.7916666666667003,
+            "position_m": [
+              0.03006135832923926,
+              -0.04528710812645786,
+              0.0010088443750561995
+            ],
+            "reused": false,
+            "entry_error_m": 0.00528269297479866,
+            "exit_error_m": 0.00305800361527423
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.795833333333367,
+            "position_m": [
+              0.030029868707060814,
+              -0.04518647864460945,
+              0.0010524066165089607
+            ],
+            "reused": false,
+            "entry_error_m": 0.005180912471371499,
+            "exit_error_m": 0.0030962578509749084
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.800000000000034,
+            "position_m": [
+              0.03003026731312275,
+              -0.045189447700977325,
+              0.0010527316480875015
+            ],
+            "reused": false,
+            "entry_error_m": 0.005183728846148345,
+            "exit_error_m": 0.003091749144211595
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.804166666666701,
+            "position_m": [
+              0.030028613284230232,
+              -0.045225970447063446,
+              0.0010640854015946388
+            ],
+            "reused": true,
+            "entry_error_m": 0.005218064704876825,
+            "exit_error_m": 0.0030359213549664326
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.820833333333418,
+            "position_m": [
+              0.030000317841768265,
+              -0.04801131784915924,
+              0.0022668917663395405
+            ],
+            "reused": false,
+            "entry_error_m": 0.008062412994985285,
+            "exit_error_m": 1.2796682911664876e-05
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 9.569564878291719e-05,
+          "linear_speed_m_s": 0.00012658957656908057,
+          "angular_speed_rad_s": 0.008763044359456884,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      },
+      {
+        "episode_id": 8,
+        "env_id": 4,
+        "steps": 702,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.699999999999656,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0708333333333309,
+            "position_m": [
+              0.03001898009956818,
+              -0.04014937045781712,
+              0.0011622993126299546
+            ],
+            "reused": false,
+            "entry_error_m": 6.29535882803501e-05,
+            "exit_error_m": 0.007924869319624285
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0749999999999975,
+            "position_m": [
+              0.03000381961464882,
+              -0.040072403848171234,
+              0.0012223422527313232
+            ],
+            "reused": false,
+            "entry_error_m": 5.2478593924891094e-05,
+            "exit_error_m": 0.007991549431805085
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0541666666666636,
+            "position_m": [
+              0.03003052808344364,
+              -0.04297174885869026,
+              0.0007819412276148796
+            ],
+            "reused": false,
+            "entry_error_m": 0.0029976993607239598,
+            "exit_error_m": 0.005240257057004026
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.804166666666701,
+            "position_m": [
+              0.0300603768832496,
+              -0.045295558028632686,
+              0.0010134747697248447
+            ],
+            "reused": false,
+            "entry_error_m": 0.005292029811141395,
+            "exit_error_m": 0.0030505810478339795
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.8083333333333678,
+            "position_m": [
+              0.030029084533452988,
+              -0.045203130692243576,
+              0.0010573910549283028
+            ],
+            "reused": false,
+            "entry_error_m": 0.005198860151203653,
+            "exit_error_m": 0.003078349254086406
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.8125000000000346,
+            "position_m": [
+              0.030029527842998505,
+              -0.045207541435956955,
+              0.001057470217347145
+            ],
+            "reused": false,
+            "entry_error_m": 0.00520349846214765,
+            "exit_error_m": 0.0030745534227064448
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.8166666666667015,
+            "position_m": [
+              0.03002963587641716,
+              -0.04520846903324127,
+              0.0010573538020253181
+            ],
+            "reused": true,
+            "entry_error_m": 0.005203339155563038,
+            "exit_error_m": 0.003054188506292272
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.825000000000085,
+            "position_m": [
+              0.029998894780874252,
+              -0.0480077899992466,
+              0.0022626742720603943
+            ],
+            "reused": false,
+            "entry_error_m": 0.008060988573201016,
+            "exit_error_m": 7.493792427075436e-06
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 7.989597954202995e-05,
+          "linear_speed_m_s": 0.00012053959413812655,
+          "angular_speed_rad_s": 0.008607757126101814,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      },
+      {
+        "episode_id": 12,
+        "env_id": 6,
+        "steps": 702,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.699999999999656,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0541666666666643,
+            "position_m": [
+              0.030018405240382042,
+              -0.0401437454661446,
+              0.001163219986229109
+            ],
+            "reused": false,
+            "entry_error_m": 6.32625675121074e-05,
+            "exit_error_m": 0.00793038557713584
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.058333333333331,
+            "position_m": [
+              0.03000260889530182,
+              -0.040062353014945984,
+              0.0012259483337402344
+            ],
+            "reused": false,
+            "entry_error_m": 4.462711528730005e-05,
+            "exit_error_m": 0.00800117142756965
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.041666666666663,
+            "position_m": [
+              0.030031802132725716,
+              -0.04295451566576958,
+              0.0007801009342074394
+            ],
+            "reused": false,
+            "entry_error_m": 0.002982243467056887,
+            "exit_error_m": 0.005257336283334395
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.804166666666701,
+            "position_m": [
+              0.030058189823804628,
+              -0.045309196027609494,
+              0.001021213729809993
+            ],
+            "reused": false,
+            "entry_error_m": 0.0053066223442960634,
+            "exit_error_m": 0.0030401322916604597
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.8083333333333678,
+            "position_m": [
+              0.030028844252228737,
+              -0.045226939022541046,
+              0.0010628048330545425
+            ],
+            "reused": false,
+            "entry_error_m": 0.005223671014074651,
+            "exit_error_m": 0.0030568863326678776
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.820833333333418,
+            "position_m": [
+              0.03000284731388092,
+              -0.04801708459854126,
+              0.0022697439417243004
+            ],
+            "reused": false,
+            "entry_error_m": 0.008072023254328091,
+            "exit_error_m": 1.87540123431444e-05
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 1.3095450321667152e-05,
+          "linear_speed_m_s": 0.00012418698921973047,
+          "angular_speed_rad_s": 0.008748423509721793,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      },
+      {
+        "episode_id": 7,
+        "env_id": 3,
+        "steps": 700,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.666666666666325,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0541666666666643,
+            "position_m": [
+              0.030015312994954736,
+              -0.04014956950589608,
+              0.0011601711627128428
+            ],
+            "reused": false,
+            "entry_error_m": 6.301748275819577e-05,
+            "exit_error_m": 0.007924944277962758
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.058333333333331,
+            "position_m": [
+              0.029999705031514168,
+              -0.04007302597165108,
+              0.001219090074300766
+            ],
+            "reused": false,
+            "entry_error_m": 5.6137894833328625e-05,
+            "exit_error_m": 0.007991300823316658
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.037499999999996,
+            "position_m": [
+              0.030029334127902985,
+              -0.0429786816239357,
+              0.0007817251607775688
+            ],
+            "reused": false,
+            "entry_error_m": 0.003002666306732028,
+            "exit_error_m": 0.0052336359543121444
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.7875000000000334,
+            "position_m": [
+              0.030059457493786957,
+              -0.04530243021029022,
+              0.0010182818231789068
+            ],
+            "reused": false,
+            "entry_error_m": 0.005296237193909337,
+            "exit_error_m": 0.0030445644812967456
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7916666666667003,
+            "position_m": [
+              0.03002920374274254,
+              -0.04521527141332626,
+              0.0010615317150950432
+            ],
+            "reused": false,
+            "entry_error_m": 0.005208227409704263,
+            "exit_error_m": 0.003066564808967725
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8083333333334175,
+            "position_m": [
+              0.030000703409314156,
+              -0.04800843074917793,
+              0.0022613494656980038
+            ],
+            "reused": false,
+            "entry_error_m": 0.00805917146916587,
+            "exit_error_m": 7.522267207134982e-06
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 7.354107555282763e-05,
+          "linear_speed_m_s": 0.00012419279328848773,
+          "angular_speed_rad_s": 0.00862560391043394,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      },
+      {
+        "episode_id": 15,
+        "env_id": 7,
+        "steps": 700,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.666666666666325,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.03001883500841273,
+              -0.04014398386080934,
+              0.001162415966808013
+            ],
+            "reused": false,
+            "entry_error_m": 6.233553929089957e-05,
+            "exit_error_m": 0.007930258212254786
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0416666666666643,
+            "position_m": [
+              0.030003271996974945,
+              -0.04006369039416313,
+              0.001224324107170105
+            ],
+            "reused": false,
+            "entry_error_m": 4.675356117950937e-05,
+            "exit_error_m": 0.008000039157646271
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0208333333333286,
+            "position_m": [
+              0.03002920188009739,
+              -0.04295799136161804,
+              0.0007817745208740234
+            ],
+            "reused": false,
+            "entry_error_m": 0.0029844561934386027,
+            "exit_error_m": 0.0052535033384005355
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.7750000000000328,
+            "position_m": [
+              0.030059735403070328,
+              -0.04528999208971944,
+              0.0010106170979977507
+            ],
+            "reused": false,
+            "entry_error_m": 0.005287484274157749,
+            "exit_error_m": 0.003055425648381044
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7791666666666996,
+            "position_m": [
+              0.03002864308655262,
+              -0.04519146308302879,
+              0.00105363130569458
+            ],
+            "reused": false,
+            "entry_error_m": 0.005187807179292263,
+            "exit_error_m": 0.0030915323407816734
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.7833333333333665,
+            "position_m": [
+              0.030029047280550003,
+              -0.04519449174404144,
+              0.0010539647191762924
+            ],
+            "reused": false,
+            "entry_error_m": 0.005190713086116418,
+            "exit_error_m": 0.0030869922765979023
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7875000000000334,
+            "position_m": [
+              0.03002968430519104,
+              -0.04523230716586113,
+              0.001066833734512329
+            ],
+            "reused": true,
+            "entry_error_m": 0.005225460160755734,
+            "exit_error_m": 0.003029177783251766
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8041666666667506,
+            "position_m": [
+              0.02999960072338581,
+              -0.04800982400774956,
+              0.0022653420455753803
+            ],
+            "reused": false,
+            "entry_error_m": 0.008063504588993194,
+            "exit_error_m": 1.0845730713778597e-05
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 1.5082236939205668e-05,
+          "linear_speed_m_s": 0.00012494527677411744,
+          "angular_speed_rad_s": 0.008654361843307593,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      },
+      {
+        "episode_id": 1,
+        "env_id": 0,
+        "steps": 700,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.666666666666325,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.0300181455279103,
+              -0.040132457581007905,
+              0.0011621977676964286
+            ],
+            "reused": false,
+            "entry_error_m": 6.40963182040188e-05,
+            "exit_error_m": 0.00794185516395816
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0416666666666643,
+            "position_m": [
+              0.03000139445066452,
+              -0.040044210851192474,
+              0.0012282216921448708
+            ],
+            "reused": false,
+            "entry_error_m": 3.720716780229065e-05,
+            "exit_error_m": 0.008019076490715168
+          },
+          {
+            "kind": "exit",
+            "time_s": 1.045833333333331,
+            "position_m": [
+              0.030001400038599968,
+              -0.04004868492484093,
+              0.0012264596298336983
+            ],
+            "reused": false,
+            "entry_error_m": 2.641453781145208e-05,
+            "exit_error_m": 0.008014417245075752
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0499999999999976,
+            "position_m": [
+              0.03000139817595482,
+              -0.040049560368061066,
+              0.0012259911745786667
+            ],
+            "reused": true,
+            "entry_error_m": 4.2789512217931955e-05,
+            "exit_error_m": 0.008014888353338684
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0249999999999955,
+            "position_m": [
+              0.030028117820620537,
+              -0.04295508190989494,
+              0.0007799109444022179
+            ],
+            "reused": false,
+            "entry_error_m": 0.0029818969985309133,
+            "exit_error_m": 0.005256804923601431
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.7875000000000334,
+            "position_m": [
+              0.030057857529724123,
+              -0.045309719597371075,
+              0.0010219259630227537
+            ],
+            "reused": false,
+            "entry_error_m": 0.005306040342557913,
+            "exit_error_m": 0.0030394350184671775
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7916666666667003,
+            "position_m": [
+              0.030028855428099632,
+              -0.045227400958538055,
+              0.0010632537305355072
+            ],
+            "reused": false,
+            "entry_error_m": 0.005223187551072752,
+            "exit_error_m": 0.0030563455377269674
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8041666666667506,
+            "position_m": [
+              0.029999716207385063,
+              -0.04801119118928909,
+              0.0022652954794466496
+            ],
+            "reused": false,
+            "entry_error_m": 0.00806496756266177,
+            "exit_error_m": 1.1590922284561504e-05
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 2.0628209223404304e-05,
+          "linear_speed_m_s": 0.00012293451085639283,
+          "angular_speed_rad_s": 0.008929975763839693,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      },
+      {
+        "episode_id": 5,
+        "env_id": 2,
+        "steps": 700,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.666666666666325,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.030017934446619477,
+              -0.04014607129227951,
+              0.0011619610464963794
+            ],
+            "reused": false,
+            "entry_error_m": 6.245266367735148e-05,
+            "exit_error_m": 0.007928225341490295
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0416666666666643,
+            "position_m": [
+              0.030001899227499962,
+              -0.0400678776204586,
+              0.0012228013947606087
+            ],
+            "reused": false,
+            "entry_error_m": 5.045781790674832e-05,
+            "exit_error_m": 0.007996043595143722
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0208333333333286,
+            "position_m": [
+              0.030026327818632126,
+              -0.042968492954969406,
+              0.0007810024544596672
+            ],
+            "reused": false,
+            "entry_error_m": 0.0029949486066172273,
+            "exit_error_m": 0.005243629963091646
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.770833333333366,
+            "position_m": [
+              0.03005771681005853,
+              -0.04529838225612295,
+              0.001016949816160601
+            ],
+            "reused": false,
+            "entry_error_m": 0.005293977216287668,
+            "exit_error_m": 0.0030469279224322092
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7750000000000328,
+            "position_m": [
+              0.030025653541088104,
+              -0.04520699381828308,
+              0.0010614441707730293
+            ],
+            "reused": false,
+            "entry_error_m": 0.005201759630283021,
+            "exit_error_m": 0.00307330044828596
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.7791666666666996,
+            "position_m": [
+              0.030025895684957504,
+              -0.04521147161722183,
+              0.0010616285726428032
+            ],
+            "reused": false,
+            "entry_error_m": 0.005206460124212407,
+            "exit_error_m": 0.0030694747565475993
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7833333333333665,
+            "position_m": [
+              0.030025962740182877,
+              -0.04521240293979645,
+              0.0010615251958370209
+            ],
+            "reused": true,
+            "entry_error_m": 0.005206264762556762,
+            "exit_error_m": 0.003048934930720515
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.787500000000083,
+            "position_m": [
+              0.029997721314430237,
+              -0.047999367117881775,
+              0.00226009264588356
+            ],
+            "reused": false,
+            "entry_error_m": 0.008051512027617993,
+            "exit_error_m": 3.879761445938783e-06
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 9.515885227300586e-05,
+          "linear_speed_m_s": 0.00012549765811621609,
+          "angular_speed_rad_s": 0.008861363496107767,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      },
+      {
+        "episode_id": 3,
+        "env_id": 1,
+        "steps": 700,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.666666666666325,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0374999999999976,
+            "position_m": [
+              0.03001661509206607,
+              -0.04013758042321064,
+              0.001162892862078315
+            ],
+            "reused": false,
+            "entry_error_m": 6.334647055021964e-05,
+            "exit_error_m": 0.007936646829479478
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0416666666666643,
+            "position_m": [
+              0.02999912016093731,
+              -0.04005243629217148,
+              0.0012270398437976837
+            ],
+            "reused": false,
+            "entry_error_m": 4.124298570005898e-05,
+            "exit_error_m": 0.008010996631727838
+          },
+          {
+            "kind": "exit",
+            "time_s": 1.045833333333331,
+            "position_m": [
+              0.029998840764164925,
+              -0.04005713760852814,
+              0.0012251418083906174
+            ],
+            "reused": false,
+            "entry_error_m": 2.3982312430418585e-05,
+            "exit_error_m": 0.008006116688076798
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0499999999999976,
+            "position_m": [
+              0.02999877743422985,
+              -0.04005806893110275,
+              0.0012246426194906235
+            ],
+            "reused": true,
+            "entry_error_m": 4.958712312407049e-05,
+            "exit_error_m": 0.008006565602413203
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0208333333333286,
+            "position_m": [
+              0.030029168352484703,
+              -0.04295624792575836,
+              0.0007818127050995827
+            ],
+            "reused": false,
+            "entry_error_m": 0.002982552490247621,
+            "exit_error_m": 0.005255150800345898
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.770833333333366,
+            "position_m": [
+              0.030060016231853566,
+              -0.0452921487133625,
+              0.0010110732349001637
+            ],
+            "reused": false,
+            "entry_error_m": 0.005288369849071062,
+            "exit_error_m": 0.0030529037832952685
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7750000000000328,
+            "position_m": [
+              0.030027737841010094,
+              -0.0451977476477623,
+              0.001056208275258541
+            ],
+            "reused": false,
+            "entry_error_m": 0.005193054690047254,
+            "exit_error_m": 0.0030826905861711367
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.7791666666666996,
+            "position_m": [
+              0.030028073117136955,
+              -0.04520222544670105,
+              0.0010563582181930542
+            ],
+            "reused": false,
+            "entry_error_m": 0.0051977622963408476,
+            "exit_error_m": 0.0030790096454669496
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7833333333333665,
+            "position_m": [
+              0.03002815693616867,
+              -0.045203160494565964,
+              0.001056252047419548
+            ],
+            "reused": true,
+            "entry_error_m": 0.005197598308787388,
+            "exit_error_m": 0.0030589715680926304
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8041666666667506,
+            "position_m": [
+              0.029997989535331726,
+              -0.04802078381180763,
+              0.002272509504109621
+            ],
+            "reused": false,
+            "entry_error_m": 0.008074635780069212,
+            "exit_error_m": 2.3818987539133945e-05
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 2.1135917342686005e-05,
+          "linear_speed_m_s": 0.00013761310166192389,
+          "angular_speed_rad_s": 0.00865138962071635,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      },
+      {
+        "episode_id": 11,
+        "env_id": 5,
+        "steps": 702,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.699999999999656,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0708333333333309,
+            "position_m": [
+              0.030016368721400764,
+              -0.040147733319745534,
+              0.0011617564187160283
+            ],
+            "reused": false,
+            "entry_error_m": 6.270783374622105e-05,
+            "exit_error_m": 0.007926578334372483
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0749999999999975,
+            "position_m": [
+              0.030000634491443634,
+              -0.04006991162896156,
+              0.001222236081957817
+            ],
+            "reused": false,
+            "entry_error_m": 5.176159049426409e-05,
+            "exit_error_m": 0.007994053296061603
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0541666666666636,
+            "position_m": [
+              0.03002909943461418,
+              -0.042958665639162064,
+              0.0007806653156876564
+            ],
+            "reused": false,
+            "entry_error_m": 0.0029849985458097034,
+            "exit_error_m": 0.0052531631216174565
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.8083333333333678,
+            "position_m": [
+              0.03006152179709553,
+              -0.045292009230662345,
+              0.0010138339676456186
+            ],
+            "reused": false,
+            "entry_error_m": 0.00528791623815781,
+            "exit_error_m": 0.0030532471772035017
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.8125000000000346,
+            "position_m": [
+              0.030030807480216026,
+              -0.045194219797849655,
+              0.0010569412261247635
+            ],
+            "reused": false,
+            "entry_error_m": 0.005188836552157548,
+            "exit_error_m": 0.0030883160895591568
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.8166666666667015,
+            "position_m": [
+              0.030031241476535797,
+              -0.04519721493124962,
+              0.0010573472827672958
+            ],
+            "reused": false,
+            "entry_error_m": 0.005191573224162045,
+            "exit_error_m": 0.003083682687079026
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.8208333333333684,
+            "position_m": [
+              0.030028002336621284,
+              -0.04523312672972679,
+              0.0010674959048628807
+            ],
+            "reused": true,
+            "entry_error_m": 0.005225918590049358,
+            "exit_error_m": 0.003028441702773313
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.8375000000000856,
+            "position_m": [
+              0.029997872188687325,
+              -0.04803219065070152,
+              0.0022779973223805428
+            ],
+            "reused": false,
+            "entry_error_m": 0.008086560623328486,
+            "exit_error_m": 3.677083904511042e-05
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 9.187737941753049e-05,
+          "linear_speed_m_s": 0.00012962791634519682,
+          "angular_speed_rad_s": 0.008868932513448599,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      },
+      {
+        "episode_id": 13,
+        "env_id": 6,
+        "steps": 701,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.68333333333299,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0541666666666643,
+            "position_m": [
+              0.030017138486270384,
+              -0.040148939535562006,
+              0.0011593215437119431
+            ],
+            "reused": false,
+            "entry_error_m": 6.339838959752867e-05,
+            "exit_error_m": 0.007925681626676267
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.058333333333331,
+            "position_m": [
+              0.03000171296298504,
+              -0.04007197916507721,
+              0.001217944547533989
+            ],
+            "reused": false,
+            "entry_error_m": 5.634123060657744e-05,
+            "exit_error_m": 0.007992473024986152
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.037499999999996,
+            "position_m": [
+              0.030029738321900368,
+              -0.04296942800283432,
+              0.0007812632247805595
+            ],
+            "reused": false,
+            "entry_error_m": 0.0029932363493486037,
+            "exit_error_m": 0.005242650876318138
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.7875000000000334,
+            "position_m": [
+              0.030057550514091255,
+              -0.04529883257468038,
+              0.0010145779321924094
+            ],
+            "reused": false,
+            "entry_error_m": 0.005293029799682999,
+            "exit_error_m": 0.003047784899340851
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.7916666666667003,
+            "position_m": [
+              0.030026119202375412,
+              -0.04520910605788231,
+              0.001059090718626976
+            ],
+            "reused": false,
+            "entry_error_m": 0.00520210317296069,
+            "exit_error_m": 0.003072376424682398
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.795833333333367,
+            "position_m": [
+              0.03002641163766384,
+              -0.04521367698907852,
+              0.001059453934431076
+            ],
+            "reused": false,
+            "entry_error_m": 0.005206818478848192,
+            "exit_error_m": 0.003068426290624337
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.800000000000034,
+            "position_m": [
+              0.03002648614346981,
+              -0.04521465674042702,
+              0.0010593952611088753
+            ],
+            "reused": true,
+            "entry_error_m": 0.005206730340387094,
+            "exit_error_m": 0.0030477333430725725
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.820833333333418,
+            "position_m": [
+              0.02999814972281456,
+              -0.04802415519952774,
+              0.0022737067192792892
+            ],
+            "reused": false,
+            "entry_error_m": 0.00807518139483909,
+            "exit_error_m": 2.729192015652574e-05
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 3.8622601446978705e-05,
+          "linear_speed_m_s": 0.00011937963711447051,
+          "angular_speed_rad_s": 0.008601218114930052,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      },
+      {
+        "episode_id": 9,
+        "env_id": 4,
+        "steps": 703,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "physical_time_s": 11.716666666666322,
+        "interaction_events": [
+          {
+            "kind": "puncture",
+            "time_s": 1.0916666666666641,
+            "position_m": [
+              0.030019905470323363,
+              -0.0401331019723042,
+              0.0011624895424896618
+            ],
+            "reused": false,
+            "entry_error_m": 6.348460707963675e-05,
+            "exit_error_m": 0.007941186106829793
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.0958333333333308,
+            "position_m": [
+              0.03000357747077942,
+              -0.04004325717687607,
+              0.00122850202023983
+            ],
+            "reused": false,
+            "entry_error_m": 3.6716611165254864e-05,
+            "exit_error_m": 0.008019732323046768
+          },
+          {
+            "kind": "exit",
+            "time_s": 1.0999999999999974,
+            "position_m": [
+              0.030003545805811882,
+              -0.04004668816924095,
+              0.0012276526540517807
+            ],
+            "reused": false,
+            "entry_error_m": 2.7120795560507105e-05,
+            "exit_error_m": 0.008016153144728795
+          },
+          {
+            "kind": "entry",
+            "time_s": 1.104166666666664,
+            "position_m": [
+              0.030002504587173462,
+              -0.04008492827415466,
+              0.001219484955072403
+            ],
+            "reused": true,
+            "entry_error_m": 7.0408945634142e-05,
+            "exit_error_m": 0.007980500887212413
+          },
+          {
+            "kind": "exit",
+            "time_s": 2.0874999999999986,
+            "position_m": [
+              0.03003072366118431,
+              -0.042986948043107986,
+              0.0007805069908499718
+            ],
+            "reused": false,
+            "entry_error_m": 0.0030114569423054455,
+            "exit_error_m": 0.005226069551983781
+          },
+          {
+            "kind": "puncture",
+            "time_s": 2.837500000000036,
+            "position_m": [
+              0.030060074962457484,
+              -0.045307742921074874,
+              0.0010221137711942144
+            ],
+            "reused": false,
+            "entry_error_m": 0.005302307050931204,
+            "exit_error_m": 0.0030404743332206985
+          },
+          {
+            "kind": "entry",
+            "time_s": 2.8416666666667028,
+            "position_m": [
+              0.030031252652406693,
+              -0.04522419720888138,
+              0.0010648565366864204
+            ],
+            "reused": false,
+            "entry_error_m": 0.00521755075033936,
+            "exit_error_m": 0.0030584157891986622
+          },
+          {
+            "kind": "exit",
+            "time_s": 3.854166666666753,
+            "position_m": [
+              0.030000312253832817,
+              -0.04800838977098465,
+              0.0022657988592982292
+            ],
+            "reused": false,
+            "entry_error_m": 0.008059273105206204,
+            "exit_error_m": 1.0178918694336989e-05
+          }
+        ],
+        "failure_reason": null,
+        "terminal_evidence": {
+          "extraction_clearance_lower_bound_m": 3.72742917783769e-05,
+          "linear_speed_m_s": 0.00012957015512698252,
+          "angular_speed_rad_s": 0.008712957431248286,
+          "engaged_track_length_m": 0.0,
+          "status": "outside"
+        }
+      }
+    ],
+    "transitions": 11215,
+    "demonstration_success_rate": 1.0,
+    "wall_seconds": 212.5668745599978,
+    "scope": "geometric reference demonstrations; not learned-policy evaluation"
+  },
+  "dataset": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/feedback_extract_reset03_noise001.npz",
+  "dataset_sha256": "744c4928c54b98eeb84f352c191cfd92cb6253b847f98a2af3b09e4a0f0ef8ba",
+  "fitting_source_sha256": {
+    "pretrain.py": "636c68db71f018bf435fdefc96a5fc9bcf2753701f4f14b9d53babc872357fd0",
+    "tasks/agents.py": "5472e76ff3d7392db6c9f98126c4f3e00be17a9dbbd6a068e0fc5229d68d4894",
+    "augmentation.py": "2c0db58018315a0bfa0f9b7355a961c40312bb367c72f34d9d8619ea4ba0cd58"
+  },
+  "runner_configuration": {
+    "seed": 42,
+    "device": "cpu",
+    "num_steps_per_env": 32,
+    "init_at_random_ep_len": false,
+    "max_iterations": 1000,
+    "empirical_normalization": {},
+    "obs_groups": {
+      "actor": [
+        "policy"
+      ],
+      "critic": [
+        "critic"
+      ]
+    },
+    "clip_actions": 1.0,
+    "check_for_nan": true,
+    "save_interval": 25,
+    "experiment_name": "suturebot_state",
+    "run_name": "",
+    "logger": "tensorboard",
+    "neptune_project": "isaaclab",
+    "wandb_project": "isaaclab",
+    "resume": false,
+    "load_run": ".*",
+    "load_checkpoint": "model_.*.pt",
+    "class_name": "OnPolicyRunner",
+    "actor": {
+      "class_name": "MLPModel",
+      "hidden_dims": [
+        256,
+        256,
+        128
+      ],
+      "activation": "elu",
+      "obs_normalization": true,
+      "distribution_cfg": {
+        "class_name": "GaussianDistribution",
+        "init_std": 0.05,
+        "std_type": "log",
+        "std_range": [
+          0.05,
+          0.3
+        ]
+      }
+    },
+    "critic": {
+      "class_name": "MLPModel",
+      "hidden_dims": [
+        256,
+        256,
+        128
+      ],
+      "activation": "elu",
+      "obs_normalization": true,
+      "distribution_cfg": null
+    },
+    "algorithm": {
+      "class_name": "PPO",
+      "num_learning_epochs": 4,
+      "num_mini_batches": 4,
+      "learning_rate": 0.0003,
+      "schedule": "adaptive",
+      "gamma": 0.995,
+      "lam": 0.95,
+      "entropy_coef": 0.005,
+      "desired_kl": 0.01,
+      "max_grad_norm": 1.0,
+      "optimizer": "adam",
+      "value_loss_coef": 1.0,
+      "use_clipped_value_loss": true,
+      "clip_param": 0.2,
+      "normalize_advantage_per_mini_batch": false,
+      "share_cnn_encoders": false,
+      "use_mixed_precision": false,
+      "rnd_cfg": null,
+      "symmetry_cfg": null
+    },
+    "torch_compile_mode": null,
+    "policy": {}
+  },
+  "dataset_transitions": 11215,
+  "behavior_cloning_label_array": "actions",
+  "behavior_cloning_label_semantics": "clean_reference_labels",
+  "environment_configuration": {
+    "teacher_action_history": false,
+    "backend": "ParallelSutureScenes",
+    "stage": "extract",
+    "physical_scene_configuration": {
+      "device": "cuda:0",
+      "asset": null,
+      "region": 1,
+      "entry_xy": [
+        0.03,
+        -0.04
+      ],
+      "exit_xy": [
+        0.03,
+        -0.048
+      ],
+      "substeps": 4,
+      "frame_dt": 0.016666666666666666,
+      "translation_step": 0.0001,
+      "rotation_step": 0.01,
+      "reset_position_noise_m": 0.0003,
+      "seed": 42,
+      "needle_solver": "partitioned",
+      "example_arguments": []
+    },
+    "task_tolerance_m": 0.001,
+    "task_reference_source_sha256": {
+      "curriculum.py": "9d9d01e745b1017e233acad8d16862f54775a13e0074070f0ae4153280fe0a59",
+      "clearance.py": "11fd480c8df4979bba35214d008814b41581f335d91cd59b04e14f44c22f0b13",
+      "reference.py": "c3077cf575229f7162531562dc98742c2fe5ef3a4e12e98be2a487c84e11219b",
+      "pretrain.py": "636c68db71f018bf435fdefc96a5fc9bcf2753701f4f14b9d53babc872357fd0",
+      "terminal_evidence.py": "d3fe5c1726a41857543037533f851bce153a67129ef7c440fa75fe56c24493ca",
+      "feedback_reference.py": "4b7f888a101a8203060ec77c2f72af3d10f1ec4f2095859e34e9746d070c284c"
+    }
+  },
+  "bc_action_mse_before": 0.07098076492547989,
+  "bc_weighted_action_mse_before": 0.06826170533895493,
+  "bc_initial_action_mse_before": 0.061202846467494965,
+  "bc_remaining_action_mse_before": 0.07141796499490738,
+  "bc_action_mse_after": 0.00029122221167199314,
+  "bc_weighted_action_mse_after": 0.0012161143822595477,
+  "bc_initial_action_mse_after": 0.0036171942483633757,
+  "bc_remaining_action_mse_after": 0.00014250616368371993,
+  "bc_metric_observations": "recorded states after checkpoint observation mask, without fitting augmentation",
+  "loss_history_observations": "actor fitting observations, including any requested velocity dropout",
+  "loss_history": [
+    {
+      "epoch": 1,
+      "action_mse": 0.011170139258390693,
+      "weighted_action_mse": 0.01722939931998874,
+      "return_mse": 20.565659214224713
+    },
+    {
+      "epoch": 2,
+      "action_mse": 0.002431396613224703,
+      "weighted_action_mse": 0.009655017097066041,
+      "return_mse": 1.2003646180638234
+    },
+    {
+      "epoch": 3,
+      "action_mse": 0.0024756276649429173,
+      "weighted_action_mse": 0.009277399405396427,
+      "return_mse": 0.050632299120424586
+    },
+    {
+      "epoch": 4,
+      "action_mse": 0.002097609491871003,
+      "weighted_action_mse": 0.0081432133435239,
+      "return_mse": 0.023606404722753348
+    },
+    {
+      "epoch": 5,
+      "action_mse": 0.0016770571419293234,
+      "weighted_action_mse": 0.007326261461513086,
+      "return_mse": 0.02213634483755379
+    },
+    {
+      "epoch": 6,
+      "action_mse": 0.0017772351324141385,
+      "weighted_action_mse": 0.007140809786273691,
+      "return_mse": 0.01979987420228061
+    },
+    {
+      "epoch": 7,
+      "action_mse": 0.0018489203825937622,
+      "weighted_action_mse": 0.007248117729297881,
+      "return_mse": 0.012515272288132713
+    },
+    {
+      "epoch": 8,
+      "action_mse": 0.001601746536899695,
+      "weighted_action_mse": 0.006624651048010222,
+      "return_mse": 0.014918891390319705
+    },
+    {
+      "epoch": 9,
+      "action_mse": 0.0016903954263429008,
+      "weighted_action_mse": 0.006840398493092501,
+      "return_mse": 0.009397206364869673
+    },
+    {
+      "epoch": 10,
+      "action_mse": 0.0014352882739444642,
+      "weighted_action_mse": 0.006174102774581422,
+      "return_mse": 0.009207331163229896
+    },
+    {
+      "epoch": 11,
+      "action_mse": 0.0014314008446468843,
+      "weighted_action_mse": 0.006226629448932001,
+      "return_mse": 0.007631375298080065
+    },
+    {
+      "epoch": 12,
+      "action_mse": 0.0014985321780332048,
+      "weighted_action_mse": 0.006572617077930208,
+      "return_mse": 0.006995815740224776
+    },
+    {
+      "epoch": 13,
+      "action_mse": 0.0013480038626154372,
+      "weighted_action_mse": 0.006011791714052854,
+      "return_mse": 0.0073983778725318005
+    },
+    {
+      "epoch": 14,
+      "action_mse": 0.0014434979596381614,
+      "weighted_action_mse": 0.006430799822782541,
+      "return_mse": 0.009999901149214323
+    },
+    {
+      "epoch": 15,
+      "action_mse": 0.0013115535259045033,
+      "weighted_action_mse": 0.00612683596714011,
+      "return_mse": 0.006772178707322969
+    },
+    {
+      "epoch": 16,
+      "action_mse": 0.001351132959242025,
+      "weighted_action_mse": 0.005943271578715213,
+      "return_mse": 0.0057597482273445645
+    },
+    {
+      "epoch": 17,
+      "action_mse": 0.0014015153288235867,
+      "weighted_action_mse": 0.006454716266097221,
+      "return_mse": 0.00588484606512532
+    },
+    {
+      "epoch": 18,
+      "action_mse": 0.0013330209921593717,
+      "weighted_action_mse": 0.005977878267253324,
+      "return_mse": 0.004758914538114811
+    },
+    {
+      "epoch": 19,
+      "action_mse": 0.001345574942968015,
+      "weighted_action_mse": 0.00607756579852785,
+      "return_mse": 0.0055711611700536975
+    },
+    {
+      "epoch": 20,
+      "action_mse": 0.001335542049525514,
+      "weighted_action_mse": 0.0061057920352695794,
+      "return_mse": 0.0052635292746409
+    },
+    {
+      "epoch": 21,
+      "action_mse": 0.0011566136642186884,
+      "weighted_action_mse": 0.005671790489207684,
+      "return_mse": 0.005697027230705871
+    },
+    {
+      "epoch": 22,
+      "action_mse": 0.0012258434626246822,
+      "weighted_action_mse": 0.00567276877630472,
+      "return_mse": 0.0037010266830064305
+    },
+    {
+      "epoch": 23,
+      "action_mse": 0.001208950415297444,
+      "weighted_action_mse": 0.005525986877673806,
+      "return_mse": 0.0032759926650578483
+    },
+    {
+      "epoch": 24,
+      "action_mse": 0.0012788425572548682,
+      "weighted_action_mse": 0.005894405167724603,
+      "return_mse": 0.004749193978531189
+    },
+    {
+      "epoch": 25,
+      "action_mse": 0.0010887639557613069,
+      "weighted_action_mse": 0.005259979703952356,
+      "return_mse": 0.01035533790873979
+    },
+    {
+      "epoch": 26,
+      "action_mse": 0.0010464094891200425,
+      "weighted_action_mse": 0.005178089121718255,
+      "return_mse": 0.01019433769445187
+    },
+    {
+      "epoch": 27,
+      "action_mse": 0.0010986240663461062,
+      "weighted_action_mse": 0.005389258262685146,
+      "return_mse": 0.009935169354765424
+    },
+    {
+      "epoch": 28,
+      "action_mse": 0.001064716334335549,
+      "weighted_action_mse": 0.005073798954937821,
+      "return_mse": 0.01003741728707839
+    },
+    {
+      "epoch": 29,
+      "action_mse": 0.001306605311376352,
+      "weighted_action_mse": 0.0055702358635454485,
+      "return_mse": 0.005564255321214023
+    },
+    {
+      "epoch": 30,
+      "action_mse": 0.0011290855259799394,
+      "weighted_action_mse": 0.005189620452111099,
+      "return_mse": 0.009592363277447712
+    },
+    {
+      "epoch": 31,
+      "action_mse": 0.000942757918146064,
+      "weighted_action_mse": 0.004552129149064661,
+      "return_mse": 0.00896338997711853
+    },
+    {
+      "epoch": 32,
+      "action_mse": 0.0010336463073682915,
+      "weighted_action_mse": 0.005111154043151645,
+      "return_mse": 0.008870306867288989
+    },
+    {
+      "epoch": 33,
+      "action_mse": 0.0011131550353024582,
+      "weighted_action_mse": 0.005087447899406027,
+      "return_mse": 0.008937543435283819
+    },
+    {
+      "epoch": 34,
+      "action_mse": 0.0011403838178160343,
+      "weighted_action_mse": 0.0051902957506328555,
+      "return_mse": 0.005147814249800044
+    },
+    {
+      "epoch": 35,
+      "action_mse": 0.0011572376742547547,
+      "weighted_action_mse": 0.005333956020915989,
+      "return_mse": 0.0034675065461235604
+    },
+    {
+      "epoch": 36,
+      "action_mse": 0.0011368873400056864,
+      "weighted_action_mse": 0.005136796711004478,
+      "return_mse": 0.0034610869057353616
+    },
+    {
+      "epoch": 37,
+      "action_mse": 0.0010162010770648174,
+      "weighted_action_mse": 0.004858766868274007,
+      "return_mse": 0.0026429041270731326
+    },
+    {
+      "epoch": 38,
+      "action_mse": 0.0010396080726637856,
+      "weighted_action_mse": 0.004909279856446856,
+      "return_mse": 0.002567599644191892
+    },
+    {
+      "epoch": 39,
+      "action_mse": 0.0010348242342059354,
+      "weighted_action_mse": 0.0049255551398677214,
+      "return_mse": 0.0023083151090180984
+    },
+    {
+      "epoch": 40,
+      "action_mse": 0.0010823496049728843,
+      "weighted_action_mse": 0.005060846680914818,
+      "return_mse": 0.0020208970700360328
+    },
+    {
+      "epoch": 41,
+      "action_mse": 0.0010576714920114629,
+      "weighted_action_mse": 0.005051416647155887,
+      "return_mse": 0.0030416278894039844
+    },
+    {
+      "epoch": 42,
+      "action_mse": 0.0009457473086842597,
+      "weighted_action_mse": 0.004683085093417843,
+      "return_mse": 0.0019168316054262132
+    },
+    {
+      "epoch": 43,
+      "action_mse": 0.0009208928360757378,
+      "weighted_action_mse": 0.0044475577138254905,
+      "return_mse": 0.003311217890041737
+    },
+    {
+      "epoch": 44,
+      "action_mse": 0.0008188618430506556,
+      "weighted_action_mse": 0.0039944035161540185,
+      "return_mse": 0.0033524412860262624
+    },
+    {
+      "epoch": 45,
+      "action_mse": 0.0008667134860471536,
+      "weighted_action_mse": 0.004509729226158784,
+      "return_mse": 0.004875622706249442
+    },
+    {
+      "epoch": 46,
+      "action_mse": 0.0008307699974664918,
+      "weighted_action_mse": 0.0041621392439240915,
+      "return_mse": 0.008302603856375174
+    },
+    {
+      "epoch": 47,
+      "action_mse": 0.000855216560173739,
+      "weighted_action_mse": 0.004486819475496983,
+      "return_mse": 0.00810523434034314
+    },
+    {
+      "epoch": 48,
+      "action_mse": 0.0008245329749520297,
+      "weighted_action_mse": 0.004249881853272396,
+      "return_mse": 0.008205725883336748
+    },
+    {
+      "epoch": 49,
+      "action_mse": 0.0008057678027156985,
+      "weighted_action_mse": 0.004149132673210478,
+      "return_mse": 0.007897702992569474
+    },
+    {
+      "epoch": 50,
+      "action_mse": 0.0009205916134442933,
+      "weighted_action_mse": 0.004532363226695395,
+      "return_mse": 0.0035214282740845884
+    },
+    {
+      "epoch": 51,
+      "action_mse": 0.0009613492458356429,
+      "weighted_action_mse": 0.004699208065318882,
+      "return_mse": 0.0018573304512976066
+    },
+    {
+      "epoch": 52,
+      "action_mse": 0.0009325127533638648,
+      "weighted_action_mse": 0.0044625710924766,
+      "return_mse": 0.0013073774917251328
+    },
+    {
+      "epoch": 53,
+      "action_mse": 0.0009316445735722906,
+      "weighted_action_mse": 0.0044457844547845845,
+      "return_mse": 0.001313913923462357
+    },
+    {
+      "epoch": 54,
+      "action_mse": 0.0009315178254045209,
+      "weighted_action_mse": 0.004703688930844037,
+      "return_mse": 0.0011313923564625341
+    },
+    {
+      "epoch": 55,
+      "action_mse": 0.0009015266163830201,
+      "weighted_action_mse": 0.004400782784450671,
+      "return_mse": 0.0010952077787726572
+    },
+    {
+      "epoch": 56,
+      "action_mse": 0.0009098746033960051,
+      "weighted_action_mse": 0.004535046014025037,
+      "return_mse": 0.001241573599377681
+    },
+    {
+      "epoch": 57,
+      "action_mse": 0.0009021183086486099,
+      "weighted_action_mse": 0.004371834847767213,
+      "return_mse": 0.001027881891368687
+    },
+    {
+      "epoch": 58,
+      "action_mse": 0.000935343050951619,
+      "weighted_action_mse": 0.004492830977624382,
+      "return_mse": 0.0013395926858847807
+    },
+    {
+      "epoch": 59,
+      "action_mse": 0.0007810349617904111,
+      "weighted_action_mse": 0.004091102885209983,
+      "return_mse": 0.0032624256135077878
+    },
+    {
+      "epoch": 60,
+      "action_mse": 0.000824245793923567,
+      "weighted_action_mse": 0.004460572668664172,
+      "return_mse": 0.003166644711618744
+    },
+    {
+      "epoch": 61,
+      "action_mse": 0.0008868761321044362,
+      "weighted_action_mse": 0.0042287363298570795,
+      "return_mse": 0.004205049809941012
+    },
+    {
+      "epoch": 62,
+      "action_mse": 0.0008156133443096381,
+      "weighted_action_mse": 0.004141714759674588,
+      "return_mse": 0.0018151189214282147
+    },
+    {
+      "epoch": 63,
+      "action_mse": 0.0008005287183737868,
+      "weighted_action_mse": 0.004171931090116717,
+      "return_mse": 0.0017914643004097333
+    },
+    {
+      "epoch": 64,
+      "action_mse": 0.0008157516542368087,
+      "weighted_action_mse": 0.004213924826702686,
+      "return_mse": 0.0008459641339383584
+    },
+    {
+      "epoch": 65,
+      "action_mse": 0.0009646802574082232,
+      "weighted_action_mse": 0.004719673851259127,
+      "return_mse": 0.0008535588184758569
+    },
+    {
+      "epoch": 66,
+      "action_mse": 0.000890312283899846,
+      "weighted_action_mse": 0.004427121031393471,
+      "return_mse": 0.0009489691887427465
+    },
+    {
+      "epoch": 67,
+      "action_mse": 0.0007842535952264315,
+      "weighted_action_mse": 0.003998467475913617,
+      "return_mse": 0.0008074433886376718
+    },
+    {
+      "epoch": 68,
+      "action_mse": 0.0007346696461784656,
+      "weighted_action_mse": 0.003660257012737087,
+      "return_mse": 0.0009257958144177045
+    },
+    {
+      "epoch": 69,
+      "action_mse": 0.0008882180662540037,
+      "weighted_action_mse": 0.004332403181215774,
+      "return_mse": 0.000985220212722301
+    },
+    {
+      "epoch": 70,
+      "action_mse": 0.0008255412236891597,
+      "weighted_action_mse": 0.0042845822203057445,
+      "return_mse": 0.002172376326106969
+    },
+    {
+      "epoch": 71,
+      "action_mse": 0.0006760914634639269,
+      "weighted_action_mse": 0.0037085611458371253,
+      "return_mse": 0.0042626405472157595
+    },
+    {
+      "epoch": 72,
+      "action_mse": 0.0007458687066530283,
+      "weighted_action_mse": 0.0038237030140372604,
+      "return_mse": 0.0058055296416942076
+    },
+    {
+      "epoch": 73,
+      "action_mse": 0.0006823024296511514,
+      "weighted_action_mse": 0.0038828310509555377,
+      "return_mse": 0.009691243992418356
+    },
+    {
+      "epoch": 74,
+      "action_mse": 0.00067584214311025,
+      "weighted_action_mse": 0.0038156900340780386,
+      "return_mse": 0.008985581023039773
+    },
+    {
+      "epoch": 75,
+      "action_mse": 0.0006496083528335724,
+      "weighted_action_mse": 0.003662918846030073,
+      "return_mse": 0.008772277543541315
+    },
+    {
+      "epoch": 76,
+      "action_mse": 0.0007359417461500741,
+      "weighted_action_mse": 0.004008680728968865,
+      "return_mse": 0.008530894225123627
+    },
+    {
+      "epoch": 77,
+      "action_mse": 0.0006678837680427471,
+      "weighted_action_mse": 0.0036807822795123335,
+      "return_mse": 0.008174964791554933
+    },
+    {
+      "epoch": 78,
+      "action_mse": 0.0006574658687673659,
+      "weighted_action_mse": 0.0033388306144177572,
+      "return_mse": 0.007739439318301193
+    },
+    {
+      "epoch": 79,
+      "action_mse": 0.0006861863285282355,
+      "weighted_action_mse": 0.003769959126575378,
+      "return_mse": 0.0076135943038783535
+    },
+    {
+      "epoch": 80,
+      "action_mse": 0.0007318646327737342,
+      "weighted_action_mse": 0.0040268907384965824,
+      "return_mse": 0.00734912667297262
+    },
+    {
+      "epoch": 81,
+      "action_mse": 0.0007767659846958598,
+      "weighted_action_mse": 0.003937541040444119,
+      "return_mse": 0.007067062061843041
+    },
+    {
+      "epoch": 82,
+      "action_mse": 0.0007315206624464952,
+      "weighted_action_mse": 0.0038795464451045294,
+      "return_mse": 0.0071470580645473574
+    },
+    {
+      "epoch": 83,
+      "action_mse": 0.00067721445251894,
+      "weighted_action_mse": 0.0034412624386798213,
+      "return_mse": 0.002742739454715426
+    },
+    {
+      "epoch": 84,
+      "action_mse": 0.000842144344709116,
+      "weighted_action_mse": 0.004265659490633501,
+      "return_mse": 0.0009284513894961819
+    },
+    {
+      "epoch": 85,
+      "action_mse": 0.0007818104804095297,
+      "weighted_action_mse": 0.003979270843878757,
+      "return_mse": 0.0008636400901530407
+    },
+    {
+      "epoch": 86,
+      "action_mse": 0.0010055488591861749,
+      "weighted_action_mse": 0.0044864870211059164,
+      "return_mse": 0.0006974154555251655
+    },
+    {
+      "epoch": 87,
+      "action_mse": 0.0007923931577435985,
+      "weighted_action_mse": 0.004311438273201002,
+      "return_mse": 0.0008117054122704822
+    },
+    {
+      "epoch": 88,
+      "action_mse": 0.0007687679883106656,
+      "weighted_action_mse": 0.004319050435416999,
+      "return_mse": 0.000664445508961332
+    },
+    {
+      "epoch": 89,
+      "action_mse": 0.0006842573211958936,
+      "weighted_action_mse": 0.0036658803219957194,
+      "return_mse": 0.00065596055393483
+    },
+    {
+      "epoch": 90,
+      "action_mse": 0.0007110444232414556,
+      "weighted_action_mse": 0.0038342256794217824,
+      "return_mse": 0.000860923407247437
+    },
+    {
+      "epoch": 91,
+      "action_mse": 0.0008070621714020847,
+      "weighted_action_mse": 0.003967119179403612,
+      "return_mse": 0.0004971662301564364
+    },
+    {
+      "epoch": 92,
+      "action_mse": 0.0008631561387574646,
+      "weighted_action_mse": 0.004048754046765514,
+      "return_mse": 0.000522812081562547
+    },
+    {
+      "epoch": 93,
+      "action_mse": 0.0008390495905505657,
+      "weighted_action_mse": 0.003955938718274942,
+      "return_mse": 0.0008088080692200495
+    },
+    {
+      "epoch": 94,
+      "action_mse": 0.0007425429408051941,
+      "weighted_action_mse": 0.0037064754851148197,
+      "return_mse": 0.000946215573003631
+    },
+    {
+      "epoch": 95,
+      "action_mse": 0.0006657753019945342,
+      "weighted_action_mse": 0.003343762489621961,
+      "return_mse": 0.0005977613548659962
+    },
+    {
+      "epoch": 96,
+      "action_mse": 0.0007007473184113863,
+      "weighted_action_mse": 0.0036984885747033095,
+      "return_mse": 0.0006233727178074223
+    },
+    {
+      "epoch": 97,
+      "action_mse": 0.0007246422939573639,
+      "weighted_action_mse": 0.003910331804244466,
+      "return_mse": 0.0007875111619528753
+    },
+    {
+      "epoch": 98,
+      "action_mse": 0.0008810671569959718,
+      "weighted_action_mse": 0.0042892853870552805,
+      "return_mse": 0.0015830562153737286
+    },
+    {
+      "epoch": 99,
+      "action_mse": 0.000653670071496801,
+      "weighted_action_mse": 0.0034776397874094886,
+      "return_mse": 0.0032210080395276212
+    },
+    {
+      "epoch": 100,
+      "action_mse": 0.0005964893401946916,
+      "weighted_action_mse": 0.003289548431487624,
+      "return_mse": 0.002225331262879678
+    },
+    {
+      "epoch": 101,
+      "action_mse": 0.0007648332809810466,
+      "weighted_action_mse": 0.0037989487483192463,
+      "return_mse": 0.0007355425702265746
+    },
+    {
+      "epoch": 102,
+      "action_mse": 0.0006344981286969539,
+      "weighted_action_mse": 0.0033080297046731277,
+      "return_mse": 0.000616067434348435
+    },
+    {
+      "epoch": 103,
+      "action_mse": 0.000843639020312692,
+      "weighted_action_mse": 0.004209723082633487,
+      "return_mse": 0.000555766917116578
+    },
+    {
+      "epoch": 104,
+      "action_mse": 0.0007341846018620425,
+      "weighted_action_mse": 0.0037956225747523735,
+      "return_mse": 0.0005860117914133742
+    },
+    {
+      "epoch": 105,
+      "action_mse": 0.0006530226921397783,
+      "weighted_action_mse": 0.003463381060044773,
+      "return_mse": 0.0006234972198575576
+    },
+    {
+      "epoch": 106,
+      "action_mse": 0.0007363715496627764,
+      "weighted_action_mse": 0.003589735299876466,
+      "return_mse": 0.0011816203350529682
+    },
+    {
+      "epoch": 107,
+      "action_mse": 0.0006236489814181629,
+      "weighted_action_mse": 0.003219586968011504,
+      "return_mse": 0.0008839950539716455
+    },
+    {
+      "epoch": 108,
+      "action_mse": 0.0006269990363458485,
+      "weighted_action_mse": 0.003300193135088676,
+      "return_mse": 0.00042471061380226305
+    },
+    {
+      "epoch": 109,
+      "action_mse": 0.0006469176770356076,
+      "weighted_action_mse": 0.003545450492212213,
+      "return_mse": 0.00048663893451302167
+    },
+    {
+      "epoch": 110,
+      "action_mse": 0.0006936425950612359,
+      "weighted_action_mse": 0.003566452916323393,
+      "return_mse": 0.0006424544471292373
+    },
+    {
+      "epoch": 111,
+      "action_mse": 0.0007215192348821271,
+      "weighted_action_mse": 0.003577377752066414,
+      "return_mse": 0.0010166391196137115
+    },
+    {
+      "epoch": 112,
+      "action_mse": 0.000798416810298718,
+      "weighted_action_mse": 0.0039915569528832726,
+      "return_mse": 0.0010150954220163695
+    },
+    {
+      "epoch": 113,
+      "action_mse": 0.0006874298623130241,
+      "weighted_action_mse": 0.0037317361489080637,
+      "return_mse": 0.0006614742394930355
+    },
+    {
+      "epoch": 114,
+      "action_mse": 0.0006487371156787699,
+      "weighted_action_mse": 0.00345357377080236,
+      "return_mse": 0.0005777086151256822
+    },
+    {
+      "epoch": 115,
+      "action_mse": 0.0007458846768525413,
+      "weighted_action_mse": 0.0037128763073912335,
+      "return_mse": 0.0008761741794827235
+    },
+    {
+      "epoch": 116,
+      "action_mse": 0.0006923750426987293,
+      "weighted_action_mse": 0.003349518376114947,
+      "return_mse": 0.0008960825704495708
+    },
+    {
+      "epoch": 117,
+      "action_mse": 0.0006935044146830908,
+      "weighted_action_mse": 0.003188574450964448,
+      "return_mse": 0.0007199257510293622
+    },
+    {
+      "epoch": 118,
+      "action_mse": 0.0006261903278326605,
+      "weighted_action_mse": 0.003309405371345913,
+      "return_mse": 0.004149963825316605
+    },
+    {
+      "epoch": 119,
+      "action_mse": 0.0005835301424956408,
+      "weighted_action_mse": 0.003169229816367216,
+      "return_mse": 0.003607008234247718
+    },
+    {
+      "epoch": 120,
+      "action_mse": 0.0005986466648451971,
+      "weighted_action_mse": 0.0031515044881216614,
+      "return_mse": 0.0034258936333577588
+    },
+    {
+      "epoch": 121,
+      "action_mse": 0.0006200935873224778,
+      "weighted_action_mse": 0.003334212847803229,
+      "return_mse": 0.00359500677656898
+    },
+    {
+      "epoch": 122,
+      "action_mse": 0.0005652152350792314,
+      "weighted_action_mse": 0.0028640926855923216,
+      "return_mse": 0.0033110056993571483
+    },
+    {
+      "epoch": 123,
+      "action_mse": 0.0007814010962143431,
+      "weighted_action_mse": 0.0034901760363636436,
+      "return_mse": 0.002077856102631964
+    },
+    {
+      "epoch": 124,
+      "action_mse": 0.0006067159953247922,
+      "weighted_action_mse": 0.003307203257077126,
+      "return_mse": 0.0006155322414592018
+    },
+    {
+      "epoch": 125,
+      "action_mse": 0.0007184372907920691,
+      "weighted_action_mse": 0.0031319241032785505,
+      "return_mse": 0.00044181424065821483
+    },
+    {
+      "epoch": 126,
+      "action_mse": 0.0006571439476422151,
+      "weighted_action_mse": 0.0035110342599593025,
+      "return_mse": 0.000606332170640314
+    },
+    {
+      "epoch": 127,
+      "action_mse": 0.0006081151436060182,
+      "weighted_action_mse": 0.0031485827243504707,
+      "return_mse": 0.0005727113051370294
+    },
+    {
+      "epoch": 128,
+      "action_mse": 0.0008141972684841525,
+      "weighted_action_mse": 0.00371007611437585,
+      "return_mse": 0.000660604579742488
+    },
+    {
+      "epoch": 129,
+      "action_mse": 0.000669325728493251,
+      "weighted_action_mse": 0.003375787261684941,
+      "return_mse": 0.0005390858741886531
+    },
+    {
+      "epoch": 130,
+      "action_mse": 0.0006342836889700746,
+      "weighted_action_mse": 0.0034180025029889273,
+      "return_mse": 0.0007564927797807722
+    },
+    {
+      "epoch": 131,
+      "action_mse": 0.0006587696096462202,
+      "weighted_action_mse": 0.0034381125217732202,
+      "return_mse": 0.00046811483931618507
+    },
+    {
+      "epoch": 132,
+      "action_mse": 0.0005729540705126953,
+      "weighted_action_mse": 0.00298267692115951,
+      "return_mse": 0.0005328308489996603
+    },
+    {
+      "epoch": 133,
+      "action_mse": 0.000729166887077946,
+      "weighted_action_mse": 0.0035340451223526653,
+      "return_mse": 0.0007662699868420087
+    },
+    {
+      "epoch": 134,
+      "action_mse": 0.0006410471849232568,
+      "weighted_action_mse": 0.0032759193823173596,
+      "return_mse": 0.004143555447246632
+    },
+    {
+      "epoch": 135,
+      "action_mse": 0.0007409099819856134,
+      "weighted_action_mse": 0.0036135439394557613,
+      "return_mse": 0.0025723232739298585
+    },
+    {
+      "epoch": 136,
+      "action_mse": 0.0005947231645689637,
+      "weighted_action_mse": 0.0030606571096122998,
+      "return_mse": 0.000530175025107437
+    },
+    {
+      "epoch": 137,
+      "action_mse": 0.0007052250910048779,
+      "weighted_action_mse": 0.003466000403089483,
+      "return_mse": 0.0004975007797800655
+    },
+    {
+      "epoch": 138,
+      "action_mse": 0.0006236615007195365,
+      "weighted_action_mse": 0.003208659913651732,
+      "return_mse": 0.00047116867754522446
+    },
+    {
+      "epoch": 139,
+      "action_mse": 0.0006482784520733788,
+      "weighted_action_mse": 0.0033087402159989745,
+      "return_mse": 0.0005896920474878099
+    },
+    {
+      "epoch": 140,
+      "action_mse": 0.0006596785732789934,
+      "weighted_action_mse": 0.0032240678304117677,
+      "return_mse": 0.0007363560120761975
+    },
+    {
+      "epoch": 141,
+      "action_mse": 0.0006735406605440856,
+      "weighted_action_mse": 0.0034426360227398263,
+      "return_mse": 0.0007867745528791915
+    },
+    {
+      "epoch": 142,
+      "action_mse": 0.0006645553505959132,
+      "weighted_action_mse": 0.003329911559828718,
+      "return_mse": 0.0006301306149258179
+    },
+    {
+      "epoch": 143,
+      "action_mse": 0.0005964164645094474,
+      "weighted_action_mse": 0.0030754994513877763,
+      "return_mse": 0.0004882819058417791
+    },
+    {
+      "epoch": 144,
+      "action_mse": 0.0006571502569063043,
+      "weighted_action_mse": 0.0031559134414914118,
+      "return_mse": 0.0031174389389167093
+    },
+    {
+      "epoch": 145,
+      "action_mse": 0.0004753353979045752,
+      "weighted_action_mse": 0.0024872001560043997,
+      "return_mse": 0.0039000077601198343
+    },
+    {
+      "epoch": 146,
+      "action_mse": 0.0006093185353532975,
+      "weighted_action_mse": 0.0031660501520739317,
+      "return_mse": 0.0035125947760428853
+    },
+    {
+      "epoch": 147,
+      "action_mse": 0.000603443335081985,
+      "weighted_action_mse": 0.0032024602416349294,
+      "return_mse": 0.0014592139159280034
+    },
+    {
+      "epoch": 148,
+      "action_mse": 0.0005719553415917962,
+      "weighted_action_mse": 0.0027441185374366853,
+      "return_mse": 0.0005128159340221071
+    },
+    {
+      "epoch": 149,
+      "action_mse": 0.0005635932139280852,
+      "weighted_action_mse": 0.0028794841068520444,
+      "return_mse": 0.0007073857340084765
+    },
+    {
+      "epoch": 150,
+      "action_mse": 0.0005887788401545423,
+      "weighted_action_mse": 0.0028927293661724788,
+      "return_mse": 0.0005435179373596322
+    },
+    {
+      "epoch": 151,
+      "action_mse": 0.0005836018938582633,
+      "weighted_action_mse": 0.003084549357635975,
+      "return_mse": 0.0005522048035225483
+    },
+    {
+      "epoch": 152,
+      "action_mse": 0.0006613207227327062,
+      "weighted_action_mse": 0.002971960953316892,
+      "return_mse": 0.0007104354897265688
+    },
+    {
+      "epoch": 153,
+      "action_mse": 0.0005797116588709799,
+      "weighted_action_mse": 0.0028336043589114322,
+      "return_mse": 0.0009664634609286853
+    },
+    {
+      "epoch": 154,
+      "action_mse": 0.0006150045080257416,
+      "weighted_action_mse": 0.003074646481030822,
+      "return_mse": 0.00042071848288942435
+    },
+    {
+      "epoch": 155,
+      "action_mse": 0.0005219526534731493,
+      "weighted_action_mse": 0.0025279345713527484,
+      "return_mse": 0.0008277887737875073
+    },
+    {
+      "epoch": 156,
+      "action_mse": 0.000667298455357554,
+      "weighted_action_mse": 0.003332845396563827,
+      "return_mse": 0.0005468588830907117
+    },
+    {
+      "epoch": 157,
+      "action_mse": 0.000625561596283347,
+      "weighted_action_mse": 0.0030662577183496616,
+      "return_mse": 0.0004362464939577092
+    },
+    {
+      "epoch": 158,
+      "action_mse": 0.0006366684554752819,
+      "weighted_action_mse": 0.003362101417866745,
+      "return_mse": 0.0006479374383657388
+    },
+    {
+      "epoch": 159,
+      "action_mse": 0.0006235024832651838,
+      "weighted_action_mse": 0.0032548182164912364,
+      "return_mse": 0.0007157340031378785
+    },
+    {
+      "epoch": 160,
+      "action_mse": 0.0006502168561567354,
+      "weighted_action_mse": 0.003340782733700584,
+      "return_mse": 0.0007587067641187467
+    },
+    {
+      "epoch": 161,
+      "action_mse": 0.0005577375309696385,
+      "weighted_action_mse": 0.00280755220100712,
+      "return_mse": 0.0008887712908074147
+    },
+    {
+      "epoch": 162,
+      "action_mse": 0.0004838433998210374,
+      "weighted_action_mse": 0.0026447608754951776,
+      "return_mse": 0.003688011251377939
+    },
+    {
+      "epoch": 163,
+      "action_mse": 0.0005182617583098882,
+      "weighted_action_mse": 0.0026658211710032806,
+      "return_mse": 0.001042229325562567
+    },
+    {
+      "epoch": 164,
+      "action_mse": 0.0005714624452448691,
+      "weighted_action_mse": 0.002712655427362779,
+      "return_mse": 0.0007439854802506487
+    },
+    {
+      "epoch": 165,
+      "action_mse": 0.0005082569635737682,
+      "weighted_action_mse": 0.0026990616329568913,
+      "return_mse": 0.0005465488356329058
+    },
+    {
+      "epoch": 166,
+      "action_mse": 0.0006496878846932985,
+      "weighted_action_mse": 0.003253585959655869,
+      "return_mse": 0.0007394863228009274
+    },
+    {
+      "epoch": 167,
+      "action_mse": 0.0006222586650361908,
+      "weighted_action_mse": 0.003030021778303509,
+      "return_mse": 0.0007604869186009994
+    },
+    {
+      "epoch": 168,
+      "action_mse": 0.0005292911435073849,
+      "weighted_action_mse": 0.0026656596541957314,
+      "return_mse": 0.0012666054181791958
+    },
+    {
+      "epoch": 169,
+      "action_mse": 0.0004685358262743458,
+      "weighted_action_mse": 0.002420133681978196,
+      "return_mse": 0.0005788090511553597
+    },
+    {
+      "epoch": 170,
+      "action_mse": 0.0005080769549693719,
+      "weighted_action_mse": 0.002680043940325059,
+      "return_mse": 0.00041357176812007324
+    },
+    {
+      "epoch": 171,
+      "action_mse": 0.00046924755371782333,
+      "weighted_action_mse": 0.0023512523062999284,
+      "return_mse": 0.000761357044612298
+    },
+    {
+      "epoch": 172,
+      "action_mse": 0.000473780895477089,
+      "weighted_action_mse": 0.0023893181513843184,
+      "return_mse": 0.00040541757104473665
+    },
+    {
+      "epoch": 173,
+      "action_mse": 0.000636938773614624,
+      "weighted_action_mse": 0.00319213395961639,
+      "return_mse": 0.0004579819527313917
+    },
+    {
+      "epoch": 174,
+      "action_mse": 0.0005485859458308586,
+      "weighted_action_mse": 0.002713757456693908,
+      "return_mse": 0.0006535199385621542
+    },
+    {
+      "epoch": 175,
+      "action_mse": 0.0004978172592077582,
+      "weighted_action_mse": 0.00260435634315593,
+      "return_mse": 0.0005848837713700583
+    },
+    {
+      "epoch": 176,
+      "action_mse": 0.0005351775255767571,
+      "weighted_action_mse": 0.002680066308686102,
+      "return_mse": 0.0006488219165852326
+    },
+    {
+      "epoch": 177,
+      "action_mse": 0.00047159577941279516,
+      "weighted_action_mse": 0.002356159241405171,
+      "return_mse": 0.0006210268899618606
+    },
+    {
+      "epoch": 178,
+      "action_mse": 0.0007148357929682215,
+      "weighted_action_mse": 0.0034579641932977103,
+      "return_mse": 0.0005108562961395754
+    },
+    {
+      "epoch": 179,
+      "action_mse": 0.0006024487865727513,
+      "weighted_action_mse": 0.00298590932982546,
+      "return_mse": 0.0010312466754698881
+    },
+    {
+      "epoch": 180,
+      "action_mse": 0.00042003453644956875,
+      "weighted_action_mse": 0.0020080716799015263,
+      "return_mse": 0.0005407202214361145
+    },
+    {
+      "epoch": 181,
+      "action_mse": 0.0004429987328191592,
+      "weighted_action_mse": 0.002257393687294819,
+      "return_mse": 0.0006747686904549892
+    },
+    {
+      "epoch": 182,
+      "action_mse": 0.00048345136747619105,
+      "weighted_action_mse": 0.00242713955621154,
+      "return_mse": 0.0025786058207441535
+    },
+    {
+      "epoch": 183,
+      "action_mse": 0.0004303588231193417,
+      "weighted_action_mse": 0.002207585930056583,
+      "return_mse": 0.01172085866056768
+    },
+    {
+      "epoch": 184,
+      "action_mse": 0.0004668695093047437,
+      "weighted_action_mse": 0.002408931507898877,
+      "return_mse": 0.0033043781150301826
+    },
+    {
+      "epoch": 185,
+      "action_mse": 0.0006127509621179169,
+      "weighted_action_mse": 0.003110533303260146,
+      "return_mse": 0.003107938207345473
+    },
+    {
+      "epoch": 186,
+      "action_mse": 0.0008140683475889289,
+      "weighted_action_mse": 0.003429085777219763,
+      "return_mse": 0.003954324553123992
+    },
+    {
+      "epoch": 187,
+      "action_mse": 0.0005707197420107432,
+      "weighted_action_mse": 0.002583221352376577,
+      "return_mse": 0.0008070154548702596
+    },
+    {
+      "epoch": 188,
+      "action_mse": 0.00047320774176890445,
+      "weighted_action_mse": 0.0023055429709751157,
+      "return_mse": 0.00052877301609225
+    },
+    {
+      "epoch": 189,
+      "action_mse": 0.0005417703311040008,
+      "weighted_action_mse": 0.002684326925542248,
+      "return_mse": 0.0005517046970824536
+    },
+    {
+      "epoch": 190,
+      "action_mse": 0.0005643538797686954,
+      "weighted_action_mse": 0.002780853620650382,
+      "return_mse": 0.0004626363250039762
+    },
+    {
+      "epoch": 191,
+      "action_mse": 0.0004544409386034805,
+      "weighted_action_mse": 0.002160568179301044,
+      "return_mse": 0.00042749050982538123
+    },
+    {
+      "epoch": 192,
+      "action_mse": 0.00044921199435399734,
+      "weighted_action_mse": 0.002210448055454591,
+      "return_mse": 0.0005004792161451132
+    },
+    {
+      "epoch": 193,
+      "action_mse": 0.00041924145783646914,
+      "weighted_action_mse": 0.002035960155678748,
+      "return_mse": 0.0005777064744721288
+    },
+    {
+      "epoch": 194,
+      "action_mse": 0.0004655303798353933,
+      "weighted_action_mse": 0.002376101436523778,
+      "return_mse": 0.0005582552883249628
+    },
+    {
+      "epoch": 195,
+      "action_mse": 0.0005032084570927533,
+      "weighted_action_mse": 0.002522199464324019,
+      "return_mse": 0.0006360961662546653
+    },
+    {
+      "epoch": 196,
+      "action_mse": 0.00040954546510754507,
+      "weighted_action_mse": 0.0020233173342404788,
+      "return_mse": 0.00055407781311283
+    },
+    {
+      "epoch": 197,
+      "action_mse": 0.0003551653292941177,
+      "weighted_action_mse": 0.0017254698093693015,
+      "return_mse": 0.00041374514135345236
+    },
+    {
+      "epoch": 198,
+      "action_mse": 0.00037263725682672876,
+      "weighted_action_mse": 0.0017432459735078213,
+      "return_mse": 0.00044271892134508767
+    },
+    {
+      "epoch": 199,
+      "action_mse": 0.0005313020528243178,
+      "weighted_action_mse": 0.0026718394037179194,
+      "return_mse": 0.0004769684957037047
+    },
+    {
+      "epoch": 200,
+      "action_mse": 0.0005569943386211832,
+      "weighted_action_mse": 0.0025953646531827043,
+      "return_mse": 0.0006191765315623309
+    },
+    {
+      "epoch": 201,
+      "action_mse": 0.0006794977120596731,
+      "weighted_action_mse": 0.0027427951810492343,
+      "return_mse": 0.00046948622859228857
+    },
+    {
+      "epoch": 202,
+      "action_mse": 0.0003888894167741801,
+      "weighted_action_mse": 0.0017449615638304291,
+      "return_mse": 0.0006313809928182401
+    },
+    {
+      "epoch": 203,
+      "action_mse": 0.0004345804880552448,
+      "weighted_action_mse": 0.0021279670089764053,
+      "return_mse": 0.0004364521824702873
+    },
+    {
+      "epoch": 204,
+      "action_mse": 0.0003396443103335161,
+      "weighted_action_mse": 0.0016384361003678653,
+      "return_mse": 0.0006933390500141882
+    },
+    {
+      "epoch": 205,
+      "action_mse": 0.0005013208366970761,
+      "weighted_action_mse": 0.0023257486959139236,
+      "return_mse": 0.0007839695064754134
+    },
+    {
+      "epoch": 206,
+      "action_mse": 0.0004718484110518629,
+      "weighted_action_mse": 0.0022033221020887383,
+      "return_mse": 0.000984021618350264
+    },
+    {
+      "epoch": 207,
+      "action_mse": 0.00045440453992451937,
+      "weighted_action_mse": 0.0021212285390259135,
+      "return_mse": 0.004292946805611977
+    },
+    {
+      "epoch": 208,
+      "action_mse": 0.0003434403652696473,
+      "weighted_action_mse": 0.0017004455433011377,
+      "return_mse": 0.0030543932347991093
+    },
+    {
+      "epoch": 209,
+      "action_mse": 0.00045504920203478513,
+      "weighted_action_mse": 0.0021397380083985956,
+      "return_mse": 0.000573457020356802
+    },
+    {
+      "epoch": 210,
+      "action_mse": 0.00039406822222522474,
+      "weighted_action_mse": 0.0018249989453256014,
+      "return_mse": 0.00043599420657426674
+    },
+    {
+      "epoch": 211,
+      "action_mse": 0.0003325287148043886,
+      "weighted_action_mse": 0.001594000124449128,
+      "return_mse": 0.0005910744322766975
+    },
+    {
+      "epoch": 212,
+      "action_mse": 0.0003979650819372067,
+      "weighted_action_mse": 0.0018608875935903226,
+      "return_mse": 0.0007127142675940115
+    },
+    {
+      "epoch": 213,
+      "action_mse": 0.0005401887493684508,
+      "weighted_action_mse": 0.0027807953214880375,
+      "return_mse": 0.000665356349866427
+    },
+    {
+      "epoch": 214,
+      "action_mse": 0.0003585056735386817,
+      "weighted_action_mse": 0.0015615534244609848,
+      "return_mse": 0.0005328483294505241
+    },
+    {
+      "epoch": 215,
+      "action_mse": 0.00035739669605767385,
+      "weighted_action_mse": 0.0016354610634766328,
+      "return_mse": 0.00040180805148378287
+    },
+    {
+      "epoch": 216,
+      "action_mse": 0.0005012836889156219,
+      "weighted_action_mse": 0.0024481288406383132,
+      "return_mse": 0.0004948374886338516
+    },
+    {
+      "epoch": 217,
+      "action_mse": 0.0006155085505830888,
+      "weighted_action_mse": 0.0029337640231366425,
+      "return_mse": 0.0006683553650608179
+    },
+    {
+      "epoch": 218,
+      "action_mse": 0.0004878890250781049,
+      "weighted_action_mse": 0.0020193401080265683,
+      "return_mse": 0.004172213588603758
+    },
+    {
+      "epoch": 219,
+      "action_mse": 0.00035530176515129614,
+      "weighted_action_mse": 0.0015532604757843118,
+      "return_mse": 0.0036385961183576423
+    },
+    {
+      "epoch": 220,
+      "action_mse": 0.00035681843134965723,
+      "weighted_action_mse": 0.0017023688252601026,
+      "return_mse": 0.003253285057126074
+    },
+    {
+      "epoch": 221,
+      "action_mse": 0.00032748595581865797,
+      "weighted_action_mse": 0.0014565937222043184,
+      "return_mse": 0.0015392251200832816
+    },
+    {
+      "epoch": 222,
+      "action_mse": 0.000680520546637522,
+      "weighted_action_mse": 0.002764366025468266,
+      "return_mse": 0.0004124844616833938
+    },
+    {
+      "epoch": 223,
+      "action_mse": 0.0005280164390115414,
+      "weighted_action_mse": 0.0021116468989075825,
+      "return_mse": 0.00045022071853067895
+    },
+    {
+      "epoch": 224,
+      "action_mse": 0.00046554605011364035,
+      "weighted_action_mse": 0.0020738802837600733,
+      "return_mse": 0.0004359980378035461
+    },
+    {
+      "epoch": 225,
+      "action_mse": 0.0006397550879523816,
+      "weighted_action_mse": 0.002435611020094716,
+      "return_mse": 0.0003901279953794618
+    },
+    {
+      "epoch": 226,
+      "action_mse": 0.00039657056483187236,
+      "weighted_action_mse": 0.0017600371228021954,
+      "return_mse": 0.0003928661650215698
+    },
+    {
+      "epoch": 227,
+      "action_mse": 0.0004453928755742435,
+      "weighted_action_mse": 0.001963287340016993,
+      "return_mse": 0.000434646895264304
+    },
+    {
+      "epoch": 228,
+      "action_mse": 0.00041445751450102606,
+      "weighted_action_mse": 0.0018837917337998463,
+      "return_mse": 0.00046628107524606077
+    },
+    {
+      "epoch": 229,
+      "action_mse": 0.00043358304290002525,
+      "weighted_action_mse": 0.002138891419689222,
+      "return_mse": 0.0005211261209593342
+    },
+    {
+      "epoch": 230,
+      "action_mse": 0.0003417571210581124,
+      "weighted_action_mse": 0.0016259174245997327,
+      "return_mse": 0.0005469267702392812
+    },
+    {
+      "epoch": 231,
+      "action_mse": 0.0005321044891039213,
+      "weighted_action_mse": 0.002399096911021313,
+      "return_mse": 0.0010334368647133075
+    },
+    {
+      "epoch": 232,
+      "action_mse": 0.0004186430797566827,
+      "weighted_action_mse": 0.0020418983972422694,
+      "return_mse": 0.003967180817333605
+    },
+    {
+      "epoch": 233,
+      "action_mse": 0.0003285928794126368,
+      "weighted_action_mse": 0.0015176158349755413,
+      "return_mse": 0.0034343491572258905
+    },
+    {
+      "epoch": 234,
+      "action_mse": 0.00032097942268650693,
+      "weighted_action_mse": 0.0014878293387028685,
+      "return_mse": 0.0031729074090393696
+    },
+    {
+      "epoch": 235,
+      "action_mse": 0.00030470724528276733,
+      "weighted_action_mse": 0.0013556467195999628,
+      "return_mse": 0.003223049153610765
+    },
+    {
+      "epoch": 236,
+      "action_mse": 0.0002953993580873966,
+      "weighted_action_mse": 0.0013755803529449206,
+      "return_mse": 0.0027255515840130425
+    },
+    {
+      "epoch": 237,
+      "action_mse": 0.0003466361187611438,
+      "weighted_action_mse": 0.0015731098447040357,
+      "return_mse": 0.0006568934676780088
+    },
+    {
+      "epoch": 238,
+      "action_mse": 0.0003087865789790442,
+      "weighted_action_mse": 0.0013928802479595056,
+      "return_mse": 0.0005346776525408189
+    },
+    {
+      "epoch": 239,
+      "action_mse": 0.0003774376041631659,
+      "weighted_action_mse": 0.0016869294619405255,
+      "return_mse": 0.0004818471023942437
+    },
+    {
+      "epoch": 240,
+      "action_mse": 0.00037830517772052434,
+      "weighted_action_mse": 0.0016653454299736048,
+      "return_mse": 0.0011290062120187625
+    },
+    {
+      "epoch": 241,
+      "action_mse": 0.00030740088629264365,
+      "weighted_action_mse": 0.001378977622750163,
+      "return_mse": 0.0021032834601151743
+    },
+    {
+      "epoch": 242,
+      "action_mse": 0.0003662753654915858,
+      "weighted_action_mse": 0.0016169690875349866,
+      "return_mse": 0.0003854992168025843
+    },
+    {
+      "epoch": 243,
+      "action_mse": 0.00038950126408464374,
+      "weighted_action_mse": 0.001672324757531584,
+      "return_mse": 0.00038351887441873453
+    },
+    {
+      "epoch": 244,
+      "action_mse": 0.0003455173643316278,
+      "weighted_action_mse": 0.001422216690700607,
+      "return_mse": 0.0003578689254917299
+    },
+    {
+      "epoch": 245,
+      "action_mse": 0.0003109668956270647,
+      "weighted_action_mse": 0.0012653268071383165,
+      "return_mse": 0.00035014259332852835
+    },
+    {
+      "epoch": 246,
+      "action_mse": 0.00036786696374052207,
+      "weighted_action_mse": 0.0016382645636960015,
+      "return_mse": 0.00038236725135057387
+    },
+    {
+      "epoch": 247,
+      "action_mse": 0.000501753559400528,
+      "weighted_action_mse": 0.0021502098787216936,
+      "return_mse": 0.0004971571395730469
+    },
+    {
+      "epoch": 248,
+      "action_mse": 0.00037355452970560307,
+      "weighted_action_mse": 0.0014431867972870996,
+      "return_mse": 0.0003952091344531727
+    },
+    {
+      "epoch": 249,
+      "action_mse": 0.000361856918846769,
+      "weighted_action_mse": 0.0016361961420998262,
+      "return_mse": 0.0005046231107582013
+    },
+    {
+      "epoch": 250,
+      "action_mse": 0.000371919990047178,
+      "weighted_action_mse": 0.0017478212094153458,
+      "return_mse": 0.00044308484016971207
+    },
+    {
+      "epoch": 251,
+      "action_mse": 0.00036891999581186797,
+      "weighted_action_mse": 0.0014561719313678446,
+      "return_mse": 0.0004197810472336332
+    },
+    {
+      "epoch": 252,
+      "action_mse": 0.0003219151255952126,
+      "weighted_action_mse": 0.0012659185019433096,
+      "return_mse": 0.00035737125530305
+    },
+    {
+      "epoch": 253,
+      "action_mse": 0.00032191996180713577,
+      "weighted_action_mse": 0.0014188610641135153,
+      "return_mse": 0.0004458671435713768
+    },
+    {
+      "epoch": 254,
+      "action_mse": 0.00034185189369854584,
+      "weighted_action_mse": 0.0013416658832661186,
+      "return_mse": 0.0003830611797542084
+    },
+    {
+      "epoch": 255,
+      "action_mse": 0.0003301706822409253,
+      "weighted_action_mse": 0.0014788475655231207,
+      "return_mse": 0.000707359148535194
+    },
+    {
+      "epoch": 256,
+      "action_mse": 0.0003688739365543066,
+      "weighted_action_mse": 0.001540881000324082,
+      "return_mse": 0.0004473661608462327
+    },
+    {
+      "epoch": 257,
+      "action_mse": 0.00035764621430831516,
+      "weighted_action_mse": 0.0016119034365820503,
+      "return_mse": 0.0004020303323041985
+    },
+    {
+      "epoch": 258,
+      "action_mse": 0.00035101466431910263,
+      "weighted_action_mse": 0.001532764374944867,
+      "return_mse": 0.0005187054876071192
+    },
+    {
+      "epoch": 259,
+      "action_mse": 0.0003469214408113063,
+      "weighted_action_mse": 0.0015589886405968354,
+      "return_mse": 0.0006816912625866061
+    },
+    {
+      "epoch": 260,
+      "action_mse": 0.0003077248803630963,
+      "weighted_action_mse": 0.001378613340335171,
+      "return_mse": 0.0004891850702904498
+    },
+    {
+      "epoch": 261,
+      "action_mse": 0.0002841425712226184,
+      "weighted_action_mse": 0.0011331111498195112,
+      "return_mse": 0.0005760166484624233
+    },
+    {
+      "epoch": 262,
+      "action_mse": 0.00036451653503168026,
+      "weighted_action_mse": 0.001570663662601261,
+      "return_mse": 0.0006697467896836962
+    },
+    {
+      "epoch": 263,
+      "action_mse": 0.00035826903279878846,
+      "weighted_action_mse": 0.0015392151955149977,
+      "return_mse": 0.0005397859254569177
+    },
+    {
+      "epoch": 264,
+      "action_mse": 0.000308849997401181,
+      "weighted_action_mse": 0.001377640420654225,
+      "return_mse": 0.000878621636679362
+    },
+    {
+      "epoch": 265,
+      "action_mse": 0.0004403067417200937,
+      "weighted_action_mse": 0.0018104707336384176,
+      "return_mse": 0.0007505124798762881
+    },
+    {
+      "epoch": 266,
+      "action_mse": 0.0003453143190904352,
+      "weighted_action_mse": 0.0014695623406275147,
+      "return_mse": 0.0007511137534602247
+    },
+    {
+      "epoch": 267,
+      "action_mse": 0.0005522921839781891,
+      "weighted_action_mse": 0.0023816632250236816,
+      "return_mse": 0.001166407580932123
+    },
+    {
+      "epoch": 268,
+      "action_mse": 0.0004891699183017274,
+      "weighted_action_mse": 0.0019476861813389505,
+      "return_mse": 0.0007077558837541201
+    },
+    {
+      "epoch": 269,
+      "action_mse": 0.0003432868052194787,
+      "weighted_action_mse": 0.0013326989042659306,
+      "return_mse": 0.0010488267665242296
+    },
+    {
+      "epoch": 270,
+      "action_mse": 0.000336387247117612,
+      "weighted_action_mse": 0.0013739746163895497,
+      "return_mse": 0.0005989833374057635
+    },
+    {
+      "epoch": 271,
+      "action_mse": 0.00031583141233453157,
+      "weighted_action_mse": 0.0014265870419046132,
+      "return_mse": 0.0025836277142544106
+    },
+    {
+      "epoch": 272,
+      "action_mse": 0.00028186034692836054,
+      "weighted_action_mse": 0.0012782335498044328,
+      "return_mse": 0.010878944914244909
+    },
+    {
+      "epoch": 273,
+      "action_mse": 0.0002468642683766576,
+      "weighted_action_mse": 0.0010837657546594866,
+      "return_mse": 0.01013311394085469
+    },
+    {
+      "epoch": 274,
+      "action_mse": 0.0002113044951107964,
+      "weighted_action_mse": 0.0008737919324999471,
+      "return_mse": 0.00947180803482368
+    },
+    {
+      "epoch": 275,
+      "action_mse": 0.0002264372869635024,
+      "weighted_action_mse": 0.0009802165473887766,
+      "return_mse": 0.006246765409941929
+    },
+    {
+      "epoch": 276,
+      "action_mse": 0.0003194363793349695,
+      "weighted_action_mse": 0.0014370183815271317,
+      "return_mse": 0.0007309013455802043
+    },
+    {
+      "epoch": 277,
+      "action_mse": 0.0007524409479041415,
+      "weighted_action_mse": 0.002600244646341911,
+      "return_mse": 0.0004560301214693437
+    },
+    {
+      "epoch": 278,
+      "action_mse": 0.0004493942251247306,
+      "weighted_action_mse": 0.0018349946715269809,
+      "return_mse": 0.00042286308973174785
+    },
+    {
+      "epoch": 279,
+      "action_mse": 0.0003797621654181123,
+      "weighted_action_mse": 0.001622733036274229,
+      "return_mse": 0.0004333331909194062
+    },
+    {
+      "epoch": 280,
+      "action_mse": 0.0003264279306017741,
+      "weighted_action_mse": 0.0014282735300097929,
+      "return_mse": 0.00031691800660320455
+    },
+    {
+      "epoch": 281,
+      "action_mse": 0.0003909277095192835,
+      "weighted_action_mse": 0.0016308769273376757,
+      "return_mse": 0.0003460937117862113
+    },
+    {
+      "epoch": 282,
+      "action_mse": 0.00033191530433277064,
+      "weighted_action_mse": 0.0012121470673714914,
+      "return_mse": 0.00044807497060799997
+    },
+    {
+      "epoch": 283,
+      "action_mse": 0.0003272869695095089,
+      "weighted_action_mse": 0.0012830318435085358,
+      "return_mse": 0.00032883782947518603
+    },
+    {
+      "epoch": 284,
+      "action_mse": 0.00034917996310044745,
+      "weighted_action_mse": 0.001577640705958174,
+      "return_mse": 0.0006561966184227729
+    },
+    {
+      "epoch": 285,
+      "action_mse": 0.0005174391869221188,
+      "weighted_action_mse": 0.0020012675867090587,
+      "return_mse": 0.0006661443475281343
+    },
+    {
+      "epoch": 286,
+      "action_mse": 0.00034094433196471747,
+      "weighted_action_mse": 0.0013661308877602025,
+      "return_mse": 0.00044772615036551395
+    },
+    {
+      "epoch": 287,
+      "action_mse": 0.0002821134595098485,
+      "weighted_action_mse": 0.0012054092440665224,
+      "return_mse": 0.0005069315320045268
+    },
+    {
+      "epoch": 288,
+      "action_mse": 0.0003059995667839205,
+      "weighted_action_mse": 0.0013444711795618301,
+      "return_mse": 0.0004785144337938436
+    },
+    {
+      "epoch": 289,
+      "action_mse": 0.0003599166037485533,
+      "weighted_action_mse": 0.0016336255259226616,
+      "return_mse": 0.0003481300271810018
+    },
+    {
+      "epoch": 290,
+      "action_mse": 0.0004915613175348623,
+      "weighted_action_mse": 0.0022599247784553427,
+      "return_mse": 0.0005254796770913256
+    },
+    {
+      "epoch": 291,
+      "action_mse": 0.0005735739260749282,
+      "weighted_action_mse": 0.0021974045374647433,
+      "return_mse": 0.0004165952822027003
+    },
+    {
+      "epoch": 292,
+      "action_mse": 0.0004808763417976793,
+      "weighted_action_mse": 0.0018027003276464447,
+      "return_mse": 0.0004096596276047513
+    },
+    {
+      "epoch": 293,
+      "action_mse": 0.00028508666684170933,
+      "weighted_action_mse": 0.0011950164191952182,
+      "return_mse": 0.0003890040360484148
+    },
+    {
+      "epoch": 294,
+      "action_mse": 0.0004317301256159454,
+      "weighted_action_mse": 0.0018902696037641329,
+      "return_mse": 0.0003777581566712822
+    },
+    {
+      "epoch": 295,
+      "action_mse": 0.00038286814403525466,
+      "weighted_action_mse": 0.0015656205209765384,
+      "return_mse": 0.00039670063874871537
+    },
+    {
+      "epoch": 296,
+      "action_mse": 0.00051038059177823,
+      "weighted_action_mse": 0.00199450277437673,
+      "return_mse": 0.0005717436494754159
+    },
+    {
+      "epoch": 297,
+      "action_mse": 0.00040762399487449433,
+      "weighted_action_mse": 0.001899732545691584,
+      "return_mse": 0.000666936860318913
+    },
+    {
+      "epoch": 298,
+      "action_mse": 0.00045710423569372686,
+      "weighted_action_mse": 0.001820327142680062,
+      "return_mse": 0.0004467712327718778
+    },
+    {
+      "epoch": 299,
+      "action_mse": 0.00037498637100208735,
+      "weighted_action_mse": 0.0015436507417403143,
+      "return_mse": 0.0006862321479536254
+    },
+    {
+      "epoch": 300,
+      "action_mse": 0.00047709645012728255,
+      "weighted_action_mse": 0.0017167110110922034,
+      "return_mse": 0.00046828393971799103
+    },
+    {
+      "epoch": 301,
+      "action_mse": 0.00034188498222486897,
+      "weighted_action_mse": 0.0013797148809224064,
+      "return_mse": 0.00046614425615125184
+    },
+    {
+      "epoch": 302,
+      "action_mse": 0.0004305344535876813,
+      "weighted_action_mse": 0.0018831560758033098,
+      "return_mse": 0.00045083846107826575
+    },
+    {
+      "epoch": 303,
+      "action_mse": 0.00044432332616953766,
+      "weighted_action_mse": 0.0017711906891560772,
+      "return_mse": 0.0007223154218245432
+    },
+    {
+      "epoch": 304,
+      "action_mse": 0.00041834022786997247,
+      "weighted_action_mse": 0.001731938304231993,
+      "return_mse": 0.0005226572935733731
+    },
+    {
+      "epoch": 305,
+      "action_mse": 0.0003622990773935319,
+      "weighted_action_mse": 0.001446066676987442,
+      "return_mse": 0.0006620599484885784
+    },
+    {
+      "epoch": 306,
+      "action_mse": 0.0003253243211283117,
+      "weighted_action_mse": 0.0014044329233067487,
+      "return_mse": 0.0010164964445713016
+    },
+    {
+      "epoch": 307,
+      "action_mse": 0.00032682928861188607,
+      "weighted_action_mse": 0.0014413600519328658,
+      "return_mse": 0.0004477576059463666
+    },
+    {
+      "epoch": 308,
+      "action_mse": 0.00026865959650243336,
+      "weighted_action_mse": 0.0011364114545145943,
+      "return_mse": 0.00038418384743053044
+    },
+    {
+      "epoch": 309,
+      "action_mse": 0.00030191824143973347,
+      "weighted_action_mse": 0.0013510203674781602,
+      "return_mse": 0.0006172766257326583
+    },
+    {
+      "epoch": 310,
+      "action_mse": 0.000281930499751093,
+      "weighted_action_mse": 0.0012159226741977104,
+      "return_mse": 0.0008067613092273544
+    },
+    {
+      "epoch": 311,
+      "action_mse": 0.00029394136842135114,
+      "weighted_action_mse": 0.0012384833736770592,
+      "return_mse": 0.0007104534560180677
+    },
+    {
+      "epoch": 312,
+      "action_mse": 0.00034092653430545743,
+      "weighted_action_mse": 0.001514546699919705,
+      "return_mse": 0.000699235628345214
+    },
+    {
+      "epoch": 313,
+      "action_mse": 0.0006459311171865811,
+      "weighted_action_mse": 0.0023411009761861233,
+      "return_mse": 0.0003813325920888267
+    },
+    {
+      "epoch": 314,
+      "action_mse": 0.0003442722397273144,
+      "weighted_action_mse": 0.0013975986877154609,
+      "return_mse": 0.0005515699522045362
+    },
+    {
+      "epoch": 315,
+      "action_mse": 0.00038837089114390625,
+      "weighted_action_mse": 0.0016879020362947344,
+      "return_mse": 0.0006685509735661693
+    },
+    {
+      "epoch": 316,
+      "action_mse": 0.00040217679578300635,
+      "weighted_action_mse": 0.0016641499281718206,
+      "return_mse": 0.00045878325937624324
+    },
+    {
+      "epoch": 317,
+      "action_mse": 0.00043964094183253263,
+      "weighted_action_mse": 0.0017719145225631363,
+      "return_mse": 0.0003694013248757649
+    },
+    {
+      "epoch": 318,
+      "action_mse": 0.0003615309446570524,
+      "weighted_action_mse": 0.001357712321087423,
+      "return_mse": 0.0009075818238171616
+    },
+    {
+      "epoch": 319,
+      "action_mse": 0.00040745118873113307,
+      "weighted_action_mse": 0.0016400667766128519,
+      "return_mse": 0.00043868896762358386
+    },
+    {
+      "epoch": 320,
+      "action_mse": 0.0003962235468106757,
+      "weighted_action_mse": 0.001402132873910341,
+      "return_mse": 0.0005053995496630162
+    },
+    {
+      "epoch": 321,
+      "action_mse": 0.000369563513152871,
+      "weighted_action_mse": 0.0014840216184366017,
+      "return_mse": 0.0009331277252890741
+    },
+    {
+      "epoch": 322,
+      "action_mse": 0.00028190491976779256,
+      "weighted_action_mse": 0.0011434839694924254,
+      "return_mse": 0.0009319425724024087
+    },
+    {
+      "epoch": 323,
+      "action_mse": 0.00041777395002931734,
+      "weighted_action_mse": 0.0017585894225837736,
+      "return_mse": 0.0004486366188401922
+    },
+    {
+      "epoch": 324,
+      "action_mse": 0.0005674171978159863,
+      "weighted_action_mse": 0.0020221922935962635,
+      "return_mse": 0.0005973486262319649
+    },
+    {
+      "epoch": 325,
+      "action_mse": 0.0003891560033119873,
+      "weighted_action_mse": 0.0016146876912012948,
+      "return_mse": 0.0006235842422621239
+    },
+    {
+      "epoch": 326,
+      "action_mse": 0.00030843785967871114,
+      "weighted_action_mse": 0.0011828598180846999,
+      "return_mse": 0.0006079383130815184
+    },
+    {
+      "epoch": 327,
+      "action_mse": 0.0003374738340383139,
+      "weighted_action_mse": 0.0015213946522568197,
+      "return_mse": 0.0004861577553617487
+    },
+    {
+      "epoch": 328,
+      "action_mse": 0.00031950648029631097,
+      "weighted_action_mse": 0.0014420436511930462,
+      "return_mse": 0.0016536855000157176
+    },
+    {
+      "epoch": 329,
+      "action_mse": 0.0003436992822824909,
+      "weighted_action_mse": 0.0014129498399093287,
+      "return_mse": 0.0012449036702594453
+    },
+    {
+      "epoch": 330,
+      "action_mse": 0.00035217879167479736,
+      "weighted_action_mse": 0.001453446603810397,
+      "return_mse": 0.0004904133554560897
+    },
+    {
+      "epoch": 331,
+      "action_mse": 0.00038507014977119983,
+      "weighted_action_mse": 0.001746832188835942,
+      "return_mse": 0.0004525742814581338
+    },
+    {
+      "epoch": 332,
+      "action_mse": 0.0005058714637610267,
+      "weighted_action_mse": 0.0019536143904524137,
+      "return_mse": 0.0004513299577956462
+    },
+    {
+      "epoch": 333,
+      "action_mse": 0.00032028784150485245,
+      "weighted_action_mse": 0.0012313841351611874,
+      "return_mse": 0.00040481099800490725
+    },
+    {
+      "epoch": 334,
+      "action_mse": 0.00031001787387001535,
+      "weighted_action_mse": 0.00114589771842611,
+      "return_mse": 0.0004678691973506149
+    },
+    {
+      "epoch": 335,
+      "action_mse": 0.00032683684960019293,
+      "weighted_action_mse": 0.001278026591605211,
+      "return_mse": 0.000517095703177708
+    },
+    {
+      "epoch": 336,
+      "action_mse": 0.0004360825073493398,
+      "weighted_action_mse": 0.0016147637986452903,
+      "return_mse": 0.0007049184513344324
+    },
+    {
+      "epoch": 337,
+      "action_mse": 0.0003114727284748176,
+      "weighted_action_mse": 0.0012368008688511956,
+      "return_mse": 0.00038251328438334
+    },
+    {
+      "epoch": 338,
+      "action_mse": 0.00047821957881450717,
+      "weighted_action_mse": 0.0018234139983407376,
+      "return_mse": 0.0006945188724233657
+    },
+    {
+      "epoch": 339,
+      "action_mse": 0.0004293133055687871,
+      "weighted_action_mse": 0.0016042517481405782,
+      "return_mse": 0.00044808701129474087
+    },
+    {
+      "epoch": 340,
+      "action_mse": 0.00029780533862504917,
+      "weighted_action_mse": 0.0011741377726717458,
+      "return_mse": 0.0004381906307923989
+    },
+    {
+      "epoch": 341,
+      "action_mse": 0.0003736637245098231,
+      "weighted_action_mse": 0.0013934994548065202,
+      "return_mse": 0.000565968254639016
+    },
+    {
+      "epoch": 342,
+      "action_mse": 0.00045289199408635785,
+      "weighted_action_mse": 0.001623200217367872,
+      "return_mse": 0.0006950489812302418
+    },
+    {
+      "epoch": 343,
+      "action_mse": 0.0004253144844677432,
+      "weighted_action_mse": 0.00178001572116523,
+      "return_mse": 0.0007009425710870524
+    },
+    {
+      "epoch": 344,
+      "action_mse": 0.00045232963915399434,
+      "weighted_action_mse": 0.0017631861206413046,
+      "return_mse": 0.0005021231030417101
+    },
+    {
+      "epoch": 345,
+      "action_mse": 0.00038088593581690137,
+      "weighted_action_mse": 0.001263907649902584,
+      "return_mse": 0.006148305424060166
+    },
+    {
+      "epoch": 346,
+      "action_mse": 0.00032876221259058974,
+      "weighted_action_mse": 0.0014410609856144038,
+      "return_mse": 0.0017715355838311406
+    },
+    {
+      "epoch": 347,
+      "action_mse": 0.0003820552246298805,
+      "weighted_action_mse": 0.0013797342004515992,
+      "return_mse": 0.0005852204423528156
+    },
+    {
+      "epoch": 348,
+      "action_mse": 0.00041643276751114904,
+      "weighted_action_mse": 0.0016502956465755715,
+      "return_mse": 0.00045398154856103156
+    },
+    {
+      "epoch": 349,
+      "action_mse": 0.0003481809297519247,
+      "weighted_action_mse": 0.0013030187299614907,
+      "return_mse": 0.0004718742596986818
+    },
+    {
+      "epoch": 350,
+      "action_mse": 0.00034549618903595273,
+      "weighted_action_mse": 0.0014352779985730884,
+      "return_mse": 0.0004288831780550647
+    },
+    {
+      "epoch": 351,
+      "action_mse": 0.0004257997650091756,
+      "weighted_action_mse": 0.0016540310610100564,
+      "return_mse": 0.0006376438663903511
+    },
+    {
+      "epoch": 352,
+      "action_mse": 0.0004065631584442776,
+      "weighted_action_mse": 0.0016846040458215947,
+      "return_mse": 0.00034236980823661287
+    },
+    {
+      "epoch": 353,
+      "action_mse": 0.0003790192917442739,
+      "weighted_action_mse": 0.0016754470332218051,
+      "return_mse": 0.0005250230790715876
+    },
+    {
+      "epoch": 354,
+      "action_mse": 0.00042168436532199046,
+      "weighted_action_mse": 0.001698986708529518,
+      "return_mse": 0.0004082296169184421
+    },
+    {
+      "epoch": 355,
+      "action_mse": 0.00042897483888098816,
+      "weighted_action_mse": 0.0017715493821668477,
+      "return_mse": 0.0004539812226111059
+    },
+    {
+      "epoch": 356,
+      "action_mse": 0.00046057005844334727,
+      "weighted_action_mse": 0.0018371348165589082,
+      "return_mse": 0.0005877359082282496
+    },
+    {
+      "epoch": 357,
+      "action_mse": 0.00031806748609575084,
+      "weighted_action_mse": 0.0013172698278717998,
+      "return_mse": 0.00038563106125997105
+    },
+    {
+      "epoch": 358,
+      "action_mse": 0.0003893802529500903,
+      "weighted_action_mse": 0.0015958537913598558,
+      "return_mse": 0.0004924451298229031
+    },
+    {
+      "epoch": 359,
+      "action_mse": 0.00032514000186514787,
+      "weighted_action_mse": 0.0011991470252840169,
+      "return_mse": 0.0009129809600152025
+    },
+    {
+      "epoch": 360,
+      "action_mse": 0.00031460334766771173,
+      "weighted_action_mse": 0.0012694720576769747,
+      "return_mse": 0.0005472932705747871
+    },
+    {
+      "epoch": 361,
+      "action_mse": 0.0002585768023614489,
+      "weighted_action_mse": 0.0010341533579304426,
+      "return_mse": 0.00034092335139741315
+    },
+    {
+      "epoch": 362,
+      "action_mse": 0.00028936701955052023,
+      "weighted_action_mse": 0.001309968040893785,
+      "return_mse": 0.0005218829220032956
+    },
+    {
+      "epoch": 363,
+      "action_mse": 0.0005220571570707725,
+      "weighted_action_mse": 0.0021665688480694465,
+      "return_mse": 0.0007647292581883044
+    },
+    {
+      "epoch": 364,
+      "action_mse": 0.0003704667244375589,
+      "weighted_action_mse": 0.0013896226105243126,
+      "return_mse": 0.003356019115865204
+    },
+    {
+      "epoch": 365,
+      "action_mse": 0.0002603833553816407,
+      "weighted_action_mse": 0.0010769461683992963,
+      "return_mse": 0.0036300473611899854
+    },
+    {
+      "epoch": 366,
+      "action_mse": 0.0003006813944409993,
+      "weighted_action_mse": 0.0012558801730753078,
+      "return_mse": 0.0008139480245478179
+    },
+    {
+      "epoch": 367,
+      "action_mse": 0.00042773227228279,
+      "weighted_action_mse": 0.001804012157353652,
+      "return_mse": 0.0003209625331640727
+    },
+    {
+      "epoch": 368,
+      "action_mse": 0.0004108245694680564,
+      "weighted_action_mse": 0.001501409289511631,
+      "return_mse": 0.00037306693895452966
+    },
+    {
+      "epoch": 369,
+      "action_mse": 0.00048344774641731036,
+      "weighted_action_mse": 0.001989349694861867,
+      "return_mse": 0.000363375679205217
+    },
+    {
+      "epoch": 370,
+      "action_mse": 0.000543386178449082,
+      "weighted_action_mse": 0.002224180331242882,
+      "return_mse": 0.0003627817170821941
+    },
+    {
+      "epoch": 371,
+      "action_mse": 0.0006097001457202605,
+      "weighted_action_mse": 0.00221442370744072,
+      "return_mse": 0.00033538866228078555
+    },
+    {
+      "epoch": 372,
+      "action_mse": 0.00035166306558388565,
+      "weighted_action_mse": 0.0012580627850799408,
+      "return_mse": 0.0003714114525245367
+    },
+    {
+      "epoch": 373,
+      "action_mse": 0.0003176208273779619,
+      "weighted_action_mse": 0.0013013576535900108,
+      "return_mse": 0.0005462980677470867
+    },
+    {
+      "epoch": 374,
+      "action_mse": 0.0004174217800047154,
+      "weighted_action_mse": 0.0017093561255300148,
+      "return_mse": 0.000459083903413677
+    },
+    {
+      "epoch": 375,
+      "action_mse": 0.00036975481165471276,
+      "weighted_action_mse": 0.001600692024900577,
+      "return_mse": 0.000403089105052254
+    },
+    {
+      "epoch": 376,
+      "action_mse": 0.0002706024655921744,
+      "weighted_action_mse": 0.0011280410045312087,
+      "return_mse": 0.0007083339282591561
+    },
+    {
+      "epoch": 377,
+      "action_mse": 0.000298289815420671,
+      "weighted_action_mse": 0.0012865076099284037,
+      "return_mse": 0.0005908008964292786
+    },
+    {
+      "epoch": 378,
+      "action_mse": 0.00045802578668127094,
+      "weighted_action_mse": 0.00188573124665594,
+      "return_mse": 0.00034102999377494153
+    },
+    {
+      "epoch": 379,
+      "action_mse": 0.00034729419814338023,
+      "weighted_action_mse": 0.0012739754362683174,
+      "return_mse": 0.00032152635101870454
+    },
+    {
+      "epoch": 380,
+      "action_mse": 0.0003978251640616808,
+      "weighted_action_mse": 0.0015697594065646157,
+      "return_mse": 0.00029781526833298484
+    },
+    {
+      "epoch": 381,
+      "action_mse": 0.000332935781371896,
+      "weighted_action_mse": 0.001408061555554045,
+      "return_mse": 0.0006606325178574879
+    },
+    {
+      "epoch": 382,
+      "action_mse": 0.0002903755869635647,
+      "weighted_action_mse": 0.0012165671233570375,
+      "return_mse": 0.00047409900326214936
+    },
+    {
+      "epoch": 383,
+      "action_mse": 0.0002892091764999546,
+      "weighted_action_mse": 0.0012450312322761674,
+      "return_mse": 0.00035827436754907674
+    },
+    {
+      "epoch": 384,
+      "action_mse": 0.0004190101011234161,
+      "weighted_action_mse": 0.0017037012014604145,
+      "return_mse": 0.0005041904996354357
+    },
+    {
+      "epoch": 385,
+      "action_mse": 0.00028264704186083584,
+      "weighted_action_mse": 0.0011101531089609655,
+      "return_mse": 0.0004902091436949652
+    },
+    {
+      "epoch": 386,
+      "action_mse": 0.000296611305810673,
+      "weighted_action_mse": 0.0011425640691268234,
+      "return_mse": 0.0004806189866173087
+    },
+    {
+      "epoch": 387,
+      "action_mse": 0.00028008408656587133,
+      "weighted_action_mse": 0.0011068027355553211,
+      "return_mse": 0.0006286705883264058
+    },
+    {
+      "epoch": 388,
+      "action_mse": 0.0003183613486863703,
+      "weighted_action_mse": 0.0014231400438624105,
+      "return_mse": 0.00033883378588014446
+    },
+    {
+      "epoch": 389,
+      "action_mse": 0.0004453573927706389,
+      "weighted_action_mse": 0.002015930083987975,
+      "return_mse": 0.0003642132540743211
+    },
+    {
+      "epoch": 390,
+      "action_mse": 0.000459850413791318,
+      "weighted_action_mse": 0.0019318770408470905,
+      "return_mse": 0.0004636052850751365
+    },
+    {
+      "epoch": 391,
+      "action_mse": 0.0003739781505643127,
+      "weighted_action_mse": 0.0015599307663259727,
+      "return_mse": 0.0003670909083730695
+    },
+    {
+      "epoch": 392,
+      "action_mse": 0.00031936769799567675,
+      "weighted_action_mse": 0.0013715300117846396,
+      "return_mse": 0.0003983776137395544
+    },
+    {
+      "epoch": 393,
+      "action_mse": 0.0003911169170945089,
+      "weighted_action_mse": 0.0015890667358288793,
+      "return_mse": 0.0005366786113982531
+    },
+    {
+      "epoch": 394,
+      "action_mse": 0.00036702281887567473,
+      "weighted_action_mse": 0.0015459453427769504,
+      "return_mse": 0.0006670177692219007
+    },
+    {
+      "epoch": 395,
+      "action_mse": 0.0005189693495982072,
+      "weighted_action_mse": 0.0019994137084428858,
+      "return_mse": 0.000572659667317452
+    },
+    {
+      "epoch": 396,
+      "action_mse": 0.000325551357339456,
+      "weighted_action_mse": 0.0013320623095457028,
+      "return_mse": 0.0005073269440903985
+    },
+    {
+      "epoch": 397,
+      "action_mse": 0.0003052614715243671,
+      "weighted_action_mse": 0.0012839801502205722,
+      "return_mse": 0.0005527913374631162
+    },
+    {
+      "epoch": 398,
+      "action_mse": 0.0005211401128846857,
+      "weighted_action_mse": 0.0019969417385056754,
+      "return_mse": 0.00058808003368682
+    },
+    {
+      "epoch": 399,
+      "action_mse": 0.00046903908041242935,
+      "weighted_action_mse": 0.0019361777604632287,
+      "return_mse": 0.0004805316268496516
+    },
+    {
+      "epoch": 400,
+      "action_mse": 0.00038611701032274695,
+      "weighted_action_mse": 0.0017313746013094098,
+      "return_mse": 0.00052424459965998
+    },
+    {
+      "epoch": 401,
+      "action_mse": 0.0004333207286929407,
+      "weighted_action_mse": 0.0019310474804535719,
+      "return_mse": 0.0005021090412905213
+    },
+    {
+      "epoch": 402,
+      "action_mse": 0.0003950134725566302,
+      "weighted_action_mse": 0.0016109361657695943,
+      "return_mse": 0.0007108864605991893
+    },
+    {
+      "epoch": 403,
+      "action_mse": 0.0002710596281847021,
+      "weighted_action_mse": 0.0010556566362474326,
+      "return_mse": 0.0006773587023757142
+    },
+    {
+      "epoch": 404,
+      "action_mse": 0.00036820158958426755,
+      "weighted_action_mse": 0.001408980033259406,
+      "return_mse": 0.004482166222792835
+    },
+    {
+      "epoch": 405,
+      "action_mse": 0.0004268018462177411,
+      "weighted_action_mse": 0.0019782926768994397,
+      "return_mse": 0.003456643350755383
+    },
+    {
+      "epoch": 406,
+      "action_mse": 0.0003892330846136184,
+      "weighted_action_mse": 0.001556225300855216,
+      "return_mse": 0.0031450899507820514
+    },
+    {
+      "epoch": 407,
+      "action_mse": 0.0003161063448258568,
+      "weighted_action_mse": 0.001302875393069119,
+      "return_mse": 0.0019966354779156928
+    },
+    {
+      "epoch": 408,
+      "action_mse": 0.00031132708799342675,
+      "weighted_action_mse": 0.0012131692181871683,
+      "return_mse": 0.00032666209181857875
+    },
+    {
+      "epoch": 409,
+      "action_mse": 0.00032468356079589267,
+      "weighted_action_mse": 0.0013903453309164033,
+      "return_mse": 0.00032853337911346273
+    },
+    {
+      "epoch": 410,
+      "action_mse": 0.0002808214812120153,
+      "weighted_action_mse": 0.0012581822780170905,
+      "return_mse": 0.00030412279734854275
+    },
+    {
+      "epoch": 411,
+      "action_mse": 0.0002708559348337735,
+      "weighted_action_mse": 0.0012487113952205004,
+      "return_mse": 0.00028654049562796456
+    },
+    {
+      "epoch": 412,
+      "action_mse": 0.0002640019582104514,
+      "weighted_action_mse": 0.0010871466518683843,
+      "return_mse": 0.0002726942677446527
+    },
+    {
+      "epoch": 413,
+      "action_mse": 0.0002701153928231086,
+      "weighted_action_mse": 0.0011549129090539416,
+      "return_mse": 0.00028427353036821195
+    },
+    {
+      "epoch": 414,
+      "action_mse": 0.00027897725761708204,
+      "weighted_action_mse": 0.0010695470140974967,
+      "return_mse": 0.0003143390794647434
+    },
+    {
+      "epoch": 415,
+      "action_mse": 0.0003592824938191567,
+      "weighted_action_mse": 0.0016531009579440136,
+      "return_mse": 0.00032986827746197265
+    },
+    {
+      "epoch": 416,
+      "action_mse": 0.0004855696786210299,
+      "weighted_action_mse": 0.0018150854530191367,
+      "return_mse": 0.00032578063889749585
+    },
+    {
+      "epoch": 417,
+      "action_mse": 0.00032351217062277505,
+      "weighted_action_mse": 0.001410379996812145,
+      "return_mse": 0.0003633298137171441
+    },
+    {
+      "epoch": 418,
+      "action_mse": 0.00034509036108361276,
+      "weighted_action_mse": 0.0014268302634784576,
+      "return_mse": 0.00037552921280745047
+    },
+    {
+      "epoch": 419,
+      "action_mse": 0.0002555793689972232,
+      "weighted_action_mse": 0.0010986702588109114,
+      "return_mse": 0.0005800271291651971
+    },
+    {
+      "epoch": 420,
+      "action_mse": 0.00027471887792138416,
+      "weighted_action_mse": 0.0011103799694216917,
+      "return_mse": 0.0005067729441450291
+    },
+    {
+      "epoch": 421,
+      "action_mse": 0.0004938428115383674,
+      "weighted_action_mse": 0.0020521868581437055,
+      "return_mse": 0.0003814457012479523
+    },
+    {
+      "epoch": 422,
+      "action_mse": 0.000623561344665861,
+      "weighted_action_mse": 0.0021961673833717573,
+      "return_mse": 0.00032656249562502607
+    },
+    {
+      "epoch": 423,
+      "action_mse": 0.0004834923666584871,
+      "weighted_action_mse": 0.0020812992286337985,
+      "return_mse": 0.0006123432274832051
+    },
+    {
+      "epoch": 424,
+      "action_mse": 0.00036944442706737324,
+      "weighted_action_mse": 0.0014006463099944897,
+      "return_mse": 0.0006400741813737588
+    },
+    {
+      "epoch": 425,
+      "action_mse": 0.0003596451881547582,
+      "weighted_action_mse": 0.0015343388545211935,
+      "return_mse": 0.0005115068456874492
+    },
+    {
+      "epoch": 426,
+      "action_mse": 0.00036991951058938855,
+      "weighted_action_mse": 0.0016629580055135815,
+      "return_mse": 0.0005136568810662788
+    },
+    {
+      "epoch": 427,
+      "action_mse": 0.00031017402716490057,
+      "weighted_action_mse": 0.001174594552178157,
+      "return_mse": 0.0003882427787837148
+    },
+    {
+      "epoch": 428,
+      "action_mse": 0.00028677012296364447,
+      "weighted_action_mse": 0.0011290255546217468,
+      "return_mse": 0.00048803442740763905
+    },
+    {
+      "epoch": 429,
+      "action_mse": 0.0003545927585941763,
+      "weighted_action_mse": 0.0014064533558601018,
+      "return_mse": 0.0008349194963744166
+    },
+    {
+      "epoch": 430,
+      "action_mse": 0.00028541323126177876,
+      "weighted_action_mse": 0.0012459924028653414,
+      "return_mse": 0.00048110404068864033
+    },
+    {
+      "epoch": 431,
+      "action_mse": 0.0003178584553592295,
+      "weighted_action_mse": 0.0012361131531872004,
+      "return_mse": 0.00046941990282335053
+    },
+    {
+      "epoch": 432,
+      "action_mse": 0.0002606996263750437,
+      "weighted_action_mse": 0.0011069078092230784,
+      "return_mse": 0.0007690973044544371
+    },
+    {
+      "epoch": 433,
+      "action_mse": 0.0002779063594464119,
+      "weighted_action_mse": 0.0010326877468138423,
+      "return_mse": 0.00033845797127826497
+    },
+    {
+      "epoch": 434,
+      "action_mse": 0.00027178316198561773,
+      "weighted_action_mse": 0.0012279961354336466,
+      "return_mse": 0.0003150395790734289
+    },
+    {
+      "epoch": 435,
+      "action_mse": 0.0005050849115203632,
+      "weighted_action_mse": 0.0022380619955690963,
+      "return_mse": 0.0004706564710299662
+    },
+    {
+      "epoch": 436,
+      "action_mse": 0.0003817289044808682,
+      "weighted_action_mse": 0.0014883401385221617,
+      "return_mse": 0.000380069668933843
+    },
+    {
+      "epoch": 437,
+      "action_mse": 0.0004225105519919908,
+      "weighted_action_mse": 0.0017183002668499886,
+      "return_mse": 0.00035363974945145944
+    },
+    {
+      "epoch": 438,
+      "action_mse": 0.00028843163560967553,
+      "weighted_action_mse": 0.0011882037274160812,
+      "return_mse": 0.0004902511245937088
+    },
+    {
+      "epoch": 439,
+      "action_mse": 0.00032902545094744577,
+      "weighted_action_mse": 0.0013997705848287688,
+      "return_mse": 0.0005975077100684829
+    },
+    {
+      "epoch": 440,
+      "action_mse": 0.00032146186407985985,
+      "weighted_action_mse": 0.0013822667936030173,
+      "return_mse": 0.0005980135471085888
+    },
+    {
+      "epoch": 441,
+      "action_mse": 0.0003686774957935877,
+      "weighted_action_mse": 0.001484295557578516,
+      "return_mse": 0.000517362933850885
+    },
+    {
+      "epoch": 442,
+      "action_mse": 0.00030985593667735086,
+      "weighted_action_mse": 0.0012040605512865432,
+      "return_mse": 0.0006437145481715489
+    },
+    {
+      "epoch": 443,
+      "action_mse": 0.0002532212843984985,
+      "weighted_action_mse": 0.0010628773844497768,
+      "return_mse": 0.0006452178452120337
+    },
+    {
+      "epoch": 444,
+      "action_mse": 0.00027583229169291055,
+      "weighted_action_mse": 0.0011896035116219681,
+      "return_mse": 0.00041634779854725785
+    },
+    {
+      "epoch": 445,
+      "action_mse": 0.00043062510106312317,
+      "weighted_action_mse": 0.0016831325953066442,
+      "return_mse": 0.00027251079922940163
+    },
+    {
+      "epoch": 446,
+      "action_mse": 0.0004249661324894105,
+      "weighted_action_mse": 0.0013077361014279551,
+      "return_mse": 0.00031393293551980247
+    },
+    {
+      "epoch": 447,
+      "action_mse": 0.0003945749764940218,
+      "weighted_action_mse": 0.001584487215290468,
+      "return_mse": 0.0006042421701018762
+    },
+    {
+      "epoch": 448,
+      "action_mse": 0.0004124368489248661,
+      "weighted_action_mse": 0.0014757277916635483,
+      "return_mse": 0.0004593828692331593
+    },
+    {
+      "epoch": 449,
+      "action_mse": 0.00038333470670828563,
+      "weighted_action_mse": 0.00154010188844096,
+      "return_mse": 0.0004634188714079481
+    },
+    {
+      "epoch": 450,
+      "action_mse": 0.0003807296949458266,
+      "weighted_action_mse": 0.0016208561252872152,
+      "return_mse": 0.000298962662112432
+    },
+    {
+      "epoch": 451,
+      "action_mse": 0.00036022641720014406,
+      "weighted_action_mse": 0.001574190365506374,
+      "return_mse": 0.00039828924890491336
+    },
+    {
+      "epoch": 452,
+      "action_mse": 0.0003534935750101489,
+      "weighted_action_mse": 0.0014818418319783322,
+      "return_mse": 0.0006160101269936912
+    },
+    {
+      "epoch": 453,
+      "action_mse": 0.00033441738664503516,
+      "weighted_action_mse": 0.001505076382101809,
+      "return_mse": 0.0007110988359341528
+    },
+    {
+      "epoch": 454,
+      "action_mse": 0.00039777368941558986,
+      "weighted_action_mse": 0.001675259541906896,
+      "return_mse": 0.0009001432495818457
+    },
+    {
+      "epoch": 455,
+      "action_mse": 0.00038639998412327744,
+      "weighted_action_mse": 0.0013286454106577934,
+      "return_mse": 0.0007081230896375816
+    },
+    {
+      "epoch": 456,
+      "action_mse": 0.0003490788632055277,
+      "weighted_action_mse": 0.0014673161858935638,
+      "return_mse": 0.0003647610958450944
+    },
+    {
+      "epoch": 457,
+      "action_mse": 0.0004726548945635883,
+      "weighted_action_mse": 0.0018411005467654088,
+      "return_mse": 0.0008775219592021639
+    },
+    {
+      "epoch": 458,
+      "action_mse": 0.0003493963772179501,
+      "weighted_action_mse": 0.0014094254433596012,
+      "return_mse": 0.0005272201686658255
+    },
+    {
+      "epoch": 459,
+      "action_mse": 0.0004198037769696939,
+      "weighted_action_mse": 0.0018189695686100264,
+      "return_mse": 0.00034858668519122127
+    },
+    {
+      "epoch": 460,
+      "action_mse": 0.0003652346652607665,
+      "weighted_action_mse": 0.0013638451478704373,
+      "return_mse": 0.00028990004271610566
+    },
+    {
+      "epoch": 461,
+      "action_mse": 0.0002143515681161687,
+      "weighted_action_mse": 0.0008309527892641253,
+      "return_mse": 0.0003493260070714789
+    },
+    {
+      "epoch": 462,
+      "action_mse": 0.0002781611101220105,
+      "weighted_action_mse": 0.0012315435193633133,
+      "return_mse": 0.0003710295034865622
+    },
+    {
+      "epoch": 463,
+      "action_mse": 0.00036283351222854117,
+      "weighted_action_mse": 0.0014093697517880593,
+      "return_mse": 0.0004126242075102571
+    },
+    {
+      "epoch": 464,
+      "action_mse": 0.0005584640688944037,
+      "weighted_action_mse": 0.0021125299154314994,
+      "return_mse": 0.00042477227075106823
+    },
+    {
+      "epoch": 465,
+      "action_mse": 0.00029138176955450433,
+      "weighted_action_mse": 0.001038410862819004,
+      "return_mse": 0.0005284615755769392
+    },
+    {
+      "epoch": 466,
+      "action_mse": 0.0004516999605533219,
+      "weighted_action_mse": 0.002039547479567743,
+      "return_mse": 0.0003167199698470722
+    },
+    {
+      "epoch": 467,
+      "action_mse": 0.0005533328012118388,
+      "weighted_action_mse": 0.0021423679539481328,
+      "return_mse": 0.00038467242285774087
+    },
+    {
+      "epoch": 468,
+      "action_mse": 0.0004824829046990547,
+      "weighted_action_mse": 0.0020386438021399765,
+      "return_mse": 0.0005009382432538433
+    },
+    {
+      "epoch": 469,
+      "action_mse": 0.0004274836158792219,
+      "weighted_action_mse": 0.0018927662752397565,
+      "return_mse": 0.0005022644889258626
+    },
+    {
+      "epoch": 470,
+      "action_mse": 0.0003441057750594819,
+      "weighted_action_mse": 0.0015244288804406876,
+      "return_mse": 0.0003154716679206258
+    },
+    {
+      "epoch": 471,
+      "action_mse": 0.00027017581792990707,
+      "weighted_action_mse": 0.0009753991369465123,
+      "return_mse": 0.0005039640845477828
+    },
+    {
+      "epoch": 472,
+      "action_mse": 0.0002182288753220976,
+      "weighted_action_mse": 0.0009159037238826222,
+      "return_mse": 0.0008071704207055065
+    },
+    {
+      "epoch": 473,
+      "action_mse": 0.00031766589259503745,
+      "weighted_action_mse": 0.0013472355350720947,
+      "return_mse": 0.0008834360964229638
+    },
+    {
+      "epoch": 474,
+      "action_mse": 0.00041867583186582197,
+      "weighted_action_mse": 0.0016389345355236127,
+      "return_mse": 0.00048244847315876376
+    },
+    {
+      "epoch": 475,
+      "action_mse": 0.00030067635805622605,
+      "weighted_action_mse": 0.0012450914187062325,
+      "return_mse": 0.00036521486971631973
+    },
+    {
+      "epoch": 476,
+      "action_mse": 0.0003939989580333937,
+      "weighted_action_mse": 0.0017275849110038087,
+      "return_mse": 0.0003104249990707769
+    },
+    {
+      "epoch": 477,
+      "action_mse": 0.0005297574737091909,
+      "weighted_action_mse": 0.0016113838753093854,
+      "return_mse": 0.0004962112990035034
+    },
+    {
+      "epoch": 478,
+      "action_mse": 0.00033857649648117794,
+      "weighted_action_mse": 0.0014575636923061875,
+      "return_mse": 0.00034613425039357827
+    },
+    {
+      "epoch": 479,
+      "action_mse": 0.00034223883094491723,
+      "weighted_action_mse": 0.001349684467697609,
+      "return_mse": 0.0007165645392254748
+    },
+    {
+      "epoch": 480,
+      "action_mse": 0.00039215504321414183,
+      "weighted_action_mse": 0.0017788872076781098,
+      "return_mse": 0.000507207070288904
+    },
+    {
+      "epoch": 481,
+      "action_mse": 0.00029422445152797977,
+      "weighted_action_mse": 0.001291104249862578,
+      "return_mse": 0.00036818247362269596
+    },
+    {
+      "epoch": 482,
+      "action_mse": 0.0004902575564260561,
+      "weighted_action_mse": 0.0020925305285470815,
+      "return_mse": 0.00046493086747566054
+    },
+    {
+      "epoch": 483,
+      "action_mse": 0.00043612734532817065,
+      "weighted_action_mse": 0.0017464402631887526,
+      "return_mse": 0.00040561253997427506
+    },
+    {
+      "epoch": 484,
+      "action_mse": 0.00045197653090649806,
+      "weighted_action_mse": 0.001931859874995731,
+      "return_mse": 0.00046221450229876683
+    },
+    {
+      "epoch": 485,
+      "action_mse": 0.0003270537571294787,
+      "weighted_action_mse": 0.001474342573468623,
+      "return_mse": 0.0004078335868633995
+    },
+    {
+      "epoch": 486,
+      "action_mse": 0.00031189220557478227,
+      "weighted_action_mse": 0.001245170339230747,
+      "return_mse": 0.00040531593280291326
+    },
+    {
+      "epoch": 487,
+      "action_mse": 0.0003386701689695718,
+      "weighted_action_mse": 0.0013597437842529268,
+      "return_mse": 0.0004407602169312623
+    },
+    {
+      "epoch": 488,
+      "action_mse": 0.00035287455786530276,
+      "weighted_action_mse": 0.0013939927870144746,
+      "return_mse": 0.00039168512372373104
+    },
+    {
+      "epoch": 489,
+      "action_mse": 0.00031848897467912524,
+      "weighted_action_mse": 0.0014184379527218806,
+      "return_mse": 0.00030827325182747654
+    },
+    {
+      "epoch": 490,
+      "action_mse": 0.00035978749314903536,
+      "weighted_action_mse": 0.0014002933305574147,
+      "return_mse": 0.000622974287956659
+    },
+    {
+      "epoch": 491,
+      "action_mse": 0.00044103753456129223,
+      "weighted_action_mse": 0.0017619860152130417,
+      "return_mse": 0.0004436054701301943
+    },
+    {
+      "epoch": 492,
+      "action_mse": 0.0004543351968629946,
+      "weighted_action_mse": 0.0018057397382539504,
+      "return_mse": 0.0004381773811405856
+    },
+    {
+      "epoch": 493,
+      "action_mse": 0.00036018935047084653,
+      "weighted_action_mse": 0.0015218941557741854,
+      "return_mse": 0.0006088992122635893
+    },
+    {
+      "epoch": 494,
+      "action_mse": 0.0002908144199506953,
+      "weighted_action_mse": 0.0013062767520309211,
+      "return_mse": 0.0004279714418808517
+    },
+    {
+      "epoch": 495,
+      "action_mse": 0.00035052579777314016,
+      "weighted_action_mse": 0.0015020712906599874,
+      "return_mse": 0.00042185582259169155
+    },
+    {
+      "epoch": 496,
+      "action_mse": 0.00035850076075630635,
+      "weighted_action_mse": 0.0015545402139200916,
+      "return_mse": 0.0003928458493489837
+    },
+    {
+      "epoch": 497,
+      "action_mse": 0.0003407959110204029,
+      "weighted_action_mse": 0.001552254385777433,
+      "return_mse": 0.0006715974824308329
+    },
+    {
+      "epoch": 498,
+      "action_mse": 0.0003647138973250317,
+      "weighted_action_mse": 0.0015054873981808375,
+      "return_mse": 0.0007600544698161043
+    },
+    {
+      "epoch": 499,
+      "action_mse": 0.00030295849747707086,
+      "weighted_action_mse": 0.0012479720884561404,
+      "return_mse": 0.00046864148201904626
+    },
+    {
+      "epoch": 500,
+      "action_mse": 0.0003519576811903799,
+      "weighted_action_mse": 0.0015786162655710505,
+      "return_mse": 0.0003006577094609098
+    }
+  ],
+  "evaluation_success_rate": null,
+  "wall_seconds": 72.41691772898776,
+  "scope": "reference-informed initialization only; no PPO updates or learned-policy success claim"
+}

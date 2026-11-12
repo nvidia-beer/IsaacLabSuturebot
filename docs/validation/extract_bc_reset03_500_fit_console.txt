@@ -1,0 +1,1 @@
+{"checkpoint": "logs/extract_bc_reset03/model_final.pt", "training_method": "geometric_reference_behavior_cloning", "action_mse": 0.00029122221167199314}

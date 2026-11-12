@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import time
+from contextlib import contextmanager
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -20,6 +21,7 @@ import numpy as np
 from isaaclab_suturebot.curriculum import STAGES, STATE_DIM, TaskProgress
 from isaaclab_suturebot.observations import teacher_states
 from isaaclab_suturebot.terminal_evidence import extraction_success_requirements, terminal_evidence
+from isaaclab_suturebot.train import prepare_output_directory
 
 DATASET_SCHEMA = 2
 LEGACY_ARRAY_FIELDS = ("states", "actions", "rewards", "returns", "dones", "episode_ids", "env_ids", "steps")
@@ -133,14 +135,45 @@ def validate_dataset(arrays, metadata):
         raise ValueError("Stored returns disagree with rewards and episode boundaries")
 
 
-def save_dataset(path, arrays, metadata):
-    validate_dataset(arrays, metadata)
+def require_new_dataset_path(path):
+    """Reject either occupied artifact before collection or dataset serialization."""
     path = Path(path)
+    if path.suffix != ".npz":
+        raise ValueError("Reference dataset output must end in .npz")
+    for artifact in (path, path.with_suffix(".json")):
+        if artifact.exists() or artifact.is_symlink():
+            raise ValueError(f"Dataset output already exists: {artifact}. Choose a new --dataset path.")
+    return path
+
+
+@contextmanager
+def _new_artifact_pair(primary, sidecar):
+    """Exclusive creation also protects against a collision after preflight."""
+    created = []
+    try:
+        for path in (primary, sidecar):
+            stream = path.open("xb")
+            created.append((path, stream))
+        yield created[0][1], created[1][1]
+    except BaseException:
+        for path, stream in created:
+            stream.close()
+            path.unlink()
+        raise
+    finally:
+        for _, stream in created:
+            stream.close()
+
+
+def save_dataset(path, arrays, metadata):
+    path = require_new_dataset_path(path)
+    validate_dataset(arrays, metadata)
     path.parent.mkdir(parents=True, exist_ok=True)
     encoded = json.dumps(metadata, allow_nan=False)
-    with path.open("wb") as stream:
+    sidecar = (json.dumps(metadata, indent=2, allow_nan=False) + "\n").encode()
+    with _new_artifact_pair(path, path.with_suffix(".json")) as (stream, metadata_stream):
         np.savez_compressed(stream, **arrays, metadata=np.asarray(encoded))
-    path.with_suffix(".json").write_text(json.dumps(metadata, indent=2, allow_nan=False) + "\n")
+        metadata_stream.write(sidecar)
 
 
 def load_dataset(path):
@@ -167,6 +200,7 @@ def collect_reference(
     action_noise_std=0.0,
 ):
     """Collect accepted physical transitions; resets are the only pose initialization."""
+    path = require_new_dataset_path(path)
     from newton_solver_suturebot.parallel import ParallelSutureScenes, SutureSceneConfig
 
     from isaaclab_suturebot.feedback_reference import FeedbackReferenceController
@@ -409,6 +443,7 @@ def fit_teacher(
     initial_action_std=0.2,
 ):
     """Fit bounded reference labels, then save a genuine PPO-compatible checkpoint."""
+    output = prepare_output_directory(output)
     import torch
 
     from isaaclab_suturebot.augmentation import actor_velocity_dropout, validate_velocity_dropout
@@ -546,14 +581,15 @@ def fit_teacher(
         "wall_seconds": time.perf_counter() - started,
         "scope": "reference-informed initialization only; no PPO updates or learned-policy success claim",
     }
-    output = Path(output)
-    output.mkdir(parents=True, exist_ok=True)
+    prepare_output_directory(output)
     # PPO.save supplies genuine actor/critic/optimizer state. The runner adds
     # only its conventional iteration/infos fields, reproduced here at zero.
     payload = algorithm.save()
     payload.update(iter=0, infos=metadata)
-    torch.save(payload, output / "model_final.pt")
-    (output / "run.json").write_text(json.dumps(metadata, indent=2, allow_nan=False) + "\n")
+    encoded = (json.dumps(metadata, indent=2, allow_nan=False) + "\n").encode()
+    with _new_artifact_pair(output / "model_final.pt", output / "run.json") as (stream, metadata_stream):
+        torch.save(payload, stream)
+        metadata_stream.write(encoded)
     return metadata
 
 
@@ -613,6 +649,10 @@ def main():
     mode.add_argument("--collect-only", action="store_true")
     mode.add_argument("--fit-only", action="store_true")
     args = parser.parse_args()
+    # In combined collection/fitting mode, reject an occupied fit destination
+    # before spending time generating a new physical dataset.
+    if not args.collect_only and (args.output is not None or not args.fit_only):
+        prepare_output_directory(args.output or Path("logs") / f"reference_bc_{args.stage}")
     if not args.fit_only:
         metadata = collect_reference(
             args.dataset,

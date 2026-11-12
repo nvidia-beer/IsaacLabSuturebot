@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "scope": "Physical feedback extraction collection and CPU data-integrity audit; no learned extraction claim",
+  "source_commit": "973b5f0489ae9fbf7a8a0a8c9d37bf5817bddaf7",
+  "dataset": {
+    "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/feedback_extract_reset03_noise001.npz",
+    "sha256": "744c4928c54b98eeb84f352c191cfd92cb6253b847f98a2af3b09e4a0f0ef8ba",
+    "bytes": 1993402,
+    "tracked_in_git": false
+  },
+  "task_reference_source_sha256": {
+    "curriculum.py": "9d9d01e745b1017e233acad8d16862f54775a13e0074070f0ae4153280fe0a59",
+    "clearance.py": "11fd480c8df4979bba35214d008814b41581f335d91cd59b04e14f44c22f0b13",
+    "reference.py": "c3077cf575229f7162531562dc98742c2fe5ef3a4e12e98be2a487c84e11219b",
+    "pretrain.py": "636c68db71f018bf435fdefc96a5fc9bcf2753701f4f14b9d53babc872357fd0",
+    "terminal_evidence.py": "d3fe5c1726a41857543037533f851bce153a67129ef7c440fa75fe56c24493ca",
+    "feedback_reference.py": "4b7f888a101a8203060ec77c2f72af3d10f1ec4f2095859e34e9746d070c284c"
+  },
+  "solver_fingerprint": "d115d9751a6f03688c04a614b22cdee2a5918d16a7d8cb50a7c8e804b71e8ca4",
+  "artifacts": {
+    "feedback_extract_reset03_noise001_collection.json": {
+      "sha256": "73e2e6bb4652692eacc9bae9c210ab28b3339bdf36c3f206dca23f2aa96264fe",
+      "bytes": 61868
+    },
+    "feedback_extract_reset03_noise001_analysis.json": {
+      "sha256": "e7ab396775c2801bfca99b1614020aed01e91d0e3af7dff3bc8c735b39dda3ad",
+      "bytes": 21808
+    },
+    "analyze_feedback_extract_dataset.py.txt": {
+      "sha256": "685ce12aed31b2cf103cfff6528a88f6765b1d5abd00a0530ef09e7cbb7de099",
+      "bytes": 8801
+    }
+  },
+  "analysis_command": "CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python docs/validation/analyze_feedback_extract_dataset.py.txt --dataset /home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/feedback_extract_reset03_noise001.npz --repo /home/beer/Dev/Robotics/IsaacLabSuturebot --commit 973b5f0 --output docs/validation/feedback_extract_reset03_noise001_analysis.json"
+}

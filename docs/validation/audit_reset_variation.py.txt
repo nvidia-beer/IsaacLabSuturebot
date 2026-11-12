@@ -75,7 +75,7 @@ checks['all_first_episode_prefixes_and_terminal_outcomes_match_report'] = True
 assert all(checks.values()), checks
 report = {
     'schema_version': 1,
-    'scope': 'Actual independently perturbed translation resets of the same fixed pair/camera; no new anatomy, camera, orientation, articulation, or real-world transfer claim',
+    'scope': 'Actual independently perturbed translation resets of the same fixed physical scene; no new anatomy, camera, orientation, articulation, or real-world transfer claim',
     'report_sha256': sha(args.report), 'trace_sha256': sha(args.trace),
     'canonical_trace_sha256': sha(args.canonical_trace), 'script_sha256': sha(__file__),
     'checkpoint_sha256': evaluation['checkpoint_metadata']['validated_checkpoint_sha256'],

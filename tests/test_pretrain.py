@@ -21,6 +21,7 @@ from isaaclab_suturebot.pretrain import (
     fit_teacher,
     initial_action_weights,
     load_dataset,
+    main,
     save_dataset,
     teacher_algorithm,
     validate_dataset,
@@ -301,6 +302,110 @@ class ReferenceDatasetTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "failed gate"):
                     collect_reference("unused.npz", gate="invalid.json", num_envs=8)
                 pool.assert_not_called()
+
+
+class ReferenceOutputProtectionTests(unittest.TestCase):
+    def test_fit_rejects_existing_weights_or_metadata_before_loading_data(self):
+        for artifact in ("run.json", "model_final.pt", "model_25.pt"):
+            with self.subTest(artifact=artifact), tempfile.TemporaryDirectory() as directory:
+                output = Path(directory) / "selected"
+                output.mkdir()
+                original = b"selected original artifact"
+                (output / artifact).write_bytes(original)
+                with (
+                    patch("isaaclab_suturebot.pretrain.load_dataset") as load,
+                    patch("isaaclab_suturebot.pretrain.teacher_algorithm") as algorithm,
+                    self.assertRaisesRegex(ValueError, "new --output directory"),
+                ):
+                    fit_teacher("nonexistent.npz", output)
+                load.assert_not_called()
+                algorithm.assert_not_called()
+                self.assertEqual((output / artifact).read_bytes(), original)
+                self.assertEqual([p.name for p in output.iterdir()], [artifact])
+
+    def test_collection_rejects_either_existing_dataset_artifact_before_physics(self):
+        for suffix in (".npz", ".json"):
+            with self.subTest(suffix=suffix), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "preserved.npz"
+                occupied = path.with_suffix(suffix)
+                occupied.write_bytes(b"existing dataset or provenance")
+                with (
+                    patch("isaaclab_suturebot.scaling.validate_gate") as gate,
+                    patch("newton_solver_suturebot.parallel.ParallelSutureScenes") as pool,
+                    self.assertRaisesRegex(ValueError, "new --dataset path"),
+                ):
+                    collect_reference(path, gate="unused.json")
+                gate.assert_not_called()
+                pool.assert_not_called()
+                self.assertEqual(occupied.read_bytes(), b"existing dataset or provenance")
+                self.assertEqual(list(Path(directory).iterdir()), [occupied])
+
+    def test_save_preserves_either_existing_artifact_and_does_not_create_its_partner(self):
+        arrays, metadata = synthetic_dataset()
+        for suffix in (".npz", ".json"):
+            with self.subTest(suffix=suffix), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "preserved.npz"
+                occupied = path.with_suffix(suffix)
+                occupied.write_bytes(b"immutable existing result")
+                with self.assertRaisesRegex(ValueError, "already exists"):
+                    save_dataset(path, arrays, metadata)
+                self.assertEqual(occupied.read_bytes(), b"immutable existing result")
+                self.assertEqual(list(Path(directory).iterdir()), [occupied])
+
+    def test_dataset_suffix_cannot_alias_its_metadata_path(self):
+        arrays, metadata = synthetic_dataset()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.json"
+            with self.assertRaisesRegex(ValueError, r"end in .npz"):
+                save_dataset(path, arrays, metadata)
+            self.assertFalse(path.exists())
+
+    def test_save_cleans_own_partial_file_after_a_late_sidecar_collision(self):
+        arrays, metadata = synthetic_dataset()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.npz"
+
+            def late_collision(*args):
+                validate_dataset(*args)
+                path.with_suffix(".json").write_bytes(b"concurrent result")
+
+            with (
+                patch("isaaclab_suturebot.pretrain.validate_dataset", side_effect=late_collision),
+                self.assertRaises(FileExistsError),
+            ):
+                save_dataset(path, arrays, metadata)
+            self.assertFalse(path.exists())
+            self.assertEqual(path.with_suffix(".json").read_bytes(), b"concurrent result")
+
+    def test_save_removes_only_its_own_incomplete_artifacts_on_serialization_failure(self):
+        arrays, metadata = synthetic_dataset()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.npz"
+            sibling = path.parent / "previous.npz"
+            sibling.write_bytes(b"previous data")
+            with (
+                patch("isaaclab_suturebot.pretrain.np.savez_compressed", side_effect=RuntimeError("encoder failed")),
+                self.assertRaisesRegex(RuntimeError, "encoder failed"),
+            ):
+                save_dataset(path, arrays, metadata)
+            self.assertEqual(list(path.parent.iterdir()), [sibling])
+            self.assertEqual(sibling.read_bytes(), b"previous data")
+
+    def test_combined_cli_checks_fit_output_before_collecting_a_new_dataset(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "existing"
+            output.mkdir()
+            (output / "run.json").write_bytes(b"existing metadata")
+            with (
+                patch("sys.argv", ["pretrain", "--output", str(output)]),
+                patch("isaaclab_suturebot.pretrain.collect_reference") as collect,
+                patch("isaaclab_suturebot.pretrain.fit_teacher") as fit,
+                self.assertRaisesRegex(ValueError, "new --output directory"),
+            ):
+                main()
+            collect.assert_not_called()
+            fit.assert_not_called()
+            self.assertEqual((output / "run.json").read_bytes(), b"existing metadata")
 
 
 class ReferenceFittingTests(unittest.TestCase):

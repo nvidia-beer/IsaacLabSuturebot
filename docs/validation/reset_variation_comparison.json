@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "scope": "Small fixed-scene translation-reset probes of frozen selected weights; not new anatomy, camera, rotational perturbations, robot actuation or real-world generalization",
+  "seed": 123,
+  "episode_horizon_s": 12.0,
+  "reset_distribution": "x,y independent uniform[-a,a]; z uniform[0,a], unchanged orientation. Per-axis amplitude a is not a Euclidean norm bound.",
+  "paired_draw_semantics": "The same eight normalized draws are reused across amplitudes. Teacher and student at 0.3 mm use exactly matching actual initial poses; the two amplitudes are not sixteen independent directions.",
+  "checks": {
+    "same_physics_configuration": true,
+    "same_assets": true,
+    "same_dependencies": true,
+    "same_seed": true,
+    "same_horizon": true,
+    "same_student_camera": true,
+    "larger_teacher_student_actual_initial_offsets_identical": true,
+    "larger_student_offsets_equal_three_times_smaller_draws_with_float_rounding": true
+  },
+  "larger_vs_three_times_smaller_max_coordinate_difference_m": 7.450580596923828e-09,
+  "trials": [
+    {
+      "report": "docs/validation/exit_stereo_50_noise_0.0001.json",
+      "audit": "docs/validation/exit_stereo_50_noise_0.0001_audit.json",
+      "controller": "student",
+      "checkpoint_sha256": "5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f",
+      "per_axis_amplitude_m": 0.0001,
+      "successes": 8,
+      "task_failures": 0,
+      "timeouts": 0,
+      "unique_initial_poses": 8,
+      "initial_offset_norm_m": {
+        "finite_count": 8,
+        "min": 8.131332349006785e-05,
+        "max": 0.0001488174770763637,
+        "median": 0.00010914777123369938
+      },
+      "entry_event_error_m": {
+        "finite_count": 8,
+        "min": 0.00011921601611750218,
+        "max": 0.00021601957370768479,
+        "median": 0.000157391694545326
+      },
+      "exit_event_error_m": {
+        "finite_count": 8,
+        "min": 0.00041272971888373674,
+        "max": 0.0008271478354115942,
+        "median": 0.0006335645347702154
+      },
+      "first_episode_transitions": 1720
+    },
+    {
+      "report": "docs/validation/exit_stereo_50_noise_0.0003.json",
+      "audit": "docs/validation/exit_stereo_50_noise_0.0003_audit.json",
+      "controller": "student",
+      "checkpoint_sha256": "5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f",
+      "per_axis_amplitude_m": 0.0003,
+      "successes": 5,
+      "task_failures": 3,
+      "timeouts": 0,
+      "unique_initial_poses": 8,
+      "initial_offset_norm_m": {
+        "finite_count": 8,
+        "min": 0.00024393863499811582,
+        "max": 0.0004464471404812037,
+        "median": 0.000327441593415807
+      },
+      "entry_event_error_m": {
+        "finite_count": 8,
+        "min": 0.00018668044775154447,
+        "max": 0.00035821114446637955,
+        "median": 0.0002298822601834769
+      },
+      "exit_event_error_m": {
+        "finite_count": 5,
+        "min": 0.0003217473629748233,
+        "max": 0.0007287418334384069,
+        "median": 0.0005357995101658051
+      },
+      "first_episode_transitions": 2306
+    },
+    {
+      "report": "docs/validation/exit_teacher_frozen32_noise_0003.json",
+      "audit": "docs/validation/exit_teacher_frozen32_noise_0003_audit.json",
+      "controller": "teacher",
+      "checkpoint_sha256": "a2922fd05247a3f9d0255631794a163d7669af41dec516f9c463757ee8957ca3",
+      "per_axis_amplitude_m": 0.0003,
+      "successes": 2,
+      "task_failures": 0,
+      "timeouts": 6,
+      "unique_initial_poses": 8,
+      "initial_offset_norm_m": {
+        "finite_count": 8,
+        "min": 0.00024393863499811582,
+        "max": 0.0004464471404812037,
+        "median": 0.000327441593415807
+      },
+      "entry_event_error_m": {
+        "finite_count": 2,
+        "min": 3.670870211290047e-05,
+        "max": 6.275385118711842e-05,
+        "median": 4.973127665000944e-05
+      },
+      "exit_event_error_m": {
+        "finite_count": 2,
+        "min": 2.4629908928229364e-05,
+        "max": 3.253464153301961e-05,
+        "median": 2.8582275230624487e-05
+      },
+      "first_episode_transitions": 4743
+    }
+  ],
+  "teacher_limit": "Six of eight teacher episodes at 0.3 mm timed out without any valid first entry; this teacher is not validated as a reliable recovery supervisor across the larger reset box.",
+  "failure_cause_scope": "Student failure is the task failure bool only; a solver-specific cause is not present in these evaluation reports/traces.",
+  "artifacts": [
+    {
+      "path": "docs/validation/exit_stereo_50_noise_0.0001.json",
+      "sha256": "27cabd021e917f8878d8f33a0e4b327fd7e598f426c7b9aceac23cb6c761b9e3",
+      "bytes": 313554
+    },
+    {
+      "path": "docs/validation/exit_stereo_50_noise_0.0001_audit.json",
+      "sha256": "6fc3bcc2b950cc42cf3537a51946816f80d0ebd18ec4d52784dfe6563b2927cd",
+      "bytes": 7950
+    },
+    {
+      "path": "outputs/exit_stereo_50_noise_0.0001.npz",
+      "sha256": "df8ee1b419af417ce6a942fa719bfa440a8fdfbff4aeb976bc7cbacd34651ca1",
+      "bytes": 487100
+    },
+    {
+      "path": "docs/validation/exit_stereo_50_noise_0.0003.json",
+      "sha256": "833781e72981b2466b2ce7fa585a8f34faaf53cd206a2dde573763ba8df12e67",
+      "bytes": 313507
+    },
+    {
+      "path": "docs/validation/exit_stereo_50_noise_0.0003_audit.json",
+      "sha256": "05d3401baf323210308825078386bb57dbda7618cb94a5c3b311390a7d4d5174",
+      "bytes": 7916
+    },
+    {
+      "path": "outputs/exit_stereo_50_noise_0.0003.npz",
+      "sha256": "7605abd4c2ac1f879d59e030e03f546e0522c1c4e3761925b02d1f8641195b1c",
+      "bytes": 644880
+    },
+    {
+      "path": "docs/validation/exit_teacher_frozen32_noise_0003.json",
+      "sha256": "612316e64a25cbf269ec70667278f96e4cd8af15eaeaab1586df0054a17f3d90",
+      "bytes": 256495
+    },
+    {
+      "path": "docs/validation/exit_teacher_frozen32_noise_0003_audit.json",
+      "sha256": "cbf08e08309f666f10f3a7cf38b706fb83f55c2c89e6b60232e88891d771c124",
+      "bytes": 7773
+    },
+    {
+      "path": "outputs/exit_teacher_frozen32_noise_0003.npz",
+      "sha256": "05def07780481701a8bd0fddf72f69b5069ffd6639b9add2e2cb948c31e53785",
+      "bytes": 1036808
+    },
+    {
+      "path": "docs/validation/audit_reset_variation.py.txt",
+      "sha256": "d118c462475e63e97c50a774a0d91e3ebb1465715fc638d8c7b08934f4adce6b",
+      "bytes": 6129
+    }
+  ]
+}

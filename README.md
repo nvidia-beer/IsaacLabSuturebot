@@ -46,6 +46,10 @@ Blank and swapped-eye evaluations each produced 0/8 successes, demonstrating
 image and eye-order sensitivity in this fixed scene. These identical-start
 trials do not establish metric depth estimation or generalization. The
 extraction video uses a geometric reference.
+Separate [translation-reset tests](docs/RESET_VARIATION.md) gave the selected
+stereo policy 8/8 successes at 0.1 mm per-axis variation and 5/8 at 0.3 mm.
+The state teacher achieved 2/8 at the matched 0.3 mm starts. These small tests
+use the same pair and camera; the reset amplitudes define a box, not a radius.
 See [complete experiments and raw evidence](docs/EXPERIMENTS.md) for exact
 checkpoints, errors, interrupted runs and limits.
 The [selected checkpoint manifest](docs/validation/selected_checkpoints.json)
@@ -210,7 +214,7 @@ Keep `logs/exit_stereo_guided192/run.json` beside this periodic checkpoint.
 | `approach` | Recover the canonical pre-entry pose from a small free-air reset perturbation; any puncture fails the trial. |
 | `insert` | First accepted physical entry lies within 1 mm of the material entry goal. |
 | `exit` | Valid entry followed by an accepted outward exit within 1 mm of the exit goal. |
-| `extract` | Valid entry/exit, certified clearance of the entire needle from the deformed pad, negligible shaft engagement and low speed; this does not certify thread pull-through. |
+| `extract` | Valid entry/exit, certified clearance of the entire needle from the deformed pad, negligible shaft engagement and linear speed below 10 mm/s; no angular-speed or dwell requirement, and no thread pull-through certification. |
 
 Select later stages with `--stage insert`, `exit`, or `extract`. Promotion is
 explicit, not based on an iteration counter. Later stages start at the canonical

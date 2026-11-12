@@ -4,8 +4,19 @@ An accepted tip exit, `outside` status, and an empty interaction track do not
 prove that the needle tail has cleared the full pad. Extraction now also requires
 `extraction_clearance_lower_bound_m > 0`, using actual needle pose and tissue
 positions. The other conditions remain required: accurate accepted entry and
-exit events, no physical failure, negligible engaged length, and low velocity.
-This certifies needle extraction only; there is no simulated suture thread.
+exit events, no physical failure, engaged length strictly below 10 micrometres,
+and linear speed strictly below 10 mm/s. Angular speed is not limited and no
+dwell is required: success does not establish a settled needle. This certifies
+needle extraction only; there is no simulated suture thread.
+
+New reference-check reports and pretraining datasets retain a `terminal_evidence`
+record for every episode, copied after its final action and before any reset or
+later physics step. It contains the actual extraction clearance bound, linear
+speed in m/s, angular speed in rad/s, engaged track length in metres and status.
+The top-level `extraction_success_requirements` records the current strict limits,
+accepted-entry/exit tolerance and absence of angular-speed or dwell thresholds.
+Unavailable or nonfinite measurements are JSON `null`, not zero. Clearance is
+normally null for other stages; older archived datasets lack these additive fields.
 
 `clearance.ExtractionClearance` computes an expensive geometric certificate once,
 at the planner's final extraction pose (`finish_angle + needle_span`). It uses
@@ -94,3 +105,82 @@ CPU regression tests include an outside tip with an intersecting trailing shaft,
 needle radius, coarse sample gaps, deformation, rotation and quaternion sign,
 closed inactive tissue, malformed geometry, missing physical evidence, and
 comparison of the online bound with direct deformed-surface queries.
+
+## Feedback-reference extraction
+
+A separate clean `FeedbackReferenceController(stage="extract")` run completed
+**8/8 first episodes at step 700**, or 11.6667 simulated seconds, with no failures
+or timeouts. It used eight physical worlds at the same canonical reset, no action
+noise and the unchanged four substeps per 60 Hz control step. Wall time including
+startup and cleanup was 113.20 s. Each world accepted 2,800 physical substeps with
+zero refinements; the maximum coupling iteration count was 37–50 across worlds,
+below the unchanged limit of 160.
+
+| Actual first-terminal evidence | Range across eight worlds |
+| --- | --- |
+| Full-needle clearance lower bound | **+32.5256 to +32.5407 µm** |
+| Engaged track length | 0 m |
+| Linear speed | 0.123117 mm/s |
+| Angular speed, measured but not limited | 8.770–8.775 mrad/s |
+| Accepted first-entry error | 52.635–52.674 µm |
+| Accepted goal-exit error | 34.297–34.311 µm |
+| Command-to-measured translation error | 0.1381–0.1393 µm |
+| Command-to-measured orientation error | 7.125–7.205 µrad |
+
+The goal exit occurred at 3.804167 s; passing that event did not terminate the
+extraction stage. At completion the measured nominal arc phase was
+3.379184 rad, still about 0.38755 mm of arc short of the planner endpoint.
+Completion is nevertheless supported by the **positive live full-shaft bound**;
+it is not inferred from tip status, zero engagement or reaching a planned pose.
+The reported bound is conservative, not an exact mesh separation distance.
+Both recovery and servo-lag gates were fully open in the last pre-action
+decision. Only the first/last decisions are saved, so this does not establish
+that gates stayed open throughout the rollout.
+
+The [raw terminal report](validation/feedback_extract_canonical.json),
+[console log](validation/feedback_extract_canonical_console.txt),
+[CPU audit](validation/feedback_extract_canonical_analysis.json) and
+[artifact hashes](validation/feedback_extract_canonical_artifacts.json) retain
+the evidence. All six recorded implementation hashes match source commit
+`973b5f0489ae9fbf7a8a0a8c9d37bf5817bddaf7`. The embedded prerequisite scaling
+gate passed all 12 checks for eight concurrent full-resolution scenes, with
+7,205 vertices and 29,160 tetrahedra per scene; that earlier gate's workload was
+free-air motion, while this new run supplies contact/extraction evidence.
+
+This is geometric reference control, not a learned extraction policy or a
+perturbed-start validation. The terminal report preserves the online certificate
+but not the full terminal deformed mesh or every intermediate pose; the CPU audit
+checks reported bounds and source identity rather than repeating a full-surface
+distance query. No new video accompanies this run. The clock-reference video
+above remains evidence of its own separate run. Angular settling, a dwell,
+thread pull-through and articulated-robot behavior are not established.
+
+## Nominal camera coverage, without a visibility claim
+
+The [CPU probe](../scripts/check_extraction_camera_coverage.py) uses the selected
+exit student's recorded 192 by 144 stereo calibration and the archived insertion
+plan. It places the authored needle at 1,001 evenly spaced nominal poses from
+-0.245535 to 3.420199 radians, extending to `finish_angle + needle_span`.
+At each sampled pose it tests the entire finite-radius capsule chain against
+the four image-frustum side planes. The [report](validation/extraction_camera_coverage.json)
+binds both input reports, the needle asset and source implementations by SHA-256.
+
+No sampled pose leaves either image. Centerline horizontal ranges are 68.8–115.3
+pixels in the left eye and 37.9–94.3 in the right; both vertical ranges are
+18.4–96.6 pixels. The minimum capsule margin to an image-frustum side plane is
+3.610 mm in each eye. This is a geometric camera margin, not tissue clearance.
+
+The probe does not run physics or render images. It does not test tissue
+occlusion, recognizable pixel detail, visibility under physical deviations or
+feedback observability. Intermediate unsampled phases are not certified. Actual
+current-camera extraction images still need inspection before a student run.
+
+Reproduce from the repository root without GPU access:
+
+```bash
+CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PXR_WORK_THREAD_LIMIT=1 \
+  .venv/bin/python scripts/check_extraction_camera_coverage.py \
+  --camera-report docs/validation/exit_stereo_guided192_50.json \
+  --plan-report docs/validation/feedback_exit_canonical.json \
+  --output outputs/extraction_camera_coverage.json
+```
