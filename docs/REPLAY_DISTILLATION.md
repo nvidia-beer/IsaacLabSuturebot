@@ -50,7 +50,7 @@ scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.train \
   --student-initial-checkpoint logs/approach_stereo_192/model_final.pt \
   --teacher-guidance 32 64 --action-std 0.01 \
   --replay-distillation --iterations 192 \
-  --output logs/exit_stereo_replay192
+  --output logs/new_exit_stereo_replay192
 ```
 
 Constructor configuration names are `replay_expert_capacity=2048`,
@@ -77,8 +77,25 @@ can span resets, overwrite initial records, or contain failures and timeouts.
 Actual phase coverage and unassisted extraction success must be measured.
 
 Periodic model checkpoints contain weights, optimizer state, guidance metadata,
-and a `replay_distillation` schema marker/configuration/count summary. The large
-replay tensors are **not embedded**. There is currently no replay sidecar, so
+and a `replay_distillation` schema marker/configuration/count summary. New runs
+also save `retained_provenance`: separate expert/recent summaries with sorted
+world and episode identifiers, exact inclusive episode-step intervals, retained
+terminal-step intervals, overwritten-record counts, guidance min/max and capture
+update min/max. Cumulative observed episode endings are reported separately from
+the terminal records still retained after ring overwrite. A terminal record is
+the observation before an action that ended an episode; it may represent success,
+failure or timeout. Episode identifiers advance only on observed `done` flags.
+
+These summaries distinguish a complete retained step sequence from a late fragment
+or several episodes joined by resets. For example, `[[400, 699]]` means that the
+first 400 steps of that episode are absent, even if a terminal record is retained.
+They report episode-step coverage, **not geometric phase coverage or successful
+extraction**. Summary construction reads only CPU provenance arrays, consumes no
+sampling RNG, and changes neither replay selection nor control. Existing active
+`exit_stereo_replay192` checkpoints were created before this reporting addition:
+their aggregate counts cannot retroactively establish exact episode coverage.
+
+The large replay tensors are **not embedded**. There is currently no replay sidecar, so
 full training resume is rejected rather than silently starting with empty
 buffers. Training also rejects a replay checkpoint as the primary resumed
 student when the replay flag is omitted. To start another experiment, explicitly
@@ -90,5 +107,6 @@ need no replay buffers or privileged observations.
 CPU tests use real RSL CNN/MLP models and verify expert early/late label sampling,
 recent-ring overwrite, exact pixel and reset-history preservation, bounded
 labels, teacher immutability, student gradients, schedule progression, input
-isolation, and checkpoint/restart semantics. Their synthetic fixtures verify
+isolation, checkpoint/restart semantics, and exact coverage under wraparound,
+overwritten starts, multiple episodes and gaps. Their synthetic fixtures verify
 implementation behavior, not physical task performance.

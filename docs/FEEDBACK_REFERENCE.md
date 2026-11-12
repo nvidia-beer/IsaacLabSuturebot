@@ -52,6 +52,19 @@ candidate's physical evaluation was externally stopped at 600 wall seconds
 without a final report or trace, so its episode outcomes remain unknown.
 [The fitting and incomplete-evaluation evidence](EXPERIMENTS.md#extraction-bc-candidates-and-an-incomplete-evaluation)
 does not establish learned extraction.
+The 2,000-epoch candidate later completed a canonical test with **0/8 extraction
+successes**: all worlds failed at steps 586–588 after accepted entry and goal-exit
+events, without episode timeouts. Its [completed report](validation/extract_bc2000_canonical.json)
+is separate from the successful geometric-reference demonstrations.
+
+A narrower canonical-reset collection then retained another **16/16 successful
+reference episodes**, with 11,198 transitions and one unique initial state.
+Normalized action noise remained 0.01; all whole-needle clearance bounds were
+positive, 10.516–106.803 µm. The
+[dataset comparison](validation/feedback_extract_dataset_comparison.json)
+distinguishes this repeated-start coverage from the earlier 16 perturbed starts.
+Its new 500- and 2,000-epoch BC fits have zero PPO updates and remain physically untested;
+see [the exact fit and collection provenance](EXPERIMENTS.md#canonical-extraction-dataset-and-untested-bc-fit).
 
 A subsequent physical collection executed independent Gaussian action noise
 with standard deviation 0.02 in normalized servo units. It retained **31/32

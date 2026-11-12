@@ -1,0 +1,637 @@
+{
+  "schema_version": 1,
+  "scope": "Audit of collected physical reference demonstrations, not learned extraction or synthetic physical transitions",
+  "dataset": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/feedback_extract_canonical_noise001.npz",
+  "dataset_sha256": "b8e9b1c3fec826704a379d5bb3b10f28da4ab666ae303a25ea67d13a8133658b",
+  "dataset_bytes": 1990309,
+  "metadata_sha256": "e0637526a65bf6ce660dd9ae82782a7c9b59f9bfff94f2da5410e9dbaeb3dcd1",
+  "analysis_source_sha256": "f042a2ea2106f9b09a4d5dee15267adc0400de8623b8e3c30d3b5b6119a7955f",
+  "source_commit": "4deae34b4ebb051d3b847135da65d341d2922519",
+  "source_hash_matches": {
+    "curriculum.py": true,
+    "clearance.py": true,
+    "reference.py": true,
+    "pretrain.py": true,
+    "terminal_evidence.py": true,
+    "feedback_reference.py": true
+  },
+  "num_envs": 8,
+  "episodes": [
+    {
+      "episode_id": 0,
+      "env_id": 0,
+      "steps": 701,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 4.436389761314215e-05,
+      "accepted_goal_exit_error_m": 1.65066598239525e-05,
+      "first_entry_time_s": 1.0416666666666643,
+      "accepted_goal_exit_time_s": 3.8041666666667506,
+      "entry_events": 2,
+      "exit_events": 2,
+      "extraction_clearance_lower_bound_m": 9.592437507880249e-05,
+      "linear_speed_m_s": 0.00011748811901851143,
+      "angular_speed_rad_s": 0.00875584105488306,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    },
+    {
+      "episode_id": 1,
+      "env_id": 0,
+      "steps": 699,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 3.486035956237179e-05,
+      "accepted_goal_exit_error_m": 1.7234356420899155e-06,
+      "first_entry_time_s": 1.0124999999999977,
+      "accepted_goal_exit_time_s": 3.7708333333334156,
+      "entry_events": 3,
+      "exit_events": 3,
+      "extraction_clearance_lower_bound_m": 0.00010368620816602115,
+      "linear_speed_m_s": 0.0001306186421464758,
+      "angular_speed_rad_s": 0.009033036769398093,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    },
+    {
+      "episode_id": 2,
+      "env_id": 1,
+      "steps": 700,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 4.492451241806162e-05,
+      "accepted_goal_exit_error_m": 4.7153459676023065e-06,
+      "first_entry_time_s": 1.0249999999999977,
+      "accepted_goal_exit_time_s": 3.787500000000083,
+      "entry_events": 2,
+      "exit_events": 2,
+      "extraction_clearance_lower_bound_m": 7.194194043930157e-05,
+      "linear_speed_m_s": 0.00013307551082892917,
+      "angular_speed_rad_s": 0.008475126055121735,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    },
+    {
+      "episode_id": 3,
+      "env_id": 1,
+      "steps": 698,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 5.137363055444614e-05,
+      "accepted_goal_exit_error_m": 2.5826494572749132e-06,
+      "first_entry_time_s": 1.008333333333331,
+      "accepted_goal_exit_time_s": 3.762500000000082,
+      "entry_events": 3,
+      "exit_events": 3,
+      "extraction_clearance_lower_bound_m": 4.3886113267701174e-05,
+      "linear_speed_m_s": 0.0001138012747936691,
+      "angular_speed_rad_s": 0.00844912020241532,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    },
+    {
+      "episode_id": 4,
+      "env_id": 2,
+      "steps": 699,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 3.77025596999016e-05,
+      "accepted_goal_exit_error_m": 6.91307906110219e-06,
+      "first_entry_time_s": 1.008333333333331,
+      "accepted_goal_exit_time_s": 3.7708333333334156,
+      "entry_events": 4,
+      "exit_events": 4,
+      "extraction_clearance_lower_bound_m": 6.822967939998922e-05,
+      "linear_speed_m_s": 0.00012974653740942146,
+      "angular_speed_rad_s": 0.008909394058939497,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    },
+    {
+      "episode_id": 5,
+      "env_id": 2,
+      "steps": 699,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 4.643368644707343e-05,
+      "accepted_goal_exit_error_m": 4.187639262053943e-06,
+      "first_entry_time_s": 1.0249999999999977,
+      "accepted_goal_exit_time_s": 3.7750000000000825,
+      "entry_events": 3,
+      "exit_events": 3,
+      "extraction_clearance_lower_bound_m": 7.979882835416395e-05,
+      "linear_speed_m_s": 0.0001199241294729693,
+      "angular_speed_rad_s": 0.008801951187370193,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    },
+    {
+      "episode_id": 6,
+      "env_id": 3,
+      "steps": 699,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 3.5131101125046264e-05,
+      "accepted_goal_exit_error_m": 6.074663961088101e-06,
+      "first_entry_time_s": 1.0124999999999977,
+      "accepted_goal_exit_time_s": 3.7750000000000825,
+      "entry_events": 4,
+      "exit_events": 4,
+      "extraction_clearance_lower_bound_m": 5.588227024743398e-05,
+      "linear_speed_m_s": 0.00011962545186206311,
+      "angular_speed_rad_s": 0.008679732030486227,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    },
+    {
+      "episode_id": 7,
+      "env_id": 3,
+      "steps": 700,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 5.4398817135982546e-05,
+      "accepted_goal_exit_error_m": 5.083150894879556e-06,
+      "first_entry_time_s": 1.058333333333331,
+      "accepted_goal_exit_time_s": 3.8083333333334175,
+      "entry_events": 2,
+      "exit_events": 2,
+      "extraction_clearance_lower_bound_m": 6.837193015933967e-05,
+      "linear_speed_m_s": 0.00012630458754642982,
+      "angular_speed_rad_s": 0.008908165958252029,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    },
+    {
+      "episode_id": 8,
+      "env_id": 4,
+      "steps": 702,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 5.2472421690613995e-05,
+      "accepted_goal_exit_error_m": 7.496588561695196e-06,
+      "first_entry_time_s": 1.0749999999999975,
+      "accepted_goal_exit_time_s": 3.825000000000085,
+      "entry_events": 3,
+      "exit_events": 3,
+      "extraction_clearance_lower_bound_m": 7.989597954202995e-05,
+      "linear_speed_m_s": 0.00012053959413812655,
+      "angular_speed_rad_s": 0.008607757126101814,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    },
+    {
+      "episode_id": 9,
+      "env_id": 4,
+      "steps": 699,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 5.4450184864021086e-05,
+      "accepted_goal_exit_error_m": 2.543014836853747e-06,
+      "first_entry_time_s": 1.0249999999999977,
+      "accepted_goal_exit_time_s": 3.7750000000000825,
+      "entry_events": 3,
+      "exit_events": 3,
+      "extraction_clearance_lower_bound_m": 0.00010680292167556215,
+      "linear_speed_m_s": 0.00012663179455246323,
+      "angular_speed_rad_s": 0.008737238371869563,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    },
+    {
+      "episode_id": 10,
+      "env_id": 5,
+      "steps": 699,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 4.8514526726119674e-05,
+      "accepted_goal_exit_error_m": 1.8401845722449377e-05,
+      "first_entry_time_s": 1.008333333333331,
+      "accepted_goal_exit_time_s": 3.7708333333334156,
+      "entry_events": 3,
+      "exit_events": 3,
+      "extraction_clearance_lower_bound_m": 2.260348299328773e-05,
+      "linear_speed_m_s": 0.00011528720721466715,
+      "angular_speed_rad_s": 0.009076902918122451,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    },
+    {
+      "episode_id": 11,
+      "env_id": 5,
+      "steps": 700,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 5.23777071199903e-05,
+      "accepted_goal_exit_error_m": 3.298930801389978e-05,
+      "first_entry_time_s": 1.0416666666666643,
+      "accepted_goal_exit_time_s": 3.8041666666667506,
+      "entry_events": 3,
+      "exit_events": 3,
+      "extraction_clearance_lower_bound_m": 8.880785945058221e-05,
+      "linear_speed_m_s": 0.0001277844211224896,
+      "angular_speed_rad_s": 0.008813237760909249,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    },
+    {
+      "episode_id": 12,
+      "env_id": 6,
+      "steps": 702,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 5.46486609428151e-05,
+      "accepted_goal_exit_error_m": 3.354058813949094e-05,
+      "first_entry_time_s": 1.058333333333331,
+      "accepted_goal_exit_time_s": 3.820833333333418,
+      "entry_events": 3,
+      "exit_events": 3,
+      "extraction_clearance_lower_bound_m": 4.3817564268814004e-05,
+      "linear_speed_m_s": 0.00012425366615778494,
+      "angular_speed_rad_s": 0.008749689154784517,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    },
+    {
+      "episode_id": 13,
+      "env_id": 6,
+      "steps": 701,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 5.634239106347464e-05,
+      "accepted_goal_exit_error_m": 2.728400518600782e-05,
+      "first_entry_time_s": 1.058333333333331,
+      "accepted_goal_exit_time_s": 3.820833333333418,
+      "entry_events": 3,
+      "exit_events": 3,
+      "extraction_clearance_lower_bound_m": 3.859890503313508e-05,
+      "linear_speed_m_s": 0.00011937748601378513,
+      "angular_speed_rad_s": 0.008607535449376499,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    },
+    {
+      "episode_id": 14,
+      "env_id": 7,
+      "steps": 700,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 5.183549117491755e-05,
+      "accepted_goal_exit_error_m": 4.018313015650233e-05,
+      "first_entry_time_s": 1.0416666666666643,
+      "accepted_goal_exit_time_s": 3.8041666666667506,
+      "entry_events": 3,
+      "exit_events": 3,
+      "extraction_clearance_lower_bound_m": 1.0516305233276885e-05,
+      "linear_speed_m_s": 0.0001390515382658337,
+      "angular_speed_rad_s": 0.008687340492582503,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    },
+    {
+      "episode_id": 15,
+      "env_id": 7,
+      "steps": 700,
+      "initial_pose_xyzw_reconstructed": [
+        0.02948229782283306,
+        -0.038583840578794486,
+        0.01561636966885013,
+        -0.07105237245559692,
+        0.6907566785812378,
+        -0.07047642767429352,
+        0.7161284685134888
+      ],
+      "reset_offset_m_reconstructed": [
+        -1.528887121071687e-10,
+        2.237992811904288e-09,
+        -8.75229819174983e-11
+      ],
+      "reset_offset_norm_m": 2.2449158239873453e-09,
+      "seeded_reset_reconstruction_max_error_m": 2.237992811904288e-09,
+      "first_entry_error_m": 4.7572897564033925e-05,
+      "accepted_goal_exit_error_m": 1.2038710719275592e-05,
+      "first_entry_time_s": 1.0416666666666643,
+      "accepted_goal_exit_time_s": 3.8041666666667506,
+      "entry_events": 3,
+      "exit_events": 3,
+      "extraction_clearance_lower_bound_m": 1.7714277129842583e-05,
+      "linear_speed_m_s": 0.0001249453277053476,
+      "angular_speed_rad_s": 0.008648800851756887,
+      "engaged_track_length_m": 0.0,
+      "status": "outside"
+    }
+  ],
+  "successful_episodes": 16,
+  "transitions": 11198,
+  "vector_steps": 1403,
+  "wall_seconds": 213.2456617639982,
+  "seed": 42,
+  "unique_initial_poses": 1,
+  "reset_distribution": "Canonical reset; zero translation and orientation noise; repeated execution of the same initial pose",
+  "initial_position_reconstruction": "0.01 * teacher state columns0:3 + undeformed entry_position_m; float32 feature precision",
+  "array_contracts_verified": [
+    "finite states/rewards/returns",
+    "finite bounded clean labels and executed commands",
+    "exact episode boundaries and per-world identity",
+    "zero reset action history",
+    "subsequent history equals actual previous executed command",
+    "discounted returns match physical rewards",
+    "sidecar equals embedded metadata"
+  ],
+  "noise": {
+    "normalized_standard_deviation_requested": 0.01,
+    "seed": 42,
+    "generator": "PCG64",
+    "exact_executed_action_reproduction": true,
+    "reconstruction_semantics": "Draw six Gaussian components for all eight worlds every vector step, including inactive worlds, then select stored active rows and clip clean labels plus noise to [-1,1] as float32",
+    "execution_minus_label_mean_per_axis": [
+      -9.168392352876253e-06,
+      -8.5600613601855e-06,
+      -0.000123072590213269,
+      -3.800223930738866e-05,
+      2.4061886506387964e-05,
+      0.000120645017887
+    ],
+    "execution_minus_label_std_per_axis": [
+      0.010086187161505222,
+      0.010144759900867939,
+      0.009995766915380955,
+      0.010159818455576897,
+      0.009801031090319157,
+      0.009966765530407429
+    ],
+    "executed_components_at_action_limit": 0,
+    "clean_label_components_at_action_limit": 0,
+    "total_action_components": 67188
+  },
+  "ranges": {
+    "steps": {
+      "min": 698,
+      "max": 702
+    },
+    "reset_offset_norm_m": {
+      "min": 2.2449158239873453e-09,
+      "max": 2.2449158239873453e-09
+    },
+    "seeded_reset_reconstruction_max_error_m": {
+      "min": 2.237992811904288e-09,
+      "max": 2.237992811904288e-09
+    },
+    "first_entry_error_m": {
+      "min": 3.486035956237179e-05,
+      "max": 5.634239106347464e-05
+    },
+    "accepted_goal_exit_error_m": {
+      "min": 1.7234356420899155e-06,
+      "max": 4.018313015650233e-05
+    },
+    "first_entry_time_s": {
+      "min": 1.008333333333331,
+      "max": 1.0749999999999975
+    },
+    "accepted_goal_exit_time_s": {
+      "min": 3.762500000000082,
+      "max": 3.825000000000085
+    },
+    "entry_events": {
+      "min": 2,
+      "max": 4
+    },
+    "exit_events": {
+      "min": 2,
+      "max": 4
+    },
+    "extraction_clearance_lower_bound_m": {
+      "min": 1.0516305233276885e-05,
+      "max": 0.00010680292167556215
+    },
+    "linear_speed_m_s": {
+      "min": 0.0001138012747936691,
+      "max": 0.0001390515382658337
+    },
+    "angular_speed_rad_s": {
+      "min": 0.00844912020241532,
+      "max": 0.009076902918122451
+    },
+    "engaged_track_length_m": {
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "camera_observations": false,
+  "limitations": [
+    "One geometry and fixed target pair",
+    "One unique canonical initial pose repeated across sixteen noisy-action episodes; no randomized-start coverage",
+    "No independent full-surface clearance recomputation: only recorded terminal bounds are available",
+    "No learned extraction evaluation is implied by demonstration success or fitting loss"
+  ]
+}

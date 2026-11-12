@@ -1,0 +1,31 @@
+"""Plot measured failed extraction diagnostics; reference bands use recorded demo steps."""
+from pathlib import Path
+import json
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+root=Path('/home/beer/Dev/Robotics/IsaacLabSuturebot')
+analysis=json.loads(Path('/tmp/extract_bc2000_canonical_trace_analysis.json').read_text())
+with np.load(root/'outputs/feedback_extract_reset03_noise001.npz',allow_pickle=False) as z:data={k:z[k] for k in ['states','steps']}
+with np.load(root/'outputs/extract_bc2000_canonical.npz',allow_pickle=False) as z:trace={k:z[k] for k in ['teacher_state','first_episode_mask']}
+mask=trace['first_episode_mask'];step=np.arange(len(mask));seconds=step/60
+fig,axes=plt.subplots(2,2,figsize=(11,7),layout='constrained')
+for ax,key,scale,label in [(axes[0,0],'needle_off_arc_m',1000,'Measured needle off-path distance (mm)'),(axes[0,1],'needle_off_axis_rad',1000,'Measured needle off-axis angle (mrad)')]:
+    ax.plot(seconds,[analysis['waveform'][str(int(s))][key]*scale for s in step],label='BC2000 actual first episodes, mean')
+    ax.set_ylabel(label)
+axes[0,0].axhline(.1,color='tab:red',linestyle='--',label='Feedback position recovery stop threshold')
+for ax,column,scale,label in [(axes[1,0],40,10,'Current tissue deformation (mm)'),(axes[1,1],41,.1,'Historical maximum interface force (N)')]:
+    mean=np.array([trace['teacher_state'][s,mask[s],column].mean()*scale for s in step])
+    ax.plot(seconds,mean,label='BC2000 actual first episodes, mean')
+    ds=np.unique(data['steps']);lo=[];hi=[]
+    for s in ds:
+        values=data['states'][data['steps']==s,column]*scale
+        lower,upper=np.percentile(values,[5,95]);lo.append(lower);hi.append(upper)
+    ax.fill_between(ds/60,lo,hi,color='tab:green',alpha=.35,label='Training demonstrations, 5–95% by episode time')
+    ax.set_ylabel(label)
+for ax in axes.flat:
+    ax.set_xlabel('Pre-action episode time (s)');ax.grid(alpha=.25);ax.legend(fontsize=7)
+fig.suptitle('Learned BC2000 extraction: accepted entry/exit, then late path deviation\n8 task failures at steps 586–588; no exact solver failure reason recorded',fontsize=11)
+fig.savefig('/tmp/extract_bc2000_canonical_diagnostics.png',dpi=160)
+plt.close(fig)

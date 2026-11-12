@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections import defaultdict
 
 import torch
 from tensordict import TensorDict
@@ -26,6 +27,17 @@ def encode_rendered_pixels(pixels):
             "Replay images must roundtrip exactly through uint8/255; arbitrary float images are unsupported"
         )
     return encoded.cpu()
+
+
+def _inclusive_intervals(values):
+    """Compress exact integer coverage without filling gaps or merging episodes."""
+    intervals = []
+    for value in sorted(set(values)):
+        if intervals and value == intervals[-1][1] + 1:
+            intervals[-1][1] = value
+        else:
+            intervals.append([value, value])
+    return intervals
 
 
 class TransitionRing:
@@ -73,6 +85,62 @@ class TransitionRing:
     @property
     def allocated_bytes(self):
         return sum(value.numel() * value.element_size() for value in self.tensors.values())
+
+    def provenance_summary(self):
+        """Summarize retained records only, without reading images or changing RNG.
+
+        Episode identifiers and steps describe pre-action observations. A done
+        flag belongs to the action following that observation; it does not
+        distinguish success, failure or timeout. Ring overwrite can remove an
+        episode's beginning or its terminal record.
+        """
+        summary = {
+            "retained_records": self.size,
+            "records_seen": self.total_seen,
+            "overwritten_records": self.total_seen - self.size,
+            "transition_id_range_inclusive": None,
+            "teacher_fraction_range": None,
+            "capture_update_range_inclusive": None,
+            "retained_done_records": 0,
+            "worlds": [],
+        }
+        if not self.size:
+            return summary
+        # Partly filled rings occupy [0:size]; full rings occupy every slot,
+        # irrespective of the cursor. Only small CPU provenance arrays are read.
+        keys = ("transition_id", "env_id", "episode_id", "episode_step", "done", "teacher_fraction", "update_index")
+        columns = {key: self.tensors[key][: self.size].tolist() for key in keys}
+        for key, output in (
+            ("transition_id", "transition_id_range_inclusive"),
+            ("teacher_fraction", "teacher_fraction_range"),
+            ("update_index", "capture_update_range_inclusive"),
+        ):
+            summary[output] = [min(columns[key]), max(columns[key])]
+        grouped = defaultdict(lambda: defaultdict(list))
+        for world, episode, step, done in zip(
+            columns["env_id"], columns["episode_id"], columns["episode_step"], columns["done"], strict=True
+        ):
+            grouped[world][episode].append((step, done))
+        for world, episodes in sorted(grouped.items()):
+            world_summary = {"env_id": world, "retained_records": 0, "retained_done_records": 0, "episodes": []}
+            for episode, records in sorted(episodes.items()):
+                steps, dones = zip(*records, strict=True)
+                done_steps = [step for step, done in records if done]
+                world_summary["episodes"].append(
+                    {
+                        "episode_id": episode,
+                        "retained_records": len(records),
+                        "unique_episode_steps": len(set(steps)),
+                        "episode_step_intervals_inclusive": _inclusive_intervals(steps),
+                        "done_step_intervals_inclusive": _inclusive_intervals(done_steps),
+                        "retained_done_records": sum(dones),
+                    }
+                )
+                world_summary["retained_records"] += len(records)
+                world_summary["retained_done_records"] += sum(dones)
+            summary["worlds"].append(world_summary)
+            summary["retained_done_records"] += world_summary["retained_done_records"]
+        return summary
 
 
 class ReplayTeacherDistillation(BoundedTeacherDistillation):
@@ -270,6 +338,16 @@ class ReplayTeacherDistillation(BoundedTeacherDistillation):
             "recent_records": self.recent_replay.size,
             "captured_world_transitions": self.captured_transitions,
             "sampled_batches": self.sampled_batches,
+            "retained_provenance": {
+                "schema_version": 1,
+                "scope": "exact retained episode-step coverage; not geometric phase or task-success evidence",
+                "episode_numbering": "zero-based per world, advanced only by observed done flags",
+                "done_semantics": "completed action ended an episode; includes success, failure and timeout",
+                "expert": self.expert_replay.provenance_summary(),
+                "recent": self.recent_replay.provenance_summary(),
+                "observed_done_count_by_world": self._episode_ids.tolist(),
+                "next_episode_step_by_world": self._episode_steps.tolist(),
+            },
             "allocated_cpu_bytes": self.expert_replay.allocated_bytes + self.recent_replay.allocated_bytes,
             "expert_sample_fraction": 0.5,
             "buffers_embedded": False,

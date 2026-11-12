@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scope": "Canonical feedback extraction dataset audit, with comparison to perturbed resets; no learned-extraction claim",
+  "source_commit": "4deae34b4ebb051d3b847135da65d341d2922519",
+  "dataset": {
+    "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/feedback_extract_canonical_noise001.npz",
+    "sha256": "b8e9b1c3fec826704a379d5bb3b10f28da4ab666ae303a25ea67d13a8133658b",
+    "bytes": 1990309,
+    "tracked_in_git": false
+  },
+  "task_reference_source_sha256": {
+    "curriculum.py": "9d9d01e745b1017e233acad8d16862f54775a13e0074070f0ae4153280fe0a59",
+    "clearance.py": "11fd480c8df4979bba35214d008814b41581f335d91cd59b04e14f44c22f0b13",
+    "reference.py": "c3077cf575229f7162531562dc98742c2fe5ef3a4e12e98be2a487c84e11219b",
+    "pretrain.py": "ded607bddf382f3b2e234190eabe9836baff2e6b126a6edd9e7d8f3da4e15a73",
+    "terminal_evidence.py": "d3fe5c1726a41857543037533f851bce153a67129ef7c440fa75fe56c24493ca",
+    "feedback_reference.py": "4b7f888a101a8203060ec77c2f72af3d10f1ec4f2095859e34e9746d070c284c"
+  },
+  "artifacts": {
+    "feedback_extract_canonical_noise001_collection.json": {
+      "sha256": "e0637526a65bf6ce660dd9ae82782a7c9b59f9bfff94f2da5410e9dbaeb3dcd1",
+      "bytes": 60431
+    },
+    "feedback_extract_canonical_noise001_console.txt": {
+      "sha256": "15e88859cf9ae3416b535fc5ba85b05e7da20e1599c479aeb8096401363cdc00",
+      "bytes": 424
+    },
+    "feedback_extract_canonical_noise001_analysis.json": {
+      "sha256": "429e32c2076862a91867e2a171670b13652bf82d860a6b8730dbf057b08a4a98",
+      "bytes": 21742
+    },
+    "analyze_feedback_extract_canonical_dataset.py.txt": {
+      "sha256": "f042a2ea2106f9b09a4d5dee15267adc0400de8623b8e3c30d3b5b6119a7955f",
+      "bytes": 8769
+    },
+    "feedback_extract_dataset_comparison.json": {
+      "sha256": "394d2d8fc17ee67b9f5350ba05ea63cf4287c4ad45cc960e3917c1c9a9f0df42",
+      "bytes": 5156
+    }
+  },
+  "analysis_command": "CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python docs/validation/analyze_feedback_extract_canonical_dataset.py.txt --dataset /home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/feedback_extract_canonical_noise001.npz --repo /home/beer/Dev/Robotics/IsaacLabSuturebot --commit 4deae34 --output docs/validation/feedback_extract_canonical_noise001_analysis.json"
+}

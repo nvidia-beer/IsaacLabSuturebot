@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only CPU checkpoint identity and replay bookkeeping; no physical success claim",
+  "artifacts": {
+    "audit_replay_checkpoint.py.txt": {
+      "sha256": "e7ba029eb35af1c76426d6049065f13673c216023409174748c06e546080ec74",
+      "bytes": 8101
+    },
+    "exit_stereo_replay192_model0_cpu_audit.json": {
+      "sha256": "8a2b7e2e5722c0e193df91b5e02220d2e4abc839b9628eb22a19f24f42a61f52",
+      "bytes": 7437
+    },
+    "exit_stereo_replay192_model50_cpu_audit.json": {
+      "sha256": "799ada12a452b25ba4adfa86ff267bfbdbfef8607f6d4be525276f5c82ae7662",
+      "bytes": 7477
+    }
+  },
+  "comparison": {
+    "replay_initial_student": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/exit_stereo_guided192/model_50.pt",
+    "replay_initial_student_sha256": "5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f",
+    "earlier_guided_run_metadata": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/exit_stereo_guided192/run.json",
+    "earlier_guided_run_metadata_sha256": "3145cb28d6098076ebf05cd7770dabf384053c49214e9160fd7ca7baa27d3a63",
+    "earlier_guided_initial_student": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/approach_stereo_192/model_final.pt",
+    "limitation": "This run initializes the student from the already-passing exit model_50. The earlier guided192 run initialized from the approach student. Replay also changes minibatch/update organization, so any later outcome difference cannot isolate a causal replay effect."
+  },
+  "reproduce": "CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python docs/validation/audit_replay_checkpoint.py.txt --checkpoint logs/exit_stereo_replay192_from50/model_50.pt --output outputs/replay_model50_cpu_audit.json"
+}

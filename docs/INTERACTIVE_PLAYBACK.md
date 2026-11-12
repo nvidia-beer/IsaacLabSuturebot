@@ -5,6 +5,18 @@ MuJoCo/FEM physics as training and evaluation. It opens a separate native Newton
 OpenGL viewport showing the mirrored tissue surface and needle. This command is
 for inspection and writes no evaluation report or success claim.
 
+The desktop smoke test on NVIDIA GB10 completed 30 policy-controlled steps in
+one physical world, exited normally, and displayed the pink FEM wound and curved
+needle. It took 16.90 seconds including startup and screenshot capture; this is
+not a throughput benchmark. The displayed frame below comes from the selected
+exit student's `model_50.pt`, with no teacher guidance. These 0.5 simulated
+seconds validate the viewport path, not completion of a suturing episode.
+The [evidence manifest](validation/exit_student_native_viewport.json) records
+checkpoint/source hashes, the [run log](validation/exit_student_native_viewport.log),
+and the reproduction command.
+
+![Native Newton viewport after 30 student-controlled physical steps](media/exit_student_native_viewport.png)
+
 From a local desktop terminal with a working `DISPLAY`:
 
 ```bash
@@ -64,6 +76,10 @@ on failures. The playback viewer retains Newton 1.8's native image-logger
 callback instead of Isaac Lab's incompatible optional streaming-panel patch;
 this override is local to playback. A native viewport update failure aborts
 inspection instead of silently producing a black screenshot. The CPU tests do
-not open an OpenGL window. Actual desktop and GPU playback
-must be checked on the target display before treating GUI support as validated.
+not open an OpenGL window. After this compatibility fix, the full CPU suite
+passed 562 tests and 224 subtests; two GPU/integration tests were deselected.
+The earlier smoke produced a black viewport because of that callback mismatch
+and is recorded as a failed attempt in the manifest. Only the corrected desktop
+smoke above is working-GUI evidence. Other display configurations and multiple
+interactive worlds have not been validated.
 For headless inspection, continue using formal evaluation's `--video` option.

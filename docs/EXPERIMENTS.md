@@ -153,6 +153,93 @@ that the longer fit completes extraction. Its
 preserve these distinctions. Neither fitting loss nor the incomplete evaluation
 establishes learned extraction.
 
+The **2,000-epoch candidate subsequently completed a canonical evaluation with
+0/8 extraction successes**. All eight worlds failed the task at steps 586–588;
+none reached the 16-second episode timeout. This run used zero reset noise and
+seed 123, so it is distinct from the incomplete 500-epoch evaluation with
+0.3 mm reset bounds. All eight accepted the entry and goal-exit events before
+failure, with errors 48.827–49.020 µm and 47.997–48.463 µm respectively. Those tip
+events did not certify complete needle extraction.
+
+The [completed report](validation/extract_bc2000_canonical.json),
+[console log](validation/extract_bc2000_canonical_console.txt) and
+[artifact manifest](validation/extract_bc2000_canonical_artifacts.json)
+identify the exact zero-PPO checkpoint and 4,694 first-episode transitions.
+The final JSON reports 236.58 wall seconds; the last in-loop progress line reports
+234.22 seconds before final cleanup/trace writing, and the coordinating execution
+wrapper reported 241.23 seconds. The numerical trace remains in local `outputs/`
+with its SHA-256 archived. Task failures are recorded, but the report does not
+retain per-world textual solver failure reasons; no specific physical root cause
+is inferred from those flags. Learned full extraction remains unachieved by
+these candidates despite lower offline fitting error. The selected validated
+entry/exit policies are unchanged.
+
+The [independent trace audit](validation/extract_bc2000_canonical_trace_analysis.json)
+locates accepted entry at step 56 and goal exit at step 224 in all eight worlds.
+Mean measured displacement from the planned arc grows from 0.125 mm at pre-action
+step 500 to 3.00 mm at 550 and 8.96 mm at 585. In contrast, action MSE on the
+recorded demonstrations stays around 0.000053–0.000064 over steps 500–699; there
+is no corresponding late spike in offline fitting error. The learned rollout's
+historical force feature reaches 0.370 N and current deformation reaches 6.69 mm,
+versus 0.00345 N and 0.184 mm in the demonstrations. All four saved observation
+normalizer buffers exactly match a fresh update on the fitting dataset, so this
+audit finds no normalization-statistics drift.
+
+CPU counterfactual replacements of the force/deformation inputs have negligible
+effect through step 500 and partially reduce command error later. They do not
+establish what first caused the path departure. Actual trace poses are world
+coordinates; demonstration world positions reconstructed with the rest entry
+point are only approximate because material entry points move. The
+[analysis provenance](validation/extract_bc2000_trace_analysis_artifacts.json)
+preserves those limits and the exact scripts.
+
+![Actual BC2000 extraction path departure and diagnostic state ranges](media/extract_bc2000_canonical_diagnostics.png)
+
+### Canonical extraction dataset and untested BC fit
+
+A narrower collection used zero reset noise, retaining **16/16 successful
+feedback-reference episodes**, 11,198 transitions and 1,403 vector steps. All
+episodes share **one unique full initial state**; independent 0.01-standard-deviation
+action noise supplies physical trajectory variation. Completion took 698–702
+steps, with positive whole-needle clearance bounds of 10.516–106.803 µm, zero
+engagement, entry errors of 34.860–56.342 µm and goal-exit errors of
+1.723–40.183 µm. Collection took 213.25 s. The
+[raw metadata](validation/feedback_extract_canonical_noise001_collection.json),
+[audit](validation/feedback_extract_canonical_noise001_analysis.json) and
+[manifest](validation/feedback_extract_canonical_noise001_artifacts.json)
+record source commit `4deae34` and the exact dataset hash.
+
+The [comparison with perturbed starts](validation/feedback_extract_dataset_comparison.json)
+confirms matching physics/controller/task implementation hashes, exact seeded
+executed-action reconstruction and valid episode histories in both collections.
+The canonical dataset removes initial-pose diversity; it does not establish
+randomized-start recovery. Both long extraction datasets give about 31% of total
+transition weight to the first 30 steps under the existing ×10 actor weighting.
+
+`logs/extract_bc_canonical500/model_final.pt` is a **new, physically untested
+500-epoch BC initializer**, not a selected validated policy. It has zero PPO
+updates and uses the same action-history mask, ×10 initial weighting, velocity
+dropout 0.5 and initial action standard deviation 0.05. Full-dataset action MSE
+is 0.0000506838, first-30-step MSE 0.0000620726 and remaining-step MSE 0.0000501738.
+The [fit metadata](validation/extract_bc_canonical500_fit.json) and
+[checkpoint/log hashes](validation/extract_bc_canonical500_fit_artifacts.json)
+identify SHA-256 `72615328694245144d8de62eb404c4eb6ab395bc9933d67639661922c72734d2`.
+The fit took 125.85 s internally while a separate GPU training job was active;
+this timing is not a clean cross-run throughput comparison. Physical evaluation
+is required before attributing extraction success to the checkpoint.
+
+A separate 2,000-epoch fit of that same canonical dataset is also **physically
+untested**, with zero PPO updates. Its overall action MSE is 0.0000353981,
+first-30-step MSE 0.0000537394 and remaining-step MSE 0.0000345767. The
+[raw fit metadata](validation/extract_bc_canonical2000_fit.json) and
+[compact checkpoint audit](validation/extract_bc_canonical2000_fit_artifacts.json)
+identify `logs/extract_bc_canonical2000/model_final.pt`, SHA-256
+`96a7d7def0685a6cc3b8583a845ae858fc281d086f66d68b53059e6394eacfbc`.
+The checkpoint contains finite actor/critic weights and metadata matching the
+saved fit. It is not selected as a validated extraction policy. Internal fit time
+was 512.02 s, with a 514.11 s coordinator-reported wrapper time, again overlapping
+GPU replay training. Lower offline loss does not establish physical completion.
+
 ## Stereo approach student
 
 `logs/approach_stereo_192/model_final.pt` completed 128 distillation updates
@@ -451,6 +538,34 @@ CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
   --geometry-report outputs/feedback_exit_canonical.json \
   --output outputs/exit_stereo_guided192_final_trace_analysis.json
 ```
+
+## Replay continuation: saved-checkpoint audit only
+
+`logs/exit_stereo_replay192_from50/model_50.pt` contains **51 new distillation
+updates and 13,056 captured physical transitions**. The
+[CPU payload audit](validation/exit_stereo_replay192_model50_cpu_audit.json)
+checks all 13 teacher state tensors and buffers against the primary frozen32
+teacher: they are bit-identical. Twelve student CNN/MLP tensors changed from
+the selected initial exit student. The last executed rollout used teacher
+coefficient 0.71875; the saved coefficient for the next rollout is 0.703125.
+These checks establish checkpoint identity and training bookkeeping, not
+unassisted physical success.
+
+The saved payload reports 2,048 expert and 2,048 recent records, 1,632 sampled
+minibatches, and an expert ring frozen after assistance first fell below one.
+The exact schedule captured 33 teacher-only rollouts because update 32 still
+used coefficient one. Each ring retains 256 vector steps across eight worlds.
+The checkpoint omits replay buffers and per-episode provenance, so actual
+phase coverage cannot be certified from it and full training resume is not
+supported. The [initial model audit](validation/exit_stereo_replay192_model0_cpu_audit.json)
+and [audit manifest](validation/exit_stereo_replay192_cpu_audit_artifacts.json)
+preserve the earlier snapshot and reproduction source.
+
+This continuation starts from the **already-passing exit student**, whereas
+the earlier guided192 run started from the approach student. Replay also
+changes minibatch and optimizer-update organization. Any later difference in
+outcome cannot isolate a causal effect of replay, and low training loss alone
+does not establish task completion.
 
 ## Earlier PPO configuration and slow rollout
 

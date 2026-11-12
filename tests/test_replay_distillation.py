@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -109,6 +110,136 @@ def test_ring_capacity_wrap_and_large_batch_keep_only_actual_latest_records():
     assert set(ring.tensors["id"].tolist()) == {5, 6, 7, 8}
 
 
+def provenance_records(rows, start=0):
+    """Rows contain world, episode, pre-action step, done, guidance and update."""
+    worlds, episodes, steps, dones, guidance, updates = zip(*rows, strict=True)
+    return {
+        "labels": torch.zeros(len(rows), 6),
+        "transition_id": torch.arange(start, start + len(rows)),
+        "env_id": torch.tensor(worlds),
+        "episode_id": torch.tensor(episodes),
+        "episode_step": torch.tensor(steps),
+        "done": torch.tensor(dones, dtype=torch.bool),
+        "teacher_fraction": torch.tensor(guidance, dtype=torch.float32),
+        "update_index": torch.tensor(updates),
+    }
+
+
+def test_empty_provenance_summary_has_no_uninitialized_ranges_or_allocation():
+    ring = TransitionRing(8192)
+    summary = ring.provenance_summary()
+    assert summary == {
+        "retained_records": 0,
+        "records_seen": 0,
+        "overwritten_records": 0,
+        "transition_id_range_inclusive": None,
+        "teacher_fraction_range": None,
+        "capture_update_range_inclusive": None,
+        "retained_done_records": 0,
+        "worlds": [],
+    }
+    assert ring.allocated_bytes == 0
+
+
+def test_provenance_wraparound_preserves_episode_boundaries_and_missing_beginnings():
+    ring = TransitionRing(7)
+    rows = [
+        (0, 0, 0, False, 1, 0),
+        (1, 0, 0, False, 1, 0),
+        (0, 0, 1, True, 1, 0),
+        (1, 0, 1, False, 1, 0),
+        (0, 1, 0, False, 1, 1),
+        (1, 0, 2, True, 1, 1),
+        (0, 1, 1, False, 1, 1),
+        (1, 1, 0, False, 1, 1),
+        (0, 1, 2, True, 0.5, 2),
+        (1, 1, 1, False, 0.5, 2),
+        (0, 2, 0, False, 0, 2),
+        (1, 1, 2, True, 0, 2),
+    ]
+    ring.append(provenance_records(rows[:8]))  # Larger than capacity, then wraps again.
+    ring.append(provenance_records(rows[8:], start=8))
+    before = {key: value.clone() for key, value in ring.tensors.items()}
+    summary = ring.provenance_summary()
+    assert summary["retained_records"] == 7
+    assert summary["records_seen"] == 12 and summary["overwritten_records"] == 5
+    assert summary["transition_id_range_inclusive"] == [5, 11]
+    assert summary["teacher_fraction_range"] == [0, 1]
+    assert summary["capture_update_range_inclusive"] == [1, 2]
+    assert summary["retained_done_records"] == 3
+    first, second = summary["worlds"]
+    assert (first["env_id"], first["retained_records"], first["retained_done_records"]) == (0, 3, 1)
+    assert (second["env_id"], second["retained_records"], second["retained_done_records"]) == (1, 4, 2)
+    assert first["episodes"] == [
+        {
+            "episode_id": 1,
+            "retained_records": 2,
+            "unique_episode_steps": 2,
+            "episode_step_intervals_inclusive": [[1, 2]],  # Step zero was overwritten.
+            "done_step_intervals_inclusive": [[2, 2]],
+            "retained_done_records": 1,
+        },
+        {
+            "episode_id": 2,
+            "retained_records": 1,
+            "unique_episode_steps": 1,
+            "episode_step_intervals_inclusive": [[0, 0]],
+            "done_step_intervals_inclusive": [],  # No completion may be inferred.
+            "retained_done_records": 0,
+        },
+    ]
+    assert [episode["episode_step_intervals_inclusive"] for episode in second["episodes"]] == [[[2, 2]], [[0, 2]]]
+    assert ring.provenance_summary() == summary  # Pure, deterministic and JSON serializable.
+    json.dumps(summary, allow_nan=False)
+    for key, value in before.items():
+        assert torch.equal(ring.tensors[key], value)
+    # Physical ring layout is not chronology; a differently laid-out ring must
+    # report identical retained coverage, apart from its independently seen count.
+    reordered = TransitionRing(7)
+    actual_retained = {key: torch.flip(value, dims=(0,)) for key, value in ring.tensors.items()}
+    reordered.append(actual_retained)
+    other = reordered.provenance_summary()
+    for key in ("records_seen", "overwritten_records"):
+        other[key] = summary[key]
+    assert other == summary
+
+
+def test_provenance_intervals_do_not_fill_gaps_or_count_duplicates_as_coverage():
+    ring = TransitionRing(9)
+    rows = [(3, 8, step, False, 0.5, 12) for step in (7, 2, 0, 3, 2)]
+    ring.append(provenance_records(rows))
+    summary = ring.provenance_summary()
+    assert summary["retained_records"] == 5  # Uninitialized slots never enter the summary.
+    episode = summary["worlds"][0]["episodes"][0]
+    assert episode["episode_id"] == 8 and episode["retained_records"] == 5
+    assert episode["unique_episode_steps"] == 4
+    assert episode["episode_step_intervals_inclusive"] == [[0, 0], [2, 3], [7, 7]]
+    assert episode["done_step_intervals_inclusive"] == []
+
+
+def test_8192_capacity_does_not_falsely_certify_a_complete_700_step_episode():
+    ring = TransitionRing(8192)
+    rows = [
+        (world, step // 700, step % 700, step % 700 == 699, 1, step // 32) for step in range(2048) for world in range(8)
+    ]
+    ring.append(provenance_records(rows))
+    summary = ring.provenance_summary()
+    assert summary["retained_records"] == 8192
+    assert summary["capture_update_range_inclusive"] == [32, 63]
+    assert summary["retained_done_records"] == 8
+    for world in summary["worlds"]:
+        assert world["retained_records"] == 1024
+        assert [episode["episode_id"] for episode in world["episodes"]] == [1, 2]
+        assert [episode["episode_step_intervals_inclusive"] for episode in world["episodes"]] == [
+            [[324, 699]],
+            [[0, 647]],
+        ]
+        # More than 700 retained observations per world, but no single complete
+        # 700-step episode: one beginning and the other ending are absent.
+        assert world["episodes"][0]["done_step_intervals_inclusive"] == [[699, 699]]
+        assert world["episodes"][1]["done_step_intervals_inclusive"] == []
+
+
 @pytest.mark.parametrize("inputs", ["stereo", "stereo-command"])
 def test_actual_rsl_updates_retain_expert_trajectory_and_train_only_student(inputs):
     runner = make_runner(inputs)
@@ -170,6 +301,20 @@ def test_actual_rsl_updates_retain_expert_trajectory_and_train_only_student(inpu
     assert metadata["captured_world_transitions"] == 24
     assert metadata["teacher_weights_sha256"] and len(metadata["teacher_weights_sha256"]) == 64
     assert metadata["expert_sample_fraction"] == 0.5 and metadata["buffers_embedded"] is False
+    coverage = metadata["retained_provenance"]
+    assert coverage["observed_done_count_by_world"] == [1, 1]
+    assert coverage["next_episode_step_by_world"] == [10, 8]
+    assert coverage["expert"]["teacher_fraction_range"] == [1, 1]
+    assert coverage["expert"]["capture_update_range_inclusive"] == [0, 1]
+    assert coverage["expert"]["retained_done_records"] == 2
+    assert coverage["recent"]["teacher_fraction_range"] == [0.5, 0.5]
+    assert coverage["recent"]["capture_update_range_inclusive"] == [2, 2]
+    assert coverage["recent"]["retained_done_records"] == 0
+    assert coverage["recent"]["worlds"][0]["episodes"][0]["episode_step_intervals_inclusive"] == [[6, 9]]
+    generator_before = algorithm.replay_generator.get_state().clone()
+    assert metadata == algorithm.replay_metadata()
+    assert torch.equal(generator_before, algorithm.replay_generator.get_state())
+    json.dumps(metadata, allow_nan=False)  # No tensors or images embedded in the summary.
     assert "teacher_state" not in algorithm.expert_replay.tensors
     assert algorithm.expert_replay.tensors["stereo_rgb"].dtype == torch.uint8
     inference = observations(12)

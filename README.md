@@ -46,6 +46,10 @@ Blank and swapped-eye evaluations each produced 0/8 successes, demonstrating
 image and eye-order sensitivity in this fixed scene. These identical-start
 trials do not establish metric depth estimation or generalization. The
 extraction video uses a geometric reference.
+Learned full-needle extraction remains unsuccessful: the 2,000-epoch state
+initializer completed entry/exit but failed all eight canonical extraction
+trials at steps 586–588. Its [physical trace analysis](docs/validation/extract_bc2000_canonical_trace_analysis.json)
+shows late path deviation; it is not a selected successful policy.
 Separate [translation-reset tests](docs/RESET_VARIATION.md) gave the selected
 stereo policy 8/8 successes at 0.1 mm per-axis variation and 5/8 at 0.3 mm.
 The state teacher achieved 2/8 at the matched 0.3 mm starts. These small tests
@@ -67,6 +71,16 @@ xdg-open docs/media/approach_stereo_evaluation.mp4
 # Geometric reference, not a learned policy: full needle extraction in eight scenes.
 xdg-open docs/media/reference_extraction_certified.mp4
 ```
+
+For a live single-world viewport from a desktop terminal:
+
+```bash
+uv run --locked --extra isaaclab suturebot-play --checkpoint logs/exit_stereo_guided192/model_50.pt
+```
+
+The [interactive playback guide](docs/INTERACTIVE_PLAYBACK.md) includes the tested
+viewport screenshot, controls, and display limitations. Formal training and
+evaluation use eight independent worlds.
 
 The [learned entry/exit clip](docs/media/exit_stereo_guided192_50.mp4) shows the
 selected image-only policy acting without teacher assistance. Its

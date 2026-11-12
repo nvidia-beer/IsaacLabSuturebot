@@ -1,0 +1,70 @@
+Private CUDA MPS pipe: /tmp/isaaclab-suturebot-mps.DvBNXNsI/pipe
+Warp 1.17.0 initialized:
+   CUDA Toolkit 13.0, Driver 13.0
+   Devices:
+     "cpu"      : "aarch64"
+     "cuda:0"   : "NVIDIA GB10" (120 GiB, sm_121, mempool enabled)
+   Kernel cache:
+     /home/beer/.cache/warp/1.17.0
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 123
+	Physics step-size     : 0.016666666666666666
+	Rendering step-size   : 0.016666666666666666
+	Environment step-size : 0.016666666666666666
+[INFO]: Time taken for scene creation Last: 13.382590 s, Mean: 13.382590 s, Std: 0.000000 s, N: 1
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 8
+	Environment spacing   : 0.25
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+Finalize builder took: Last: 0.111651 s, Mean: 0.111651 s, Std: 0.000000 s, N: 1
+Initialize solver took: Last: 0.001355 s, Mean: 0.001355 s, Std: 0.000000 s, N: 1
+[INFO]: Time taken for simulation start Last: 0.387367 s, Mean: 0.387367 s, Std: 0.000000 s, N: 1
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 actor :  ['policy']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+Actor Model: MLPModel(
+  (obs_normalizer): EmpiricalNormalization()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=43, out_features=256, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=256, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=6, bias=True)
+  )
+)
+Critic Model: MLPModel(
+  (obs_normalizer): EmpiricalNormalization()
+  (mlp): MLP(
+    (0): Linear(in_features=43, out_features=256, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=256, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+{"evaluation_step": 60, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.11356841599626932, "wall_seconds": 22.710129845989286}
+{"evaluation_step": 120, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.19476837100228295, "wall_seconds": 33.02715642399562}
+{"evaluation_step": 180, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.17538671399233863, "wall_seconds": 46.83126676999382}
+{"evaluation_step": 240, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.15872151400253642, "wall_seconds": 57.942016718996456}
+{"evaluation_step": 300, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.17241987500165123, "wall_seconds": 67.60755779799365}
+{"evaluation_step": 360, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.16546097000536975, "wall_seconds": 78.56606870399264}
+{"evaluation_step": 420, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.15865270400536247, "wall_seconds": 88.22953454199887}
+{"evaluation_step": 480, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.18457220400159713, "wall_seconds": 99.98620648599172}
+{"evaluation_step": 540, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.2133082119980827, "wall_seconds": 115.06307674199343}
+{"evaluation_step": 586, "episodes_completed": 4, "successes": 0, "step_wall_seconds": 2.922966454993002, "wall_seconds": 128.63718702699407}
+{"evaluation_step": 587, "episodes_completed": 6, "successes": 0, "step_wall_seconds": 84.15795987800811, "wall_seconds": 212.79578929199488}
+{"evaluation_step": 588, "episodes_completed": 8, "successes": 0, "step_wall_seconds": 21.4245830400032, "wall_seconds": 234.22096223798872}
+{"report": "outputs/extract_bc2000_canonical.json", "controller": "teacher", "stage": "extract", "episodes_completed": 8, "success_rate": 0.0}
+MPS logs: /tmp/isaaclab-suturebot-mps.DvBNXNsI

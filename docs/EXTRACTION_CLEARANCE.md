@@ -167,7 +167,26 @@ is preserved without assuming it caused the wall timeout or was an accepted
 simulation state. See the [experiment and CPU fitting comparison](EXPERIMENTS.md#extraction-bc-candidates-and-an-incomplete-evaluation)
 and [raw incomplete-evaluation evidence](validation/extract_bc_reset03_evaluation_incomplete.json).
 The geometric reference's positive bounds must not be attributed to either
-learned candidate; each requires its own completed physical evaluation.
+learned candidate.
+
+The 2,000-epoch BC candidate then completed a separate canonical evaluation:
+**0/8 full-extraction successes, eight task failures at steps 586–588, no episode
+timeouts**. Every world had accepted entry and goal-exit events, but those events
+were insufficient for the extraction certificate. The
+[completed report](validation/extract_bc2000_canonical.json) and
+[trace/report hashes](validation/extract_bc2000_canonical_artifacts.json)
+retain all 4,694 first-episode transitions. This is a measured failed candidate,
+distinct from the earlier incomplete 500-epoch evaluation. It does not change
+the independently validated learned entry/exit results.
+An [independent trace audit](validation/extract_bc2000_canonical_trace_analysis.json)
+shows growing off-arc motion after accepted exit, with deformation and force
+features far beyond the training demonstrations. The report does not identify
+the exact solver failure cause.
+
+A later canonical-start reference collection again passed 16/16 episodes, but
+has only one unique initial state. Its newly fitted 500- and 2,000-epoch BC
+checkpoints are **untested physically**, with zero PPO updates; neither is a
+validated extraction policy. See [the dataset comparison and fit provenance](EXPERIMENTS.md#canonical-extraction-dataset-and-untested-bc-fit).
 
 ## Nominal camera coverage, without a visibility claim
 

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "scope": "Completed BC2000 canonical teacher extraction evaluation: zero successes, eight task failures; not the earlier incomplete BC500 evaluation",
+  "source_commit_at_archive": "4deae34b4ebb051d3b847135da65d341d2922519",
+  "checkpoint": {
+    "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/extract_bc_reset03_2000/model_final.pt",
+    "sha256": "06e0e1eb7dff6d42b160f4db0d4f52b54a65a35e899356b45200ae43af1d85f1",
+    "bytes": 2818500,
+    "ppo_updates": 0,
+    "behavior_cloning_epochs": 2000
+  },
+  "dataset_sha256": "744c4928c54b98eeb84f352c191cfd92cb6253b847f98a2af3b09e4a0f0ef8ba",
+  "artifacts": {
+    "extract_bc2000_canonical.json": {
+      "sha256": "f8a2d0ae34fdb6ab862c556bf561c6bc8024742a4f379e83bf707025438f2a54",
+      "bytes": 457856
+    },
+    "extract_bc2000_canonical_console.txt": {
+      "sha256": "ee0cb47ab030357bec09a0b77ec25aeea516939ad0c5205ce3b5568b07f70b40",
+      "bytes": 4189
+    },
+    "extract_bc2000_canonical_trace_analysis.json": {
+      "sha256": "82252f862939c9260edeefe56482f332f4b3d2a8b9600c6216a24659b0c83c7f",
+      "bytes": 723751
+    },
+    "extract_bc2000_trace_analysis_artifacts.json": {
+      "sha256": "a10094dd634844c3b9517fdd9a5d89d66f64dd7595722e3a2a0bd87a8cd46c90",
+      "bytes": 1029
+    }
+  },
+  "local_trace": {
+    "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/extract_bc2000_canonical.npz",
+    "sha256": "8f7db2361d1a029ed158a9fab2ab90bb738ca68f7836c86381035f9af36a9efa",
+    "bytes": 1107254,
+    "tracked_in_git": false
+  },
+  "successes": 0,
+  "task_failures": 8,
+  "episode_timeouts": 0,
+  "actual_first_episode_transitions": 4694,
+  "timing": {
+    "final_json_wall_seconds": 236.58094552200055,
+    "last_progress_wall_seconds": 234.22096223798872,
+    "coordinator_reported_wrapper_wall_seconds": 241.23,
+    "wrapper_provenance": "Coordinating agent observed execution-tool result, not stored by the evaluation JSON"
+  },
+  "reset_position_noise_m": 0.0,
+  "seed": 123,
+  "episode_limit_seconds": 16.0,
+  "all_worlds_accepted_entry_and_goal_exit": true,
+  "entry_error_m_range": [
+    4.882661572426545e-05,
+    4.9019938894825296e-05
+  ],
+  "goal_exit_error_m_range": [
+    4.7997042522948e-05,
+    4.8463096988151546e-05
+  ],
+  "failure_cause_limit": "Task failure is recorded, but this report and trace do not retain a per-world textual solver failure reason; do not infer a specific root cause."
+}

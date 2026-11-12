@@ -20,6 +20,12 @@ import numpy as np
 
 from isaaclab_suturebot.curriculum import STAGES, STATE_DIM, TaskProgress
 from isaaclab_suturebot.observations import teacher_states
+from isaaclab_suturebot.reference_rollout import (
+    FrozenStateRollout,
+    rollout_commands,
+    validate_rollout_options,
+    validate_rollout_provenance,
+)
 from isaaclab_suturebot.terminal_evidence import extraction_success_requirements, terminal_evidence
 from isaaclab_suturebot.train import prepare_output_directory
 
@@ -101,7 +107,11 @@ def validate_dataset(arrays, metadata):
             raise ValueError("Action exploration requires finite nonnegative noise and a feedback reference")
         if noise_std > 0 and (type(metadata.get("action_noise_seed")) is not int or metadata["action_noise_seed"] < 0):
             raise ValueError("Noisy reference datasets must identify their nonnegative action-noise seed")
-        if noise_std == 0 and not np.array_equal(executed, arrays["actions"]):
+        mixture = metadata.get("rollout_mixture")
+        if mixture is not None:
+            validate_rollout_provenance(mixture, metadata)
+        pure_reference = mixture is None or mixture["reference_fraction"] == 1
+        if noise_std == 0 and pure_reference and not np.array_equal(executed, arrays["actions"]):
             raise ValueError("Noiseless collections must execute their clean reference labels exactly")
     if arrays["dones"].dtype != np.bool_:
         raise ValueError("Reference terminal flags must be boolean")
@@ -198,6 +208,8 @@ def collect_reference(
     reset_position_noise_m=None,
     reference="clock",
     action_noise_std=0.0,
+    rollout_checkpoint=None,
+    reference_fraction=None,
 ):
     """Collect accepted physical transitions; resets are the only pose initialization."""
     path = require_new_dataset_path(path)
@@ -217,10 +229,16 @@ def collect_reference(
         raise ValueError("Action noise standard deviation must be finite and nonnegative")
     if action_noise_std > 0 and reference != "feedback":
         raise ValueError("Action exploration requires --reference feedback")
+    validate_rollout_options(rollout_checkpoint, reference_fraction, reference=reference)
     if reset_position_noise_m is None:
         reset_position_noise_m = 0.0007 if stage == "approach" else 0.0003
     config = SutureSceneConfig(device=device, seed=seed, reset_position_noise_m=reset_position_noise_m)
     evidence = validate_gate(gate, num_envs=num_envs, config=config, device=device)
+    rollout = (
+        FrozenStateRollout(rollout_checkpoint, stage=stage, evidence=evidence, reference_fraction=reference_fraction)
+        if rollout_checkpoint is not None
+        else None
+    )
     max_steps = int(np.ceil(episode_seconds / config.frame_dt))
     columns = {name: [] for name in ARRAY_FIELDS if name != "returns"}
     outcomes = []
@@ -229,6 +247,7 @@ def collect_reference(
     previous_actions = np.zeros((num_envs, 6), dtype=np.float32)
     noise_rng = np.random.default_rng(seed)
     started = time.perf_counter()
+    vector_steps = collected_transitions = 0
     path = Path(path)
     task_sources = {
         name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
@@ -239,6 +258,7 @@ def collect_reference(
             "pretrain.py",
             "terminal_evidence.py",
             *(("feedback_reference.py",) if reference == "feedback" else ()),
+            *(("reference_rollout.py", "observations.py", "checkpoints.py") if rollout is not None else ()),
         )
     }
     with ParallelSutureScenes(config, num_envs=num_envs, log_dir=path.parent / "reference_workers") as scenes:
@@ -254,7 +274,18 @@ def collect_reference(
             actions[active] = controller([observations[index] for index in np.flatnonzero(active)])
             if not np.isfinite(states[active]).all() or not np.isfinite(actions).all() or np.any(np.abs(actions) > 1):
                 raise ValueError("Physical reference produced invalid observations or commands")
-            executed = exploration_actions(actions, noise_std=action_noise_std, rng=noise_rng)
+            if rollout is None:
+                executed = exploration_actions(actions, noise_std=action_noise_std, rng=noise_rng)
+            else:
+                policy_means = np.zeros_like(actions)
+                policy_means[active] = rollout(states[active])
+                executed = rollout_commands(
+                    actions,
+                    policy_means,
+                    reference_fraction=reference_fraction,
+                    noise_std=action_noise_std,
+                    rng=noise_rng,
+                )
             executed[~active] = 0
             observations = scenes.step(executed)
             rewards, terminated, metrics = task.update(observations, executed)
@@ -287,6 +318,24 @@ def collect_reference(
                             "terminal_evidence": terminal_evidence(observations[index], metrics, index),
                         }
                     )
+            vector_steps += 1
+            collected_transitions += int(active.sum())
+            if vector_steps % 60 == 0 or done.any():
+                print(
+                    json.dumps(
+                        {
+                            "collection_progress": {
+                                "vector_steps": vector_steps,
+                                "transitions": collected_transitions,
+                                "completed_episodes": len(outcomes),
+                                "successful_episodes": sum(item["success"] for item in outcomes),
+                                "target_episodes": num_envs * episodes_per_env,
+                                "wall_seconds": time.perf_counter() - started,
+                            }
+                        }
+                    ),
+                    flush=True,
+                )
             previous_actions[:] = executed
             episode_counts[done] += 1
             ids = np.flatnonzero(done & (episode_counts < episodes_per_env)).tolist()
@@ -298,6 +347,8 @@ def collect_reference(
                 steps[ids] = 0
     # Refuse to bind data collected across source/configuration changes.
     validate_gate(gate, num_envs=num_envs, config=config, device=device)
+    if rollout is not None:
+        rollout.verify_unchanged()
     if any(
         hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest() != digest
         for name, digest in task_sources.items()
@@ -318,7 +369,9 @@ def collect_reference(
     metadata = {
         "schema_version": DATASET_SCHEMA,
         "created_utc": datetime.now(UTC).isoformat(),
-        "collection_method": "finite_servo_geometric_reference",
+        "collection_method": "finite_servo_geometric_reference"
+        if rollout is None
+        else "finite_servo_feedback_state_policy_mixture",
         "physical_collection": True,
         "stage": stage,
         "num_envs": num_envs,
@@ -350,13 +403,19 @@ def collect_reference(
         "camera": None,
         "observations": "TaskProgress.features,43D, before the executed action",
         "actions": "clean bounded reference labels at the stored physical state; actor fitting targets",
-        "executed_actions": "clipped noisy Cartesian servo increments actually passed to solver and task",
+        "executed_actions": "clipped noisy Cartesian servo increments actually passed to solver and task"
+        if rollout is None
+        else "reference/state-policy mean mixture plus seeded noise, clipped and actually passed to solver and task",
         "episodes": outcomes,
         "transitions": len(arrays["states"]),
         "demonstration_success_rate": sum(item["success"] for item in outcomes) / len(outcomes),
         "wall_seconds": time.perf_counter() - started,
-        "scope": "geometric reference demonstrations; not learned-policy evaluation",
+        "scope": "geometric reference demonstrations; not learned-policy evaluation"
+        if rollout is None
+        else "feedback-labeled physical mixed-policy collection; not unassisted learned-policy evaluation",
     }
+    if rollout is not None:
+        metadata["rollout_mixture"] = rollout.metadata
     save_dataset(path, arrays, metadata)
     return metadata
 
@@ -608,6 +667,14 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--reference", choices=("clock", "feedback"), default="clock")
     parser.add_argument(
+        "--rollout-checkpoint", type=Path, help="Optional validated state teacher for feedback-labeled physical collection"
+    )
+    parser.add_argument(
+        "--reference-fraction",
+        type=float,
+        help="Explicit reference contribution in [0,1]; requires --rollout-checkpoint and --reference feedback",
+    )
+    parser.add_argument(
         "--action-noise-std",
         type=float,
         default=0.0,
@@ -649,6 +716,15 @@ def main():
     mode.add_argument("--collect-only", action="store_true")
     mode.add_argument("--fit-only", action="store_true")
     args = parser.parse_args()
+    validate_rollout_options(
+        args.rollout_checkpoint, args.reference_fraction, reference=args.reference, fit_only=args.fit_only
+    )
+    if args.rollout_checkpoint is not None:
+        import torch
+
+        if args.cpu_threads < 1:
+            raise ValueError("CPU thread count must be positive")
+        torch.set_num_threads(args.cpu_threads)
     # In combined collection/fitting mode, reject an occupied fit destination
     # before spending time generating a new physical dataset.
     if not args.collect_only and (args.output is not None or not args.fit_only):
@@ -666,6 +742,8 @@ def main():
             reset_position_noise_m=args.reset_position_noise,
             reference=args.reference,
             action_noise_std=args.action_noise_std,
+            rollout_checkpoint=args.rollout_checkpoint,
+            reference_fraction=args.reference_fraction,
         )
         print(
             json.dumps({"dataset": str(args.dataset), "reference_success_rate": metadata["demonstration_success_rate"]})
