@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "scope": "Stable extraction model125 checkpoint and later127-update scalar snapshot; no physical student extraction result",
+  "checkpoint": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/extract_stereo_replay192/model_125.pt",
+  "checkpoint_sha256": "a1edd27c82ae15cde974b947f0c666ce55d701b8a654e07a8f927eff5091413d",
+  "source_commit": "1dd5ddaf1828e52b9198738b693471abb65fa01e",
+  "checkpoint_completed_updates": 126,
+  "checkpoint_captures": 32256,
+  "checkpoint_last_executed_teacher_fraction": 0.046875,
+  "checkpoint_next_teacher_fraction": 0.03125,
+  "later_logged_completed_updates": 127,
+  "later_logged_update_index": 126,
+  "teacher_unchanged": true,
+  "teacher_normalizer_count": 11198,
+  "student_running_observation_normalizer": false,
+  "expert_temporal_union": [
+    0,
+    695
+  ],
+  "expert_complete_episode_retained": false,
+  "expert_fragments_per_world": {
+    "episode1": [
+      360,
+      695
+    ],
+    "episode2": [
+      0,
+      687
+    ]
+  },
+  "recent_fragment_per_world": {
+    "episode5": [
+      293,
+      548
+    ]
+  },
+  "action_std_approximately": 1e-06,
+  "physical_outcome_inferred": false,
+  "artifacts": {
+    "docs/validation/extract_stereo_replay_model125_cpu_audit.json": {
+      "sha256": "a6e90a9b824a99df8f6a5f057548ac606f0003a352c926329b41056dfc408ccd",
+      "bytes": 23571
+    },
+    "docs/validation/extract_stereo_replay_model125_coverage.json": {
+      "sha256": "40afde8b29dae0b688f53f050f127a0945878576e566ff8f7238ebc65e531da3",
+      "bytes": 19511
+    },
+    "docs/validation/extract_stereo_replay_model125_training_snapshot.json": {
+      "sha256": "1e36146f91435f3b879a6245b92e0d22e286020db64ee2ec741086fc9c256f34",
+      "bytes": 3844
+    },
+    "docs/validation/audit_extraction_replay_checkpoint.py.txt": {
+      "sha256": "ec03b8afba3b1d898a37b8c96c0843f2f1de089689fcc2a46f586daa16b33a9c",
+      "bytes": 12077
+    },
+    "docs/validation/summarize_extraction_replay_coverage.py.txt": {
+      "sha256": "93b2c8f8075da5890e334bfbe4abbf208120d01f25aab812f350599ba333811b",
+      "bytes": 6214
+    },
+    "docs/media/extract_stereo_replay_progress127.png": {
+      "sha256": "35ccbd0535a0189897621c89803ab4c0f78592bff316f07c240ea9240a337d68",
+      "bytes": 219672
+    },
+    "docs/media/extract_stereo_replay_progress127.json": {
+      "sha256": "58c7ec64c0a37883f51bf3441c9ed874252401d6d20a112bf09d3fa640038474",
+      "bytes": 20311
+    },
+    "scripts/plot_training.py": {
+      "sha256": "d084492c26484004d957528e3881fb10aacd3a4b1fac37c848d2b683009f5d17",
+      "bytes": 11415
+    }
+  }
+}

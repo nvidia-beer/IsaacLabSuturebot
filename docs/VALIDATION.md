@@ -1,22 +1,45 @@
 # What the validation establishes
 
-The latest full project suite passed **592 tests and 224 subtests** in 11.83
-seconds on 12 November 2026 at revision `51f8959`, using
-`SUTUREBOT_TEST_DEVICE=cuda:0 .venv/bin/python -m pytest -q` with the stereo
-renderer tested on CUDA. The [captured output](validation/project_validation_51f8959.log)
-and [command/runtime record](validation/project_validation_51f8959.json) identify
-this run. The earlier [561-test record](validation/project_validation_a593d0d.json)
-remains archived. All 35 warnings were PyTorch's dependency-level
+The latest full project suite passed **602 tests and 224 subtests** in 11.99
+seconds on 12 November 2026 at revision `1dd5dda`, using
+`.venv/bin/python -m pytest -q`. No `SUTUREBOT_TEST_DEVICE` override was set,
+so its rendering integration test used the default **CPU** device. The
+[captured output](validation/project_validation_1dd5dda.log) and
+[exact command/runtime record](validation/project_validation_1dd5dda.json)
+identify this run. The earlier [592-test run](validation/project_validation_51f8959.json)
+explicitly used `SUTUREBOT_TEST_DEVICE=cuda:0` and supplies the separate CUDA
+renderer evidence. All 35 warnings in the latest run were PyTorch's dependency-level
 `torch.jit.script` deprecation warning. The suite includes dataset lineage, replay preflight,
 selected-checkpoint metadata, reset-variation configuration, extraction metrics,
 output collision protection, optional physical recovery collection, retained
-replay provenance summaries and CPU playback lifecycle contracts. These tests
+replay provenance summaries, accepted terminal snapshot reporting, teacher
+optimizer-state reset and CPU playback lifecycle contracts. These tests
 do not certify a visible desktop GUI; native viewport verification is separate.
 These results describe the tested revision, not subsequent pending changes. The pinned
 solver separately passed 612 tests with five existing expected failures. Lint
 and format checks passed for the verified changes.
 See [learning experiments](EXPERIMENTS.md) for actual teacher/student outcomes;
 test counts alone are not evidence of task mastery.
+
+A separate [fresh-clone setup smoke](validation/fresh_clone_setup_1dd5dda.json)
+at `1dd5dda` initialized the exact local solver pin and installed the locked
+Isaac Lab extra offline from the existing ARM64 cache. Both editable imports
+resolved inside the new `/tmp` checkout; native task registration, bundled
+recording loading and all five CLI help commands passed. The checkout stayed
+clean and contained no copied weights or scaling gate. CUDA was hidden and no
+simulation was constructed. The [console archive](validation/fresh_clone_setup_1dd5dda_console.txt)
+records the initial sandbox cache-permission failure and successful authorized
+offline retry. This verifies cached installation, not a cold-cache network
+download, another operating system or GPU execution.
+
+The [documentation and artifact audit](validation/documentation_audit_1dd5dda.json)
+found no broken local links or section anchors and verified all selected model
+hashes, required sidecars and evidence paths. Historical task-source hashes
+resolve at their recorded Git revisions. One earlier synthetic BC-exit diagnostic
+script was not preserved verbatim; its original hash remains explicitly marked
+as historical in the [manifest](validation/feedback_exit_bc_weighted_artifacts.json).
+The associated physical evaluation, model, trace and diagnostic-output hashes
+still match. The original trace-analysis script was recovered and archived.
 
 ## Current physical and learned outcomes
 
@@ -59,6 +82,16 @@ test counts alone are not evidence of task mastery.
   broader generalization. The later 192-update final checkpoint produced
   [0/8 successes](validation/exit_stereo_guided192_final.json); continued training
   did not preserve the earlier result.
+- A separate replay continuation completed 179 updates before an external time
+  limit. Its exact interrupted checkpoint subsequently passed
+  [8/8 deterministic stereo entry/exit evaluations](validation/exit_stereo_replay_interrupted_evaluation.json)
+  in 198 steps. Entry errors were 47.90–49.94 µm and exit errors 36.47–37.83 µm.
+  The [trace and checkpoint audit](validation/exit_stereo_replay_interrupted_evaluation_audit.json)
+  confirms first-episode accounting, exact model identity and the image-only
+  camera/history contract. This candidate has no separate image-ablation,
+  reset-variation or video evaluations, so the original stereo `model_50.pt`
+  remains the default. Its already-successful initial weights and changed
+  optimization organization prevent isolating replay's causal effect.
 - Separate [translation-reset tests](RESET_VARIATION.md) gave the selected
   stereo student 8/8 successes with 0.1 mm per-axis variation and 5/8 with
   0.3 mm. The state teacher achieved 2/8 at exactly matching 0.3 mm starts;

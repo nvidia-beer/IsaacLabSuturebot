@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "archived_utc": "2026-11-12T04:43:04.437016+00:00",
+  "scope": "Deliberately interrupted extraction student training; not independent physical evaluation",
+  "source_commit": "1dd5ddaf1828e52b9198738b693471abb65fa01e",
+  "checkpoint": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/extract_stereo_replay192/model_interrupted.pt",
+  "checkpoint_sha256": "dc2e40eeec082918d4350a78976b47f1a1100f31a5ce316b96a0442c78a0e903",
+  "checkpoint_bytes": 36047249,
+  "completed_updates": 127,
+  "optimized_rollout_transitions": 32512,
+  "partial_next_rollout_captured_transitions": 184,
+  "optimizer_minibatch_steps": 4064,
+  "completed_unassisted_updates": 0,
+  "captured_unassisted_transitions": 0,
+  "external_termination": "SIGINT, exit130; configured timeout not reached",
+  "plot_visually_inspected": true,
+  "raw_log_timing_limit": "Combined-console order preserved; Warp warnings have no timestamps, and root cause is unproven.",
+  "artifacts": {
+    "docs/validation/extract_stereo_replay127_interruption.json": {
+      "sha256": "336e62599a47ad92ea2fa40e471e3de1b86bfc6dc4b2ef739b84e975037245a3",
+      "bytes": 3748
+    },
+    "docs/validation/extract_stereo_replay127_interrupted_run.json": {
+      "sha256": "bd3bc454004e0b6e6956f6eadc358671690539c23b80a1e2192aafe9281f77fb",
+      "bytes": 1067667
+    },
+    "docs/validation/extract_stereo_replay127_interrupted_console.txt": {
+      "sha256": "aef8425ab3103faa0edee45cb916db3e69f550c9f4d24b00a26e460164da1126",
+      "bytes": 189278
+    },
+    "docs/validation/extract_stereo_replay127_interrupted_cpu_audit.json": {
+      "sha256": "7fb5d1ace31627a6285387756ad4d37b90a2277bbb8b8561515dbe4e6fe16fe2",
+      "bytes": 1154248
+    },
+    "docs/validation/extract_stereo_replay127_interrupted_coverage.json": {
+      "sha256": "a59a9bcb6ab777ac32dfd5537bf8900cf3dc844b5adde8f3b53ec68c604f30ad",
+      "bytes": 19512
+    },
+    "docs/validation/audit_extraction_replay_checkpoint.py.txt": {
+      "sha256": "ec03b8afba3b1d898a37b8c96c0843f2f1de089689fcc2a46f586daa16b33a9c",
+      "bytes": 12077
+    },
+    "docs/validation/summarize_extraction_replay_coverage.py.txt": {
+      "sha256": "93b2c8f8075da5890e334bfbe4abbf208120d01f25aab812f350599ba333811b",
+      "bytes": 6214
+    },
+    "docs/media/extract_stereo_replay127_interrupted_training.png": {
+      "sha256": "09c3cab72cb14c90ff9154888aa11c8d0579132027816edac142e5b5c717bb32",
+      "bytes": 218212
+    },
+    "docs/media/extract_stereo_replay127_interrupted_training.json": {
+      "sha256": "4a5497d9123d2201b980f669e6e0a83022472960e65160dbef54a4362f3f5273",
+      "bytes": 20323
+    },
+    "scripts/plot_training.py": {
+      "sha256": "d084492c26484004d957528e3881fb10aacd3a4b1fac37c848d2b683009f5d17",
+      "bytes": 11415
+    }
+  }
+}

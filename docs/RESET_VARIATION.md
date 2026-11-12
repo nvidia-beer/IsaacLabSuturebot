@@ -1,6 +1,13 @@
 # Translation-reset tests of the selected exit policies
 
-The selected stereo policy succeeded in all eight tested starts with 0.1 mm
+The recommended **replay179 stereo checkpoint completed 8/8 exits at both
+0.1 mm and 0.3 mm per-axis reset amplitudes**. Its canonical evaluation, image
+ablations and video are also complete. The larger box therefore favors this
+checkpoint over the earlier model50 in these particular eight tested directions.
+Complete stereo needle extraction remains unverified.
+
+The earlier selected `exit_stereo_guided192/model_50.pt` stereo policy succeeded
+in all eight tested starts with 0.1 mm
 per-axis variation and five of eight with 0.3 mm variation. Its state teacher
 succeeded in two of eight at the larger setting. These are frozen-checkpoint
 evaluations of one tissue pair and camera setup, with no retraining between
@@ -10,13 +17,16 @@ anatomy, cameras, orientations, or robot actuation.
 Reset amplitude `a` independently samples `x,y` from `[-a,a]` and `z` from
 `[0,a]`; orientation is unchanged. This is a rectangular box, **not a ball with
 radius `a`**. The actual displacement norms were 0.0813–0.1488 mm for `a=0.1 mm`
-and 0.2439–0.4464 mm for `a=0.3 mm`. Each trial had eight distinct initial poses.
+and 0.2439–0.4464 mm for `a=0.3 mm` in the earlier trace-backed tests. Those
+trials each had eight distinct measured initial poses.
 The same seed 123 produces the same eight normalized draws at both amplitudes;
 they are not sixteen independent directions. At 0.3 mm, the state teacher and
 stereo student started at exactly matching actual poses.
 
 | Selected policy | Per-axis amplitude | Successes | Other outcomes | Successful episode steps |
 | --- | ---: | ---: | --- | --- |
+| Recommended stereo replay179 | 0.1 mm | **8/8** | None | 194–198 |
+| Recommended stereo replay179 | 0.3 mm | **8/8** | None | 191–207 |
 | Stereo `model_50.pt` | 0.1 mm | **8/8** | None | 212–221 |
 | Stereo `model_50.pt` | 0.3 mm | **5/8** | Three task failures at steps 403, 405, 413 | 209–234 |
 | Frozen-normalization state teacher | 0.3 mm | **2/8** | Six timeouts at step 720, without a valid first entry | 210–213 |
@@ -59,12 +69,55 @@ count, contiguous first-episode timing, and a terminal outcome matching its
 evaluation. Recorded poses are pre-action; final physical terminal poses are
 not included in these traces.
 
+## Replay179 continuation at both amplitudes
+
+The recommended `exit_stereo_replay192_from50/model_interrupted.pt` checkpoint
+also completed **8/8 exits** with per-axis amplitude 0.1 mm and seed 123, at
+steps **194–198**, with no task failures or timeouts. Accepted entry errors were
+**0.03743–0.10201 mm** and exit errors **0.03049–0.09359 mm**. The
+[raw evaluation](validation/exit_stereo_replay179_reset01.json) records 63.717
+seconds internally; the external wrapper took 68.527 seconds. This remains an
+entry/exit test, not full stereo extraction.
+
+At 0.3 mm the same checkpoint again completed **8/8**, at steps **191–207**,
+with entry errors **0.01944–0.33457 mm** and exit errors **0.05577–0.22247 mm**.
+The [larger-box evaluation](validation/exit_stereo_replay179_reset03.json) records
+71.167 seconds internally and 76.044 seconds in the external wrapper. There
+were no task failures or timeouts in either new reset test. The corresponding
+earlier model50 and frozen state teacher completed 5/8 and 2/8 at 0.3 mm.
+
+The [CPU matching audit](validation/exit_stereo_replay179_reset01_audit.json)
+confirms identical physics identity, numerical camera, full environment
+configuration and seed to the earlier model50 test at this amplitude. It also
+matches the canonical replay179 run except for reset amplitude. The reset code
+uses a per-world `SeedSequence([123, env_id])`: worker construction consumes the
+first three-coordinate draw and initial environment reset consumes the second.
+Reconstructed second draws agree with the **earlier measured** offsets within
+3.45 nm of coordinate rounding. Their predicted displacement norms span
+0.08131–0.14881 mm, consistent with the same rectangular-box semantics above.
+
+Both newer reports store terminal snapshots but **no initial-pose trace**.
+Matching new starting poses are therefore inferred from the unchanged reset
+source and configuration, rather than independently measured in this run. The
+[0.1 mm artifact manifest](validation/exit_stereo_replay179_reset01_artifacts.json)
+and [0.3 mm audit and manifest](validation/exit_stereo_replay179_reset03_artifacts.json)
+bind the raw reports, consoles, exact checkpoint and audit source. At 0.3 mm,
+the source-derived draws agree with the earlier measured offsets within 2.89 nm;
+the earlier student and teacher's actual measured offsets match exactly.
+The [combined comparison](validation/replay179_reset_comparison.json) and
+[hash manifest](validation/replay179_reset_comparison_artifacts.json) retain
+this measured-versus-inferred distinction. The same eight normalized directions
+are reused across amplitudes, and these tests do not establish broad
+generalization. Replay179 also starts from model50 and changes the amount and
+organization of training, so the comparison does not isolate replay's causal
+effect. All historical model50 evidence is retained.
+
 Reproduce a student trial with a new output name:
 
 ```bash
 scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-evaluate \
   --controller student --stage exit --num-envs 8 --seed 123 \
-  --checkpoint logs/exit_stereo_guided192/model_50.pt \
+  --checkpoint logs/exit_stereo_replay192_from50/model_interrupted.pt \
   --episode-seconds 12 --reset-position-noise 0.0001 \
   --output outputs/new_exit_stereo_noise_0001.json \
   --trace-output outputs/new_exit_stereo_noise_0001.npz

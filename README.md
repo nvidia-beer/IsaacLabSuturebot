@@ -31,22 +31,32 @@ The following learned-policy results use the implemented single-pair simulator:
 | Image-only stereo approach student | 8/8 approaches; blank and swapped inputs each 0/8 | `logs/approach_stereo_192/model_final.pt` |
 | State entry/exit teacher, behavior cloning | 8/8 canonical exits; zero PPO updates | `logs/feedback_exit_bc_weighted/model_final.pt` |
 | State entry/exit teacher, PPO with frozen normalization | 8/8 canonical exits in 205 steps after 32 PPO updates | `logs/exit_teacher_frozen32/model_final.pt` |
-| Image-only stereo entry/exit student | 8/8 canonical exits in 217 steps; blank and swapped inputs each 0/8 | `logs/exit_stereo_guided192/model_50.pt` |
+| Image-only stereo entry/exit student | 8/8 canonical exits in 198 steps; 8/8 at both 0.1 and 0.3 mm reset boxes; blank and swapped inputs each 0/8 | `logs/exit_stereo_replay192_from50/model_interrupted.pt` |
 | State full-needle extraction policy, behavior cloning | 8/8 canonical extractions in 696 steps; zero PPO updates | `logs/extract_bc_canonical2000/model_final.pt` |
 
 The selected PPO exit teacher completed sooner than its BC initializer
 (205 versus 227 steps), with entry errors of 46.5 µm and exit errors of 24.3 µm
 in these simulator trials. All eight worlds used the same noiseless canonical
 start; this does not establish robustness to new starts, anatomy or cameras.
-The selected stereo exit checkpoint also completed 8/8 student-only evaluations,
-with entry error about 0.150 mm and exit error 0.668–0.672 mm against the task's
-1 mm tolerance. Its 51 training updates used teacher action assistance;
-evaluation used only the image policy. The later 192-update final checkpoint
-had 0/8 successes, so use the selected `model_50.pt`, not that run's final model.
-Blank and swapped-eye evaluations each produced 0/8 successes, demonstrating
-image and eye-order sensitivity in this fixed scene. These identical-start
-trials do not establish metric depth estimation or generalization. The
-extraction video uses a geometric reference.
+The recommended stereo exit checkpoint is the
+[179-update replay continuation](docs/EXPERIMENTS.md#replay-continuation-interrupted-after-179-updates).
+It completed 8/8 student-only canonical evaluations in 198 steps, with entry
+errors of 47.9–49.9 µm and exit errors of 36.5–37.8 µm. A fresh recorded trial
+also completed 8/8. Blank images produced eight timeouts without entry; swapped
+eyes produced eight task failures without entry. This establishes image and
+eye-order sensitivity in the tested scene, not general metric-depth estimation.
+Its 179 new training updates comprise 96 assisted and 83 unassisted updates,
+starting from the earlier `model_50.pt` student's 51 assisted updates. Evaluation
+uses only the image policy. The requested 192-update training run was interrupted;
+the exact evaluated `model_interrupted.pt` is recommended.
+
+The earlier `model_50.pt` remains a successful historical comparison: 8/8 exits
+in 217 steps, with approximately 0.150 mm entry and 0.668–0.672 mm exit error.
+That earlier run's 192-update final model collapsed to 0/8. Additional training
+and changed replay/update organization prevent attributing the newer result to
+replay alone. These policies complete tip entry/exit; the needle is still partly
+engaged in tissue, so this is not full extraction.
+
 Learned full-needle extraction is verified for the **state policy** fitted for
 2,000 epochs on canonical-start reference demonstrations: all eight scenes
 completed in 696 steps (11.6 simulated seconds), with positive terminal
@@ -58,10 +68,13 @@ The earlier model fitted on reset-perturbed demonstrations
 (`extract_bc_reset03_2000`) failed all eight trials; its
 [failed trace](docs/validation/extract_bc2000_canonical_trace_analysis.json)
 remains archived and is not selected.
-Separate [translation-reset tests](docs/RESET_VARIATION.md) gave the selected
-stereo policy 8/8 successes at 0.1 mm per-axis variation and 5/8 at 0.3 mm.
-The state teacher achieved 2/8 at the matched 0.3 mm starts. These small tests
-use the same pair and camera; the reset amplitudes define a box, not a radius.
+Separate [translation-reset tests](docs/RESET_VARIATION.md) gave the recommended
+stereo policy **8/8 successes at both 0.1 and 0.3 mm per-axis variation**, in
+194–198 and 191–207 steps. The older student achieved 5/8 at 0.3 mm and the state
+teacher 2/8. These trials use matched seed and reset configuration; the new
+reports did not archive initial poses, so equality to the earlier measured
+starts is source-derived. These small tests use the same pair and camera;
+the reset amplitudes define a box, not a radius.
 See [complete experiments and raw evidence](docs/EXPERIMENTS.md) for exact
 checkpoints, errors, interrupted runs and limits.
 The [selected checkpoint manifest](docs/validation/selected_checkpoints.json)
@@ -73,7 +86,7 @@ Open the existing local previews without launching physics:
 cd /home/beer/Dev/Robotics/IsaacLabSuturebot
 xdg-open docs/media/stereo_eight_scenes_192.png
 # Learned stereo entry/exit: 8/8 canonical first episodes, then the outcome slate.
-xdg-open docs/media/exit_stereo_guided192_50.mp4
+xdg-open docs/media/exit_stereo_replay179_video.mp4
 # Learned stereo approach: 8/8 successful first episodes, then the outcome slate.
 xdg-open docs/media/approach_stereo_evaluation.mp4
 # Geometric reference, not a learned policy: full needle extraction in eight scenes.
@@ -83,16 +96,16 @@ xdg-open docs/media/reference_extraction_certified.mp4
 For a live single-world viewport from a desktop terminal:
 
 ```bash
-uv run --locked --extra isaaclab suturebot-play --checkpoint logs/exit_stereo_guided192/model_50.pt
+uv run --locked --extra isaaclab suturebot-play --checkpoint logs/exit_stereo_replay192_from50/model_interrupted.pt
 ```
 
 The [interactive playback guide](docs/INTERACTIVE_PLAYBACK.md) includes the tested
 viewport screenshot, controls, and display limitations. Formal training and
 evaluation use eight independent worlds.
 
-The [learned entry/exit clip](docs/media/exit_stereo_guided192_50.mp4) shows the
+The [learned entry/exit clip](docs/media/exit_stereo_replay179_video.mp4) shows the
 selected image-only policy acting without teacher assistance. Its
-[fresh recorded evaluation](docs/validation/exit_stereo_guided192_50_video.json)
+[fresh recorded evaluation](docs/validation/exit_stereo_replay179_video.json)
 repeated 8/8 canonical successes. It depicts the held-needle primitive, with
 no articulated robot or trailing thread. The
 [learned approach clip](docs/media/approach_stereo_evaluation.mp4) is about
@@ -101,26 +114,48 @@ It shows eight scenes with two 192×144 eye views each, not learned insertion or
 exit. Its [fresh evaluation report](docs/validation/approach_stereo_video.json)
 records 8/8 successes in 13–22 control steps and 34.21 seconds of wall time.
 The stereo preview is about 132 KiB and the certified reference video about
-288 KiB. Selected weights and numerical traces remain in ignored `logs/` and
-`outputs/` directories; keep each periodic checkpoint's adjacent `run.json` when
-copying it. The current stereo approach checkpoint is approximately 34 MiB.
+288 KiB. Selected weights and primary run artifacts remain in ignored `logs/`
+and `outputs/` directories; keep each periodic checkpoint's adjacent `run.json`
+when copying it. Reports, previews and selected compact audit traces are tracked
+under `docs/`. The current stereo approach checkpoint is approximately 34 MiB.
 
 ## Install
 
 Linux x86-64 or ARM64, Python 3.12, `uv`, and an NVIDIA CUDA 13-compatible driver.
 Validated hardware: DGX Spark / GB10.
 
+Run installation commands from the repository root. The existing workspace is
+`/home/beer/Dev/Robotics/IsaacLabSuturebot`. For a separate checkout on this machine,
+choose an unused destination, for example:
+
 ```bash
-cd /home/beer/Dev/Robotics/IsaacLabSuturebot
+git clone /home/beer/Dev/Robotics/IsaacLabSuturebot /path/to/new/IsaacLabSuturebot
+cd /path/to/new/IsaacLabSuturebot
+```
+
+Then initialize the pinned solver before resolving Python dependencies:
+
+```bash
 git -c protocol.file.allow=always submodule update --init --recursive
 uv sync --locked --extra isaaclab
 uv run --locked --extra isaaclab pytest -q -m 'not integration'
 ```
 
+A [fresh-clone setup smoke](docs/validation/fresh_clone_setup_1dd5dda.json)
+passed on ARM64 at revision `1dd5dda`, including the pinned submodule,
+`uv sync --locked --extra isaaclab --offline`, native imports and all five CLI
+help commands. It used the existing dependency cache with CUDA disabled;
+cold-cache downloads and x86-64 installation were not tested by that check.
+
 The solver is a Git submodule at `third_party/newton-solver-suturebot`, sourced from
 `/home/beer/Dev/Robotics/NewtonSolvers/newton-solver-suturebot`. The local URL is
 intentional; substitute a shared remote when moving to another machine. Prepared
 assets are bundled in the submodule; the original dataset is optional.
+If the source solver checkout lives elsewhere, set its URL locally before
+initialization with
+`git config submodule.third_party/newton-solver-suturebot.url /path/to/newton-solver-suturebot`.
+That source must contain the pinned commit; this setting does not choose a new
+solver revision.
 The tested solver pin is `79fb7e3c642d4aefc1ae11b68994c2bd99d12e0f`;
 `git submodule status` shows the checked-out revision. Updating the local source
 repository does not advance this pin automatically. Keep the recorded pin when
@@ -131,6 +166,17 @@ Isaac Lab uses the tutorial's release commit. Newton is overridden to **1.8.0**,
 required by the solver, with Warp 1.17/cu13 and MuJoCo/MuJoCo-Warp 3.17. A small
 model-builder compatibility adjustment lives in this repository; installed
 packages are not patched.
+
+A fresh clone contains no trained weights or `outputs/scaling.json`. Run the
+eight-scene gate below before training or playback. To reuse the selected local
+policies, copy the exact checkpoint files and any required `run.json` sidecars
+from the original workspace into the same relative `logs/` paths. The
+[manifest](docs/validation/selected_checkpoints.json) gives their hashes and
+sidecar requirements. Otherwise use the fresh training commands; the existing
+checkpoint-evaluation examples require those weights first. Dependency
+installation downloads the locked packages and Isaac Lab source. Video output
+additionally requires ffmpeg with libx264; live playback needs a working desktop
+OpenGL display.
 
 ## Pass the eight-scene gate first
 
@@ -211,6 +257,8 @@ Optional workflows are documented separately:
   the new stage's separately selected teacher and a fresh optimizer.
 - [Teacher action guidance](docs/TEACHER_GUIDANCE.md): optional warmup and decay
   of teacher control during student training; evaluation uses the student alone.
+- [Expert/recent replay](docs/REPLAY_DISTILLATION.md): optional student training
+  on retained physical observations, with explicit fresh-run checkpoint semantics.
 - [Teacher optimizer settings](docs/TRAINING_OPTIONS.md): explicit learning-rate
   and schedule overrides applied after checkpoint loading.
 - [Recorded training curves](docs/TRAINING_CURVES.md): CPU plots and provenance
@@ -226,16 +274,18 @@ policy images, including the newest left/right pair from its temporal input:
 scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-evaluate \
   --controller student --stage exit --num-envs 8 --seed 123 \
   --episode-seconds 12 --reset-position-noise 0 \
-  --checkpoint logs/exit_stereo_guided192/model_50.pt \
-  --output outputs/selected_exit_student_video.json \
-  --video outputs/selected_exit_student_video.mp4
-xdg-open outputs/selected_exit_student_video.mp4
+  --checkpoint logs/exit_stereo_replay192_from50/model_interrupted.pt \
+  --output outputs/new_selected_exit_student_video.json \
+  --video outputs/new_selected_exit_student_video.mp4
+xdg-open outputs/new_selected_exit_student_video.mp4
 ```
 
 This command requires ffmpeg with libx264 and performs a fresh physical evaluation.
 Completed panes hold their last sampled pre-action view and are labeled; they
 are not presented as exact terminal states. A final slate reports actual outcomes.
-Keep `logs/exit_stereo_guided192/run.json` beside this periodic checkpoint.
+The recommended interrupted checkpoint embeds its metadata. Keep the original
+run metadata with it for provenance; earlier periodic checkpoints require their
+adjacent `run.json`.
 
 Evaluate the selected learned **state-policy extraction** separately:
 

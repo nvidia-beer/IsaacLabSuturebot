@@ -146,3 +146,33 @@ def test_metric_schema_cannot_change_mid_evaluation():
     changed = metrics() | {"new_field": np.zeros(2)}
     with pytest.raises(ValueError, match="metric names"):
         trace.after_step(np.zeros(2), np.zeros(2), np.zeros(2), changed)
+
+
+def test_discard_pending_preserves_completed_prefix_and_mask(tmp_path):
+    trace = EvaluationTrace(2)
+    trace.before_step(snapshots(), np.zeros((2, 43)), np.full((2, 6), 0.25))
+    trace.after_step(np.ones(2), np.array([True, False]), np.zeros(2), metrics())
+    trace.before_step(snapshots(), np.full((2, 43), 99), np.full((2, 6), 0.75))
+    assert trace.discard_pending() is True
+    assert trace.discard_pending() is False
+    np.testing.assert_array_equal(trace.completed, [True, False])
+    path = tmp_path / "partial.npz"
+    assert trace.save(path, evaluation())["steps"] == 1
+    with np.load(path, allow_pickle=False) as archive:
+        np.testing.assert_array_equal(archive["executed_actions"], np.full((1, 2, 6), 0.25))
+        np.testing.assert_array_equal(archive["teacher_state"], np.zeros((1, 2, 43)))
+        np.testing.assert_array_equal(archive["dones"], [[True, False]])
+
+
+def test_explicit_empty_trace_records_metadata_without_fabricating_transition(tmp_path):
+    trace = EvaluationTrace(2)
+    trace.before_step(snapshots(), np.zeros((2, 43)), np.zeros((2, 6)))
+    with pytest.raises(ValueError, match="complete control step"):
+        trace.save(tmp_path / "pending.npz", evaluation(), allow_empty=True)
+    trace.discard_pending()
+    report = trace.save(tmp_path / "empty.npz", evaluation(), allow_empty=True)
+    assert report["steps"] == 0
+    with np.load(tmp_path / "empty.npz", allow_pickle=False) as archive:
+        assert archive.files == ["metadata_json"]
+        metadata = json.loads(archive["metadata_json"].item())
+        assert metadata["steps"] == 0 and metadata["array_schema"] == {}

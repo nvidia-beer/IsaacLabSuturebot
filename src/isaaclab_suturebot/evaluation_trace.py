@@ -88,13 +88,31 @@ class EvaluationTrace:
         self.completed |= row["dones"]
         self.pending = None
 
-    def save(self, path, evaluation):
-        if self.pending is not None or not self.rows:
+    def discard_pending(self):
+        """Drop an unmatched pre-action sample without changing completed rows."""
+        discarded = self.pending is not None
+        self.pending = None
+        return discarded
+
+    def retain_completed_steps(self, count):
+        """Roll back reporting to an evaluator's fully committed vector-step prefix."""
+        if type(count) is not int or not 0 <= count <= len(self.rows):
+            raise ValueError("Committed trace prefix must be an existing nonnegative step count")
+        discarded_rows = len(self.rows) - count
+        discarded_pending = self.discard_pending()
+        del self.rows[count:]
+        self.completed = np.zeros(self.num_envs, dtype=bool)
+        for row in self.rows:
+            self.completed |= row["dones"]
+        return discarded_pending, discarded_rows
+
+    def save(self, path, evaluation, *, allow_empty=False):
+        if self.pending is not None or (not self.rows and not allow_empty):
             raise ValueError("Trace must contain at least one complete control step")
         path = Path(path)
         if path.suffix.lower() != ".npz":
             raise ValueError("Evaluation trace must use an .npz filename")
-        arrays = {name: np.stack([row[name] for row in self.rows]) for name in self.rows[0]}
+        arrays = {name: np.stack([row[name] for row in self.rows]) for name in self.rows[0]} if self.rows else {}
         checkpoint = evaluation.get("checkpoint_metadata") or {}
         digest = checkpoint.get("validated_checkpoint_sha256")
         if evaluation["controller"] in ("teacher", "student") and (

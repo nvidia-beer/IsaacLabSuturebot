@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "scope": "Saved extraction student model50 identity, guidance and temporal-coverage audit; no unassisted learned extraction result",
+  "checkpoint": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/extract_stereo_replay192/model_50.pt",
+  "checkpoint_sha256": "1cce45bb90f26062a7bf6612f66cb54c9e07c4355abec13e269ddf2d4e64cb8a",
+  "source_commit": "1dd5ddaf1828e52b9198738b693471abb65fa01e",
+  "completed_updates": 51,
+  "actual_captures": 13056,
+  "sampled_minibatches": 1632,
+  "teacher_fraction_last_and_next": 1,
+  "expert_frozen": false,
+  "teacher_ppo_updates": 0,
+  "teacher_unchanged": true,
+  "expert_records": 8192,
+  "recent_records": 2048,
+  "expert_per_world": {
+    "episode0_steps": [
+      608,
+      695
+    ],
+    "complete_terminated_episode1_steps": [
+      0,
+      695
+    ],
+    "episode2_steps": [
+      0,
+      239
+    ],
+    "temporal_union": [
+      0,
+      695
+    ]
+  },
+  "recent_per_world": {
+    "episode1_steps": [
+      680,
+      695
+    ],
+    "episode2_steps": [
+      0,
+      239
+    ],
+    "temporal_union": [
+      [
+        0,
+        239
+      ],
+      [
+        680,
+        695
+      ]
+    ],
+    "complete_terminated_episodes": 0
+  },
+  "action_std_approximately": 1e-06,
+  "action_std_parameter_unchanged_from_model0": true,
+  "coverage_limit": "A union across episode fragments differs from a complete episode. Done flags only certify termination, not success. Temporal step0..695 coverage is not geometric-phase, puncture-event or image-visibility evidence; RGB replay buffers are not embedded.",
+  "artifacts": {
+    "extract_stereo_replay_model50_cpu_audit.json": {
+      "sha256": "6aea9b596dd345c0d19b03999c0823f77415c45da7c099f97d17bb3be193ce1a",
+      "bytes": 31751
+    },
+    "extract_stereo_replay_model50_coverage.json": {
+      "sha256": "40172abdcdeb8da75a510094bd0c8d8f0ec0eaeaf53360ee1437ae1c5594539f",
+      "bytes": 28032
+    },
+    "audit_extraction_replay_checkpoint.py.txt": {
+      "sha256": "ec03b8afba3b1d898a37b8c96c0843f2f1de089689fcc2a46f586daa16b33a9c",
+      "bytes": 12077
+    },
+    "summarize_extraction_replay_coverage.py.txt": {
+      "sha256": "93b2c8f8075da5890e334bfbe4abbf208120d01f25aab812f350599ba333811b",
+      "bytes": 6214
+    }
+  }
+}

@@ -1,0 +1,102 @@
+"""Audit retained temporal unions/full episodes and actual CPU action scale."""
+
+import argparse
+import hashlib
+import inspect
+import json
+from pathlib import Path
+
+import torch
+from rsl_rl.modules.distribution import GaussianDistribution
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def values(intervals):
+    return {step for start, end in intervals for step in range(start, end + 1)}
+
+
+def intervals(items):
+    result = []
+    for item in sorted(items):
+        if result and item == result[-1][1] + 1:
+            result[-1][1] = item
+        else:
+            result.append([item, item])
+    return result
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--audit", type=Path, required=True)
+parser.add_argument("--output", type=Path, required=True)
+args = parser.parse_args()
+torch.set_num_threads(1)
+audit = json.loads(args.audit.read_text())
+checkpoint = Path(audit["checkpoint"])
+assert sha(checkpoint) == audit["checkpoint_sha256"]
+payload = torch.load(checkpoint, map_location="cpu", weights_only=False)
+metadata = json.loads(checkpoint.with_name("run.json").read_text())
+assert payload["replay_distillation"] == audit["payload_replay_distillation"]
+assert payload["teacher_guidance"] == audit["payload_teacher_guidance"]
+cfg = metadata["runner_configuration"]["student"]["distribution_cfg"].copy()
+assert cfg.pop("class_name") == "GaussianDistribution"
+distribution = GaussianDistribution(6, **cfg)
+distribution.load_state_dict({key.removeprefix("distribution."): value for key, value in payload["student_state_dict"].items() if key.startswith("distribution.")})
+distribution.requires_grad_(False)
+distribution.update(torch.zeros((1, 6)))
+raw_log_std = payload["student_state_dict"]["distribution.log_std_param"]
+assert torch.isfinite(distribution.std).all()
+initial_checkpoint = checkpoint.with_name("model_0.pt")
+initial_payload = torch.load(initial_checkpoint, map_location="cpu", weights_only=False)
+assert torch.equal(raw_log_std, initial_payload["student_state_dict"]["distribution.log_std_param"])
+recorded_initial_std = torch.tensor(metadata["exploration"]["effective_action_std_after_load"])
+assert torch.allclose(distribution.std[0], recorded_initial_std, rtol=1e-6, atol=0)
+assert torch.equal(torch.nextafter(recorded_initial_std, torch.full_like(recorded_initial_std, -torch.inf)), distribution.std[0])
+coverage = payload["replay_distillation"]["retained_provenance"]
+rings = {}
+for name in ("expert", "recent"):
+    retained = coverage[name]
+    worlds = []
+    for world in retained["worlds"]:
+        union, complete, nominal = set(), [], []
+        for episode in world["episodes"]:
+            covered = values(episode["episode_step_intervals_inclusive"])
+            done = values(episode["done_step_intervals_inclusive"])
+            assert len(covered) == episode["retained_records"]
+            union.update(covered)
+            if len(done) == 1 and covered == set(range(max(done) + 1)):
+                complete.append(episode["episode_id"])
+                if done == {695}:
+                    nominal.append(episode["episode_id"])
+        worlds.append({
+            "env_id": world["env_id"],
+            "retained_records": world["retained_records"],
+            "temporal_step_union_inclusive": intervals(union),
+            "covers_all_steps_0_through_695": set(range(696)).issubset(union),
+            "complete_terminated_episode_ids": complete,
+            "complete_696_step_episode_ids": nominal,
+            "retained_episode_fragments": world["episodes"],
+        })
+    rings[name] = {
+        "retained_records": retained["retained_records"],
+        "all_worlds_cover_steps_0_through_695": all(world["covers_all_steps_0_through_695"] for world in worlds),
+        "all_worlds_retain_a_complete_696_step_episode": all(world["complete_696_step_episode_ids"] for world in worlds),
+        "worlds": worlds,
+    }
+result = {
+    "schema_version": 1,
+    "scope": "CPU verification of saved temporal replay coverage and distribution scale; not physical student evaluation",
+    "checkpoint_sha256": sha(checkpoint), "base_audit_sha256": sha(args.audit), "analysis_source_sha256": sha(__file__),
+    "completed_updates": payload["teacher_guidance"]["completed_updates"],
+    "primary_teacher_ppo_updates": audit["primary_teacher_training"]["ppo_updates"],
+    "teacher_unchanged": audit["primary_teacher"]["state_comparison"]["all_tensors_equal"],
+    "guidance": payload["teacher_guidance"],
+    "action_scale": {"raw_log_std": raw_log_std.tolist(), "raw_std_cpu": raw_log_std.exp().tolist(), "effective_std_cpu": distribution.std[0].tolist(), "std_range": distribution.std_range, "log_std_range": distribution.log_std_range, "parameter_bitwise_identical_to_model0": True, "model0_sha256": sha(initial_checkpoint), "recorded_initial_gpu_effective_std": recorded_initial_std.tolist(), "cpu_gpu_initial_std_max_absolute_difference": float((distribution.std[0]-recorded_initial_std).abs().max()), "rounding_scope": "CPU exp and originally recorded GPU exp differ by one float32 ULP here; saved log_std parameters are bit-identical to model0.", "distribution_source_sha256": sha(inspect.getfile(GaussianDistribution)), "method": "Loaded saved distribution parameters into the installed CPU GaussianDistribution and called update with zero means; no action samples or physics execution."},
+    "rings": rings,
+    "coverage_limit": "A union across episode fragments differs from a complete episode. Done flags only certify termination, not success. Temporal step0..695 coverage is not geometric-phase, puncture-event or image-visibility evidence; RGB replay buffers are not embedded.",
+    "physical_student_extraction_success_established": False,
+}
+args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+print(json.dumps({"updates":result["completed_updates"],"effective_std_cpu":result["action_scale"]["effective_std_cpu"],"expert_union_complete":rings["expert"]["all_worlds_cover_steps_0_through_695"],"expert_full_episode":rings["expert"]["all_worlds_retain_a_complete_696_step_episode"],"recent_union_complete":rings["recent"]["all_worlds_cover_steps_0_through_695"]}, indent=2))

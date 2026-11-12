@@ -133,59 +133,119 @@
     },
     {
       "id": "exit_stereo_student",
-      "checkpoint": "logs/exit_stereo_guided192/model_50.pt",
-      "sha256": "5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f",
-      "bytes": 35698093,
+      "checkpoint": "logs/exit_stereo_replay192_from50/model_interrupted.pt",
+      "sha256": "723e99d0fc177bf637dc0af2494663be56d65b835e62fe2b313c0b60cd7b5224",
+      "bytes": 35887953,
       "controller": "student",
       "stage": "exit",
-      "metadata_sidecar_required": "logs/exit_stereo_guided192/run.json",
+      "selected_as_default": true,
+      "reason": "Recommended after canonical8/8, fresh video8/8, blank/swap0/8, and8/8 at both0.1mm and0.3mm reset boxes. Full stereo extraction remains unverified.",
+      "metadata_sidecar_required": null,
       "training": {
-        "iteration_index_zero_based": 50,
-        "distillation_updates": 51,
-        "collected_transitions": 13056,
-        "teacher_assisted_training_updates": 51,
-        "pure_student_training_updates": 0,
-        "last_collected_teacher_fraction": 0.71875,
-        "next_rollout_teacher_fraction": 0.703125,
-        "count_evidence": "Actual payload teacher_guidance.completed_updates; sidecar describes the later completed 192-update run"
+        "requested_updates": 192,
+        "completed_updates": 179,
+        "training_completed": false,
+        "training_interrupted": true,
+        "teacher_assisted_updates": 96,
+        "pure_student_updates": 83,
+        "transitions_in_completed_optimized_rollouts": 45824,
+        "additional_partial_rollout_transitions": 120,
+        "initial_student_checkpoint_sha256": "5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f",
+        "count_evidence": "Exact interrupted payload guidance count and logged indices0\u2013178; partial next rollout was not optimized.",
+        "initial_student_completed_entry_exit_updates": 51,
+        "initial_student_teacher_assisted_entry_exit_updates": 51,
+        "initial_student_checkpoint": "logs/exit_stereo_guided192/model_50.pt",
+        "ancestry_count_scope": "179 new continuation updates follow the initializer's51 entry/exit updates; the initializer itself used previously trained approach weights. Counts do not imply independent experiments or isolate replay's causal effect."
       },
       "evaluation": {
         "successes": 8,
         "episodes": 8,
+        "steps_per_world": [
+          198,
+          198,
+          198,
+          198,
+          198,
+          198,
+          198,
+          198
+        ],
         "seed": 123,
         "start_condition": "one identical canonical initial pose, fixed pair, no reset noise",
         "teacher_assistance_during_evaluation": false,
+        "image_ablation_evaluations": {
+          "blank": {
+            "successes": 0,
+            "episodes": 8,
+            "timeouts": 8,
+            "steps": [
+              720,
+              720
+            ],
+            "accepted_entries": 0
+          },
+          "swap": {
+            "successes": 0,
+            "episodes": 8,
+            "task_failures": 8,
+            "steps": [
+              34,
+              35
+            ],
+            "accepted_entries": 0
+          }
+        },
+        "reset_variation_evaluations": [
+          "docs/validation/exit_stereo_replay179_reset01.json",
+          "docs/validation/exit_stereo_replay179_reset03.json"
+        ],
+        "video_evaluation": {
+          "successes": 8,
+          "episodes": 8,
+          "steps": 198,
+          "report": "docs/validation/exit_stereo_replay179_video.json",
+          "video": "docs/media/exit_stereo_replay179_video.mp4"
+        },
         "camera_ablation_successes": {
           "normal": 8,
           "blank": 0,
           "swap": 0
-        }
+        },
+        "entry_exit_only_limit": "Fresh video report records about5.515mm engaged track length at exit; no full-shaft extraction certificate."
       },
       "evidence": [
-        "docs/validation/exit_stereo_guided192_50.json",
-        "docs/validation/exit_stereo_guided192_50_video.json",
-        "docs/validation/exit_stereo_guided192_50_audit.json",
-        "docs/validation/exit_stereo_guided192_50_trace_analysis.json",
-        "docs/validation/exit_stereo_guided192_50_blank.json",
-        "docs/validation/exit_stereo_guided192_50_swap.json",
-        "docs/validation/exit_stereo_guided192_50_ablations.json",
-        "docs/validation/exit_stereo_50_noise_0.0001.json",
-        "docs/validation/exit_stereo_50_noise_0.0003.json",
-        "docs/validation/reset_variation_comparison.json"
+        "docs/validation/exit_stereo_replay_interrupted_evaluation.json",
+        "docs/validation/exit_stereo_replay_interrupted_evaluation_audit.json",
+        "docs/validation/exit_stereo_replay179_interrupted_cpu_audit.json",
+        "docs/validation/exit_stereo_replay_interrupted_evaluation_artifacts.json",
+        "docs/validation/exit_stereo_replay179_video.json",
+        "docs/validation/exit_stereo_replay179_video_audit.json",
+        "docs/validation/exit_stereo_replay179_ablations.json",
+        "docs/validation/exit_stereo_replay179_reset01.json",
+        "docs/validation/exit_stereo_replay179_reset03.json",
+        "docs/validation/replay179_reset_comparison.json"
       ],
-      "metadata_sidecar_sha256": "3145cb28d6098076ebf05cd7770dabf384053c49214e9160fd7ca7baa27d3a63",
       "reset_translation_probes": [
         {
           "per_axis_amplitude_m": 0.0001,
           "successes": 8,
-          "episodes": 8
+          "episodes": 8,
+          "successful_steps": [
+            194,
+            198
+          ]
         },
         {
           "per_axis_amplitude_m": 0.0003,
-          "successes": 5,
-          "episodes": 8
+          "successes": 8,
+          "episodes": 8,
+          "successful_steps": [
+            191,
+            207
+          ]
         }
-      ]
+      ],
+      "reset_initial_pose_evidence": "Matched seed123, reset source and configuration; new reports omit initial-pose traces. Equality to earlier measured starts is source-derived, not independently recorded in these new reports."
     },
     {
       "id": "extract_bc_state_teacher",
@@ -252,6 +312,66 @@
         "docs/validation/exit_stereo_guided192_final.json",
         "docs/validation/exit_stereo_guided192_cnn_diagnosis.json"
       ]
+    }
+  ],
+  "evaluated_alternatives": [
+    {
+      "id": "exit_stereo_guided51_historical",
+      "checkpoint": "logs/exit_stereo_guided192/model_50.pt",
+      "sha256": "5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f",
+      "bytes": 35698093,
+      "controller": "student",
+      "stage": "exit",
+      "metadata_sidecar_required": "logs/exit_stereo_guided192/run.json",
+      "training": {
+        "iteration_index_zero_based": 50,
+        "distillation_updates": 51,
+        "collected_transitions": 13056,
+        "teacher_assisted_training_updates": 51,
+        "pure_student_training_updates": 0,
+        "last_collected_teacher_fraction": 0.71875,
+        "next_rollout_teacher_fraction": 0.703125,
+        "count_evidence": "Actual payload teacher_guidance.completed_updates; sidecar describes the later completed 192-update run"
+      },
+      "evaluation": {
+        "successes": 8,
+        "episodes": 8,
+        "seed": 123,
+        "start_condition": "one identical canonical initial pose, fixed pair, no reset noise",
+        "teacher_assistance_during_evaluation": false,
+        "camera_ablation_successes": {
+          "normal": 8,
+          "blank": 0,
+          "swap": 0
+        }
+      },
+      "evidence": [
+        "docs/validation/exit_stereo_guided192_50.json",
+        "docs/validation/exit_stereo_guided192_50_video.json",
+        "docs/validation/exit_stereo_guided192_50_audit.json",
+        "docs/validation/exit_stereo_guided192_50_trace_analysis.json",
+        "docs/validation/exit_stereo_guided192_50_blank.json",
+        "docs/validation/exit_stereo_guided192_50_swap.json",
+        "docs/validation/exit_stereo_guided192_50_ablations.json",
+        "docs/validation/exit_stereo_50_noise_0.0001.json",
+        "docs/validation/exit_stereo_50_noise_0.0003.json",
+        "docs/validation/reset_variation_comparison.json"
+      ],
+      "metadata_sidecar_sha256": "3145cb28d6098076ebf05cd7770dabf384053c49214e9160fd7ca7baa27d3a63",
+      "reset_translation_probes": [
+        {
+          "per_axis_amplitude_m": 0.0001,
+          "successes": 8,
+          "episodes": 8
+        },
+        {
+          "per_axis_amplitude_m": 0.0003,
+          "successes": 5,
+          "episodes": 8
+        }
+      ],
+      "selected_as_default": false,
+      "reason": "Successful earlier checkpoint and initializer of the now-recommended replay179 policy; retained with its measured ablations and reset variation."
     }
   ]
 }

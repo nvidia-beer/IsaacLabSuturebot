@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "probe_script_sha256": "c1919a828cf633e160dd877f5cca6428c81e8b19df49f6d2e27333084c5eb906",
+  "source_sha256": {
+    "src/isaaclab_suturebot/rendering.py": "2f983b6aee7181b7ca510f4f67d5c6df8887defdc1670b1e15effbf8c4e31dc6",
+    "src/isaaclab_suturebot/physics.py": "6a8482420ad7562fe32b76e322bb8de7dae793db3476b6deaa9d91986d4976fb",
+    "src/isaaclab_suturebot/tasks/env.py": "50ae9cdc2ae32da8edf0649882d2cdf6a65725c30ba5e3a813f6350990217e48",
+    "src/isaaclab_suturebot/tasks/agents.py": "5472e76ff3d7392db6c9f98126c4f3e00be17a9dbbd6a068e0fc5229d68d4894",
+    "src/isaaclab_suturebot/stereo_history.py": "dc452cf7dc0cf5d3576e5a03b5190c28422372c927bcefb4f67d08e563615572",
+    "src/isaaclab_suturebot/replay_distillation.py": "626626e9c33e14d0e80c2ce5b3487e6e30e8af9576cb245ac1e2d3ff3e044dba",
+    "third_party/newton-solver-suturebot/src/newton_solver_suturebot/parallel.py": "6c9b11cb01aba786d19c02c5a9cc481a666c8d8eafda1aa4d460a8e349fa266d",
+    "third_party/newton-solver-suturebot/src/newton_solver_suturebot/examples/example_fem_needle_insertion.py": "f05ac775fa7cfddbd528365ceb32a0e41264522b145b010d5c46709049b179b4"
+  },
+  "dependencies": {
+    "numpy": "2.5.4",
+    "newton": "1.8.0",
+    "warp-lang": "1.17.0+cu13"
+  },
+  "device": "cpu",
+  "image_shape": [
+    2,
+    2,
+    48,
+    64,
+    3
+  ],
+  "camera": {
+    "camera_order": [
+      "left",
+      "right"
+    ],
+    "poses_camera_to_world_xyzw": [
+      [
+        0.02741718851029873,
+        -0.018420012667775154,
+        0.04768499732017517,
+        0.15444634854793549,
+        0.28050315380096436,
+        -0.04578408598899841,
+        0.9462389349937439
+      ],
+      [
+        0.032447848469018936,
+        -0.018420012667775154,
+        0.04441506415605545,
+        0.15444634854793549,
+        0.28050315380096436,
+        -0.04578408598899841,
+        0.9462389349937439
+      ]
+    ],
+    "optical_convention": "opengl",
+    "intrinsics": [
+      [
+        [
+          53.904884338378906,
+          0.0,
+          31.5
+        ],
+        [
+          0.0,
+          53.904884338378906,
+          23.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        [
+          53.904884338378906,
+          0.0,
+          31.5
+        ],
+        [
+          0.0,
+          53.904884338378906,
+          23.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    ],
+    "opencv_distortion": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "width": 64,
+    "height": 48,
+    "baseline_m": 0.006000000052154064,
+    "provenance": "synthetic rectified auto view; distance_scale=1; not recorded calibration",
+    "world_from_recording": null
+  },
+  "checks": {
+    "unrendered_privileged_fields_bitwise_ignored": true,
+    "moving_world0_needle_changes_its_pixels": true,
+    "moving_world0_needle_preserves_world1_exactly": true,
+    "deforming_world0_tissue_changes_its_pixels": true,
+    "deforming_world0_tissue_preserves_world1_exactly": true,
+    "supplied_particle_positions_copied_exactly": true,
+    "supplied_needle_poses_copied_exactly": true,
+    "left_and_right_images_are_distinct": true,
+    "camera_poses_remain_fixed": true
+  },
+  "passed": true,
+  "scope": "Synthetic two-world ray-rendering probe; no physical workers, learned-policy inference, or task success evaluation",
+  "static_target_framing_tested": false,
+  "static_target_framing_scope": "Separate source audit: auto cameras use static insertion_plan.center and canonical ready_pose; this generic probe omits them"
+}

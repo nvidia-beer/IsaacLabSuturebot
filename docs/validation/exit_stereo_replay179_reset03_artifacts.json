@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scope": "Completed deterministic single-pair reset-box evaluation; source-predicted starts, not newly recorded initial poses",
+  "checkpoint_sha256": "723e99d0fc177bf637dc0af2494663be56d65b835e62fe2b313c0b60cd7b5224",
+  "artifacts": {
+    "docs/validation/exit_stereo_replay179_reset03.json": {
+      "sha256": "4bf032d904a64c9b23aa5657302ab3f082074beefa746304d0d73b7cf19a61ea",
+      "bytes": 616411
+    },
+    "docs/validation/exit_stereo_replay179_reset03_console.txt": {
+      "sha256": "fc429bd2e48c39a1d10a2957a8df5cab7e8d1dcca399efc80407cf827fc36e97",
+      "bytes": 4076
+    },
+    "docs/validation/exit_stereo_replay179_reset03_audit.json": {
+      "sha256": "1fa9574bdb08b408b3408b4e256aee08ac74799ba5ef31c7602bc4ef59fcb0cc",
+      "bytes": 14432
+    },
+    "docs/validation/audit_replay179_reset.py.txt": {
+      "sha256": "fd67dcc5a2ec2dcb012fadbf2dd67030b8c05889f38fdfb6b88156dc9ec2d8a0",
+      "bytes": 6322
+    },
+    "docs/validation/exit_stereo_50_noise_0.0003.json": {
+      "sha256": "833781e72981b2466b2ce7fa585a8f34faaf53cd206a2dde573763ba8df12e67",
+      "bytes": 313507
+    },
+    "docs/validation/exit_stereo_50_noise_0.0003_audit.json": {
+      "sha256": "05d3401baf323210308825078386bb57dbda7618cb94a5c3b311390a7d4d5174",
+      "bytes": 7916
+    }
+  }
+}

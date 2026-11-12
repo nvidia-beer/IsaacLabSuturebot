@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "archived_utc": "2026-11-12T04:39:45.647279+00:00",
+  "scope": "Deliberately interrupted extraction-student training, no independent student extraction result",
+  "source_commit": "1dd5ddaf1828e52b9198738b693471abb65fa01e",
+  "checkpoint": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/extract_stereo_replay192/model_interrupted.pt",
+  "checkpoint_sha256": "dc2e40eeec082918d4350a78976b47f1a1100f31a5ce316b96a0442c78a0e903",
+  "checkpoint_bytes": 36047249,
+  "training_completed": false,
+  "training_interrupted": true,
+  "iterations_requested": 192,
+  "completed_updates": 127,
+  "last_logged_index": 126,
+  "completed_optimized_rollout_transitions": 32512,
+  "partial_next_rollout_captured_transitions": 184,
+  "partial_next_rollout_vector_steps": 23,
+  "total_captured_world_transitions": 32696,
+  "sampled_replay_minibatches": 4064,
+  "actual_optimizer_state_steps": [
+    4064
+  ],
+  "last_completed_rollout_teacher_fraction": 0.03125,
+  "partial_next_rollout_teacher_fraction": 0.015625,
+  "completed_unassisted_updates": 0,
+  "captured_unassisted_transitions": 0,
+  "teacher_unchanged": true,
+  "teacher_training": {
+    "method": "geometric_reference_behavior_cloning",
+    "ppo_updates": 0,
+    "behavior_cloning_epochs": 2000
+  },
+  "checkpoint_infos_match_sidecar_except_wall_seconds": true,
+  "execution_result": {
+    "termination": "coordinator_sent_SIGINT_after_stalled_collection",
+    "coordinator_reported_signal_time_utc_approximate": "2026-11-12T04:36Z",
+    "coordinator_observation": "More than four minutes without a new update127 log before interruption",
+    "wrapper_exit_code": 130,
+    "wrapper_wall_seconds": 986.55138,
+    "run_internal_wall_seconds": 969.2199413570052,
+    "configured_gnu_timeout_seconds": 1770,
+    "configured_tool_cap_seconds": 1800,
+    "timeout_cap_reached": false,
+    "provenance": "Interruption reason, approximate signal time, wrapper status/duration and launcher limits supplied by coordinating agent; run internal duration from final sidecar"
+  },
+  "shutdown_console_evidence": {
+    "line_count": 3091,
+    "checkpoint_saved_json_line": 2656,
+    "warp_illegal_memory_access_warning_count": 382,
+    "first_warning_line": 2657,
+    "last_warning_line": 3090,
+    "warning_text": "Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)",
+    "traceback_first_line": 2864,
+    "keyboard_interrupt_line": 2915,
+    "interrupted_stack": "Waiting in multiprocessing connection.poll while receiving a solver-worker response",
+    "warning_timestamps_in_log": false,
+    "timing_scope": "Exact combined-console line order is preserved. Warning lines have no timestamps; first reported warning follows the checkpoint-saved JSON in captured output. The underlying CUDA fault time and cause are not established.",
+    "causal_limit": "Neither the shutdown warnings nor blocked receive stack establish why collection slowed or identify a failed physical episode."
+  },
+  "artifacts": {
+    "extract_stereo_replay127_interrupted_run.json": {
+      "sha256": "bd3bc454004e0b6e6956f6eadc358671690539c23b80a1e2192aafe9281f77fb",
+      "bytes": 1067667
+    },
+    "extract_stereo_replay127_interrupted_console.txt": {
+      "sha256": "aef8425ab3103faa0edee45cb916db3e69f550c9f4d24b00a26e460164da1126",
+      "bytes": 189278
+    },
+    "extract_stereo_replay127_interrupted_cpu_audit.json": {
+      "sha256": "7fb5d1ace31627a6285387756ad4d37b90a2277bbb8b8561515dbe4e6fe16fe2",
+      "bytes": 1154248
+    },
+    "extract_stereo_replay127_interrupted_coverage.json": {
+      "sha256": "a59a9bcb6ab777ac32dfd5537bf8900cf3dc844b5adde8f3b53ec68c604f30ad",
+      "bytes": 19512
+    }
+  }
+}

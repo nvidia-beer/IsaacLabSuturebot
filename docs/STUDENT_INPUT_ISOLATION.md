@@ -46,3 +46,8 @@ successful suturing, robustness to unseen initial poses, or that both eyes are
 individually necessary. Those questions require the separately recorded physics,
 trajectory, and image-ablation evaluations. The synthetic input arrays contain
 no rendered tissue or needle and are not additional physical success evidence.
+
+The separate [stereo image provenance audit](STUDENT_IMAGE_PROVENANCE.md) traces
+pixels back to accepted worker geometry and supplies a reproducible CPU
+ray-rendering probe. It also documents the static target-conditioned camera
+framing prior, which this model-input probe does not test.

@@ -76,6 +76,7 @@ class EvaluationVideo:
         self._last_call = -1
         self._temporary = self._process = self._log = None
         self._closed = False
+        self._interrupted = False
 
     def _remember_outcomes(self, results):
         if len(results) != self.num_envs:
@@ -150,7 +151,7 @@ class EvaluationVideo:
         canvas = self._canvas()
         draw = ImageDraw.Draw(canvas)
         lines = [
-            f"FIRST-EPISODE RESULTS | {self.stage} | {self.checkpoint}",
+            f"{'INTERRUPTED | ' if self._interrupted else ''}FIRST-EPISODE RESULTS | {self.stage} | {self.checkpoint}",
             f"Learned student | stereo ablation: {self.ablation}",
             "Completed panes were held at their last sampled pre-action views.",
             "Those images are NOT exact terminal-state renders.",
@@ -216,10 +217,11 @@ class EvaluationVideo:
             self.abort()
             raise
 
-    def finish(self, results):
+    def finish(self, results, *, interrupted=False):
         if self._closed or not self.sampled_steps:
             raise RuntimeError("Cannot finalize an empty or closed video")
         try:
+            self._interrupted = bool(interrupted)
             self._remember_outcomes(results)
             slate_frames = max(1, round(2 * self.fps))
             slate = self._slate()
@@ -250,6 +252,8 @@ class EvaluationVideo:
                 "held_view_semantics": "completed worlds preserve last sampled pre-action view; not an exact terminal state; no auto-reset episode images",
                 "last_sampled_input_step_per_world": self.pane_steps,
                 "first_episode_outcomes": self.outcomes,
+                "evaluation_interrupted": self._interrupted,
+                "incomplete_worlds": [index for index, result in enumerate(self.outcomes) if result is None],
                 "final_slate_seconds": slate_frames / self.fps,
             }
         except BaseException:

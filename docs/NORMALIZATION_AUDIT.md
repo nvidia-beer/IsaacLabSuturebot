@@ -121,7 +121,7 @@ preflight from the repository, without launching physics workers:
   --output outputs/exit_teacher_frozen32_preflight.json
 ```
 
-## Extraction PPO checkpoint: training audit before physical evaluation
+## Extraction PPO checkpoint: fixed statistics and incomplete evaluation
 
 The separate `logs/extract_teacher_frozen32/model_final.pt` starts from the
 validated canonical extraction BC2000 model. Its
@@ -142,7 +142,18 @@ time, calculated after checkpoint saving, appears solely in the sidecar.
 Recorded-demonstration action MSE changed from 0.00003540 for BC to 0.00019250
 for PPO; first-30-step MSE changed from 0.00005374 to 0.00087625. These CPU
 comparisons confirm changed predictions, not improved or degraded physical
-control. This checkpoint has no completed physical evaluation at this audit;
-the selected extraction policy remains BC2000. The
+control. The selected extraction policy remains BC2000. The
 [artifact manifest](validation/extract_teacher_frozen32_audit_artifacts.json)
 binds exact weights, logs, metadata and the reproduced audit script.
+
+A subsequent canonical extraction evaluation was externally stopped after
+572.3 wall seconds (GNU timeout exit code 124). The last recorded progress was
+step 528, one completed episode and zero successes, with 351.453 seconds in that
+control step. The console does not report failure/timeout flags or a world ID.
+There is no final evaluation JSON or NPZ trace, so this is **an incomplete
+evaluation, not a completed 0/8 outcome**. The
+[separate physical-run archive](validation/extract_teacher_frozen32_evaluation_incomplete.json)
+preserves the raw observations and missing-artifact checks without modifying
+the earlier CPU audit. Unchanged normalizers exclude running-statistic drift in
+this checkpoint comparison; they do not identify the cause of a trajectory
+change, numerical warning or slow physical step.

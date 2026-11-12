@@ -155,7 +155,7 @@ distance query. No new video accompanies this run. The clock-reference video
 above remains evidence of its own separate run. Angular settling, a dwell,
 thread pull-through and articulated-robot behavior are not established.
 
-## Learned extraction remains unverified
+## Learned state-policy extraction and earlier failed candidates
 
 The 16/16 successful perturbed-reference demonstrations were used for separate
 500- and 2,000-epoch behavior-cloning fits, both with zero PPO updates. Their

@@ -1,0 +1,79 @@
+Private CUDA MPS pipe: /tmp/isaaclab-suturebot-mps.suj7y09D/pipe
+Warp 1.17.0 initialized:
+   CUDA Toolkit 13.0, Driver 13.0
+   Devices:
+     "cpu"      : "aarch64"
+     "cuda:0"   : "NVIDIA GB10" (120 GiB, sm_121, mempool enabled)
+   Kernel cache:
+     /home/beer/.cache/warp/1.17.0
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 123
+	Physics step-size     : 0.016666666666666666
+	Rendering step-size   : 0.016666666666666666
+	Environment step-size : 0.016666666666666666
+[INFO]: Time taken for scene creation Last: 13.395116 s, Mean: 13.395116 s, Std: 0.000000 s, N: 1
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 8
+	Environment spacing   : 0.25
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+Finalize builder took: Last: 0.109897 s, Mean: 0.109897 s, Std: 0.000000 s, N: 1
+Initialize solver took: Last: 0.001665 s, Mean: 0.001665 s, Std: 0.000000 s, N: 1
+[INFO]: Time taken for simulation start Last: 0.388875 s, Mean: 0.388875 s, Std: 0.000000 s, N: 1
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 student :  ['stereo_rgb']
+	 teacher :  ['teacher_state']
+--------------------------------------------------------------------------------
+Student Model: CNNModel(
+  (obs_normalizer): Identity()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=11264, out_features=256, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=256, out_features=128, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=128, out_features=6, bias=True)
+  )
+  (cnns): ModuleDict(
+    (stereo_rgb): CNN(
+      (0): Conv2d(12, 16, kernel_size=(5, 5), stride=(2, 2))
+      (1): ELU(alpha=1.0)
+      (2): Conv2d(16, 32, kernel_size=(3, 3), stride=(2, 2))
+      (3): ELU(alpha=1.0)
+      (4): Conv2d(32, 32, kernel_size=(3, 3), stride=(2, 2))
+      (5): ELU(alpha=1.0)
+      (6): Flatten(start_dim=1, end_dim=-1)
+    )
+  )
+)
+Teacher Model: MLPModel(
+  (obs_normalizer): EmpiricalNormalization()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=43, out_features=256, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=256, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=6, bias=True)
+  )
+)
+{"evaluation_step": 60, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.11291353299748152, "wall_seconds": 24.70000237300701}
+{"evaluation_step": 120, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.19909357000142336, "wall_seconds": 35.155577195997466}
+{"evaluation_step": 180, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.25327130799996667, "wall_seconds": 49.2967387069948}
+{"evaluation_step": 240, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.2681344390002778, "wall_seconds": 66.12003317799827}
+{"evaluation_step": 300, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.28215107999858446, "wall_seconds": 81.16943110199645}
+{"evaluation_step": 360, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.22785424601170234, "wall_seconds": 96.73163775300782}
+{"evaluation_step": 420, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.22125776299799327, "wall_seconds": 109.50537723700108}
+{"evaluation_step": 480, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.21343086801061872, "wall_seconds": 122.63299646199448}
+{"evaluation_step": 540, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.26530819600156974, "wall_seconds": 135.97415616600483}
+{"evaluation_step": 600, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.21587125299265608, "wall_seconds": 150.50321384100243}
+{"evaluation_step": 660, "episodes_completed": 0, "successes": 0, "step_wall_seconds": 0.20258115501201246, "wall_seconds": 163.26096000500547}
+{"evaluation_step": 681, "episodes_completed": 1, "successes": 0, "step_wall_seconds": 2.3132042000070214, "wall_seconds": 169.5870543839992}
+MPS logs: /tmp/isaaclab-suturebot-mps.suj7y09D

@@ -45,12 +45,17 @@
     {
       "path": "scripts/diagnose_reference_bc.py",
       "bytes": 12057,
-      "sha256": "8de32fa357cd609ad4331b35f5a32a02f2766c290bc6e849ea0d510208f8ca77"
+      "sha256": "8de32fa357cd609ad4331b35f5a32a02f2766c290bc6e849ea0d510208f8ca77",
+      "verification_status": "Historical source hash retained; exact original source was not archived and is absent from available Git history.",
+      "sha256_scope": "Original CPU diagnosis implementation, not the current file at this path."
     },
     {
-      "path": "scripts/analyze_feedback_trace.py",
+      "path": "docs/validation/analyze_feedback_trace_bc_exit_original.py.txt",
       "bytes": 7883,
-      "sha256": "a65eb8e32e080f8de88aeb55f0b3317b2eb812b9e326182452d4abe01d64e489"
+      "sha256": "a65eb8e32e080f8de88aeb55f0b3317b2eb812b9e326182452d4abe01d64e489",
+      "original_path": "scripts/analyze_feedback_trace.py",
+      "source_revision": "b43f0b5d0a999857b477092a39d355bdf60fbfe1"
     }
-  ]
+  ],
+  "historical_source_note": "The physical evaluation, checkpoint, trace and CPU diagnosis output match their hashes. The original trace analyzer is now archived verbatim from b43f0b5. The original diagnose_reference_bc.py implementation predates the first preserved version; its hash remains historical provenance, but exact source reproduction of that earlier synthetic CPU probe is unavailable."
 }

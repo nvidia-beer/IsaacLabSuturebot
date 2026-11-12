@@ -188,6 +188,32 @@ def test_actual_short_mp4_encoding_and_first_episode_report(tmp_path):
         assert stream["avg_frame_rate"] == "30/1"
 
 
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg unavailable")
+def test_actual_interrupted_video_retains_unknown_outcome_and_incomplete_slate(tmp_path):
+    try:
+        executable = require_ffmpeg()
+    except RuntimeError as error:
+        pytest.skip(str(error))
+    path = tmp_path / "partial.mp4"
+    video = recorder(path, ffmpeg=executable)
+    try:
+        video.capture(pixels(), step=0, results=[None, None])
+        report = video.finish([outcome(1), None], interrupted=True)
+        with patch("PIL.ImageDraw.ImageDraw.text") as caption:
+            video._slate()
+        labels = [call.args[1] for call in caption.call_args_list]
+    finally:
+        video.abort()
+    assert any("INTERRUPTED" in label for label in labels)
+    assert any("World 1: INCOMPLETE | not completed" in label for label in labels)
+    assert report["evaluation_interrupted"] is True
+    assert report["incomplete_worlds"] == [1]
+    assert report["first_episode_outcomes"] == [outcome(1), None]
+    assert report["frames"] == 61 and report["sampled_control_steps"] == [0]
+    assert path.stat().st_size > 1000 and list(tmp_path.iterdir()) == [path]
+    assert video._process.poll() == 0 and video._log.closed and video._closed
+
+
 @pytest.mark.parametrize("controller", ["teacher", "reference", "zero"])
 def test_nonstudent_video_rejected_before_physics_launch(controller):
     with patch(

@@ -91,8 +91,22 @@ class EvaluationProvenanceTests(unittest.TestCase):
     def test_incomplete_episode_is_counted_and_cannot_inflate_success_rate(self):
         report = evaluation_report(**{**self.parameters, "results": [{"env_id": 0, "success": True}, None]})
         self.assertEqual(report["episodes_completed"], 1)
-        self.assertEqual(report["success_rate"], 0.5)
+        self.assertIsNone(report["success_rate"])
+        self.assertEqual(report["observed_successes"], 1)
+        self.assertEqual(report["episodes_unknown"], 1)
+        self.assertEqual(report["unknown_env_ids"], [1])
+        self.assertEqual(report["completed_episode_success_fraction"], 1)
+        self.assertFalse(report["evaluation_completed"])
         self.assertIsNone(report["episodes"][1])
+
+    def test_completed_rate_retains_actual_flags_and_denominator(self):
+        report = evaluation_report(**self.parameters)
+        self.assertEqual(report["success_rate"], 0.5)
+        self.assertEqual(report["completed_episode_success_fraction"], 0.5)
+        self.assertEqual(report["episodes_unknown"], 0)
+        self.assertTrue(report["evaluation_completed"])
+        self.assertFalse(report["evaluation_interrupted"])
+        self.assertIsNone(report["interruption_reason"])
 
     def test_nonfinite_metadata_cannot_be_written_as_invalid_json(self):
         with self.assertRaises(ValueError):

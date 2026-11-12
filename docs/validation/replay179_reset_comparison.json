@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "archived_utc": "2026-11-12T04:52:45.328179+00:00",
+  "scope": "Same-scene limited translation tolerance; repeated seed-derived directions, not new anatomy/cameras or broad generalization",
+  "recommended_stereo_exit_checkpoint": "logs/exit_stereo_replay192_from50/model_interrupted.pt",
+  "checkpoint_sha256": "723e99d0fc177bf637dc0af2494663be56d65b835e62fe2b313c0b60cd7b5224",
+  "selection_reason": "Canonical8/8, both image interventions0/8, video, and both reset boxes8/8 completed; older model50 remains archived.",
+  "seed": 123,
+  "episode_seconds": 12,
+  "rows": [
+    {
+      "policy": "replay179",
+      "per_axis_amplitude_m": 0.0001,
+      "successes": 8,
+      "task_failures": 0,
+      "timeouts": 0,
+      "successful_step_range": [
+        194.0,
+        198.0
+      ],
+      "entry_error_m_range_over_accepted_entries": [
+        3.7434487660260055e-05,
+        0.00010200527970485316
+      ],
+      "exit_error_m_range_over_accepted_exits": [
+        3.048807396675159e-05,
+        9.359115354699525e-05
+      ]
+    },
+    {
+      "policy": "replay179",
+      "per_axis_amplitude_m": 0.0003,
+      "successes": 8,
+      "task_failures": 0,
+      "timeouts": 0,
+      "successful_step_range": [
+        191.0,
+        207.0
+      ],
+      "entry_error_m_range_over_accepted_entries": [
+        1.9443506882975792e-05,
+        0.00033456951369609966
+      ],
+      "exit_error_m_range_over_accepted_exits": [
+        5.577422705921248e-05,
+        0.00022246920962776904
+      ]
+    },
+    {
+      "policy": "earlier_model50",
+      "per_axis_amplitude_m": 0.0001,
+      "successes": 8,
+      "task_failures": 0,
+      "timeouts": 0,
+      "successful_step_range": [
+        212,
+        221
+      ],
+      "entry_error_m_range_over_accepted_entries": [
+        0.00011921601611750218,
+        0.00021601957370768479
+      ],
+      "exit_error_m_range_over_accepted_exits": [
+        0.00041272971888373674,
+        0.0008271478354115942
+      ]
+    },
+    {
+      "policy": "earlier_model50",
+      "per_axis_amplitude_m": 0.0003,
+      "successes": 5,
+      "task_failures": 3,
+      "timeouts": 0,
+      "successful_step_range": [
+        209,
+        234
+      ],
+      "entry_error_m_range_over_accepted_entries": [
+        0.00018668044775154447,
+        0.00035821114446637955
+      ],
+      "exit_error_m_range_over_accepted_exits": [
+        0.0003217473629748233,
+        0.0007287418334384069
+      ]
+    },
+    {
+      "policy": "exit_frozen32_teacher",
+      "per_axis_amplitude_m": 0.0003,
+      "successes": 2,
+      "task_failures": 0,
+      "timeouts": 6,
+      "successful_step_range": [
+        210,
+        213
+      ],
+      "entry_error_m_range_over_accepted_entries": [
+        3.670870211290047e-05,
+        6.275385118711842e-05
+      ],
+      "exit_error_m_range_over_accepted_exits": [
+        2.4629908928229364e-05,
+        3.253464153301961e-05
+      ]
+    }
+  ],
+  "reset_semantics": "x,y independent[-a,a]; z abs(draw[-a,a]); orientation unchanged. Amplitude is not a norm bound.",
+  "same_normalized_eight_rng_draws_across_amplitudes": true,
+  "earlier_model50_teacher_actual03_offsets_identical": true,
+  "predicted_replay_offsets_match_earlier_measured_offsets_max_m": [
+    3.4443771998118747e-09,
+    2.8825510025253485e-09
+  ],
+  "new_initial_poses_independently_recorded": false,
+  "initial_pose_limit": "New reports omit initial-pose traces. Matching new starts are source-derived from the unchanged reset implementation, seed and configuration; earlier model50/teacher matching poses were directly measured.",
+  "causal_limit": "Replay179 started from the already-passing model50, trained longer and changed replay/update organization. This comparison does not isolate the causal effect of replay.",
+  "stage_limit": "Entry/exit only; full camera-only needle extraction remains unverified."
+}

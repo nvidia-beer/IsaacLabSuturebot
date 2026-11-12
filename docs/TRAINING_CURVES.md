@@ -39,7 +39,7 @@ completed 192-update run, indices 0–191. They show 96 assisted and 96
 student-only updates. A separately evaluated checkpoint saved after 51 updates
 completed 8/8 canonical exits without teacher assistance. The final checkpoint
 timed out in all eight worlds with no entry; see
-[the selected student](EXPERIMENTS.md#selected-image-only-stereo-entryexit-checkpoint)
+[the earlier validated student](EXPERIMENTS.md#selected-image-only-stereo-entryexit-checkpoint)
 and [the later collapse](EXPERIMENTS.md#guided-stereo-exit-later-training-collapse).
 The JSON retains the snapshot timestamp and exact event prefixes. Regenerate
 the figure when inspecting a different or subsequently extended run.
@@ -64,3 +64,29 @@ the earlier guided192 run started from the approach student. Its minibatch and
 optimizer organization also differ. Comparing these plots does not isolate the
 causal effect of replay, and training success is not a replacement for a fresh
 physical rollout.
+
+The separate extraction-student [progress plot](media/extract_stereo_replay_progress127.png)
+and [snapshot](media/extract_stereo_replay_progress127.json) include 127 recorded
+updates, indices 0–126, all with positive teacher assistance. The stable
+`model_125.pt` contains only 126 completed updates; update 126 is a later log
+record. No metric is invented for the unfinished next collection. Recorded
+behavior loss rose from 0.00001475 at update 50 to 0.00504692 at update 125, then
+0.00243949 at update 126. Replay samples and visited states changed throughout
+training, so this is not a fixed-dataset checkpoint comparison or a task-outcome
+measurement. The [checkpoint and retained-coverage audits](validation/extract_stereo_replay_model125_artifacts.json)
+preserve teacher identity, saved counts, distribution scale and the exact scalar
+snapshot prefixes.
+
+That extraction run was deliberately interrupted with SIGINT before its time
+cap, saving `model_interrupted.pt` after **127 completed updates**, rather than
+the requested 192. The [final inspected plot](media/extract_stereo_replay127_interrupted_training.png)
+and [snapshot](media/extract_stereo_replay127_interrupted_training.json) retain
+the same 127 logged updates; no scalar was invented for the partially collected
+next rollout. The checkpoint contains 32,512 optimized-rollout transitions and
+184 further captures, with 4,064 optimizer minibatch steps. Every completed
+rollout and partial capture still used positive teacher assistance. Thus there
+is **no recorded unassisted training update** in this run. The
+[interruption and artifact audit](validation/extract_stereo_replay127_interrupted_artifacts.json)
+preserves the exact checkpoint, full console and run metadata, including the
+shutdown warnings whose timestamps and cause are not established. Independent
+physical evaluation remains separate from these training curves.

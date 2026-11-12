@@ -1,0 +1,96 @@
+from pathlib import Path
+import argparse, datetime, hashlib, json, re, subprocess
+parser=argparse.ArgumentParser();parser.add_argument('--staging',type=Path,default=Path('/home/beer/Dev/Robotics/NewtonSolvers/isaaclab-suturebot-work'));parser.add_argument('--target',type=Path,default=Path('/home/beer/Dev/Robotics/IsaacLabSuturebot'));parser.add_argument('--output',type=Path,default=Path('/tmp/isaaclab_suturebot_documentation_audit.json'));args=parser.parse_args()
+STAGING=args.staging.resolve()
+TARGET=args.target.resolve()
+HEX=re.compile(r'^[0-9a-f]{64}$')
+cache={}; records=[]; unresolved=[]
+def hash_file(p):
+ if p not in cache:
+  with p.open('rb') as f: cache[p]=hashlib.file_digest(f,'sha256').hexdigest()
+ return cache[p]
+def looks_path(v): return isinstance(v,str) and ('/' in v or re.search(r'\.(json|txt|py|png|npz|pt|mp4|log|toml|lock|usd[a-z]?)$',v))
+def resolve(raw,manifest,context):
+ p=Path(raw)
+ if p.is_absolute(): return p if p.is_file() else None
+ candidates=[manifest.parent/p,STAGING/p,TARGET/p,STAGING/'src'/p]
+ if raw.startswith(('outputs/','logs/')): candidates=[TARGET/p,STAGING/p,manifest.parent/p]
+ if 'script' in context or p.suffix=='.py':candidates += [STAGING/'scripts'/p,TARGET/'scripts'/p,STAGING/'src/isaaclab_suturebot'/p]
+ for candidate in candidates:
+  if candidate.is_file():return candidate.resolve()
+ return None
+def record(manifest,where,raw,sha):
+ if not looks_path(raw):return
+ p=resolve(raw,manifest,where)
+ item={'manifest':str(manifest.relative_to(STAGING)),'field':where,'path':raw,'expected_sha256':sha}
+ if p:
+  item.update(resolved=str(p),actual_sha256=hash_file(p));item['matches']=item['expected_sha256']==item['actual_sha256'];records.append(item)
+ else:unresolved.append(item)
+def walk(obj,manifest,where='',parent_key=''):
+ if isinstance(obj,list):
+  for i,v in enumerate(obj):walk(v,manifest,f'{where}[{i}]',parent_key)
+ elif isinstance(obj,dict):
+  digest=obj.get('sha256')
+  if isinstance(digest,str) and HEX.fullmatch(digest):
+   raw=next((obj[k] for k in ['path','checkpoint','file','archive_path','archived_path','local_path','source_path'] if looks_path(obj.get(k))),None)
+   if raw is None and looks_path(parent_key):raw=parent_key
+   if raw:record(manifest,where,raw,digest)
+  for k,v in obj.items():
+   if isinstance(v,str) and HEX.fullmatch(v):
+    if looks_path(k):record(manifest,where+'.'+k,k,v)
+    elif k.endswith('_sha256') and looks_path(obj.get(k[:-7])):record(manifest,where+'.'+k,obj[k[:-7]],v)
+    elif k=='metadata_sidecar_sha256' and looks_path(obj.get('metadata_sidecar_required')):record(manifest,where+'.'+k,obj['metadata_sidecar_required'],v)
+   walk(v,manifest,where+'.'+k,k)
+files=[p for p in (STAGING/'docs/validation').rglob('*.json') if re.search(r'artifacts|manifest|provenance|fresh_clone|selected_checkpoints|project_validation_',p.name)]
+for manifest in sorted(files):walk(json.loads(manifest.read_text()),manifest)
+# Avoid repeated field entries for the same precise manifest/path/hash.
+records=list({(r['manifest'],r['path'],r['expected_sha256']):r for r in records}.values())
+unresolved=list({(r['manifest'],r['path'],r['expected_sha256']):r for r in unresolved}.values())
+links={'markdown_files':0,'local_links_checked':0,'broken_links':[],'markdown_anchor_links':[]};badanchors=[]
+for path in [STAGING/'README.md',*sorted((STAGING/'docs').rglob('*.md'))]:
+ links['markdown_files']+=1
+ body=re.sub(r'^```.*?^```\s*$','',path.read_text(),flags=re.M|re.S)
+ for match in re.finditer(r'!?\[[^\]]*\]\((<[^>]+>|[^\s)]+)(?:\s+"[^"\n]*")?\)',body):
+  raw=match.group(1).strip('<>')
+  if re.match(r'^[A-Za-z][A-Za-z0-9+.-]*:',raw) or raw.startswith('//'):continue
+  from urllib.parse import unquote
+  filename,sep,anchor=raw.partition('#');resolved=(path.parent/unquote(filename)).resolve() if filename else path
+  links['local_links_checked']+=1
+  if not resolved.exists():links['broken_links'].append({'file':str(path.relative_to(STAGING)),'target':raw})
+  elif sep and anchor and resolved.suffix=='.md':links['markdown_anchor_links'].append((str(path.relative_to(STAGING)),raw,str(resolved)))
+for src,raw,target in links['markdown_anchor_links']:
+ body=Path(target).read_text();body=re.sub(r'^```.*?^```\s*$','',body,flags=re.M|re.S)
+ headings=re.findall(r'^#{1,6}\s+(.+?)\s*#*$',body,flags=re.M)
+ slugs=[]
+ for heading in headings:
+  slug=re.sub(r'[^\w\- ]','',heading.lower()).replace(' ','-');base=slug;i=0
+  while slug in slugs:i+=1;slug=f'{base}-{i}'
+  slugs.append(slug)
+ if raw.split('#',1)[1] not in slugs:badanchors.append({'file':src,'target':raw})
+historical=[];unavailable=[];unexpected=[]
+for r in [r for r in records if not r['matches']]+unresolved:
+ manifest=json.loads((STAGING/r['manifest']).read_text());commit=manifest.get('source_commit');path=r['path']
+ if path.startswith('isaaclab_suturebot/'):path='src/'+path
+ elif '/' not in path and path.endswith('.py'):path='src/isaaclab_suturebot/'+path
+ candidates=[commit] if commit else subprocess.check_output(['git','log','--all','--format=%H','--',path],cwd=TARGET,text=True).splitlines()
+ found=None
+ for revision in candidates:
+  git_file=subprocess.run(['git','show',f'{revision}:{path}'],cwd=TARGET,capture_output=True)
+  if git_file.returncode==0 and hashlib.sha256(git_file.stdout).hexdigest()==r['expected_sha256']:
+   found={'manifest':r['manifest'],'path':path,'source_commit':revision,'sha256':r['expected_sha256']};break
+ if found:historical.append(found)
+ elif r['manifest']=='docs/validation/feedback_exit_bc_weighted_artifacts.json' and path=='scripts/diagnose_reference_bc.py':
+  unavailable.append({**r,'limitation':'Exact historical synthetic-CPU-diagnosis source absent from available files and Git revisions; archived diagnosis output and physical evaluation/checkpoint/trace hashes remain valid.'})
+ else:unexpected.append(r)
+selected=json.loads((STAGING/'docs/validation/selected_checkpoints.json').read_text());selections=[]
+for group in ('checkpoints','evaluated_alternatives','not_selected'):
+ for item in selected.get(group,[]):
+  path=TARGET/item['checkpoint'];entry={'group':group,'checkpoint':item['checkpoint'],'sha256_matches':hash_file(path)==item['sha256'],'bytes_match':item.get('bytes',path.stat().st_size)==path.stat().st_size,'missing_evidence':[x for x in item.get('evidence',[]) if not (STAGING/x).is_file()]}
+  sidecar=item.get('metadata_sidecar_required')
+  if sidecar:entry['required_sidecar_exists']=(TARGET/sidecar).is_file();entry['required_sidecar_hash_matches']=hash_file(TARGET/sidecar)==item['metadata_sidecar_sha256']
+  selections.append(entry)
+result={'schema_version':1,'created_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'scope':'Read-only Markdown local file/anchor checks and recognizable path/SHA pairs in artifact, manifest, provenance, selected-checkpoint and setup/validation JSON records. External URLs and raw-console prose are excluded. Historical source identities are checked at recorded Git revisions, not silently compared with current implementation.','target_revision':subprocess.check_output(['git','rev-parse','HEAD'],cwd=TARGET,text=True).strip(),'target_status':subprocess.check_output(['git','status','--porcelain'],cwd=TARGET,text=True).strip(),'markdown_files':links['markdown_files'],'local_links_checked':links['local_links_checked'],'section_anchors_checked':len(links['markdown_anchor_links']),'broken_local_links':links['broken_links'],'broken_section_anchors':badanchors,'manifest_files_checked':[str(p.relative_to(STAGING)) for p in sorted(files)],'hash_references_with_current_files':len(records),'unique_files_hashed':len(cache),'current_file_hashes_matched':sum(r['matches'] for r in records),'historical_source_hashes_verified':historical,'unavailable_historical_source':unavailable,'unexpected_hash_or_missing_path_issues':unexpected,'selected_checkpoint_checks':selections,'fresh_clone_hashes_verified':[r['path'] for r in records if 'fresh_clone_setup' in r['manifest'] and r['matches']],'documentation_fixes':['Renamed stale Learned extraction remains unverified heading to distinguish successful canonical state-policy extraction from earlier failed candidates.','Archived the original BC-exit trace analyzer verbatim from b43f0b5 and documented the older synthetic diagnostic source preservation gap.'],'outcome_scope':'Pending full-extraction stereo evaluation is not promoted by this audit. All 127 completed updates of its interrupted training still had positive teacher assistance.'}
+args.output.write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps({k:v for k,v in result.items() if k!='manifest_files_checked'},indent=2))
+assert not links['broken_links'] and not badanchors and not unexpected
+assert all(x['sha256_matches'] and x['bytes_match'] and not x['missing_evidence'] and x.get('required_sidecar_hash_matches',True) for x in selections)

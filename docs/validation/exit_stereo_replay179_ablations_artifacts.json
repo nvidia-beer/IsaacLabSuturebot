@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scope": "Matched deterministic image interventions for the canonical single entry/exit pair; no metric-depth or generalization inference",
+  "checkpoint_sha256": "723e99d0fc177bf637dc0af2494663be56d65b835e62fe2b313c0b60cd7b5224",
+  "artifacts": {
+    "docs/validation/exit_stereo_replay179_video.json": {
+      "sha256": "79bc50f4fce907a0e616b5334688fcd7c280d517b237308edd21fa735c0370ea",
+      "bytes": 630243
+    },
+    "docs/validation/exit_stereo_replay179_video_console.txt": {
+      "sha256": "7267c3ac14cb32c9a90ecf590e7b7add2f61acb68eae74faa04f96bc159b5ca3",
+      "bytes": 3367
+    },
+    "docs/validation/exit_stereo_replay179_blank.json": {
+      "sha256": "f4817841ed6e00b1db257734cc30aee0bb6eba1b30a7abe910cc887abc4495cd",
+      "bytes": 616015
+    },
+    "docs/validation/exit_stereo_replay179_blank_console.txt": {
+      "sha256": "b8bb04cbb985997f7cbffc697a3e89191294cad0440b12897e0fb1d8023e047e",
+      "bytes": 4519
+    },
+    "docs/validation/exit_stereo_replay179_swap.json": {
+      "sha256": "56b73dd7a1fb19469d8d6164d4cd50af913cab64b014e2fd1017f94a719ea1eb",
+      "bytes": 616358
+    },
+    "docs/validation/exit_stereo_replay179_swap_console.txt": {
+      "sha256": "ed091a6ad681ee19dd521260c465b34a1b2f53bda9a0e2078151958e6a26ddaa",
+      "bytes": 3078
+    },
+    "docs/validation/exit_stereo_replay179_ablations.json": {
+      "sha256": "c023b98117f4825ae766d9537d7791afe28736dd08fe88d53ce7684214299ca1",
+      "bytes": 15729
+    },
+    "docs/validation/audit_replay179_ablations.py.txt": {
+      "sha256": "42a4bfaa7a43165715b1166e21e52fb2d733f4154eb84fb681a7f038b6fd656b",
+      "bytes": 5060
+    }
+  }
+}

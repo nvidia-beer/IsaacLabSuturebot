@@ -48,13 +48,29 @@ def ablate_stereo_observations(observations, mode):
     return result
 
 
-def evaluation_report(*, args, gate, checkpoint_info, environment_config, runner_config, camera, results, wall_seconds):
+def evaluation_report(
+    *,
+    args,
+    gate,
+    checkpoint_info,
+    environment_config,
+    runner_config,
+    camera,
+    results,
+    wall_seconds,
+    interrupted=False,
+    control_steps_completed=None,
+    discarded_pending_trace=False,
+    discarded_uncommitted_trace_steps=0,
+):
     """Build a portable JSON record from actual evaluation configuration/evidence.
 
     The camera is absent for state/reference controllers because those runs do
     not render stereo observations. Class/callback values in configuration are
     preserved as repr strings, matching the training run metadata.
     """
+    completed = sum(item is not None for item in results)
+    successes = sum(item is not None and item["success"] for item in results)
     report = {
         "schema_version": 1,
         "created_utc": datetime.now(UTC).isoformat(),
@@ -65,8 +81,18 @@ def evaluation_report(*, args, gate, checkpoint_info, environment_config, runner
         "seed": args.seed,
         "num_envs": args.num_envs,
         "episodes": results,
-        "episodes_completed": sum(item is not None for item in results),
-        "success_rate": sum(item is not None and item["success"] for item in results) / args.num_envs,
+        "episodes_completed": completed,
+        "episodes_unknown": args.num_envs - completed,
+        "unknown_env_ids": [index for index, item in enumerate(results) if item is None],
+        "observed_successes": successes,
+        "success_rate": successes / args.num_envs if completed == args.num_envs else None,
+        "completed_episode_success_fraction": successes / completed if completed else None,
+        "evaluation_completed": completed == args.num_envs and not interrupted,
+        "evaluation_interrupted": interrupted,
+        "interruption_reason": "KeyboardInterrupt during active evaluation" if interrupted else None,
+        "control_steps_completed": control_steps_completed,
+        "discarded_pending_trace_step": discarded_pending_trace,
+        "discarded_uncommitted_trace_steps": discarded_uncommitted_trace_steps,
         "wall_seconds": wall_seconds,
         "scaling_evidence": str(args.gate.resolve()),
         "solver_fingerprint": gate["solver_fingerprint"],
@@ -201,6 +227,9 @@ def main():
     runner_configuration = None
     trace = None
     video = video_metadata = None
+    interrupted = discarded_pending_trace = False
+    discarded_uncommitted_trace_steps = 0
+    control_steps_completed = 0
     if args.trace_output or args.video:
         from isaaclab_suturebot.evaluation_trace import EvaluationTrace, file_sha256
 
@@ -244,57 +273,82 @@ def main():
                     ablation=args.stereo_ablation,
                     ffmpeg=ffmpeg,
                 )
-            for step in range(base.max_episode_length + 2):
-                with torch.inference_mode():
-                    if args.controller in ("teacher", "student"):
-                        policy_observations = ablate_stereo_observations(obs, args.stereo_ablation)
-                        if video is not None:
-                            video.capture(policy_observations["stereo_rgb"], step=step, results=results)
-                        actions = policy(policy_observations)
-                    elif args.controller == "reference":
-                        actions = torch.as_tensor(reference(base.snapshots), device=args.device)
-                    else:
-                        actions = torch.zeros((args.num_envs, 6), device=args.device)
-                    actions = freeze_completed_actions(actions, results)
+            try:
+                for step in range(base.max_episode_length + 2):
+                    with torch.inference_mode():
+                        if args.controller in ("teacher", "student"):
+                            policy_observations = ablate_stereo_observations(obs, args.stereo_ablation)
+                            if video is not None:
+                                video.capture(policy_observations["stereo_rgb"], step=step, results=results)
+                            actions = policy(policy_observations)
+                        elif args.controller == "reference":
+                            actions = torch.as_tensor(reference(base.snapshots), device=args.device)
+                        else:
+                            actions = torch.zeros((args.num_envs, 6), device=args.device)
+                        actions = freeze_completed_actions(actions, results)
+                        if trace is not None:
+                            trace.before_step(base.snapshots, obs["teacher_state"], actions.clamp(-1, 1))
+                        step_started = time.perf_counter()
+                        obs, rewards, dones, extras = env.step(actions)
+                        step_wall_seconds = time.perf_counter() - step_started
+                    metrics = extras["suturebot"]
                     if trace is not None:
-                        trace.before_step(base.snapshots, obs["teacher_state"], actions.clamp(-1, 1))
-                    step_started = time.perf_counter()
-                    obs, rewards, dones, extras = env.step(actions)
-                    step_wall_seconds = time.perf_counter() - step_started
-                metrics = extras["suturebot"]
-                if trace is not None:
-                    trace.after_step(rewards, dones, extras["time_outs"], metrics)
-                completed_before = sum(item is not None for item in results)
-                for index in np.flatnonzero(dones.cpu().numpy()):
-                    if results[index] is None:
-                        results[index] = {
-                            "env_id": int(index),
-                            "steps": step + 1,
-                            "success": bool(metrics["success"][index]),
-                            "failure": bool(metrics["failure"][index]),
-                            "timeout": bool(extras["time_outs"][index].item()),
-                            "entry_error_m": finite_or_none(metrics["first_entry_error_m"][index]),
-                            "exit_error_m": finite_or_none(metrics["final_exit_error_m"][index]),
-                            **terminal_outcome_fields(extras, index),
-                        }
-                completed = sum(item is not None for item in results)
-                if (step + 1) % 60 == 0 or completed != completed_before:
-                    print(
-                        json.dumps(
-                            {
-                                "evaluation_step": step + 1,
-                                "episodes_completed": completed,
-                                "successes": sum(item is not None and item["success"] for item in results),
-                                "step_wall_seconds": step_wall_seconds,
-                                "wall_seconds": time.perf_counter() - started,
+                        trace.after_step(rewards, dones, extras["time_outs"], metrics)
+                    completed_before = sum(item is not None for item in results)
+                    for index in np.flatnonzero(dones.cpu().numpy()):
+                        if results[index] is None:
+                            results[index] = {
+                                "env_id": int(index),
+                                "steps": step + 1,
+                                "success": bool(metrics["success"][index]),
+                                "failure": bool(metrics["failure"][index]),
+                                "timeout": bool(extras["time_outs"][index].item()),
+                                "entry_error_m": finite_or_none(metrics["first_entry_error_m"][index]),
+                                "exit_error_m": finite_or_none(metrics["final_exit_error_m"][index]),
+                                **terminal_outcome_fields(extras, index),
                             }
-                        ),
-                        flush=True,
+                    control_steps_completed = step + 1
+                    completed = sum(item is not None for item in results)
+                    if (step + 1) % 60 == 0 or completed != completed_before:
+                        print(
+                            json.dumps(
+                                {
+                                    "evaluation_step": step + 1,
+                                    "episodes_completed": completed,
+                                    "successes": sum(item is not None and item["success"] for item in results),
+                                    "step_wall_seconds": step_wall_seconds,
+                                    "wall_seconds": time.perf_counter() - started,
+                                }
+                            ),
+                            flush=True,
+                        )
+                    if all(item is not None for item in results):
+                        break
+            except KeyboardInterrupt:
+                interrupted = True
+                # Signals may arrive while copying terminal outcomes after a
+                # returned step. Keep only the last wholly committed batch.
+                results = [
+                    item if item is None or item["steps"] <= control_steps_completed else None for item in results
+                ]
+                if trace is not None:
+                    discarded_pending_trace, discarded_uncommitted_trace_steps = trace.retain_completed_steps(
+                        control_steps_completed
                     )
-                if all(item is not None for item in results):
-                    break
             if video is not None:
-                video_metadata = video.finish(results)
+                if interrupted:
+                    try:
+                        video_metadata = video.finish(results, interrupted=True)
+                    except Exception as error:
+                        # A missing/aborted encoder must not erase accepted numerical evidence.
+                        video_metadata = {
+                            "path": str(args.video.resolve()),
+                            "published": False,
+                            "evaluation_interrupted": True,
+                            "reason": f"Interrupted video could not be finalized: {type(error).__name__}: {error}",
+                        }
+                else:
+                    video_metadata = video.finish(results)
         finally:
             try:
                 if video is not None:
@@ -310,11 +364,15 @@ def main():
         camera=camera_metadata,
         results=results,
         wall_seconds=time.perf_counter() - started,
+        interrupted=interrupted,
+        control_steps_completed=control_steps_completed,
+        discarded_pending_trace=discarded_pending_trace,
+        discarded_uncommitted_trace_steps=discarded_uncommitted_trace_steps,
     )
     if video_metadata is not None:
         report["video"] = video_metadata
     if trace is not None:
-        report["trace"] = trace.save(args.trace_output, report)
+        report["trace"] = trace.save(args.trace_output, report, allow_empty=interrupted)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(
@@ -325,10 +383,15 @@ def main():
                 "stage": args.stage,
                 "episodes_completed": report["episodes_completed"],
                 "success_rate": report["success_rate"],
+                "episodes_unknown": report["episodes_unknown"],
+                "evaluation_interrupted": report["evaluation_interrupted"],
             },
             allow_nan=False,
         )
     )
+
+    if interrupted:
+        raise SystemExit(130)
 
 
 def finite_or_none(value):

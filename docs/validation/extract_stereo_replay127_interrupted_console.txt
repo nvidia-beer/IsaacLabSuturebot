@@ -1,0 +1,3091 @@
+Private CUDA MPS pipe: /tmp/isaaclab-suturebot-mps.mjtuuZbq/pipe
+Warp 1.17.0 initialized:
+   CUDA Toolkit 13.0, Driver 13.0
+   Devices:
+     "cpu"      : "aarch64"
+     "cuda:0"   : "NVIDIA GB10" (120 GiB, sm_121, mempool enabled)
+   Kernel cache:
+     /home/beer/.cache/warp/1.17.0
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.016666666666666666
+	Rendering step-size   : 0.016666666666666666
+	Environment step-size : 0.016666666666666666
+[INFO]: Time taken for scene creation Last: 13.366553 s, Mean: 13.366553 s, Std: 0.000000 s, N: 1
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 8
+	Environment spacing   : 0.25
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+Finalize builder took: Last: 0.110932 s, Mean: 0.110932 s, Std: 0.000000 s, N: 1
+Initialize solver took: Last: 0.001570 s, Mean: 0.001570 s, Std: 0.000000 s, N: 1
+[INFO]: Time taken for simulation start Last: 0.387866 s, Mean: 0.387866 s, Std: 0.000000 s, N: 1
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 student :  ['stereo_rgb']
+	 teacher :  ['teacher_state']
+--------------------------------------------------------------------------------
+Student Model: CNNModel(
+  (obs_normalizer): Identity()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=11264, out_features=256, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=256, out_features=128, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=128, out_features=6, bias=True)
+  )
+  (cnns): ModuleDict(
+    (stereo_rgb): CNN(
+      (0): Conv2d(12, 16, kernel_size=(5, 5), stride=(2, 2))
+      (1): ELU(alpha=1.0)
+      (2): Conv2d(16, 32, kernel_size=(3, 3), stride=(2, 2))
+      (3): ELU(alpha=1.0)
+      (4): Conv2d(32, 32, kernel_size=(3, 3), stride=(2, 2))
+      (5): ELU(alpha=1.0)
+      (6): Flatten(start_dim=1, end_dim=-1)
+    )
+  )
+)
+Teacher Model: MLPModel(
+  (obs_normalizer): EmpiricalNormalization()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=43, out_features=256, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=256, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=6, bias=True)
+  )
+)
+Storing git diff for 'IsaacLabSuturebot' in: logs/extract_stereo_replay192/git/IsaacLabSuturebot.diff
+################################################################################
+[1m                            Learning iteration 0/192                            [0m 
+
+                            Total steps: 256 
+                       Steps per second: 84 
+                        Collection time: 2.433s 
+                          Learning time: 0.612s 
+                     Mean behavior loss: 0.0019
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 256.0000
+           Mean replay_recent_size loss: 256.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 3.05s
+                           Time elapsed: 0:00:03
+                                    ETA: 0:09:41
+
+################################################################################
+[1m                            Learning iteration 1/192                            [0m 
+
+                            Total steps: 512 
+                       Steps per second: 49 
+                        Collection time: 4.796s 
+                          Learning time: 0.343s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 512.0000
+           Mean replay_recent_size loss: 512.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.14s
+                           Time elapsed: 0:00:08
+                                    ETA: 0:12:57
+
+################################################################################
+[1m                            Learning iteration 2/192                            [0m 
+
+                            Total steps: 768 
+                       Steps per second: 43 
+                        Collection time: 5.548s 
+                          Learning time: 0.350s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 768.0000
+           Mean replay_recent_size loss: 768.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.90s
+                           Time elapsed: 0:00:14
+                                    ETA: 0:14:47
+
+################################################################################
+[1m                            Learning iteration 3/192                            [0m 
+
+                            Total steps: 1024 
+                       Steps per second: 40 
+                        Collection time: 6.032s 
+                          Learning time: 0.364s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 1024.0000
+           Mean replay_recent_size loss: 1024.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.40s
+                           Time elapsed: 0:00:20
+                                    ETA: 0:16:02
+
+################################################################################
+[1m                            Learning iteration 4/192                            [0m 
+
+                            Total steps: 1280 
+                       Steps per second: 33 
+                        Collection time: 7.400s 
+                          Learning time: 0.354s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 1280.0000
+           Mean replay_recent_size loss: 1280.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 7.75s
+                           Time elapsed: 0:00:28
+                                    ETA: 0:17:35
+
+################################################################################
+[1m                            Learning iteration 5/192                            [0m 
+
+                            Total steps: 1536 
+                       Steps per second: 31 
+                        Collection time: 7.639s 
+                          Learning time: 0.364s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 1536.0000
+           Mean replay_recent_size loss: 1536.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 8.00s
+                           Time elapsed: 0:00:36
+                                    ETA: 0:18:43
+
+################################################################################
+[1m                            Learning iteration 6/192                            [0m 
+
+                            Total steps: 1792 
+                       Steps per second: 37 
+                        Collection time: 6.473s 
+                          Learning time: 0.362s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 1792.0000
+           Mean replay_recent_size loss: 1792.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.84s
+                           Time elapsed: 0:00:43
+                                    ETA: 0:18:58
+
+################################################################################
+[1m                            Learning iteration 7/192                            [0m 
+
+                            Total steps: 2048 
+                       Steps per second: 37 
+                        Collection time: 6.434s 
+                          Learning time: 0.320s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 2048.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.75s
+                           Time elapsed: 0:00:49
+                                    ETA: 0:19:05
+
+################################################################################
+[1m                            Learning iteration 8/192                            [0m 
+
+                            Total steps: 2304 
+                       Steps per second: 43 
+                        Collection time: 5.562s 
+                          Learning time: 0.366s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 2304.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.93s
+                           Time elapsed: 0:00:55
+                                    ETA: 0:18:53
+
+################################################################################
+[1m                            Learning iteration 9/192                            [0m 
+
+                            Total steps: 2560 
+                       Steps per second: 42 
+                        Collection time: 5.612s 
+                          Learning time: 0.365s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 2560.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.98s
+                           Time elapsed: 0:01:01
+                                    ETA: 0:18:43
+
+################################################################################
+[1m                           Learning iteration 10/192                            [0m 
+
+                            Total steps: 2816 
+                       Steps per second: 43 
+                        Collection time: 5.456s 
+                          Learning time: 0.369s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 2816.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.83s
+                           Time elapsed: 0:01:07
+                                    ETA: 0:18:31
+
+################################################################################
+[1m                           Learning iteration 11/192                            [0m 
+
+                            Total steps: 3072 
+                       Steps per second: 46 
+                        Collection time: 5.235s 
+                          Learning time: 0.322s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 3072.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.56s
+                           Time elapsed: 0:01:13
+                                    ETA: 0:18:16
+
+################################################################################
+[1m                           Learning iteration 12/192                            [0m 
+
+                            Total steps: 3328 
+                       Steps per second: 48 
+                        Collection time: 4.936s 
+                          Learning time: 0.363s 
+                     Mean behavior loss: 0.0002
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 3328.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.30s
+                           Time elapsed: 0:01:18
+                                    ETA: 0:17:59
+
+################################################################################
+[1m                           Learning iteration 13/192                            [0m 
+
+                            Total steps: 3584 
+                       Steps per second: 54 
+                        Collection time: 4.370s 
+                          Learning time: 0.366s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 3584.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.74s
+                           Time elapsed: 0:01:23
+                                    ETA: 0:17:37
+
+################################################################################
+[1m                           Learning iteration 14/192                            [0m 
+
+                            Total steps: 3840 
+                       Steps per second: 58 
+                        Collection time: 4.008s 
+                          Learning time: 0.366s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 3840.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.37s
+                           Time elapsed: 0:01:27
+                                    ETA: 0:17:12
+
+################################################################################
+[1m                           Learning iteration 15/192                            [0m 
+
+                            Total steps: 4096 
+                       Steps per second: 59 
+                        Collection time: 3.910s 
+                          Learning time: 0.361s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 4096.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.27s
+                           Time elapsed: 0:01:31
+                                    ETA: 0:16:49
+
+################################################################################
+[1m                           Learning iteration 16/192                            [0m 
+
+                            Total steps: 4352 
+                       Steps per second: 64 
+                        Collection time: 3.632s 
+                          Learning time: 0.365s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 4352.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.00s
+                           Time elapsed: 0:01:35
+                                    ETA: 0:16:26
+
+################################################################################
+[1m                           Learning iteration 17/192                            [0m 
+
+                            Total steps: 4608 
+                       Steps per second: 59 
+                        Collection time: 3.975s 
+                          Learning time: 0.363s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 4608.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.34s
+                           Time elapsed: 0:01:40
+                                    ETA: 0:16:07
+
+################################################################################
+[1m                           Learning iteration 18/192                            [0m 
+
+                            Total steps: 4864 
+                       Steps per second: 53 
+                        Collection time: 4.397s 
+                          Learning time: 0.363s 
+                     Mean behavior loss: 0.0002
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 4864.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.76s
+                           Time elapsed: 0:01:44
+                                    ETA: 0:15:55
+
+################################################################################
+[1m                           Learning iteration 19/192                            [0m 
+
+                            Total steps: 5120 
+                       Steps per second: 99 
+                        Collection time: 2.199s 
+                          Learning time: 0.362s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 5120.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 2.56s
+                           Time elapsed: 0:01:47
+                                    ETA: 0:15:24
+
+################################################################################
+[1m                           Learning iteration 20/192                            [0m 
+
+                            Total steps: 5376 
+                       Steps per second: 121 
+                        Collection time: 1.784s 
+                          Learning time: 0.321s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 5376.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 2.11s
+                           Time elapsed: 0:01:49
+                                    ETA: 0:14:52
+
+################################################################################
+[1m                           Learning iteration 21/192                            [0m 
+
+                            Total steps: 5632 
+                       Steps per second: 53 
+                        Collection time: 4.428s 
+                          Learning time: 0.356s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 5632.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+        Mean episode completed_episodes: 8.0000
+       Mean episode completed_successes: 8.0000
+        Mean episode completed_failures: 0.0000
+        Mean episode completed_timeouts: 0.0000
+              Mean episode success_rate: 1.0000
+              Mean episode failure_rate: 0.0000
+              Mean episode timeout_rate: 0.0000
+         Mean episode valid_entry_count: 8.0000
+          Mean episode valid_exit_count: 8.0000
+   Mean episode first_entry_error_m_sum: 0.0003
+Mean episode first_entry_error_m_valid_count: 8.0000
+Mean episode first_entry_error_m_missing_count: 0.0000
+    Mean episode final_exit_error_m_sum: 0.0002
+Mean episode final_exit_error_m_valid_count: 8.0000
+Mean episode final_exit_error_m_missing_count: 0.0000
+Mean episode extraction_clearance_lower_bound_m_sum: 0.0008
+Mean episode extraction_clearance_lower_bound_m_valid_count: 8.0000
+Mean episode extraction_clearance_lower_bound_m_missing_count: 0.0000
+--------------------------------------------------------------------------------
+                         Iteration time: 4.78s
+                           Time elapsed: 0:01:54
+                                    ETA: 0:14:43
+
+################################################################################
+[1m                           Learning iteration 22/192                            [0m 
+
+                            Total steps: 5888 
+                       Steps per second: 121 
+                        Collection time: 1.761s 
+                          Learning time: 0.345s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 5888.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 2.11s
+                           Time elapsed: 0:01:56
+                                    ETA: 0:14:15
+
+################################################################################
+[1m                           Learning iteration 23/192                            [0m 
+
+                            Total steps: 6144 
+                       Steps per second: 42 
+                        Collection time: 5.634s 
+                          Learning time: 0.322s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 6144.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.96s
+                           Time elapsed: 0:02:02
+                                    ETA: 0:14:16
+
+################################################################################
+[1m                           Learning iteration 24/192                            [0m 
+
+                            Total steps: 6400 
+                       Steps per second: 42 
+                        Collection time: 5.683s 
+                          Learning time: 0.342s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 6400.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.03s
+                           Time elapsed: 0:02:08
+                                    ETA: 0:14:17
+
+################################################################################
+[1m                           Learning iteration 25/192                            [0m 
+
+                            Total steps: 6656 
+                       Steps per second: 39 
+                        Collection time: 6.112s 
+                          Learning time: 0.313s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 6656.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.42s
+                           Time elapsed: 0:02:14
+                                    ETA: 0:14:20
+
+################################################################################
+[1m                           Learning iteration 26/192                            [0m 
+
+                            Total steps: 6912 
+                       Steps per second: 27 
+                        Collection time: 8.920s 
+                          Learning time: 0.321s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 6912.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 9.24s
+                           Time elapsed: 0:02:24
+                                    ETA: 0:14:40
+
+################################################################################
+[1m                           Learning iteration 27/192                            [0m 
+
+                            Total steps: 7168 
+                       Steps per second: 37 
+                        Collection time: 6.466s 
+                          Learning time: 0.316s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 7168.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.78s
+                           Time elapsed: 0:02:30
+                                    ETA: 0:14:43
+
+################################################################################
+[1m                           Learning iteration 28/192                            [0m 
+
+                            Total steps: 7424 
+                       Steps per second: 35 
+                        Collection time: 6.803s 
+                          Learning time: 0.325s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 7424.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 7.13s
+                           Time elapsed: 0:02:38
+                                    ETA: 0:14:48
+
+################################################################################
+[1m                           Learning iteration 29/192                            [0m 
+
+                            Total steps: 7680 
+                       Steps per second: 40 
+                        Collection time: 6.008s 
+                          Learning time: 0.322s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 7680.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.33s
+                           Time elapsed: 0:02:44
+                                    ETA: 0:14:47
+
+################################################################################
+[1m                           Learning iteration 30/192                            [0m 
+
+                            Total steps: 7936 
+                       Steps per second: 42 
+                        Collection time: 5.693s 
+                          Learning time: 0.342s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 7936.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.03s
+                           Time elapsed: 0:02:50
+                                    ETA: 0:14:44
+
+################################################################################
+[1m                           Learning iteration 31/192                            [0m 
+
+                            Total steps: 8192 
+                       Steps per second: 43 
+                        Collection time: 5.589s 
+                          Learning time: 0.338s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.93s
+                           Time elapsed: 0:02:56
+                                    ETA: 0:14:41
+
+################################################################################
+[1m                           Learning iteration 32/192                            [0m 
+
+                            Total steps: 8448 
+                       Steps per second: 45 
+                        Collection time: 5.323s 
+                          Learning time: 0.323s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.65s
+                           Time elapsed: 0:03:01
+                                    ETA: 0:14:36
+
+################################################################################
+[1m                           Learning iteration 33/192                            [0m 
+
+                            Total steps: 8704 
+                       Steps per second: 46 
+                        Collection time: 5.228s 
+                          Learning time: 0.320s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.55s
+                           Time elapsed: 0:03:07
+                                    ETA: 0:14:31
+
+################################################################################
+[1m                           Learning iteration 34/192                            [0m 
+
+                            Total steps: 8960 
+                       Steps per second: 48 
+                        Collection time: 4.874s 
+                          Learning time: 0.364s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.24s
+                           Time elapsed: 0:03:12
+                                    ETA: 0:14:24
+
+################################################################################
+[1m                           Learning iteration 35/192                            [0m 
+
+                            Total steps: 9216 
+                       Steps per second: 57 
+                        Collection time: 4.133s 
+                          Learning time: 0.322s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.45s
+                           Time elapsed: 0:03:17
+                                    ETA: 0:14:14
+
+################################################################################
+[1m                           Learning iteration 36/192                            [0m 
+
+                            Total steps: 9472 
+                       Steps per second: 59 
+                        Collection time: 3.992s 
+                          Learning time: 0.322s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.31s
+                           Time elapsed: 0:03:21
+                                    ETA: 0:14:04
+
+################################################################################
+[1m                           Learning iteration 37/192                            [0m 
+
+                            Total steps: 9728 
+                       Steps per second: 65 
+                        Collection time: 3.611s 
+                          Learning time: 0.320s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 3.93s
+                           Time elapsed: 0:03:25
+                                    ETA: 0:13:52
+
+################################################################################
+[1m                           Learning iteration 38/192                            [0m 
+
+                            Total steps: 9984 
+                       Steps per second: 66 
+                        Collection time: 3.525s 
+                          Learning time: 0.323s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 3.85s
+                           Time elapsed: 0:03:29
+                                    ETA: 0:13:41
+
+################################################################################
+[1m                           Learning iteration 39/192                            [0m 
+
+                            Total steps: 10240 
+                       Steps per second: 60 
+                        Collection time: 3.883s 
+                          Learning time: 0.317s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.20s
+                           Time elapsed: 0:03:33
+                                    ETA: 0:13:31
+
+################################################################################
+[1m                           Learning iteration 40/192                            [0m 
+
+                            Total steps: 10496 
+                       Steps per second: 59 
+                        Collection time: 3.934s 
+                          Learning time: 0.346s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.28s
+                           Time elapsed: 0:03:37
+                                    ETA: 0:13:21
+
+################################################################################
+[1m                           Learning iteration 41/192                            [0m 
+
+                            Total steps: 10752 
+                       Steps per second: 115 
+                        Collection time: 1.880s 
+                          Learning time: 0.340s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 2.22s
+                           Time elapsed: 0:03:39
+                                    ETA: 0:13:05
+
+################################################################################
+[1m                           Learning iteration 42/192                            [0m 
+
+                            Total steps: 11008 
+                       Steps per second: 114 
+                        Collection time: 1.876s 
+                          Learning time: 0.363s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 2.24s
+                           Time elapsed: 0:03:42
+                                    ETA: 0:12:49
+
+################################################################################
+[1m                           Learning iteration 43/192                            [0m 
+
+                            Total steps: 11264 
+                       Steps per second: 56 
+                        Collection time: 4.167s 
+                          Learning time: 0.351s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+        Mean episode completed_episodes: 8.0000
+       Mean episode completed_successes: 8.0000
+        Mean episode completed_failures: 0.0000
+        Mean episode completed_timeouts: 0.0000
+              Mean episode success_rate: 1.0000
+              Mean episode failure_rate: 0.0000
+              Mean episode timeout_rate: 0.0000
+         Mean episode valid_entry_count: 8.0000
+          Mean episode valid_exit_count: 8.0000
+   Mean episode first_entry_error_m_sum: 0.0003
+Mean episode first_entry_error_m_valid_count: 8.0000
+Mean episode first_entry_error_m_missing_count: 0.0000
+    Mean episode final_exit_error_m_sum: 0.0002
+Mean episode final_exit_error_m_valid_count: 8.0000
+Mean episode final_exit_error_m_missing_count: 0.0000
+Mean episode extraction_clearance_lower_bound_m_sum: 0.0007
+Mean episode extraction_clearance_lower_bound_m_valid_count: 8.0000
+Mean episode extraction_clearance_lower_bound_m_missing_count: 0.0000
+--------------------------------------------------------------------------------
+                         Iteration time: 4.52s
+                           Time elapsed: 0:03:46
+                                    ETA: 0:12:42
+
+################################################################################
+[1m                           Learning iteration 44/192                            [0m 
+
+                            Total steps: 11520 
+                       Steps per second: 118 
+                        Collection time: 1.802s 
+                          Learning time: 0.349s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 2.15s
+                           Time elapsed: 0:03:48
+                                    ETA: 0:12:27
+
+################################################################################
+[1m                           Learning iteration 45/192                            [0m 
+
+                            Total steps: 11776 
+                       Steps per second: 37 
+                        Collection time: 6.523s 
+                          Learning time: 0.370s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.89s
+                           Time elapsed: 0:03:55
+                                    ETA: 0:12:28
+
+################################################################################
+[1m                           Learning iteration 46/192                            [0m 
+
+                            Total steps: 12032 
+                       Steps per second: 44 
+                        Collection time: 5.489s 
+                          Learning time: 0.321s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.81s
+                           Time elapsed: 0:04:01
+                                    ETA: 0:12:25
+
+################################################################################
+[1m                           Learning iteration 47/192                            [0m 
+
+                            Total steps: 12288 
+                       Steps per second: 40 
+                        Collection time: 6.023s 
+                          Learning time: 0.355s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.38s
+                           Time elapsed: 0:04:07
+                                    ETA: 0:12:23
+
+################################################################################
+[1m                           Learning iteration 48/192                            [0m 
+
+                            Total steps: 12544 
+                       Steps per second: 26 
+                        Collection time: 9.139s 
+                          Learning time: 0.360s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 9.50s
+                           Time elapsed: 0:04:17
+                                    ETA: 0:12:31
+
+################################################################################
+[1m                           Learning iteration 49/192                            [0m 
+
+                            Total steps: 12800 
+                       Steps per second: 38 
+                        Collection time: 6.268s 
+                          Learning time: 0.334s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.60s
+                           Time elapsed: 0:04:24
+                                    ETA: 0:12:29
+
+################################################################################
+[1m                           Learning iteration 50/192                            [0m 
+
+                            Total steps: 13056 
+                       Steps per second: 36 
+                        Collection time: 6.703s 
+                          Learning time: 0.332s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 7.04s
+                           Time elapsed: 0:04:31
+                                    ETA: 0:12:29
+
+################################################################################
+[1m                           Learning iteration 51/192                            [0m 
+
+                            Total steps: 13312 
+                       Steps per second: 43 
+                        Collection time: 5.580s 
+                          Learning time: 0.330s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.91s
+                           Time elapsed: 0:04:37
+                                    ETA: 0:12:25
+
+################################################################################
+[1m                           Learning iteration 52/192                            [0m 
+
+                            Total steps: 13568 
+                       Steps per second: 42 
+                        Collection time: 5.641s 
+                          Learning time: 0.342s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.98s
+                           Time elapsed: 0:04:42
+                                    ETA: 0:12:22
+
+################################################################################
+[1m                           Learning iteration 53/192                            [0m 
+
+                            Total steps: 13824 
+                       Steps per second: 43 
+                        Collection time: 5.495s 
+                          Learning time: 0.359s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.85s
+                           Time elapsed: 0:04:48
+                                    ETA: 0:12:18
+
+################################################################################
+[1m                           Learning iteration 54/192                            [0m 
+
+                            Total steps: 14080 
+                       Steps per second: 46 
+                        Collection time: 5.199s 
+                          Learning time: 0.331s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.53s
+                           Time elapsed: 0:04:54
+                                    ETA: 0:12:13
+
+################################################################################
+[1m                           Learning iteration 55/192                            [0m 
+
+                            Total steps: 14336 
+                       Steps per second: 46 
+                        Collection time: 5.113s 
+                          Learning time: 0.347s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.46s
+                           Time elapsed: 0:04:59
+                                    ETA: 0:12:08
+
+################################################################################
+[1m                           Learning iteration 56/192                            [0m 
+
+                            Total steps: 14592 
+                       Steps per second: 52 
+                        Collection time: 4.603s 
+                          Learning time: 0.318s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.92s
+                           Time elapsed: 0:05:04
+                                    ETA: 0:12:01
+
+################################################################################
+[1m                           Learning iteration 57/192                            [0m 
+
+                            Total steps: 14848 
+                       Steps per second: 57 
+                        Collection time: 4.083s 
+                          Learning time: 0.342s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.43s
+                           Time elapsed: 0:05:09
+                                    ETA: 0:11:54
+
+################################################################################
+[1m                           Learning iteration 58/192                            [0m 
+
+                            Total steps: 15104 
+                       Steps per second: 59 
+                        Collection time: 3.983s 
+                          Learning time: 0.323s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.31s
+                           Time elapsed: 0:05:13
+                                    ETA: 0:11:46
+
+################################################################################
+[1m                           Learning iteration 59/192                            [0m 
+
+                            Total steps: 15360 
+                       Steps per second: 66 
+                        Collection time: 3.520s 
+                          Learning time: 0.315s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 3.83s
+                           Time elapsed: 0:05:17
+                                    ETA: 0:11:38
+
+################################################################################
+[1m                           Learning iteration 60/192                            [0m 
+
+                            Total steps: 15616 
+                       Steps per second: 64 
+                        Collection time: 3.637s 
+                          Learning time: 0.316s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 3.95s
+                           Time elapsed: 0:05:21
+                                    ETA: 0:11:29
+
+################################################################################
+[1m                           Learning iteration 61/192                            [0m 
+
+                            Total steps: 15872 
+                       Steps per second: 59 
+                        Collection time: 3.917s 
+                          Learning time: 0.350s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.27s
+                           Time elapsed: 0:05:25
+                                    ETA: 0:11:22
+
+################################################################################
+[1m                           Learning iteration 62/192                            [0m 
+
+                            Total steps: 16128 
+                       Steps per second: 68 
+                        Collection time: 3.387s 
+                          Learning time: 0.363s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 3.75s
+                           Time elapsed: 0:05:29
+                                    ETA: 0:11:14
+
+################################################################################
+[1m                           Learning iteration 63/192                            [0m 
+
+                            Total steps: 16384 
+                       Steps per second: 117 
+                        Collection time: 1.819s 
+                          Learning time: 0.354s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 2.17s
+                           Time elapsed: 0:05:31
+                                    ETA: 0:11:02
+
+################################################################################
+[1m                           Learning iteration 64/192                            [0m 
+
+                            Total steps: 16640 
+                       Steps per second: 113 
+                        Collection time: 1.897s 
+                          Learning time: 0.361s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 1.0000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 2.26s
+                           Time elapsed: 0:05:33
+                                    ETA: 0:10:52
+
+################################################################################
+[1m                           Learning iteration 65/192                            [0m 
+
+                            Total steps: 16896 
+                       Steps per second: 53 
+                        Collection time: 4.407s 
+                          Learning time: 0.353s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.9844
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+        Mean episode completed_episodes: 8.0000
+       Mean episode completed_successes: 8.0000
+        Mean episode completed_failures: 0.0000
+        Mean episode completed_timeouts: 0.0000
+              Mean episode success_rate: 1.0000
+              Mean episode failure_rate: 0.0000
+              Mean episode timeout_rate: 0.0000
+         Mean episode valid_entry_count: 8.0000
+          Mean episode valid_exit_count: 8.0000
+   Mean episode first_entry_error_m_sum: 0.0003
+Mean episode first_entry_error_m_valid_count: 8.0000
+Mean episode first_entry_error_m_missing_count: 0.0000
+    Mean episode final_exit_error_m_sum: 0.0002
+Mean episode final_exit_error_m_valid_count: 8.0000
+Mean episode final_exit_error_m_missing_count: 0.0000
+Mean episode extraction_clearance_lower_bound_m_sum: 0.0008
+Mean episode extraction_clearance_lower_bound_m_valid_count: 8.0000
+Mean episode extraction_clearance_lower_bound_m_missing_count: 0.0000
+--------------------------------------------------------------------------------
+                         Iteration time: 4.76s
+                           Time elapsed: 0:05:38
+                                    ETA: 0:10:46
+
+################################################################################
+[1m                           Learning iteration 66/192                            [0m 
+
+                            Total steps: 17152 
+                       Steps per second: 76 
+                        Collection time: 3.008s 
+                          Learning time: 0.352s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.9688
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 3.36s
+                           Time elapsed: 0:05:41
+                                    ETA: 0:10:37
+
+################################################################################
+[1m                           Learning iteration 67/192                            [0m 
+
+                            Total steps: 17408 
+                       Steps per second: 35 
+                        Collection time: 6.894s 
+                          Learning time: 0.325s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.9531
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 7.22s
+                           Time elapsed: 0:05:49
+                                    ETA: 0:10:36
+
+################################################################################
+[1m                           Learning iteration 68/192                            [0m 
+
+                            Total steps: 17664 
+                       Steps per second: 41 
+                        Collection time: 5.871s 
+                          Learning time: 0.366s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.9375
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.24s
+                           Time elapsed: 0:05:55
+                                    ETA: 0:10:33
+
+################################################################################
+[1m                           Learning iteration 69/192                            [0m 
+
+                            Total steps: 17920 
+                       Steps per second: 40 
+                        Collection time: 5.966s 
+                          Learning time: 0.364s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.9219
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.33s
+                           Time elapsed: 0:06:01
+                                    ETA: 0:10:30
+
+################################################################################
+[1m                           Learning iteration 70/192                            [0m 
+
+                            Total steps: 18176 
+                       Steps per second: 25 
+                        Collection time: 9.492s 
+                          Learning time: 0.371s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.9062
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 9.86s
+                           Time elapsed: 0:06:11
+                                    ETA: 0:10:33
+
+################################################################################
+[1m                           Learning iteration 71/192                            [0m 
+
+                            Total steps: 18432 
+                       Steps per second: 37 
+                        Collection time: 6.449s 
+                          Learning time: 0.365s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.8906
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.81s
+                           Time elapsed: 0:06:18
+                                    ETA: 0:10:30
+
+################################################################################
+[1m                           Learning iteration 72/192                            [0m 
+
+                            Total steps: 18688 
+                       Steps per second: 34 
+                        Collection time: 6.992s 
+                          Learning time: 0.368s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.8750
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 7.36s
+                           Time elapsed: 0:06:25
+                                    ETA: 0:10:28
+
+################################################################################
+[1m                           Learning iteration 73/192                            [0m 
+
+                            Total steps: 18944 
+                       Steps per second: 42 
+                        Collection time: 5.682s 
+                          Learning time: 0.326s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.8594
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.01s
+                           Time elapsed: 0:06:31
+                                    ETA: 0:10:24
+
+################################################################################
+[1m                           Learning iteration 74/192                            [0m 
+
+                            Total steps: 19200 
+                       Steps per second: 42 
+                        Collection time: 5.692s 
+                          Learning time: 0.356s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.8438
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.05s
+                           Time elapsed: 0:06:37
+                                    ETA: 0:10:20
+
+################################################################################
+[1m                           Learning iteration 75/192                            [0m 
+
+                            Total steps: 19456 
+                       Steps per second: 42 
+                        Collection time: 5.609s 
+                          Learning time: 0.351s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.8281
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.96s
+                           Time elapsed: 0:06:43
+                                    ETA: 0:10:16
+
+################################################################################
+[1m                           Learning iteration 76/192                            [0m 
+
+                            Total steps: 19712 
+                       Steps per second: 44 
+                        Collection time: 5.408s 
+                          Learning time: 0.317s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.8125
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.73s
+                           Time elapsed: 0:06:49
+                                    ETA: 0:10:11
+
+################################################################################
+[1m                           Learning iteration 77/192                            [0m 
+
+                            Total steps: 19968 
+                       Steps per second: 48 
+                        Collection time: 5.006s 
+                          Learning time: 0.324s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.7969
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.33s
+                           Time elapsed: 0:06:54
+                                    ETA: 0:10:06
+
+################################################################################
+[1m                           Learning iteration 78/192                            [0m 
+
+                            Total steps: 20224 
+                       Steps per second: 51 
+                        Collection time: 4.678s 
+                          Learning time: 0.317s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.7812
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.00s
+                           Time elapsed: 0:06:59
+                                    ETA: 0:10:00
+
+################################################################################
+[1m                           Learning iteration 79/192                            [0m 
+
+                            Total steps: 20480 
+                       Steps per second: 57 
+                        Collection time: 4.134s 
+                          Learning time: 0.331s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.7656
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.46s
+                           Time elapsed: 0:07:04
+                                    ETA: 0:09:53
+
+################################################################################
+[1m                           Learning iteration 80/192                            [0m 
+
+                            Total steps: 20736 
+                       Steps per second: 54 
+                        Collection time: 4.309s 
+                          Learning time: 0.367s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.7500
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.68s
+                           Time elapsed: 0:07:08
+                                    ETA: 0:09:47
+
+################################################################################
+[1m                           Learning iteration 81/192                            [0m 
+
+                            Total steps: 20992 
+                       Steps per second: 71 
+                        Collection time: 3.244s 
+                          Learning time: 0.320s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.7344
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 3.56s
+                           Time elapsed: 0:07:12
+                                    ETA: 0:09:40
+
+################################################################################
+[1m                           Learning iteration 82/192                            [0m 
+
+                            Total steps: 21248 
+                       Steps per second: 60 
+                        Collection time: 3.933s 
+                          Learning time: 0.318s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.7188
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.25s
+                           Time elapsed: 0:07:16
+                                    ETA: 0:09:33
+
+################################################################################
+[1m                           Learning iteration 83/192                            [0m 
+
+                            Total steps: 21504 
+                       Steps per second: 55 
+                        Collection time: 4.253s 
+                          Learning time: 0.321s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.7031
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.57s
+                           Time elapsed: 0:07:21
+                                    ETA: 0:09:27
+
+################################################################################
+[1m                           Learning iteration 84/192                            [0m 
+
+                            Total steps: 21760 
+                       Steps per second: 80 
+                        Collection time: 2.833s 
+                          Learning time: 0.341s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.6875
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 3.17s
+                           Time elapsed: 0:07:24
+                                    ETA: 0:09:19
+
+################################################################################
+[1m                           Learning iteration 85/192                            [0m 
+
+                            Total steps: 22016 
+                       Steps per second: 113 
+                        Collection time: 1.920s 
+                          Learning time: 0.341s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.6719
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 2.26s
+                           Time elapsed: 0:07:26
+                                    ETA: 0:09:10
+
+################################################################################
+[1m                           Learning iteration 86/192                            [0m 
+
+                            Total steps: 22272 
+                       Steps per second: 56 
+                        Collection time: 4.173s 
+                          Learning time: 0.349s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.6562
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+        Mean episode completed_episodes: 8.0000
+       Mean episode completed_successes: 8.0000
+        Mean episode completed_failures: 0.0000
+        Mean episode completed_timeouts: 0.0000
+              Mean episode success_rate: 1.0000
+              Mean episode failure_rate: 0.0000
+              Mean episode timeout_rate: 0.0000
+         Mean episode valid_entry_count: 8.0000
+          Mean episode valid_exit_count: 8.0000
+   Mean episode first_entry_error_m_sum: 0.0003
+Mean episode first_entry_error_m_valid_count: 8.0000
+Mean episode first_entry_error_m_missing_count: 0.0000
+    Mean episode final_exit_error_m_sum: 0.0002
+Mean episode final_exit_error_m_valid_count: 8.0000
+Mean episode final_exit_error_m_missing_count: 0.0000
+Mean episode extraction_clearance_lower_bound_m_sum: 0.0006
+Mean episode extraction_clearance_lower_bound_m_valid_count: 8.0000
+Mean episode extraction_clearance_lower_bound_m_missing_count: 0.0000
+--------------------------------------------------------------------------------
+                         Iteration time: 4.52s
+                           Time elapsed: 0:07:31
+                                    ETA: 0:09:04
+
+################################################################################
+[1m                           Learning iteration 87/192                            [0m 
+
+                            Total steps: 22528 
+                       Steps per second: 124 
+                        Collection time: 1.724s 
+                          Learning time: 0.330s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 0.6406
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 2.05s
+                           Time elapsed: 0:07:33
+                                    ETA: 0:08:55
+
+################################################################################
+[1m                           Learning iteration 88/192                            [0m 
+
+                            Total steps: 22784 
+                       Steps per second: 52 
+                        Collection time: 4.489s 
+                          Learning time: 0.343s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 0.6250
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.83s
+                           Time elapsed: 0:07:38
+                                    ETA: 0:08:50
+
+################################################################################
+[1m                           Learning iteration 89/192                            [0m 
+
+                            Total steps: 23040 
+                       Steps per second: 43 
+                        Collection time: 5.614s 
+                          Learning time: 0.334s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.6094
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.95s
+                           Time elapsed: 0:07:44
+                                    ETA: 0:08:45
+
+################################################################################
+[1m                           Learning iteration 90/192                            [0m 
+
+                            Total steps: 23296 
+                       Steps per second: 40 
+                        Collection time: 5.941s 
+                          Learning time: 0.362s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.5938
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.30s
+                           Time elapsed: 0:07:50
+                                    ETA: 0:08:42
+
+################################################################################
+[1m                           Learning iteration 91/192                            [0m 
+
+                            Total steps: 23552 
+                       Steps per second: 40 
+                        Collection time: 6.000s 
+                          Learning time: 0.364s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.5781
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.36s
+                           Time elapsed: 0:07:56
+                                    ETA: 0:08:38
+
+################################################################################
+[1m                           Learning iteration 92/192                            [0m 
+
+                            Total steps: 23808 
+                       Steps per second: 26 
+                        Collection time: 9.256s 
+                          Learning time: 0.363s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.5625
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 9.62s
+                           Time elapsed: 0:08:06
+                                    ETA: 0:08:37
+
+################################################################################
+[1m                           Learning iteration 93/192                            [0m 
+
+                            Total steps: 24064 
+                       Steps per second: 38 
+                        Collection time: 6.354s 
+                          Learning time: 0.337s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.5469
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.69s
+                           Time elapsed: 0:08:13
+                                    ETA: 0:08:34
+
+################################################################################
+[1m                           Learning iteration 94/192                            [0m 
+
+                            Total steps: 24320 
+                       Steps per second: 36 
+                        Collection time: 6.647s 
+                          Learning time: 0.366s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.5312
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 7.01s
+                           Time elapsed: 0:08:20
+                                    ETA: 0:08:30
+
+################################################################################
+[1m                           Learning iteration 95/192                            [0m 
+
+                            Total steps: 24576 
+                       Steps per second: 43 
+                        Collection time: 5.591s 
+                          Learning time: 0.335s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.5156
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.93s
+                           Time elapsed: 0:08:25
+                                    ETA: 0:08:25
+
+################################################################################
+[1m                           Learning iteration 96/192                            [0m 
+
+                            Total steps: 24832 
+                       Steps per second: 43 
+                        Collection time: 5.531s 
+                          Learning time: 0.341s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.5000
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.87s
+                           Time elapsed: 0:08:31
+                                    ETA: 0:08:21
+
+################################################################################
+[1m                           Learning iteration 97/192                            [0m 
+
+                            Total steps: 25088 
+                       Steps per second: 44 
+                        Collection time: 5.364s 
+                          Learning time: 0.368s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.4844
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.73s
+                           Time elapsed: 0:08:37
+                                    ETA: 0:08:16
+
+################################################################################
+[1m                           Learning iteration 98/192                            [0m 
+
+                            Total steps: 25344 
+                       Steps per second: 45 
+                        Collection time: 5.266s 
+                          Learning time: 0.368s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.4688
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.63s
+                           Time elapsed: 0:08:43
+                                    ETA: 0:08:11
+
+################################################################################
+[1m                           Learning iteration 99/192                            [0m 
+
+                            Total steps: 25600 
+                       Steps per second: 47 
+                        Collection time: 4.987s 
+                          Learning time: 0.355s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.4531
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.34s
+                           Time elapsed: 0:08:48
+                                    ETA: 0:08:06
+
+################################################################################
+[1m                           Learning iteration 100/192                           [0m 
+
+                            Total steps: 25856 
+                       Steps per second: 54 
+                        Collection time: 4.359s 
+                          Learning time: 0.368s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.4375
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.73s
+                           Time elapsed: 0:08:53
+                                    ETA: 0:08:00
+
+################################################################################
+[1m                           Learning iteration 101/192                           [0m 
+
+                            Total steps: 26112 
+                       Steps per second: 60 
+                        Collection time: 3.898s 
+                          Learning time: 0.367s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.4219
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.27s
+                           Time elapsed: 0:08:57
+                                    ETA: 0:07:54
+
+################################################################################
+[1m                           Learning iteration 102/192                           [0m 
+
+                            Total steps: 26368 
+                       Steps per second: 57 
+                        Collection time: 4.054s 
+                          Learning time: 0.368s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.4062
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.42s
+                           Time elapsed: 0:09:01
+                                    ETA: 0:07:48
+
+################################################################################
+[1m                           Learning iteration 103/192                           [0m 
+
+                            Total steps: 26624 
+                       Steps per second: 70 
+                        Collection time: 3.299s 
+                          Learning time: 0.336s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.3906
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 3.64s
+                           Time elapsed: 0:09:05
+                                    ETA: 0:07:41
+
+################################################################################
+[1m                           Learning iteration 104/192                           [0m 
+
+                            Total steps: 26880 
+                       Steps per second: 65 
+                        Collection time: 3.574s 
+                          Learning time: 0.317s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.3750
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 3.89s
+                           Time elapsed: 0:09:09
+                                    ETA: 0:07:35
+
+################################################################################
+[1m                           Learning iteration 105/192                           [0m 
+
+                            Total steps: 27136 
+                       Steps per second: 57 
+                        Collection time: 4.115s 
+                          Learning time: 0.345s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.3594
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 4.46s
+                           Time elapsed: 0:09:13
+                                    ETA: 0:07:29
+
+################################################################################
+[1m                           Learning iteration 106/192                           [0m 
+
+                            Total steps: 27392 
+                       Steps per second: 65 
+                        Collection time: 3.541s 
+                          Learning time: 0.346s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.3438
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 3.89s
+                           Time elapsed: 0:09:17
+                                    ETA: 0:07:23
+
+################################################################################
+[1m                           Learning iteration 107/192                           [0m 
+
+                            Total steps: 27648 
+                       Steps per second: 84 
+                        Collection time: 2.676s 
+                          Learning time: 0.344s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.3281
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.00
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 3.02s
+                           Time elapsed: 0:09:20
+                                    ETA: 0:07:16
+
+################################################################################
+[1m                           Learning iteration 108/192                           [0m 
+
+                            Total steps: 27904 
+                       Steps per second: 54 
+                        Collection time: 4.400s 
+                          Learning time: 0.338s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.3125
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+        Mean episode completed_episodes: 8.0000
+       Mean episode completed_successes: 8.0000
+        Mean episode completed_failures: 0.0000
+        Mean episode completed_timeouts: 0.0000
+              Mean episode success_rate: 1.0000
+              Mean episode failure_rate: 0.0000
+              Mean episode timeout_rate: 0.0000
+         Mean episode valid_entry_count: 8.0000
+          Mean episode valid_exit_count: 8.0000
+   Mean episode first_entry_error_m_sum: 0.0003
+Mean episode first_entry_error_m_valid_count: 8.0000
+Mean episode first_entry_error_m_missing_count: 0.0000
+    Mean episode final_exit_error_m_sum: 0.0001
+Mean episode final_exit_error_m_valid_count: 8.0000
+Mean episode final_exit_error_m_missing_count: 0.0000
+Mean episode extraction_clearance_lower_bound_m_sum: 0.0006
+Mean episode extraction_clearance_lower_bound_m_valid_count: 8.0000
+Mean episode extraction_clearance_lower_bound_m_missing_count: 0.0000
+--------------------------------------------------------------------------------
+                         Iteration time: 4.74s
+                           Time elapsed: 0:09:25
+                                    ETA: 0:07:10
+
+################################################################################
+[1m                           Learning iteration 109/192                           [0m 
+
+                            Total steps: 28160 
+                       Steps per second: 121 
+                        Collection time: 1.754s 
+                          Learning time: 0.345s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.2969
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 2.10s
+                           Time elapsed: 0:09:27
+                                    ETA: 0:07:03
+
+################################################################################
+[1m                           Learning iteration 110/192                           [0m 
+
+                            Total steps: 28416 
+                       Steps per second: 41 
+                        Collection time: 5.755s 
+                          Learning time: 0.345s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.2812
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.10s
+                           Time elapsed: 0:09:33
+                                    ETA: 0:06:58
+
+################################################################################
+[1m                           Learning iteration 111/192                           [0m 
+
+                            Total steps: 28672 
+                       Steps per second: 42 
+                        Collection time: 5.715s 
+                          Learning time: 0.321s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 0.2656
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.04s
+                           Time elapsed: 0:09:39
+                                    ETA: 0:06:54
+
+################################################################################
+[1m                           Learning iteration 112/192                           [0m 
+
+                            Total steps: 28928 
+                       Steps per second: 39 
+                        Collection time: 6.067s 
+                          Learning time: 0.345s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.2500
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.41s
+                           Time elapsed: 0:09:46
+                                    ETA: 0:06:49
+
+################################################################################
+[1m                           Learning iteration 113/192                           [0m 
+
+                            Total steps: 29184 
+                       Steps per second: 27 
+                        Collection time: 9.047s 
+                          Learning time: 0.345s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.2344
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 9.39s
+                           Time elapsed: 0:09:55
+                                    ETA: 0:06:47
+
+################################################################################
+[1m                           Learning iteration 114/192                           [0m 
+
+                            Total steps: 29440 
+                       Steps per second: 39 
+                        Collection time: 6.141s 
+                          Learning time: 0.359s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.2188
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.50s
+                           Time elapsed: 0:10:02
+                                    ETA: 0:06:43
+
+################################################################################
+[1m                           Learning iteration 115/192                           [0m 
+
+                            Total steps: 29696 
+                       Steps per second: 37 
+                        Collection time: 6.516s 
+                          Learning time: 0.336s 
+                     Mean behavior loss: 0.0000
+             Mean teacher_fraction loss: 0.2031
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.85s
+                           Time elapsed: 0:10:08
+                                    ETA: 0:06:38
+
+################################################################################
+[1m                           Learning iteration 116/192                           [0m 
+
+                            Total steps: 29952 
+                       Steps per second: 40 
+                        Collection time: 5.882s 
+                          Learning time: 0.364s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 0.1875
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 6.25s
+                           Time elapsed: 0:10:15
+                                    ETA: 0:06:34
+
+################################################################################
+[1m                           Learning iteration 117/192                           [0m 
+
+                            Total steps: 30208 
+                       Steps per second: 44 
+                        Collection time: 5.431s 
+                          Learning time: 0.367s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 0.1719
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.80s
+                           Time elapsed: 0:10:21
+                                    ETA: 0:06:29
+
+################################################################################
+[1m                           Learning iteration 118/192                           [0m 
+
+                            Total steps: 30464 
+                       Steps per second: 45 
+                        Collection time: 5.332s 
+                          Learning time: 0.353s 
+                     Mean behavior loss: 0.0001
+             Mean teacher_fraction loss: 0.1562
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.69s
+                           Time elapsed: 0:10:26
+                                    ETA: 0:06:24
+
+################################################################################
+[1m                           Learning iteration 119/192                           [0m 
+
+                            Total steps: 30720 
+                       Steps per second: 44 
+                        Collection time: 5.371s 
+                          Learning time: 0.323s 
+                     Mean behavior loss: 0.0002
+             Mean teacher_fraction loss: 0.1406
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 5.69s
+                           Time elapsed: 0:10:32
+                                    ETA: 0:06:19
+
+################################################################################
+[1m                           Learning iteration 120/192                           [0m 
+
+                            Total steps: 30976 
+                       Steps per second: 30 
+                        Collection time: 8.104s 
+                          Learning time: 0.322s 
+                     Mean behavior loss: 0.0004
+             Mean teacher_fraction loss: 0.1250
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 8.43s
+                           Time elapsed: 0:10:40
+                                    ETA: 0:06:16
+
+################################################################################
+[1m                           Learning iteration 121/192                           [0m 
+
+                            Total steps: 31232 
+                       Steps per second: 30 
+                        Collection time: 8.175s 
+                          Learning time: 0.318s 
+                     Mean behavior loss: 0.0005
+             Mean teacher_fraction loss: 0.1094
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 8.49s
+                           Time elapsed: 0:10:49
+                                    ETA: 0:06:12
+
+################################################################################
+[1m                           Learning iteration 122/192                           [0m 
+
+                            Total steps: 31488 
+                       Steps per second: 30 
+                        Collection time: 7.937s 
+                          Learning time: 0.357s 
+                     Mean behavior loss: 0.0006
+             Mean teacher_fraction loss: 0.0938
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 8.29s
+                           Time elapsed: 0:10:57
+                                    ETA: 0:06:08
+
+################################################################################
+[1m                           Learning iteration 123/192                           [0m 
+
+                            Total steps: 31744 
+                       Steps per second: 31 
+                        Collection time: 7.771s 
+                          Learning time: 0.338s 
+                     Mean behavior loss: 0.0019
+             Mean teacher_fraction loss: 0.0781
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 8.11s
+                           Time elapsed: 0:11:05
+                                    ETA: 0:06:05
+
+################################################################################
+[1m                           Learning iteration 124/192                           [0m 
+
+                            Total steps: 32000 
+                       Steps per second: 32 
+                        Collection time: 7.561s 
+                          Learning time: 0.330s 
+                     Mean behavior loss: 0.0083
+             Mean teacher_fraction loss: 0.0625
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 7.89s
+                           Time elapsed: 0:11:13
+                                    ETA: 0:06:01
+
+################################################################################
+[1m                           Learning iteration 125/192                           [0m 
+
+                            Total steps: 32256 
+                       Steps per second: 36 
+                        Collection time: 6.680s 
+                          Learning time: 0.362s 
+                     Mean behavior loss: 0.0050
+             Mean teacher_fraction loss: 0.0469
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 7.04s
+                           Time elapsed: 0:11:20
+                                    ETA: 0:05:56
+
+################################################################################
+[1m                           Learning iteration 126/192                           [0m 
+
+                            Total steps: 32512 
+                       Steps per second: 32 
+                        Collection time: 7.478s 
+                          Learning time: 0.347s 
+                     Mean behavior loss: 0.0024
+             Mean teacher_fraction loss: 0.0312
+           Mean replay_expert_size loss: 8192.0000
+           Mean replay_recent_size loss: 2048.0000
+Mean replay_expert_sample_fraction loss: 0.5000
+                            Mean reward: 27.32
+                    Mean episode length: 696.60
+                        Mean action std: 0.00
+--------------------------------------------------------------------------------
+                         Iteration time: 7.82s
+                           Time elapsed: 0:11:28
+                                    ETA: 0:05:52
+
+{"checkpoint": "logs/extract_stereo_replay192/model_interrupted.pt", "training_completed": false, "interrupted": true}
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/src/isaaclab_suturebot/train.py", line 461, in <module>
+    main()
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/src/isaaclab_suturebot/train.py", line 424, in main
+    runner.learn(args.iterations, init_at_random_ep_len=False)
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/.venv/lib/python3.12/site-packages/rsl_rl/runners/distillation_runner.py", line 25, in learn
+    super().learn(num_learning_iterations, init_at_random_ep_len)
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/.venv/lib/python3.12/site-packages/rsl_rl/runners/on_policy_runner.py", line 87, in learn
+    obs, rewards, dones, extras = self.env.step(actions.to(self.env.device))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/.venv/lib/python3.12/site-packages/isaaclab_rl/rsl_rl/vecenv_wrapper.py", line 160, in step
+    obs_dict, rew, terminated, truncated, extras = self.env.step(actions)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/.venv/lib/python3.12/site-packages/isaaclab/envs/direct_rl_env.py", line 412, in step
+    self.sim.step(render=False)
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/.venv/lib/python3.12/site-packages/isaaclab/sim/simulation_context.py", line 746, in step
+    self.physics_manager.step()
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/.venv/lib/python3.12/site-packages/isaaclab_newton/physics/newton_manager.py", line 757, in step
+    cls._simulate_physics_only()
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/.venv/lib/python3.12/site-packages/isaaclab_newton/physics/newton_manager.py", line 1785, in _simulate_physics_only
+    cls._run_solver_substeps(contacts)
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/.venv/lib/python3.12/site-packages/isaaclab_newton/physics/newton_manager.py", line 1703, in _run_solver_substeps
+    cls._step_solver(backend.state_0, backend.state_0, backend.control, contacts, cls._solver_dt)
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/.venv/lib/python3.12/site-packages/isaaclab_newton/physics/newton_manager.py", line 1535, in _step_solver
+    cls._solver.step(state_0, state_1, control, contacts, substep_dt)
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/src/isaaclab_suturebot/physics.py", line 44, in step
+    self.observations = self.pool.step(self.actions)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/third_party/newton-solver-suturebot/src/newton_solver_suturebot/parallel.py", line 361, in step
+    return self._request("step", payloads, list(range(self.num_envs)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/third_party/newton-solver-suturebot/src/newton_solver_suturebot/parallel.py", line 349, in _request
+    results = [self._receive(env_id) for env_id in env_ids]
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/beer/Dev/Robotics/IsaacLabSuturebot/third_party/newton-solver-suturebot/src/newton_solver_suturebot/parallel.py", line 326, in _receive
+    if not connection.poll(self.timeout):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/beer/.local/share/uv/python/cpython-3.12.12-linux-aarch64-gnu/lib/python3.12/multiprocessing/connection.py", line 257, in poll
+    return self._poll(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/beer/.local/share/uv/python/cpython-3.12.12-linux-aarch64-gnu/lib/python3.12/multiprocessing/connection.py", line 440, in _poll
+    r = wait([self], timeout)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/beer/.local/share/uv/python/cpython-3.12.12-linux-aarch64-gnu/lib/python3.12/multiprocessing/connection.py", line 1136, in wait
+    ready = selector.select(timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/beer/.local/share/uv/python/cpython-3.12.12-linux-aarch64-gnu/lib/python3.12/selectors.py", line 415, in select
+    fd_event_list = self._selector.poll(timeout)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+Warp CUDA error 700: an illegal memory access was encountered (in function wp_free_device_async, /builds/omniverse/warp/warp/native/warp.cu:912)
+MPS logs: /tmp/isaaclab-suturebot-mps.mjtuuZbq

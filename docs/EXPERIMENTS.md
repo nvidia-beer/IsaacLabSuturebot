@@ -283,6 +283,150 @@ scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.evaluate \
   --trace-output outputs/new_extract_bc_canonical2000_evaluation.npz
 ```
 
+### Extraction PPO refinement: incomplete physical evaluation
+
+A separate 32-update PPO refinement started from the passing canonical
+extraction BC2000 checkpoint, using a fixed learning rate of `1e-5`, frozen
+observation normalization and initial stochastic action standard deviation 0.01.
+The [checkpoint audit](validation/extract_teacher_frozen32_audit.json) verifies
+8,192 training transitions and byte-identical actor/critic normalization buffers.
+The new checkpoint is `logs/extract_teacher_frozen32/model_final.pt`, SHA-256
+`0bd796be7dd61cf9bc34b44ff1e39551335c75d34a7ab52cf7628560602b3f29`.
+
+Its canonical deterministic extraction evaluation under source `ae6e4bf` was
+externally stopped after **572.3 wall seconds**, with GNU timeout exit code 124.
+The last progress line records step 528, **one completed episode and zero
+successes**, with **351.453 seconds spent in that one control step**. It does not
+print a world ID or failure/timeout flags. Seven worlds remained incomplete at
+that record. No final evaluation JSON or NPZ trace was written; **this is not a
+completed 0/8 result**, and final episode accounting is unknown.
+
+The [incomplete-evaluation archive](validation/extract_teacher_frozen32_evaluation_incomplete.json)
+and [raw console](validation/extract_teacher_frozen32_evaluation_console.txt)
+preserve the observed progress, timeout provenance and missing-artifact checks.
+The accumulated MuJoCo log contains contemporaneous acceleration-instability
+warnings, but identifies neither the worker nor whether the warning arose in
+an accepted state or rejected trial. It does not establish the cause of the
+slow step or external timeout. Fixed normalizer buffers also do not establish
+that other trained weight changes preserved physical behavior. The selected
+extraction teacher remains the independently validated **BC2000** checkpoint.
+
+### Full-extraction stereo training: interrupted after 127 updates
+
+`logs/extract_stereo_replay192` starts a separate camera-only extraction student
+from the previously evaluated replay179 exit student. Its primary teacher is
+the validated **BC2000 extraction model with zero PPO updates**, not the
+incompletely evaluated extraction PPO candidate. The initial student does have
+earlier exit-PPO ancestry; these two branches are preserved separately in the
+run metadata.
+
+The [first saved payload audit](validation/extract_stereo_replay_model0_cpu_audit.json)
+binds source `1dd5dda` and confirms one completed update, 256 physical captures,
+unchanged primary-teacher tensors, and changed student CNN/MLP weights. Both
+replay rings retain episode-zero steps 0–31 in all eight worlds, with no terminal
+records. The new saved coverage fields describe retained episode-step intervals,
+not geometric phase or successful extraction. The
+[manifest and reusable audit source](validation/extract_stereo_replay_model0_artifacts.json)
+preserve checkpoint identities and verify coverage bookkeeping.
+
+This run requested 192 updates, 64 warmup/64 decay guidance, 8,192 expert and 2,048
+recent records, and student action standard deviation 1e-6. It uses eight worlds,
+canonical resets, 16-second episodes and only two temporal stereo RGB pairs.
+The planned GNU timeout is 1,770 seconds with an outer tool cap of 1,800 seconds.
+Those are run settings, not completion evidence. **No learned stereo extraction
+result is established by this initial training audit.**
+
+The later [model50 payload audit](validation/extract_stereo_replay_model50_cpu_audit.json)
+confirms 51 completed updates, 13,056 captures and teacher coefficient one.
+BC2000 teacher tensors remain unchanged. Its
+[retained-coverage and action-scale audit](validation/extract_stereo_replay_model50_coverage.json)
+finds, in every world's expert ring, episode-zero steps 608–695, a complete
+terminated episode-one at steps 0–695, and episode-two steps 0–239. Thus the
+expert ring contains both the full temporal union and an individual complete
+episode. The recent ring contains only episode-one steps 680–695 and episode-two
+steps 0–239; it has neither complete coverage nor an individual complete episode.
+Done flags do not distinguish success, failure or timeout. Saved log-standard-
+deviation parameters are unchanged from model0, corresponding to approximately
+1e-6 on all six axes. The [model50 manifest](validation/extract_stereo_replay_model50_artifacts.json)
+binds these checks to the exact checkpoint; none is a student-only extraction
+evaluation.
+
+The [model125 audit](validation/extract_stereo_replay_model125_cpu_audit.json)
+contains **126 completed updates and 32,256 captures**. Its last optimized rollout
+used teacher coefficient 0.046875; the saved coefficient for the next rollout is
+0.03125. All teacher tensors remain identical to BC2000, including the four
+normalization buffers and count 11,198. The image-only student has observation
+normalization disabled and no saved running-normalizer buffers.
+
+Its frozen expert buffer retains episode-one steps 360–695 and episode-two
+steps 0–687 in every world. The union still covers 0–695, but **no individual
+complete episode remains**. The recent buffer contains only episode-five steps
+293–548, without a terminal record. The
+[coverage/scale audit](validation/extract_stereo_replay_model125_coverage.json)
+preserves these distinctions; action-scale parameters remain approximately 1e-6.
+
+The [scalar snapshot](media/extract_stereo_replay_progress127.json) includes one
+later completed update: **127 logged updates**, indices 0–126. It has no recorded
+metrics for the subsequent collection at update 127. All recorded rollouts still
+used positive teacher assistance. Observed behavior loss was 0.00001475 at update
+50, 0.00002206 at update 100, 0.00504692 at update 125 and 0.00243949 at update 126.
+These losses use changing sampled replay records and do not establish policy
+success or failure. The [normalizer/scalar snapshot](validation/extract_stereo_replay_model125_training_snapshot.json)
+and [inspected plot](media/extract_stereo_replay_progress127.png) distinguish the
+saved 126-update checkpoint from the 127-update log; neither certifies a completed
+192-update run or unassisted extraction.
+
+The trainer was subsequently stopped with **SIGINT after 127 completed updates**
+when collection stopped producing new updates. It saved
+`logs/extract_stereo_replay192/model_interrupted.pt`, SHA-256
+`dc2e40eeec082918d4350a78976b47f1a1100f31a5ce316b96a0442c78a0e903`.
+The [final interruption record](validation/extract_stereo_replay127_interruption.json)
+distinguishes this deliberate stop (exit 130, 986.55 seconds wrapper time) from
+the configured 1,770-second timeout, which was **not reached**. Final run metadata
+reports 969.22 seconds internally and `training_completed: false`.
+
+The [saved-payload audit](validation/extract_stereo_replay127_interrupted_cpu_audit.json)
+confirms **32,512 transitions in completed optimized rollouts plus 184 captures
+from 23 vector steps of the unfinished next rollout**, totaling 32,696. Each
+optimizer state records 4,064 minibatch steps, matching 127 × 32. The last
+completed rollout used teacher coefficient 0.03125; the partial next rollout
+used 0.015625. **No unassisted update or unassisted captured transition occurred.**
+BC2000 teacher tensors, including normalization, remain unchanged. The
+[coverage audit](validation/extract_stereo_replay127_interrupted_coverage.json)
+retains the frozen expert union described above, without a complete individual
+episode; its recent ring contains episode-five steps 348–603 in every world.
+The [final inspected plot](media/extract_stereo_replay127_interrupted_training.png)
+and [snapshot](media/extract_stereo_replay127_interrupted_training.json) cover
+exactly the 127 logged updates. Earlier candidate checkpoints are preserved;
+these training artifacts do not establish a camera-only extraction result.
+
+The archived console contains 382 Warp illegal-memory-access messages during
+shutdown. The first follows the checkpoint-saved JSON in captured output; the
+traceback ends in `KeyboardInterrupt` while waiting for a solver-worker reply.
+Warning lines have **no timestamps**, so their underlying fault time and cause
+are not established. They do not by themselves explain the preceding stall or
+identify a failed physical episode. The
+[artifact manifest](validation/extract_stereo_replay127_interrupted_artifacts.json)
+binds the full console, run metadata, CPU checks and plotting sources.
+
+### Extraction student model50 evaluation: incomplete wall timeout
+
+A fresh deterministic evaluation of the earlier **51-update `model_50.pt`**
+used eight canonical worlds, a 16-second episode cap and source `1dd5dda`.
+The external 420-second cap ended it with exit 124 after 422.31 seconds of
+wrapper time. The [last recorded progress](validation/extract_stereo_replay50_evaluation_incomplete.json)
+was step 681, one completed episode and zero successes; the console does not
+identify that episode's world or failure/timeout classification. No final JSON,
+trace NPZ or published video exists. **This is an incomplete evaluation, not a
+final 0/8 result.** Complete camera-only extraction remains unverified.
+
+The [raw-evidence manifest](validation/extract_stereo_replay50_evaluation_incomplete_artifacts.json)
+binds the exact model50 checkpoint, console and accumulated MuJoCo warning log.
+The evaluation console itself has no warnings. The shared warning file includes
+an acceleration-instability message at wall timestamp 06:39:38, simulation time
+11.7125, but lacks a worker/run identifier or accepted/rejected-trial context.
+It does not establish the cause of the wall timeout or a physical outcome.
+
 ## Stereo approach student
 
 `logs/approach_stereo_192/model_final.pt` completed 128 distillation updates
@@ -440,7 +584,13 @@ scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.evaluate \
 This teacher was selected for the guided stereo-student experiment below.
 Assisted training does not establish student success.
 
-## Selected image-only stereo entry/exit checkpoint
+<a id="selected-image-only-stereo-entryexit-checkpoint"></a>
+
+## Earlier validated image-only stereo entry/exit checkpoint
+
+This model50 is preserved as historical evidence. The subsequently validated
+[replay179 checkpoint](#deterministic-evaluation-of-the-interrupted-checkpoint)
+is now recommended after its canonical, ablation and reset tests.
 
 `logs/exit_stereo_guided192/model_50.pt` completed **8/8 entry/exit episodes**
 in a separate deterministic, teacher-free evaluation. All scenes reached the
@@ -449,12 +599,12 @@ and exit errors of **0.667904–0.671748 mm**. There were no task failures,
 timeouts or solver failures. Both event errors satisfy the unchanged 1 mm
 criterion. Evaluation wall time was 68.61 seconds including launch and cleanup.
 
-The selected checkpoint was saved after **51 distillation updates**, or
+This checkpoint was saved after **51 distillation updates**, or
 13,056 new physical transitions, in the guided training run described below.
 Its earlier approach initialization is separate. Teacher assistance was used
 during training; the evaluated policy receives only the two-frame stereo image
 history and executes its own actions, with no privileged teacher or reference
-controller. The exact selected SHA-256 is
+controller. Its exact SHA-256 is
 `5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f`.
 
 All eight scenes start at the same canonical pose with the same fixed pair,
@@ -593,7 +743,8 @@ time; the run sidecar records 1,466.594 s internally and
 `training_completed: false`. These are execution-limit observations, not
 physical task outcomes. The interruption archive predates physical evaluation;
 the subsequent deterministic result below passed without changing the incomplete
-training status. The earlier selected student retains broader evaluation evidence.
+training status. At this interruption audit the earlier student retained broader
+evaluation evidence; replay179's subsequent tests and recommendation appear below.
 
 There are 45,824 transitions in completed optimized rollouts and another 120
 captured transitions from 15 vector steps in the unfinished next rollout:
@@ -643,12 +794,65 @@ evaluation uses the student model's deterministic output without guidance. These
 are different execution conditions, not contradictory outcomes. This check does
 not establish robust stochastic execution or complete extraction.
 
-No new ablation, reset-variation or video tests have been performed for this
-checkpoint. The earlier selected `exit_stereo_guided192/model_50.pt` therefore
-retains its broader evidence. The newer checkpoint is a possible extraction
+Reset-variation tests had not yet completed for this
+checkpoint at the canonical-video audit; both subsequently passed as documented
+below, promoting replay179 to the recommended stereo exit policy. It remains a possible extraction
 student initializer, not a demonstrated extraction student. It started from
 already-passing exit weights and changed update organization as well as replay,
 so the lower event errors do not isolate a causal replay effect.
+
+A fresh [video evaluation](validation/exit_stereo_replay179_video.json), source
+`1dd5dda`, again passed **8/8 at step 198**. Entry errors were 46.947–48.202 µm,
+exit errors 36.773–37.547 µm; internal wall time was 57.775 seconds and the wrapper
+took 62.672 seconds. The [168,791-byte clip](media/exit_stereo_replay179_video.mp4)
+contains 99 sampled policy-input frames at 30 fps followed by 60 outcome-slate
+frames. Its [inspected contact sheet](media/exit_stereo_replay179_video_contact_sheet.png)
+shows world 0 before control steps 0, 48, 98, 148 and 196 plus the real slate.
+The held last image is not a terminal-state render. Accepted post-action terminal
+snapshots were separately captured before auto-reset: engaged track length
+remained **5.514–5.518 mm**, and no extraction-clearance certificate was requested
+for this exit stage. This visually recorded success remains a single entry/exit
+primitive. The [terminal/video audit](validation/exit_stereo_replay179_video_audit.json)
+and [artifact manifest](validation/exit_stereo_replay179_video_artifacts.json)
+preserve exact checkpoint, camera, video and report identities.
+
+The subsequent [matched camera ablations](validation/exit_stereo_replay179_ablations.json)
+used the same checkpoint, seed 123, canonical reset configuration, numerical
+camera/history contract, solver identity and 12-second episode limit. The full
+environment and runner configurations match exactly across all three reports.
+
+| Input | Completed exit episodes | Observed outcome |
+| --- | ---: | --- |
+| Normal stereo, recorded above | **8/8** | Success at step 198 |
+| [Both eyes blank](validation/exit_stereo_replay179_blank.json) | **0/8** | Eight episode timeouts at step 720; no accepted entry or exit |
+| [Left/right swapped](validation/exit_stereo_replay179_swap.json) | **0/8** | Eight task failures at steps 34–35; no accepted entry or exit |
+
+Every first episode completed, so these are final observed outcomes. They show
+dependence on the images and eye ordering in this fixed scene, without proving
+metric depth estimation or generalization. Only the normal run encoded video;
+the wall times are not a performance comparison. The
+[raw-report and source manifest](validation/exit_stereo_replay179_ablations_artifacts.json)
+preserves the complete reports, logs and CPU matching checks.
+
+The subsequent [0.1 mm reset-box test](validation/exit_stereo_replay179_reset01.json)
+passed **8/8 at steps 194–198**, with entry errors 37.434–102.005 µm and exit errors
+30.488–93.591 µm. Seed, full environment configuration, physics and camera match
+the earlier model50 test. This report has no initial-pose trace; the
+[draw audit](validation/exit_stereo_replay179_reset01_audit.json) reconstructs
+the expected same seed-123 offsets and agrees with the earlier measured offsets
+within float rounding, without claiming new direct pose measurements. See
+[reset semantics and limits](RESET_VARIATION.md#replay179-continuation-at-both-amplitudes).
+The [0.3 mm test](validation/exit_stereo_replay179_reset03.json) also passed
+**8/8 at steps 191–207**, with entry errors 19.444–334.570 µm and exit errors
+55.774–222.469 µm. The earlier model50 and its frozen teacher completed 5/8 and
+2/8 at that larger setting. Source-derived draws match the earlier measured
+offsets within 2.89 nm, but new initial poses were not recorded. The
+[combined reset audit](validation/replay179_reset_comparison.json) preserves that
+limit and the reused eight seed-derived directions. With canonical, video,
+blank/swap and both reset tests complete, **replay179 is now the recommended
+stereo entry/exit checkpoint**; model50 remains a historical validated result.
+This does not isolate a causal replay improvement or establish broad
+generalization. No full stereo extraction is established.
 
 ### Earlier periodic checkpoint audit
 

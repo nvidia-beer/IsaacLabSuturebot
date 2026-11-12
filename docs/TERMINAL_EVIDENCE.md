@@ -28,3 +28,47 @@ CPU regression tests exercise the actual environment selective-reset hook with
 mock workers, mutate the source arrays and diagnostics during reset, and confirm
 that terminal values remain unchanged while active worlds retain their state.
 These tests verify reporting semantics, not physical task success.
+
+## Interrupted evaluations
+
+A `KeyboardInterrupt` during the active evaluation loop now saves the JSON report
+and requested numerical trace before exiting with status 130. Completed first
+episodes keep their original success, failure, timeout, and terminal measurements.
+Unfinished worlds remain `null`; `episodes_unknown`, `unknown_env_ids`, and
+`interruption_reason` make that uncertainty explicit. Overall `success_rate` is
+`null` whenever any first episode is unknown. `observed_successes` and
+`completed_episode_success_fraction` describe only the outcomes actually returned,
+and must not be interpreted as the success rate of the full interrupted run.
+
+The report and trace retain the same fully committed vector-step prefix. If interruption occurs
+inside `env.step`, its pending pre-action sample is discarded: some workers may
+have advanced, but no complete vector result is available. The report records
+`control_steps_completed` and `discarded_pending_trace_step`. If interruption
+arrives during the bookkeeping after a step returns, the entire uncommitted
+step is conservatively removed from both the trace and episode results;
+`discarded_uncommitted_trace_steps` records how many appended rows were removed.
+The retained trace's completion mask is recomputed from its retained outcomes.
+An interruption
+before the first returned step writes a metadata-only NPZ with zero steps and no
+fabricated transition arrays. Normal complete evaluations keep their existing
+success-rate denominator and trace conventions.
+
+An active video is finalized with an `INTERRUPTED` result slate and `INCOMPLETE`
+labels for unknown worlds when the encoder remains usable. If it cannot be
+finalized, the report records `video.published: false` and the reason; numerical
+evidence still saves. A sampled pre-action video frame can exist for the pending
+step and is not evidence that its action completed. Setup/preflight errors and
+non-interruption runtime errors still propagate normally. Forced termination
+(`SIGKILL`) cannot run this cleanup or save partial artifacts.
+
+Run the CPU reporting checks with:
+
+```bash
+.venv/bin/pytest -q tests/test_evaluate.py tests/test_evaluation_trace.py \
+  tests/test_evaluation_video.py tests/test_evaluation_interruption.py
+```
+
+The interruption tests use mocked worker boundaries with the real evaluator and
+NPZ writer, and a short real FFmpeg encode. They cover a saved accepted prefix,
+an interruption on the first step, retained terminal flags, unknown outcomes,
+normal completion, and encoder cleanup; they do not establish physical success.

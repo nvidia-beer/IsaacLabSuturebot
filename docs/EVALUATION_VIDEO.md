@@ -1,7 +1,7 @@
 # Learned student evaluation video
 
-The [saved learned entry/exit clip](media/exit_stereo_guided192_50.mp4) shows the
-selected `model_50.pt` camera student completing **8/8 canonical first episodes**
+The [earlier learned entry/exit clip](media/exit_stereo_guided192_50.mp4) shows the
+historical `model_50.pt` camera student completing **8/8 canonical first episodes**
 without a teacher or reference controller. Open it locally:
 
 ```bash
@@ -32,19 +32,43 @@ records the exact video/report/image hashes, source frame indices and crop.
 The last sampled image precedes the terminal action; the task result comes from
 the report, not a claim that the picture alone proves a precise material event.
 
+A second [recorded clip](media/exit_stereo_replay179_video.mp4) shows the now-recommended
+179-update replay continuation completing **8/8 canonical exits at step 198**.
+Its [report and terminal audit](validation/exit_stereo_replay179_video_audit.json)
+record entry errors of 46.95–48.20 µm and exit errors of 36.77–37.55 µm.
+The clip contains 99 sampled frames (3.3 seconds) plus a two-second outcome slate.
+The [contact sheet](media/exit_stereo_replay179_video_contact_sheet.png) shows
+world 0 before steps 0, 48, 98, 148 and 196, plus the actual slate. These are
+pre-action images; the last sample precedes the terminal action. Separately
+captured accepted terminal states retain 5.514–5.518 mm of engaged needle track,
+so this is **entry/exit, not full extraction**. The
+[artifact manifest](validation/exit_stereo_replay179_video_artifacts.json)
+binds the exact video, checkpoint, report, contact sheet and extraction script.
+Matched replay179 [blank/swap evaluations](validation/exit_stereo_replay179_ablations.json)
+subsequently completed 0/8 exits: blank inputs timed out at step 720, while
+swapped eyes produced task failures at steps 34–35. Neither intervention produced
+an accepted entry or exit. This supports image and eye-order sensitivity in the
+fixed scene, without a metric-depth claim. Replay179 also passed **8/8 at both
+0.1 mm and 0.3 mm reset amplitudes** and is now the recommended entry/exit
+checkpoint. See [the matched reset tests and their limits](RESET_VARIATION.md).
+
+```bash
+xdg-open docs/media/exit_stereo_replay179_video.mp4
+```
+
 Student evaluation can save the stereo observations already supplied to the
 policy, alongside the ordinary first-episode report:
 
 ```bash
 scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.evaluate \
   --controller student --stage exit \
-  --checkpoint logs/exit_stereo_guided192/model_50.pt \
+  --checkpoint logs/exit_stereo_replay192_from50/model_interrupted.pt \
   --output outputs/exit_stereo_evaluation.json \
   --video outputs/exit_stereo_evaluation.mp4 \
   --trace-output outputs/exit_stereo_evaluation_trace.npz
 ```
 
-Keep this periodic checkpoint's adjacent `run.json` when copying it. Use a
+Keep the checkpoint's adjacent `run.json` when copying it. Use a
 compatible, separately evaluated student checkpoint for other stages.
 The option is restricted to `--controller student`, which already renders images.
 It does not render an extra camera view, advance physics, or expose privileged
