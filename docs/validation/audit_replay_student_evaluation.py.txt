@@ -1,0 +1,141 @@
+"""CPU audit of an actual first-episode stereo-student trace; no new simulation."""
+
+import argparse
+import hashlib
+import inspect
+import json
+import subprocess
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+import torch
+from rsl_rl.algorithms import Distillation
+from rsl_rl.models import CNNModel
+from rsl_rl.runners import DistillationRunner
+
+from isaaclab_suturebot.checkpoints import validate_student_camera
+from isaaclab_suturebot.feedback_reference import FeedbackReferenceController, _orientation_error
+from isaaclab_suturebot.reference import pose_at
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def summary(values):
+    values = np.asarray(values)
+    return {"min": float(values.min()), "median": float(np.median(values)), "p95": float(np.percentile(values, 95)), "max": float(values.max())}
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--evaluation", type=Path, required=True)
+parser.add_argument("--geometry", type=Path, required=True)
+parser.add_argument("--output", type=Path, required=True)
+args = parser.parse_args()
+torch.set_num_threads(1)
+evaluation = json.loads(args.evaluation.read_text())
+checkpoint = Path(evaluation["checkpoint"])
+repository = checkpoint.parents[2]
+trace = Path(evaluation["trace"]["path"])
+payload = torch.load(checkpoint, map_location="cpu", weights_only=False)
+teacher = Path(payload["infos"]["teacher_checkpoint"])
+teacher_payload = torch.load(teacher, map_location="cpu", weights_only=False)
+with np.load(trace, allow_pickle=False) as archive:
+    arrays = {key: archive[key] for key in archive.files if key != "metadata_json"}
+    trace_metadata = json.loads(str(archive["metadata_json"]))
+geometry = json.loads(args.geometry.read_text())
+assert geometry["runtime_identity"]["assets"] == evaluation["runtime_identity"]["assets"]
+physical = evaluation["runtime_identity"]["physical_configuration"]
+for key in ("region", "entry_xy", "exit_xy", "translation_step", "rotation_step", "frame_dt"):
+    assert physical[key] == geometry["physical_scene_configuration"][key]
+controller = FeedbackReferenceController(
+    {"insertion_plan": geometry["insertion_plan"], "ready_pose": arrays["target_pose"][0, 0]},
+    SimpleNamespace(**physical),
+)
+validate_student_camera(payload["infos"], evaluation["camera"])
+assert payload["teacher_guidance"]["completed_updates"] == 179 and payload["iter"] == 178
+assert payload["infos"]["training_completed"] is False
+assert payload["replay_distillation"]["captured_world_transitions"] == 45944
+mask = arrays["first_episode_mask"]
+assert mask.shape == (198, 8)
+checks = {
+    "student_exit_evaluation": evaluation["controller"] == "student" and evaluation["stage"] == "exit",
+    "trace_checkpoint_sha_matches_bytes": trace_metadata["checkpoint_sha256"] == sha(checkpoint),
+    "evaluation_checkpoint_sha_matches_bytes": evaluation["checkpoint_metadata"]["validated_checkpoint_sha256"] == sha(checkpoint),
+    "evaluation_trace_sha_matches_bytes": evaluation["trace"]["sha256"] == sha(trace),
+    "all_first_episode_samples": bool(mask.all()),
+    "no_recorded_reset_during_episode": bool(np.all(arrays["reset_count"] == 1)),
+    "stable_world_ids": bool(np.all(arrays["env_ids"] == np.arange(8))),
+    "only_last_transition_done": bool(arrays["dones"][-1].all() and not arrays["dones"][:-1].any()),
+    "only_last_transition_success": bool(arrays["task_success"][-1].all() and not arrays["task_success"][:-1].any()),
+    "no_failure_or_timeout": bool(not arrays["task_failure"].any() and not arrays["timeouts"].any()),
+    "eight_successful_episode_summaries": all(row["success"] and not row["failure"] and not row["timeout"] and row["steps"] == 198 for row in evaluation["episodes"]),
+    "recorded_event_errors_match_evaluation": all(
+        arrays["task_first_entry_error_m"][-1, world] == row["entry_error_m"] and
+        arrays["task_final_exit_error_m"][-1, world] == row["exit_error_m"]
+        for world, row in enumerate(evaluation["episodes"])
+    ),
+    "teacher_parameters_unchanged": payload["teacher_state_dict"].keys() == teacher_payload["actor_state_dict"].keys() and all(
+        torch.equal(value, teacher_payload["actor_state_dict"][name]) for name, value in payload["teacher_state_dict"].items()
+    ),
+    "image_only_student_contract": evaluation["runner_configuration"]["obs_groups"]["student"] == ["stereo_rgb"] and evaluation["student_inputs"] == "stereo",
+    "actual_checkpoint_cnn_has_twelve_image_channels": payload["student_state_dict"]["cnns.stereo_rgb.0.weight"].shape[1] == 12,
+    "actual_numerical_camera_and_history_match_checkpoint": True,
+    "finite_bounded_executed_actions": bool(np.isfinite(arrays["executed_actions"]).all() and (np.abs(arrays["executed_actions"]) <= 1).all()),
+}
+assert all(checks.values()), checks
+paths = {}
+waveform = {}
+for name, key in (("measured_needle", "needle_pose"), ("commanded_target", "target_pose")):
+    errors, orientation_errors, phases = [], [], []
+    for pose in arrays[key].reshape(-1, 7):
+        phase = controller.phase(pose)
+        projected = pose_at(controller.plan, phase)
+        phases.append(phase)
+        errors.append(np.linalg.norm(pose[:3] - projected[:3]))
+        orientation_errors.append(_orientation_error(pose[3:], projected[3:]))
+    phase = np.asarray(phases).reshape(mask.shape)
+    delta = np.diff(phase, axis=0) * controller.radius
+    paths[name] = {
+        "off_arc_position_error_m": summary(errors), "off_arc_orientation_error_rad": summary(orientation_errors),
+        "backward_arc_increments_over_10nm": int((delta < -1e-8).sum()),
+        "last_pre_action_phase_rad": summary(phase[-1]),
+    }
+    waveform[name] = {"mean_off_arc_position_error_m": np.asarray(errors).reshape(mask.shape).mean(axis=1).tolist(), "mean_phase_rad": phase.mean(axis=1).tolist()}
+command_delta = arrays["target_pose"][:, :, :3] - arrays["target_pose"][0, :, :3]
+expected_delta = np.concatenate((np.zeros((1, 8, 3)), np.cumsum(arrays["executed_actions"][:-1, :, :3], axis=0, dtype=float))) * physical["translation_step"]
+translation_error = float(np.linalg.norm(command_delta - expected_delta, axis=-1).max())
+assert translation_error < 1e-10
+source_commit = subprocess.check_output(["git", "-C", str(repository), "rev-parse", "51f8959"], text=True).strip()
+source_hashes = {name: hashlib.sha256(subprocess.check_output(["git", "-C", str(repository), "show", f"{source_commit}:{name}"])).hexdigest() for name in ("src/isaaclab_suturebot/evaluate.py", "src/isaaclab_suturebot/feedback_reference.py", "src/isaaclab_suturebot/reference.py")}
+action_sources = {name: inspect.getsource(method) for name, method in (("Distillation.act", Distillation.act), ("DistillationRunner.get_inference_policy", DistillationRunner.get_inference_policy), ("CNNModel.forward", CNNModel.forward))}
+assert "stochastic_output=True" in action_sources["Distillation.act"]
+assert inspect.signature(CNNModel.forward).parameters["stochastic_output"].default is False
+report = {
+    "schema_version": 1,
+    "scope": "Actual deterministic image-only student canonical exit evaluation, CPU trace audit; no new simulation or full extraction claim",
+    "checkpoint_sha256": sha(checkpoint), "trace_sha256": sha(trace), "evaluation_sha256": sha(args.evaluation),
+    "geometry_sha256": sha(args.geometry), "analysis_script_sha256": sha(__file__),
+    "evaluation_source_commit": source_commit, "committed_source_sha256": source_hashes,
+    "source_identity_basis": "Coordinator recorded evaluation under source51f8959; committed source hashes bind audit interpretation",
+    "checks": checks, "completed_student_updates": 179, "training_requested_updates": 192,
+    "evaluation_uses_training_guidance": False, "evaluation_samples_training_action_distribution": False,
+    "action_selection_contract": {"training": "Distillation.act requests stochastic_output=True; recorded student exploration std starts at0.01", "evaluation": "get_inference_policy returns the student model; policy(obs) uses CNNModel.forward default stochastic_output=False", "inspected_rsl_source": action_sources},
+    "evaluation_physical_transitions": int(mask.sum()), "episode_steps": [198] * 8,
+    "unique_initial_needle_poses": len(np.unique(arrays["needle_pose"][0], axis=0)),
+    "unique_initial_commanded_poses": len(np.unique(arrays["target_pose"][0], axis=0)),
+    "unique_initial_teacher_states": len(np.unique(arrays["teacher_state"][0], axis=0)),
+    "entry_steps_one_based": [int(np.flatnonzero(arrays["task_valid_entry"][:, world])[0] + 1) for world in range(8)],
+    "exit_steps_one_based": [int(np.flatnonzero(arrays["task_valid_exit"][:, world])[0] + 1) for world in range(8)],
+    "entry_error_m": summary([row["entry_error_m"] for row in evaluation["episodes"]]),
+    "exit_error_m": summary([row["exit_error_m"] for row in evaluation["episodes"]]),
+    "path_metrics": paths, "command_translation_action_reconstruction_max_error_m": translation_error,
+    "waveform": waveform,
+    "trace_convention": "198 pre-action states per world; final physical terminal pose absent. Task metrics and dones are post-action.",
+    "image_evidence_limit": "Trace contains no RGB frames, so numeric camera/history and image-only model input contracts are checked; actual image delivery or action-from-image reproduction is not independently audited here.",
+    "comparison_limit": "Replay began from an already-passing exit student; earlier guided training began from approach. Minibatch and optimizer organization also differ, so improved errors do not isolate a causal replay effect.",
+    "selection_limit": "No new image ablation, reset-variation or video evaluations yet; earlier selected model50 retains broader evidence.",
+}
+args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+print(json.dumps({key:report[key] for key in ("checkpoint_sha256", "evaluation_physical_transitions", "entry_steps_one_based", "path_metrics")}, indent=2))

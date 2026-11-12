@@ -262,6 +262,16 @@ arrays are pre-action, so this report does not invent an exact post-terminal
 velocity, angular-speed limit or settled dwell. Articulated grasp, thread and
 knot handling remain outside the backend.
 
+The [independent CPU audit](validation/extract_bc_canonical2000_audit.json)
+reproduces actor outputs within 6.56e-7 and reports maximum measured path
+deviation of 62.56 µm and orientation error of 2.120 mrad. Its
+[trajectory plot](media/extract_bc_canonical2000_trace.png) and
+[audit provenance](validation/extract_bc_canonical2000_audit_artifacts.json)
+retain the exact computation. Reconstructing each nonterminal post-step
+clearance from the following pre-action pose matches the recorded bound within
+9e-12 m. A separate last-pre-action geometric check is explicitly distinct from
+an unavailable terminal deformed-mesh query.
+
 Re-evaluate this exact BC checkpoint with a fresh output path:
 
 ```bash
@@ -581,8 +591,9 @@ wall-time cap after 179 completed updates** (indices 0–178). It saved
 The coordinator's tool result reported exit code 124 and 1,472.307 s wrapper
 time; the run sidecar records 1,466.594 s internally and
 `training_completed: false`. These are execution-limit observations, not
-physical task outcomes. This checkpoint has **not yet been physically evaluated**
-at the time of this archive and does not replace the selected validated student.
+physical task outcomes. The interruption archive predates physical evaluation;
+the subsequent deterministic result below passed without changing the incomplete
+training status. The earlier selected student retains broader evaluation evidence.
 
 There are 45,824 transitions in completed optimized rollouts and another 120
 captured transitions from 15 vector steps in the unfinished next rollout:
@@ -604,6 +615,40 @@ contains 96 assisted and 83 student-only updates, with final recorded behavior
 loss 0.00206354. Episode outcomes and loss in that training plot do not establish
 an independent unassisted evaluation result. The archived audit is for the
 interrupted payload, not the earlier periodic `model_175.pt`.
+
+### Deterministic evaluation of the interrupted checkpoint
+
+The exact interrupted checkpoint subsequently completed **8/8 canonical entry/exit
+episodes**, all at step **198** (3.3 simulated seconds), without teacher guidance,
+failures or timeouts. Accepted entry errors were **47.901–49.940 µm** and goal-exit
+errors **36.474–37.832 µm**. The report records 56.322 s internally; the coordinating
+wrapper took 61.189 s. The [raw report](validation/exit_stereo_replay_interrupted_evaluation.json),
+[complete numeric trace](validation/exit_stereo_replay_interrupted_evaluation_trace.npz),
+[CPU audit](validation/exit_stereo_replay_interrupted_evaluation_audit.json) and
+[artifact manifest](validation/exit_stereo_replay_interrupted_evaluation_artifacts.json)
+bind the checkpoint SHA above and evaluation source `51f8959`.
+
+All 1,584 transitions belong to the first episode in their respective worlds;
+all worlds first entered at step 49 and exited at step 198. They share one full
+initial state. The measured needle's maximum off-arc position/orientation errors
+were 51.085 µm and 5.521 mrad, with no backward arc increments exceeding 10 nm.
+The saved model has only the 12-channel temporal stereo input, and its numerical
+camera/history contract matches the evaluation. No RGB frames were retained in
+this trace, so it cannot independently reproduce actions from the images.
+
+Stochastic training included unsuccessful episodes; the separate deterministic
+evaluation succeeded. RSL's training path samples the student action distribution
+(recorded initial standard deviation 0.01) before guidance blending, whereas
+evaluation uses the student model's deterministic output without guidance. These
+are different execution conditions, not contradictory outcomes. This check does
+not establish robust stochastic execution or complete extraction.
+
+No new ablation, reset-variation or video tests have been performed for this
+checkpoint. The earlier selected `exit_stereo_guided192/model_50.pt` therefore
+retains its broader evidence. The newer checkpoint is a possible extraction
+student initializer, not a demonstrated extraction student. It started from
+already-passing exit weights and changed update organization as well as replay,
+so the lower event errors do not isolate a causal replay effect.
 
 ### Earlier periodic checkpoint audit
 

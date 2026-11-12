@@ -1,0 +1,236 @@
+{
+  "scope": "CPU extraction checkpoint and recorded-state audit; no new physical rollout or success-rate claim",
+  "audit_script_sha256": "2409a24eba7af8f09fea397a322650a4dc046d68da2ef37739d03682275eea95",
+  "training_source_revision": "51f89595a564075e47be28514594bc387679c2c0",
+  "artifacts": {
+    "bc_checkpoint": {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/extract_bc_canonical2000/model_final.pt",
+      "sha256": "96a7d7def0685a6cc3b8583a845ae858fc281d086f66d68b53059e6394eacfbc"
+    },
+    "frozen_checkpoint": {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/extract_teacher_frozen32/model_final.pt",
+      "sha256": "0bd796be7dd61cf9bc34b44ff1e39551335c75d34a7ab52cf7628560602b3f29"
+    },
+    "dataset": {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/feedback_extract_canonical_noise001.npz",
+      "sha256": "b8e9b1c3fec826704a379d5bb3b10f28da4ab666ae303a25ea67d13a8133658b"
+    },
+    "run_metadata": {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/extract_teacher_frozen32/run.json",
+      "sha256": "49c80609d0d222334ec3642e7d1973359320573a278a31bcefeef6eafaf3539f"
+    },
+    "training_log": {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/extract_teacher_frozen32.log",
+      "sha256": "8239b97866e25f925eaf19ce65569df244347d5fd7240a92e7e34cd692df3c63"
+    }
+  },
+  "actor_and_critic_normalizers_bitwise_identical_to_initializer": true,
+  "embedded_vs_sidecar_differences": {
+    "wall_seconds": {
+      "embedded": null,
+      "sidecar": 217.56092192599317
+    }
+  },
+  "normalizers": {
+    "actor": {
+      "obs_normalizer._mean": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          43
+        ],
+        "bitwise_identical": true,
+        "sha256": "fd90901d97c612af503239153b1a1deacef9577d45483e746c88ad71891998ae"
+      },
+      "obs_normalizer._var": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          43
+        ],
+        "bitwise_identical": true,
+        "sha256": "34174e78a86f66ac589e0cff2453c17bf4dbe6a610dcef1d861815c453d7da94"
+      },
+      "obs_normalizer._std": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          43
+        ],
+        "bitwise_identical": true,
+        "sha256": "53ed3537f84fa0c1c879a25ac437707be02c2b84f07332a969738f1f394310f5"
+      },
+      "obs_normalizer.count": {
+        "dtype": "torch.int64",
+        "shape": [],
+        "bitwise_identical": true,
+        "sha256": "b5f0c416483c8d5f410ef713a51453a402c1a3cbc2b02319d183cd2ea2656df5"
+      },
+      "initial_count": 11198,
+      "final_count": 11198
+    },
+    "critic": {
+      "obs_normalizer._mean": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          43
+        ],
+        "bitwise_identical": true,
+        "sha256": "fd90901d97c612af503239153b1a1deacef9577d45483e746c88ad71891998ae"
+      },
+      "obs_normalizer._var": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          43
+        ],
+        "bitwise_identical": true,
+        "sha256": "34174e78a86f66ac589e0cff2453c17bf4dbe6a610dcef1d861815c453d7da94"
+      },
+      "obs_normalizer._std": {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          43
+        ],
+        "bitwise_identical": true,
+        "sha256": "53ed3537f84fa0c1c879a25ac437707be02c2b84f07332a969738f1f394310f5"
+      },
+      "obs_normalizer.count": {
+        "dtype": "torch.int64",
+        "shape": [],
+        "bitwise_identical": true,
+        "sha256": "b5f0c416483c8d5f410ef713a51453a402c1a3cbc2b02319d183cd2ea2656df5"
+      },
+      "initial_count": 11198,
+      "final_count": 11198
+    }
+  },
+  "mean_and_value_weights": {
+    "actor": {
+      "changed_values": 107909,
+      "values": 110726,
+      "change_rms": 0.0004458664289944187
+    },
+    "critic": {
+      "changed_values": 107265,
+      "values": 110081,
+      "change_rms": 0.0006511194022128487
+    }
+  },
+  "training": {
+    "logged_update_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "completed_updates": 32,
+    "scenes": 8,
+    "steps_per_scene_per_update": 32,
+    "transitions": 8192,
+    "checkpoint_iteration_index": 31,
+    "metadata_completed_updates": 32,
+    "wall_seconds": 217.56092192599317,
+    "coordinator_wrapper_wall_seconds": 224.7556,
+    "timing_scope": "Run metadata wall_seconds versus coordinator outer launcher time; not clean kernel throughput",
+    "aggregate_transitions_per_wall_second": 37.65382095037564,
+    "optimizer_learning_rates": [
+      1e-05
+    ],
+    "schedule": "fixed",
+    "raw_final_action_std": [
+      0.010009382851421833,
+      0.009999413043260574,
+      0.009999599307775497,
+      0.009999413043260574,
+      0.009999413043260574,
+      0.009999413043260574
+    ],
+    "effective_final_action_std": [
+      0.010009382851421833,
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582
+    ],
+    "exploration_override_used": true,
+    "requested_action_std": 0.01,
+    "effective_action_std_after_load": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582,
+      0.009999999776482582
+    ],
+    "effective_std_range_after_load": [
+      0.01,
+      0.3
+    ]
+  },
+  "recorded_state_count": 11198,
+  "teacher_action_history": false,
+  "recorded_state_prediction_errors": {
+    "bc_checkpoint": {
+      "all_action_mse": 3.5398111604639954e-05,
+      "initial30_action_mse": 5.373939137999381e-05,
+      "remaining_action_mse": 3.457670702429195e-05,
+      "fraction_actions_clipped": 0.0,
+      "canonical_recorded_action": [
+        -1.9209523088647984e-05,
+        0.016802864149212837,
+        -0.012953204102814198,
+        -0.030237901955842972,
+        0.0022812953684479,
+        -0.0007076350157149136
+      ]
+    },
+    "frozen_checkpoint": {
+      "all_action_mse": 0.00019250317775240604,
+      "initial30_action_mse": 0.0008762527418519519,
+      "remaining_action_mse": 0.00016188181268730228,
+      "fraction_actions_clipped": 0.0,
+      "canonical_recorded_action": [
+        -0.020904945209622383,
+        0.0521673783659935,
+        -0.039870355278253555,
+        -0.08526615053415298,
+        0.025679361075162888,
+        0.013862302526831627
+      ]
+    }
+  },
+  "recorded_state_action_change_rms": 0.0125389662904323,
+  "interpretation": "With observation buffers identical, deterministic prediction changes come from trained actor weights; this does not quantify physical path effects."
+}

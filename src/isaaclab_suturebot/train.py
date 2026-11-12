@@ -140,6 +140,11 @@ def parser():
     )
     result.add_argument("--learning-rate", type=float, help="Teacher-only optimizer override, applied after loading")
     result.add_argument(
+        "--reset-optimizer",
+        action="store_true",
+        help="Teacher-only checkpoint initialization: discard loaded optimizer moments, preserving model and groups",
+    )
+    result.add_argument(
         "--learning-rate-schedule", choices=("fixed", "adaptive"), help="Teacher-only PPO schedule override"
     )
     result.add_argument(
@@ -185,9 +190,14 @@ def main():
     from isaaclab_suturebot.reset_options import reset_position_noise
 
     initial_position_noise = reset_position_noise(args.stage, args.reset_position_noise)
-    from isaaclab_suturebot.training_options import validate_action_std, validate_teacher_optimization_options
+    from isaaclab_suturebot.training_options import (
+        validate_action_std,
+        validate_optimizer_reset,
+        validate_teacher_optimization_options,
+    )
 
     validate_action_std(args.action_std)
+    validate_optimizer_reset(args.mode, requested=args.reset_optimizer, checkpoint=args.checkpoint)
     validate_teacher_optimization_options(
         args.mode,
         learning_rate=args.learning_rate,
@@ -320,6 +330,7 @@ def main():
             "requested_learning_rate": args.learning_rate,
             "requested_learning_rate_schedule": args.learning_rate_schedule,
             "requested_freeze_observation_normalization": args.freeze_observation_normalization,
+            "requested_reset_optimizer": args.reset_optimizer,
         }
     if student_initial_info is not None:
         metadata["student_initial_checkpoint"] = str(args.student_initial_checkpoint.resolve())
@@ -368,6 +379,12 @@ def main():
 
                     verify_checkpoint_unchanged(args.checkpoint, checkpoint_info)
                     load_student_initial_weights(runner, args.student_initial_checkpoint, student_initial_info)
+            optimizer_reset = {}
+            if args.mode == "teacher":
+                from isaaclab_suturebot.training_options import apply_teacher_optimizer_reset
+
+                optimizer_reset = apply_teacher_optimizer_reset(runner.alg, requested=args.reset_optimizer)
+                metadata["teacher_optimization"].update(optimizer_reset)
             from isaaclab_suturebot.training_options import apply_exploration_options, exploration_checkpoint_metadata
 
             controlled_model = runner.alg.actor if args.mode == "teacher" else runner.alg.student
@@ -386,6 +403,7 @@ def main():
                 metadata["teacher_optimization"] = apply_teacher_optimization_overrides(
                     runner.alg, learning_rate=args.learning_rate, learning_rate_schedule=args.learning_rate_schedule
                 )
+                metadata["teacher_optimization"].update(optimizer_reset)
                 metadata["teacher_optimization"].update(
                     apply_teacher_normalization_options(
                         runner.alg,

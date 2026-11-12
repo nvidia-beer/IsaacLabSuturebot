@@ -69,6 +69,42 @@ change. They also cover metadata restoration after checkpoint load, explicit
 unfreezing, ordinary running statistics, instance isolation, and rejection of
 unfitted or invalid normalizers.
 
+## Discard loaded optimizer moments explicitly
+
+`--reset-optimizer` is an optional teacher-only initialization experiment and
+requires `--checkpoint`. After loading, it clears the optimizer's per-parameter
+state, including Adam moments and step counters, while retaining the optimizer
+object and parameter groups. Actor/critic weights, observation normalization,
+action distribution and loaded iteration counter are unchanged. Existing
+learning-rate, schedule, normalization and exploration overrides still apply
+afterward.
+
+```bash
+scripts/with_mps.sh .venv/bin/python -m isaaclab_suturebot.train \
+  --mode teacher --stage extract --num-envs 8 \
+  --checkpoint logs/extract_bc_canonical2000/model_final.pt \
+  --reset-optimizer --freeze-observation-normalization \
+  --learning-rate 1e-5 --learning-rate-schedule fixed --action-std 0.01 \
+  --iterations 32 --output logs/new_extract_teacher_fresh_optimizer
+```
+
+Behavior-cloning checkpoints contain Adam history from a supervised objective.
+Discarding it permits a separate comparison with fresh PPO optimizer state; it
+is not an established cause of prior regression or a demonstrated improvement.
+Physical evaluation remains necessary. Omitting the flag preserves loaded
+optimizer state, including on later resumes: the reset is never inherited from
+the source checkpoint's metadata.
+
+`teacher_optimization` records `requested_reset_optimizer`,
+`effective_optimizer_reset`, `cleared_optimizer_state_entries` and
+`optimizer_state_entries_after_reset`. Counts refer to parameter-state entries,
+not tensor elements. Resetting an already empty optimizer is explicitly recorded
+as applied with zero entries cleared. These values describe initialization;
+subsequent updates create new optimizer state. CPU tests load an actual PPO
+checkpoint, verify preserved model tensors and parameter groups, and complete
+a fresh PPO update with reset Adam counters. CLI and finalizer tests cover
+early rejection, override ordering, completed and interrupted metadata.
+
 ## Set initial exploration independently of the policy mean
 
 `--action-std 0.01` sets the Gaussian standard deviation after **all** checkpoint

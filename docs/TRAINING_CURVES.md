@@ -52,7 +52,12 @@ run hit a 1,470-second external cap before its requested 192 updates and saved
 unfinished next rollout; they do not constitute an extra plotted update.
 Final recorded behavior loss is 0.00206354. See the
 [interruption and checkpoint audit](EXPERIMENTS.md#replay-continuation-interrupted-after-179-updates).
-Physical evaluation of that saved checkpoint is pending at this snapshot.
+The training snapshot preceded physical evaluation. A subsequent independent
+deterministic evaluation of that exact interrupted checkpoint passed **8/8
+canonical exits at step 198**; see [the report and trace audit](EXPERIMENTS.md#deterministic-evaluation-of-the-interrupted-checkpoint).
+Unsuccessful stochastic training episodes remain in the plot. Training samples
+the action distribution before any guidance blend; evaluation uses deterministic
+student output. That distinction does not establish robust stochastic execution.
 
 The replay continuation starts from the already-passing exit student, whereas
 the earlier guided192 run started from the approach student. Its minibatch and

@@ -196,6 +196,15 @@ rule enforces the existing linear-speed and engagement limits, but exact
 post-terminal velocity is not archived: trace velocities are pre-action. There
 is no angular-speed or dwell requirement. See [the dataset comparison and fit provenance](EXPERIMENTS.md#canonical-extraction-dataset-and-learned-bc-extraction).
 
+The [independent CPU audit](validation/extract_bc_canonical2000_audit.json)
+reconstructs nonterminal post-step bounds from the next pre-action pose and
+deformation within 9e-12 m. It also checks the final **pre-action** shaft against
+the full rest pad, subtracting a conservative recorded deformation envelope;
+that separate bound is +0.5246–0.5279 mm. This geometric check concerns a
+different state and is not a terminal full-mesh certificate. The
+[audit manifest](validation/extract_bc_canonical2000_audit_artifacts.json)
+preserves the exact distinctions and source.
+
 ## Nominal camera coverage, without a visibility claim
 
 The [CPU probe](../scripts/check_extraction_camera_coverage.py) uses the selected

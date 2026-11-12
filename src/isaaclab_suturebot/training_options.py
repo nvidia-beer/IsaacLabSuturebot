@@ -5,6 +5,38 @@ from __future__ import annotations
 import math
 
 
+def validate_optimizer_reset(mode, *, requested=False, checkpoint=None):
+    """An optimizer restart is explicit teacher initialization, never inherited."""
+    if not isinstance(requested, bool):
+        raise ValueError("Reset optimizer must be a boolean")
+    if requested and mode != "teacher":
+        raise ValueError("--reset-optimizer requires --mode teacher")
+    if requested and checkpoint is None:
+        raise ValueError("--reset-optimizer requires --checkpoint")
+
+
+def apply_teacher_optimizer_reset(algorithm, *, requested=False):
+    """Clear only loaded per-parameter optimizer state before explicit overrides.
+
+    Retain the optimizer object, parameter groups and their settings. PyTorch
+    lazily creates fresh Adam moments and step counters on the next update.
+    Model parameters/buffers, distribution and runner iteration are untouched.
+    """
+    if not isinstance(requested, bool):
+        raise ValueError("Reset optimizer must be a boolean")
+    state = algorithm.optimizer.state
+    count = len(state)
+    if requested:
+        state.clear()
+    return {
+        "requested_reset_optimizer": requested,
+        "effective_optimizer_reset": requested,
+        "cleared_optimizer_state_entries": count if requested else 0,
+        "optimizer_state_entries_after_reset": len(state),
+        "optimizer_reset_scope": "per-parameter state only; groups, model tensors and iteration preserved",
+    }
+
+
 def validate_action_std(value):
     """Match RSL's numerical floor and this task's explicit exploration ceiling."""
     if value is not None and (isinstance(value, bool) or not math.isfinite(value) or not 1e-6 <= value <= 0.3):

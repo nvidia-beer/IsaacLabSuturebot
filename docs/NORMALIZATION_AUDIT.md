@@ -120,3 +120,29 @@ preflight from the repository, without launching physics workers:
   --feedback-report outputs/feedback_exit_canonical.json \
   --output outputs/exit_teacher_frozen32_preflight.json
 ```
+
+## Extraction PPO checkpoint: training audit before physical evaluation
+
+The separate `logs/extract_teacher_frozen32/model_final.pt` starts from the
+validated canonical extraction BC2000 model. Its
+[CPU audit](validation/extract_teacher_frozen32_audit.json) confirms 32 completed
+updates, indices 0–31, and 8,192 transitions. Every actor and critic normalization
+buffer is byte-identical to its initializer, with both counts fixed at 11,198;
+107,909 actor and 107,265 critic network values changed. The optimizer retained
+the fixed `1e-5` learning rate.
+
+This run explicitly selected action standard deviation `0.01` after checkpoint
+loading. The final effective values are approximately `0.0100094` for the first
+translation component and `0.01` for the other five components. This changes
+stochastic training exploration; deterministic evaluation uses the actor means.
+The run metadata reports 217.56 seconds, versus 224.76 seconds for the outer
+launcher. Embedded and sidecar training counters agree; only the final wall
+time, calculated after checkpoint saving, appears solely in the sidecar.
+
+Recorded-demonstration action MSE changed from 0.00003540 for BC to 0.00019250
+for PPO; first-30-step MSE changed from 0.00005374 to 0.00087625. These CPU
+comparisons confirm changed predictions, not improved or degraded physical
+control. This checkpoint has no completed physical evaluation at this audit;
+the selected extraction policy remains BC2000. The
+[artifact manifest](validation/extract_teacher_frozen32_audit_artifacts.json)
+binds exact weights, logs, metadata and the reproduced audit script.
