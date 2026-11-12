@@ -17,6 +17,8 @@ from pathlib import Path
 
 import numpy as np
 
+from isaaclab_suturebot.terminal_evidence import extraction_success_requirements, terminal_evidence
+
 
 def json_value(value):
     if isinstance(value, dict):
@@ -97,6 +99,7 @@ def collect_first_episodes(pool, controller, task, *, num_envs, max_steps):
                         "terminal_needle_pose": item["needle_pose"],
                         "terminal_target_pose": item["target_pose"],
                         "terminal_diagnostics": diagnostics,
+                        "terminal_evidence": terminal_evidence(item, metrics, index),
                         "first_pre_action_feedback": first_decisions[index],
                         "last_pre_action_feedback": last_decisions[index],
                     }
@@ -125,6 +128,7 @@ def main(argv=None):
         "isaaclab_suturebot/curriculum.py": Path(curriculum.__file__),
         "isaaclab_suturebot/clearance.py": Path(curriculum.__file__).with_name("clearance.py"),
         "isaaclab_suturebot/reference.py": Path(reference.__file__),
+        "isaaclab_suturebot/terminal_evidence.py": Path(reference.__file__).with_name("terminal_evidence.py"),
     }
     if args.reference == "feedback":
         paths["isaaclab_suturebot/feedback_reference.py"] = Path(feedback_reference.__file__)
@@ -174,6 +178,8 @@ def main(argv=None):
             "exit_position_m": geometry["exit_position"],
             "insertion_plan": geometry["insertion_plan"],
             "task_tolerance_m": task.tolerance,
+            "extraction_success_requirements": extraction_success_requirements(task.tolerance),
+            "terminal_evidence_timing": "post-action at the first outcome, before subsequent physics steps; null means unavailable or nonfinite",
             "source_sha256": before,
             "scaling_evidence": str(args.gate.resolve()),
             "scaling_evidence_sha256": gate_digest,

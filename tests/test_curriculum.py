@@ -310,6 +310,33 @@ class CurriculumTests(unittest.TestCase):
                 _, _, metrics = task.update([incomplete], self.actions)
                 self.assertFalse(metrics["success"][0])
 
+    def test_reported_extraction_limits_match_strict_task_boundaries_without_angular_or_dwell_limit(self):
+        from isaaclab_suturebot.terminal_evidence import extraction_success_requirements, terminal_evidence
+
+        task = TaskProgress(1, "extract", geometry=extraction_geometry())
+        requirements = extraction_success_requirements(task.tolerance)
+        for key in ("linear_speed_m_s", "engaged_track_length_m"):
+            limit = requirements[key]["limit"]
+            self.assertEqual(requirements[key]["operator"], "<")
+            for value, expected in ((np.nextafter(limit, 0), True), (limit, False)):
+                task.reset([0])
+                obs = extraction_observation(angle=3.425, length=0)
+                # A first update with rapid angular motion can still succeed:
+                # the current rule has neither an angular threshold nor dwell.
+                obs["needle_velocity"][5] = 100
+                if key == "linear_speed_m_s":
+                    obs["needle_velocity"][0] = value
+                else:
+                    obs["diagnostics"][key] = value
+                _, _, metrics = task.update([obs], self.actions)
+                evidence = terminal_evidence(obs, metrics, 0)
+                with self.subTest(key=key, value=value):
+                    self.assertEqual(bool(metrics["success"][0]), expected)
+                    self.assertEqual(evidence[key], value)
+                    self.assertEqual(evidence["angular_speed_rad_s"], 100)
+        self.assertIsNone(requirements["angular_speed_rad_s"])
+        self.assertIsNone(requirements["dwell_time_s"])
+
     def test_extract_progress_rewards_real_withdrawal_away_from_tip_exit(self):
         task = TaskProgress(1, "extract", geometry=extraction_geometry())
         start = extraction_observation()

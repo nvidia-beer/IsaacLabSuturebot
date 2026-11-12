@@ -1,0 +1,14 @@
+{
+  "checkpoint_sha256": "5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f",
+  "observation_groups": [],
+  "image_groups": [
+    "stereo_rgb"
+  ],
+  "nonimage_poison_bitwise_unchanged": true,
+  "image_only_dictionary_bitwise_unchanged": true,
+  "changing_world0_preserves_world1_exactly": true,
+  "world_permutation_equivariant": true,
+  "own_image_change_affects_action": true,
+  "finite_outputs": true,
+  "scope": "CPU inference probes with synthetic uint8 images, not physical evaluation"
+}

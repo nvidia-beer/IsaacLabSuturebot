@@ -61,6 +61,21 @@ on one learner device. A teacher-only collection phase is required; it fails
 instead of silently replacing the expert half with recent data. The CLI rejects
 omitted or zero teacher-guidance warmup before starting simulation workers.
 
+Use `--replay-expert-capacity` and `--replay-recent-capacity` to change the two
+ring sizes independently. Both effective defaults remain 2,048 world transitions.
+Explicit capacity flags require `--replay-distillation`, and values must be
+positive integers. The serialized runner configuration and replay checkpoint
+metadata record the actual capacities.
+
+For longer extraction trajectories, for example, the additional options
+`--replay-expert-capacity 8192 --replay-recent-capacity 2048` retain up to 1,024
+expert control-step observations per world at eight worlds, plus 256 recent
+observations per world. At 12×144×192 input size, their image allocations total
+about 3.40 GB (3.16 GiB) on the CPU. Allocation occurs on first capture. Capacity
+does not guarantee that a complete successful episode is retained: the rings
+can span resets, overwrite initial records, or contain failures and timeouts.
+Actual phase coverage and unassisted extraction success must be measured.
+
 Periodic model checkpoints contain weights, optimizer state, guidance metadata,
 and a `replay_distillation` schema marker/configuration/count summary. The large
 replay tensors are **not embedded**. There is currently no replay sidecar, so

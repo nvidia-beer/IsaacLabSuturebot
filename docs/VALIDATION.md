@@ -1,13 +1,13 @@
 # What the validation establishes
 
-The latest full project suite passed **403 tests and 201 subtests** in 11.82
-seconds on 12 November 2026 at revision `b43f0b5`, using
+The latest full project suite passed **509 tests and 213 subtests** in 11.93
+seconds on 12 November 2026 at revision `cd1ea07`, using
 `SUTUREBOT_TEST_DEVICE=cuda:0 .venv/bin/python -m pytest -q` with the stereo
-renderer tested on CUDA. This supersedes the earlier 358-test run and includes
-the PSM trace IK, teacher-guidance CLI, and action-standard-deviation checks.
-The later trace-analysis dataset-lineage change separately passed **13 CPU
-tests**; it is not included in that full-suite count. These results describe
-the tested changes, not subsequent pending work. The pinned
+renderer tested on CUDA. The [captured output](validation/project_validation_cd1ea07.log)
+and [command/runtime record](validation/project_validation_cd1ea07.json) identify
+this run. It supersedes the earlier 403-test suite and later focused checks,
+including dataset lineage, replay preflight, and selected-checkpoint metadata.
+These results describe the tested revision, not subsequent pending changes. The pinned
 solver separately passed 612 tests with five existing expected failures. Lint
 and format checks passed for the verified changes.
 See [learning experiments](EXPERIMENTS.md) for actual teacher/student outcomes;
@@ -16,8 +16,13 @@ test counts alone are not evidence of task mastery.
 ## Current physical and learned outcomes
 
 - The required eight-scene gate passed before curriculum training. A later
-  sixteen-scene free-space gate also passed; its contact/reset benchmark did
-  not complete. Eight scenes remain the training default.
+  sixteen-scene free-space gate also passed. A fresh controlled contact
+  comparison completed 340 frames in both configurations, measuring
+  **55.92 environment steps/s with eight scenes and 39.95 with sixteen**.
+  All scenes remained finite, entered and exited tissue, and reported no
+  physical failure. Eight scenes remain the default; sixteen-scene contact
+  reset timing is unmeasured. The historical interrupted reset trial remains
+  explicitly incomplete. See [the comparison](validation/contact_8_vs_16_comparison.json).
 - The PPO approach teacher completed 8/8 evaluations from independently perturbed
   free-air starts. The image-only two-frame stereo student also completed 8/8;
   blank and swapped image inputs each produced 0/8. These establish image and
@@ -153,6 +158,10 @@ updates. Image-only input disables the 1D normalizer because no 1D groups are se
 Teacher checkpoint weights
 load into the distillation teacher with identical outputs, and teacher action labels
 are clipped to the same bounds as executed commands.
+An additional [CPU isolation audit of the selected exit student](STUDENT_INPUT_ISOLATION.md)
+loads its actual weights and confirms that nonimage inputs and other worlds'
+images do not alter its output. This checks inference wiring; the physical image
+ablations above supply separate behavioral evidence.
 
 Task tests reject proximity-only insertion success, incorrect first entries, malformed
 or nonfinite event evidence and failed solver states. They cover chronological event

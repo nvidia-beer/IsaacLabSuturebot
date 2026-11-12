@@ -28,6 +28,7 @@ class FakePool:
                 "env_id": index,
                 "needle_pose": np.array([0, 0, 0, 0, 0, 0, 1], dtype=float),
                 "target_pose": np.array([0, 0, 0, 0, 0, 0, 1], dtype=float),
+                "needle_velocity": np.zeros(6),
                 "diagnostics": {"physical_time_s": 0, "interaction_events": []},
             }
             for index in range(num_envs)
@@ -43,6 +44,9 @@ class FakePool:
             item["diagnostics"]["physical_time_s"] = self.steps / 60
             item["diagnostics"]["interaction_events"].append({"step": self.steps})
             item["needle_pose"][0] = self.steps
+            item["needle_velocity"][:] = [0.003 * self.steps, 0.004 * self.steps, 0, 0, 0, self.steps]
+            item["diagnostics"]["engaged_track_length_m"] = self.steps * 1e-6
+            item["diagnostics"]["status"] = "outside"
         return self.items
 
     def reset(self, *args):
@@ -96,6 +100,7 @@ class FakeTask:
             "valid_exit": success.copy(),
             "first_entry_error_m": error,
             "final_exit_error_m": error.copy(),
+            "extraction_clearance_lower_bound_m": error.copy(),
         }
         return np.zeros(count), done, metrics
 
@@ -108,6 +113,16 @@ def test_first_terminal_outcomes_are_frozen_and_completed_actions_are_zero():
     assert outcomes[0]["steps"] == 1
     assert outcomes[0]["first_entry_error_m"] == 0.00001
     assert outcomes[0]["terminal_needle_pose"][0] == 1
+    assert outcomes[0]["terminal_evidence"] == {
+        "extraction_clearance_lower_bound_m": 0.00001,
+        "linear_speed_m_s": 0.005,
+        "angular_speed_rad_s": 1.0,
+        "engaged_track_length_m": 1e-6,
+        "status": "outside",
+    }
+    assert outcomes[1]["terminal_evidence"]["linear_speed_m_s"] == 0.01
+    assert outcomes[1]["terminal_evidence"]["angular_speed_rad_s"] == 2.0
+    assert outcomes[1]["terminal_evidence"]["extraction_clearance_lower_bound_m"] is None
     assert outcomes[0]["interaction_events"] == [{"step": 1}]
     assert outcomes[0]["first_pre_action_feedback"]["source_step"] == 0
     assert outcomes[0]["first_pre_action_feedback"]["pose"][0] == 0
@@ -201,7 +216,11 @@ def test_report_binds_actual_configuration_sources_and_gate_and_serializes_stric
     assert report["runtime_identity"] == gate["runtime_identity"]
     assert report["scaling_gate"] == gate
     assert len(report["scaling_evidence_sha256"]) == 64
-    assert len(report["source_sha256"]) == 5
+    assert len(report["source_sha256"]) == 6
+    assert "isaaclab_suturebot/terminal_evidence.py" in report["source_sha256"]
+    assert report["extraction_success_requirements"]["linear_speed_m_s"] == {"operator": "<", "limit": 0.01}
+    assert report["extraction_success_requirements"]["angular_speed_rad_s"] is None
+    assert report["extraction_success_requirements"]["dwell_time_s"] is None
     assert report["learned_policy"] is False and report["automatic_resets"] is False
     assert json.loads(output.read_text()) == report
 

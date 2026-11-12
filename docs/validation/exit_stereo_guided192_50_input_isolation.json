@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "checkpoint": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/exit_stereo_guided192/model_50.pt",
+  "checkpoint_sha256": "5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f",
+  "probe_script_sha256": "528aed57f5773987aa79edb24342dda07175c725030a648d41036564525b5242",
+  "device": "cpu",
+  "seed": 710,
+  "input_shape": [
+    2,
+    12,
+    144,
+    192
+  ],
+  "observation_groups": [],
+  "image_groups": [
+    "stereo_rgb"
+  ],
+  "nonimage_poison_bitwise_unchanged": true,
+  "image_only_dictionary_bitwise_unchanged": true,
+  "changing_world0_preserves_world1_exactly": true,
+  "world_permutation_equivariant": true,
+  "own_image_change_affects_action": true,
+  "finite_outputs": true,
+  "passed": true,
+  "baseline_actions": [
+    [
+      -0.6855937838554382,
+      -0.8990790247917175,
+      0.5619348883628845,
+      3.3109874725341797,
+      -0.2496967613697052,
+      0.9858719110488892
+    ],
+    [
+      -0.012347901239991188,
+      -0.1596924066543579,
+      0.25343236327171326,
+      1.0277944803237915,
+      -0.08261748403310776,
+      0.22859396040439606
+    ]
+  ],
+  "world0_blank_image_actions": [
+    0.011508295312523842,
+    0.0686199888586998,
+    -0.19246992468833923,
+    -0.2603914737701416,
+    0.0031352692749351263,
+    0.03686631843447685
+  ],
+  "dependencies": {
+    "torch": "2.11.0+cu130",
+    "rsl-rl-lib": "5.5.1",
+    "tensordict": "0.12.4"
+  },
+  "scope": "CPU inference probes with synthetic uint8 images, not physical evaluation"
+}

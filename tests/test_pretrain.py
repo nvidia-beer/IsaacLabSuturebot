@@ -151,7 +151,16 @@ class ReferenceDatasetTests(unittest.TestCase):
 
             def observe(self):
                 return [
-                    {"env_id": i, "diagnostics": {"physical_time_s": self.ticks[i] / 60, "interaction_events": []}}
+                    {
+                        "env_id": i,
+                        "needle_velocity": np.array([0.003, 0.004, 0, 0, 0, self.ticks[i] + i]),
+                        "diagnostics": {
+                            "physical_time_s": self.ticks[i] / 60,
+                            "interaction_events": [],
+                            "engaged_track_length_m": self.ticks[i] * 1e-6,
+                            "status": "outside",
+                        },
+                    }
                     for i in range(8)
                 ]
 
@@ -185,7 +194,15 @@ class ReferenceDatasetTests(unittest.TestCase):
                 self.executed.append(actions.copy())
                 self.counts += 1
                 done = self.counts >= 2
-                return actions.sum(axis=1), done, {"success": done, "failure": np.zeros(8, dtype=bool)}
+                return (
+                    actions.sum(axis=1),
+                    done,
+                    {
+                        "success": done,
+                        "failure": np.zeros(8, dtype=bool),
+                        "extraction_clearance_lower_bound_m": 1e-5 * (np.arange(8) + self.counts),
+                    },
+                )
 
             def reset(self, ids):
                 self.counts[ids] = 0
@@ -230,6 +247,20 @@ class ReferenceDatasetTests(unittest.TestCase):
         self.assertEqual(metadata["action_noise_seed"], 17)
         self.assertIn("feedback_reference.py", metadata["task_reference_source_sha256"])
         self.assertEqual(metadata["action_semantics"], ACTION_SEMANTICS)
+        self.assertIn("terminal_evidence.py", metadata["task_reference_source_sha256"])
+        self.assertIsNone(metadata["extraction_success_requirements"]["angular_speed_rad_s"])
+        self.assertIsNone(metadata["extraction_success_requirements"]["dwell_time_s"])
+        for episode in metadata["episodes"]:
+            self.assertEqual(
+                episode["terminal_evidence"],
+                {
+                    "linear_speed_m_s": 0.005,
+                    "angular_speed_rad_s": 2 + episode["env_id"],
+                    "extraction_clearance_lower_bound_m": 1e-5 * (2 + episode["env_id"]),
+                    "engaged_track_length_m": 2e-6,
+                    "status": "outside",
+                },
+            )
 
     def test_discounted_returns_do_not_mix_interleaved_physical_worlds(self):
         result = discounted_returns([1, 10, 2, 20], [0, 1, 0, 1], gamma=0.5)

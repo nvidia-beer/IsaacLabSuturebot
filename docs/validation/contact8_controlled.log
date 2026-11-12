@@ -1,0 +1,28 @@
+Private CUDA MPS pipe: /tmp/isaaclab-suturebot-mps.mw9i2biA/pipe
+initialized 13.74307453999063 plan -0.24553544842032313 1.0453947304954179 passages 2
+Warp 1.17.0 initialized:
+   CUDA Toolkit 13.0, Driver 13.0
+   Devices:
+     "cpu"      : "aarch64"
+     "cuda:0"   : "NVIDIA GB10" (120 GiB, sm_121, mempool enabled)
+   Kernel cache:
+     /home/beer/.cache/warp/1.17.0
+0 0.307 [('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None)]
+20 0.042 [('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None)]
+40 0.042 [('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None), ('approach', 0, 0, None)]
+60 0.786 [('contact', 0, 0, None), ('contact', 0, 0, None), ('contact', 0, 0, None), ('contact', 0, 0, None), ('contact', 0, 0, None), ('contact', 0, 0, None), ('contact', 0, 0, None), ('contact', 0, 0, None)]
+80 0.165 [('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None)]
+100 0.169 [('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None)]
+120 0.199 [('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None), ('inserted', 1, 0, None)]
+140 0.15 [('outside', 1, 1, None), ('outside', 1, 1, None), ('outside', 1, 1, None), ('outside', 1, 1, None), ('outside', 1, 1, None), ('outside', 1, 1, None), ('outside', 1, 1, None), ('outside', 1, 1, None)]
+160 0.411 [('contact', 1, 1, None), ('contact', 1, 1, None), ('contact', 1, 1, None), ('contact', 1, 1, None), ('contact', 1, 1, None), ('contact', 1, 1, None), ('contact', 1, 1, None), ('contact', 1, 1, None)]
+180 0.174 [('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None)]
+200 0.179 [('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None)]
+220 0.177 [('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None), ('inserted', 3, 2, None)]
+240 0.196 [('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None)]
+260 0.073 [('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None)]
+280 0.06 [('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None)]
+300 0.062 [('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None)]
+320 0.064 [('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None), ('outside', 3, 3, None)]
+RESULT outputs/contact8_controlled.json 55.92186295347093 True True True complete
+MPS logs: /tmp/isaaclab-suturebot-mps.mw9i2biA

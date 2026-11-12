@@ -1,0 +1,100 @@
+"""Audit recorded first episodes and actual translation offsets without physics."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def finite_summary(values):
+    values = [value for value in values if value is not None and np.isfinite(value)]
+    return {
+        'finite_count': len(values),
+        'min': float(min(values)) if values else None,
+        'max': float(max(values)) if values else None,
+        'median': float(np.median(values)) if values else None,
+    }
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--report', type=Path, required=True)
+parser.add_argument('--trace', type=Path, required=True)
+parser.add_argument('--canonical-trace', type=Path, required=True)
+parser.add_argument('--output', type=Path, required=True)
+args = parser.parse_args()
+evaluation = json.loads(args.report.read_text())
+with np.load(args.trace, allow_pickle=False) as archive:
+    trace = {key: archive[key] for key in archive.files if key != 'metadata_json'}
+    trace_metadata = json.loads(str(archive['metadata_json']))
+with np.load(args.canonical_trace, allow_pickle=False) as archive:
+    canonical_pose = archive['needle_pose'][0, 0].astype(float)
+    canonical_command = archive['target_pose'][0, 0].astype(float)
+amplitude = float(evaluation['environment_configuration']['reset_position_noise_m'])
+offsets = trace['needle_pose'][0, :, :3].astype(float) - canonical_pose[:3]
+command_offsets = trace['target_pose'][0, :, :3].astype(float) - canonical_command[:3]
+mask = trace['first_episode_mask']
+assert mask.dtype == np.bool_ and mask.shape[1] == evaluation['num_envs']
+checks = {
+    'trace_hash_matches_report': sha(args.trace) == evaluation['trace']['sha256'],
+    'trace_model_hash_matches_report': trace_metadata['checkpoint_sha256'] == evaluation['checkpoint_metadata']['validated_checkpoint_sha256'],
+    'actual_model_bytes_match_report': sha(evaluation['checkpoint']) == evaluation['checkpoint_metadata']['validated_checkpoint_sha256'],
+    'masked_reset_counts_are_initial_episode': bool(np.all(trace['reset_count'][mask] == 1)),
+    'masked_world_ids_preserved': bool(np.all(trace['env_ids'][mask] == np.broadcast_to(np.arange(mask.shape[1]), mask.shape)[mask])),
+    'offsets_within_per_axis_reset_box': bool(np.all(np.abs(offsets[:, :2]) <= amplitude+1e-8) and np.all(offsets[:, 2] >= -1e-8) and np.all(offsets[:, 2] <= amplitude+1e-8)),
+    'initial_orientation_unchanged': bool(np.allclose(trace['needle_pose'][0, :, 3:], canonical_pose[3:], rtol=0, atol=1e-7)),
+    'physical_and_commanded_initial_offsets_match': bool(np.allclose(offsets, command_offsets, rtol=0, atol=1e-8)),
+}
+worlds = []
+for world, episode in enumerate(evaluation['episodes']):
+    selected = np.flatnonzero(mask[:, world])
+    assert episode is not None
+    assert np.array_equal(selected, np.arange(episode['steps']))
+    terminal = selected[-1]
+    assert trace['dones'][terminal, world] and not trace['dones'][:terminal, world].any()
+    assert bool(trace['task_success'][terminal, world]) == episode['success']
+    assert bool(trace['task_failure'][terminal, world]) == episode['failure']
+    assert bool(trace['timeouts'][terminal, world]) == episode['timeout']
+    assert np.all(np.diff(trace['physical_time_s'][selected, world]) > 0)
+    event_steps = {}
+    for event in ('entry', 'exit'):
+        valid = np.flatnonzero(trace[f'task_valid_{event}'][selected, world])
+        event_steps[event] = int(valid[0]+1) if len(valid) else None
+    worlds.append({
+        'env_id': world, 'initial_offset_m': offsets[world].tolist(),
+        'initial_offset_norm_m': float(np.linalg.norm(offsets[world])),
+        'commanded_initial_offset_m': command_offsets[world].tolist(),
+        'outcome': episode, 'first_valid_event_steps': event_steps,
+    })
+checks['all_first_episode_prefixes_and_terminal_outcomes_match_report'] = True
+assert all(checks.values()), checks
+report = {
+    'schema_version': 1,
+    'scope': 'Actual independently perturbed translation resets of the same fixed pair/camera; no new anatomy, camera, orientation, articulation, or real-world transfer claim',
+    'report_sha256': sha(args.report), 'trace_sha256': sha(args.trace),
+    'canonical_trace_sha256': sha(args.canonical_trace), 'script_sha256': sha(__file__),
+    'checkpoint_sha256': evaluation['checkpoint_metadata']['validated_checkpoint_sha256'],
+    'controller': evaluation['controller'], 'stage': evaluation['stage'], 'seed': evaluation['seed'],
+    'per_axis_amplitude_m': amplitude,
+    'reset_distribution': 'Independent x,y uniform[-a,a], z uniform[0,a]; orientation unchanged. This is a box, not a Euclidean norm ball of radius a.',
+    'scene_count': evaluation['num_envs'], 'successes': sum(episode['success'] for episode in evaluation['episodes']),
+    'failures': sum(episode['failure'] for episode in evaluation['episodes']),
+    'timeouts': sum(episode['timeout'] for episode in evaluation['episodes']),
+    'unique_actual_initial_poses': len(np.unique(trace['needle_pose'][0], axis=0)),
+    'offset_axis_min_m': offsets.min(axis=0).tolist(), 'offset_axis_max_m': offsets.max(axis=0).tolist(),
+    'initial_offset_norm_m': finite_summary(np.linalg.norm(offsets, axis=1)),
+    'entry_event_error_m': finite_summary([episode['entry_error_m'] for episode in evaluation['episodes']]),
+    'exit_event_error_m': finite_summary([episode['exit_error_m'] for episode in evaluation['episodes']]),
+    'first_episode_transition_count': int(mask.sum()),
+    'recorded_frames': len(mask), 'excluded_post_first_episode_world_frames': int((~mask).sum()),
+    'checks': checks, 'worlds': worlds,
+    'trace_convention': 'Pre-action poses and actions, post-step event outcomes; auto-reset samples are excluded by first_episode_mask, final physical terminal pose absent',
+}
+args.output.parent.mkdir(parents=True, exist_ok=True)
+args.output.write_text(json.dumps(report, indent=2, allow_nan=False)+'\n')
+print(json.dumps({key: value for key, value in report.items() if key != 'worlds'}, indent=2))

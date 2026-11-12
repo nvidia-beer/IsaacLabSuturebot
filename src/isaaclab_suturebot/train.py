@@ -63,13 +63,24 @@ def validate_replay_training_checkpoint(mode, enabled, checkpoint_metadata):
         )
 
 
-def configure_replay_algorithm(run_cfg, *, enabled, seed):
+def resolve_replay_capacities(enabled, expert_capacity=None, recent_capacity=None):
+    """Keep omitted defaults distinct from explicit CLI options for ordinary runs."""
+    if not enabled and (expert_capacity is not None or recent_capacity is not None):
+        raise ValueError("Replay capacity options require --replay-distillation")
+    capacities = tuple(2048 if value is None else value for value in (expert_capacity, recent_capacity))
+    if any(isinstance(value, bool) or not isinstance(value, int) or value < 1 for value in capacities):
+        raise ValueError("Replay expert and recent capacities must be positive integers")
+    return capacities
+
+
+def configure_replay_algorithm(run_cfg, *, enabled, seed, expert_capacity=2048, recent_capacity=2048):
     if not enabled:
         return
+    expert_capacity, recent_capacity = resolve_replay_capacities(True, expert_capacity, recent_capacity)
     run_cfg.algorithm.class_name = "isaaclab_suturebot.replay_distillation:ReplayTeacherDistillation"
     for key, value in {
-        "replay_expert_capacity": 2048,
-        "replay_recent_capacity": 2048,
+        "replay_expert_capacity": expert_capacity,
+        "replay_recent_capacity": recent_capacity,
         "replay_batches": 32,
         "replay_batch_size": 32,
         "replay_seed": seed,
@@ -104,6 +115,16 @@ def parser():
         "--replay-distillation",
         action="store_true",
         help="Student-only: retain teacher trajectory images and train on mixed expert/recent replay minibatches",
+    )
+    result.add_argument(
+        "--replay-expert-capacity",
+        type=int,
+        help="Expert replay capacity in world transitions (default: 2048); requires --replay-distillation",
+    )
+    result.add_argument(
+        "--replay-recent-capacity",
+        type=int,
+        help="Recent replay capacity in world transitions (default: 2048); requires --replay-distillation",
     )
     result.add_argument(
         "--action-std",
@@ -158,6 +179,9 @@ def main():
     args = parser().parse_args()
     validate_replay_training_checkpoint(args.mode, args.replay_distillation, None)
     validate_student_guidance(args.mode, args.teacher_guidance, args.iterations)
+    replay_expert_capacity, replay_recent_capacity = resolve_replay_capacities(
+        args.replay_distillation, args.replay_expert_capacity, args.replay_recent_capacity
+    )
     from isaaclab_suturebot.reset_options import reset_position_noise
 
     initial_position_noise = reset_position_noise(args.stage, args.reset_position_noise)
@@ -254,7 +278,13 @@ def main():
     output = prepare_output_directory(args.output or Path("logs") / f"{stamp}_{args.mode}_{args.stage}")
     cfg.worker_log_dir = str(output / "workers")
     run_cfg = student_config(args.student_inputs) if args.mode == "student" else StatePPORunnerCfg()
-    configure_replay_algorithm(run_cfg, enabled=args.replay_distillation, seed=args.seed)
+    configure_replay_algorithm(
+        run_cfg,
+        enabled=args.replay_distillation,
+        seed=args.seed,
+        expert_capacity=replay_expert_capacity,
+        recent_capacity=replay_recent_capacity,
+    )
     if args.mode == "teacher":
         from isaaclab_suturebot.training_options import configure_teacher_optimization
 

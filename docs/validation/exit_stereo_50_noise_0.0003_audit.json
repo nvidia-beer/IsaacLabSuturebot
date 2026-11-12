@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "scope": "Actual independently perturbed translation resets of the same fixed pair/camera; no new anatomy, camera, orientation, articulation, or real-world transfer claim",
+  "report_sha256": "833781e72981b2466b2ce7fa585a8f34faaf53cd206a2dde573763ba8df12e67",
+  "trace_sha256": "7605abd4c2ac1f879d59e030e03f546e0522c1c4e3761925b02d1f8641195b1c",
+  "canonical_trace_sha256": "568b2ed9e470cdba2f8143dbf2e61d60c83fd5c789955ba40d3437bb8a4a31d5",
+  "script_sha256": "2b7b58ed131ed503008b012afc0eb7790ba459443dcfd38c5ae554d1c59e7781",
+  "checkpoint_sha256": "5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f",
+  "controller": "student",
+  "stage": "exit",
+  "seed": 123,
+  "per_axis_amplitude_m": 0.0003,
+  "reset_distribution": "Independent x,y uniform[-a,a], z uniform[0,a]; orientation unchanged. This is a box, not a Euclidean norm ball of radius a.",
+  "scene_count": 8,
+  "successes": 5,
+  "failures": 3,
+  "timeouts": 0,
+  "unique_actual_initial_poses": 8,
+  "offset_axis_min_m": [
+    -0.00018937699496746063,
+    -0.0002867765724658966,
+    6.763357669115067e-05
+  ],
+  "offset_axis_max_m": [
+    0.000294756144285202,
+    0.0002193935215473175,
+    0.0002697231248021126
+  ],
+  "initial_offset_norm_m": {
+    "finite_count": 8,
+    "min": 0.00024393863499811582,
+    "max": 0.0004464471404812037,
+    "median": 0.000327441593415807
+  },
+  "entry_event_error_m": {
+    "finite_count": 8,
+    "min": 0.00018668044775154447,
+    "max": 0.00035821114446637955,
+    "median": 0.0002298822601834769
+  },
+  "exit_event_error_m": {
+    "finite_count": 5,
+    "min": 0.0003217473629748233,
+    "max": 0.0007287418334384069,
+    "median": 0.0005357995101658051
+  },
+  "first_episode_transition_count": 2306,
+  "recorded_frames": 413,
+  "excluded_post_first_episode_world_frames": 998,
+  "checks": {
+    "trace_hash_matches_report": true,
+    "trace_model_hash_matches_report": true,
+    "actual_model_bytes_match_report": true,
+    "masked_reset_counts_are_initial_episode": true,
+    "masked_world_ids_preserved": true,
+    "offsets_within_per_axis_reset_box": true,
+    "initial_orientation_unchanged": true,
+    "physical_and_commanded_initial_offsets_match": true,
+    "all_first_episode_prefixes_and_terminal_outcomes_match_report": true
+  },
+  "worlds": [
+    {
+      "env_id": 0,
+      "initial_offset_m": [
+        -0.00018937699496746063,
+        -0.00019445642828941345,
+        0.0001872563734650612
+      ],
+      "initial_offset_norm_m": 0.0003297603647033219,
+      "commanded_initial_offset_m": [
+        -0.00018937691358079933,
+        -0.00019445645934898503,
+        0.00018725670399346445
+      ],
+      "outcome": {
+        "env_id": 0,
+        "steps": 234,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "entry_error_m": 0.0003443770653227111,
+        "exit_error_m": 0.00034643908645011576
+      },
+      "first_valid_event_steps": {
+        "entry": 48,
+        "exit": 234
+      }
+    },
+    {
+      "env_id": 1,
+      "initial_offset_m": [
+        0.00022867321968078613,
+        -0.00023123621940612793,
+        8.53734090924263e-05
+      ],
+      "initial_offset_norm_m": 0.00033622945966181903,
+      "commanded_initial_offset_m": [
+        0.00022867254116253066,
+        -0.00023123418821754255,
+        8.537386908181316e-05
+      ],
+      "outcome": {
+        "env_id": 1,
+        "steps": 405,
+        "success": false,
+        "failure": true,
+        "timeout": false,
+        "entry_error_m": 0.00022116451468851415,
+        "exit_error_m": null
+      },
+      "first_valid_event_steps": {
+        "entry": 43,
+        "exit": null
+      }
+    },
+    {
+      "env_id": 2,
+      "initial_offset_m": [
+        7.419660687446594e-05,
+        0.0001530088484287262,
+        0.0001748977228999138
+      ],
+      "initial_offset_norm_m": 0.00024393863499811582,
+      "commanded_initial_offset_m": [
+        7.419616332990375e-05,
+        0.00015300871778107378,
+        0.00017489828694052661
+      ],
+      "outcome": {
+        "env_id": 2,
+        "steps": 212,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "entry_error_m": 0.0001947820877028558,
+        "exit_error_m": 0.0006020475069047199
+      },
+      "first_valid_event_steps": {
+        "entry": 47,
+        "exit": 212
+      }
+    },
+    {
+      "env_id": 3,
+      "initial_offset_m": [
+        0.00013373792171478271,
+        0.0002193935215473175,
+        0.00020426232367753983
+      ],
+      "initial_offset_norm_m": 0.0003282414444820621,
+      "commanded_initial_offset_m": [
+        0.000133738432923209,
+        0.00021939391701005645,
+        0.00020426119540122717
+      ],
+      "outcome": {
+        "env_id": 3,
+        "steps": 209,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "entry_error_m": 0.00018668044775154447,
+        "exit_error_m": 0.0007287418334384069
+      },
+      "first_valid_event_steps": {
+        "entry": 47,
+        "exit": 209
+      }
+    },
+    {
+      "env_id": 4,
+      "initial_offset_m": [
+        4.7730281949043274e-05,
+        -0.0001779496669769287,
+        0.0002697231248021126
+      ],
+      "initial_offset_norm_m": 0.0003266417423495518,
+      "commanded_initial_offset_m": [
+        4.773042173491018e-05,
+        -0.00017794890650939948,
+        0.00026972294251180126
+      ],
+      "outcome": {
+        "env_id": 4,
+        "steps": 214,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "entry_error_m": 0.00035821114446637955,
+        "exit_error_m": 0.0005357995101658051
+      },
+      "first_valid_event_steps": {
+        "entry": 46,
+        "exit": 214
+      }
+    },
+    {
+      "env_id": 5,
+      "initial_offset_m": [
+        -2.294965088367462e-05,
+        0.0001951567828655243,
+        0.00023324694484472275
+      ],
+      "initial_offset_norm_m": 0.00030498687455938345,
+      "commanded_initial_offset_m": [
+        -2.2950020970843865e-05,
+        0.0001951585580974649,
+        0.0002332467417930431
+      ],
+      "outcome": {
+        "env_id": 5,
+        "steps": 216,
+        "success": true,
+        "failure": false,
+        "timeout": false,
+        "entry_error_m": 0.00023860000567843962,
+        "exit_error_m": 0.0003217473629748233
+      },
+      "first_valid_event_steps": {
+        "entry": 47,
+        "exit": 216
+      }
+    },
+    {
+      "env_id": 6,
+      "initial_offset_m": [
+        0.00026371702551841736,
+        -0.00010998174548149109,
+        6.763357669115067e-05
+      ],
+      "initial_offset_norm_m": 0.0002936272374686566,
+      "commanded_initial_offset_m": [
+        0.0002637166441975744,
+        -0.00010997982117452038,
+        6.763279615988604e-05
+      ],
+      "outcome": {
+        "env_id": 6,
+        "steps": 403,
+        "success": false,
+        "failure": true,
+        "timeout": false,
+        "entry_error_m": 0.00019065015221780856,
+        "exit_error_m": null
+      },
+      "first_valid_event_steps": {
+        "entry": 44,
+        "exit": null
+      }
+    },
+    {
+      "env_id": 7,
+      "initial_offset_m": [
+        0.000294756144285202,
+        -0.0002867765724658966,
+        0.0001737615093588829
+      ],
+      "initial_offset_norm_m": 0.0004464471404812037,
+      "commanded_initial_offset_m": [
+        0.0002947557498060513,
+        -0.00028677368991489316,
+        0.0001737607843473217
+      ],
+      "outcome": {
+        "env_id": 7,
+        "steps": 413,
+        "success": false,
+        "failure": true,
+        "timeout": false,
+        "entry_error_m": 0.00031237528341353975,
+        "exit_error_m": null
+      },
+      "first_valid_event_steps": {
+        "entry": 42,
+        "exit": null
+      }
+    }
+  ],
+  "trace_convention": "Pre-action poses and actions, post-step event outcomes; auto-reset samples are excluded by first_episode_mask, final physical terminal pose absent"
+}

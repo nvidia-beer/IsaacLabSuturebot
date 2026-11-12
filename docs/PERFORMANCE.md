@@ -8,6 +8,12 @@ substeps per 60 Hz action, the default nonlinear iteration budgets, and all
 convergence tolerances are retained. The benchmark does not include thread or an
 articulated robot.
 
+Eight scenes remain the training default. A controlled contact comparison
+measured **55.92 environment steps/s with eight scenes versus 39.95 with
+sixteen** under MPS. Eight was about 40% faster in aggregate for this workload;
+sixteen-scene physical reset timing remains unmeasured. This is a measured
+choice between these two configurations, not an exhaustive optimum.
+
 Measurements on the NVIDIA GB10 with CUDA 13, 12 November 2026:
 
 | Workload | Scenes | Aggregate scene steps/second |
@@ -57,10 +63,32 @@ entries, three exits, and no reported physical failure. That version of the
 script wrote its JSON only after resets, so the full per-frame timings, final validation flags,
 and reset results were lost. The [raw log](validation/contact16_incomplete.log)
 and [explicitly incomplete diagnostic](validation/contact16_incomplete.json)
-are retained; there is no completed contact-throughput result for sixteen.
+are retained as historical evidence; that interrupted trial supplies no
+completed contact-throughput or reset result.
 A concurrent CPU fitting job was permitted, so this was also not an isolated
 CPU performance comparison. The two bounded commands took about 202 seconds
 including startup and cleanup. Eight scenes remain the training default.
+
+Fresh sequential eight- and sixteen-scene runs then completed the same 340-frame
+contact workload with the frozen target code, identical physical configuration,
+MPS, and no other GPU job. Both passed finite-state, entry/exit and failure-free
+checks. Every scene recorded three physical entries and exits and exactly 1,360
+accepted substeps, with no refinement. Neither run requested reset timing.
+
+| Completed contact run | Startup (s) | Measured stepping (s) | Aggregate scene steps/s | Mean vector-step latency (s) |
+| --- | ---: | ---: | ---: | ---: |
+| [Eight scenes](validation/contact8_controlled.json) | 13.743 | 48.639 | **55.922** | 0.1431 |
+| [Sixteen scenes](validation/contact16_complete.json) | 18.164 | 136.160 | **39.953** | 0.4005 |
+
+Eight scenes delivered 1.400 times the aggregate contact throughput; sixteen
+increased vector-step latency by 2.799 times. This favors the existing
+eight-scene default for contact training despite the faster sixteen-scene
+free-space gate. It does not establish learned-policy throughput or an optimal
+world count for every workload. There was one complete run per count, without
+rendering, policy updates or reset tests; startup is reported separately and
+shutdown is excluded. The sixteen-scene contact-reset cost remains unknown.
+The [comparison and artifact hashes](validation/contact_8_vs_16_comparison.json)
+bind both raw reports, execution logs and the benchmark source snapshot.
 
 The original `outputs/scaling.json` is unchanged. The new gate is
 `outputs/scaling16.json`; a future sixteen-scene training run would need to
@@ -75,7 +103,7 @@ runs the command and its workers, and shuts down only that daemon:
 ```bash
 scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-scale --num-envs 8 --steps 120
 scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-train \
-  --mode teacher --stage approach --num-envs 8 --iterations 128 --output logs/approach_teacher
+  --mode teacher --stage approach --num-envs 8 --iterations 128 --output logs/new_approach_teacher_mps
 ```
 
 It requires Linux with `nvidia-cuda-mps-control`, `setsid`, `timeout`, and GNU `env` on the
@@ -131,7 +159,8 @@ records this observation scope explicitly.
 
 The CLI returns a nonzero status for failed physical validation and propagates
 interruptions. The old incomplete sixteen-scene artifact above cannot be
-recovered by this reporting change; it requires a fresh benchmark.
+recovered by this reporting change. The new completed comparison is a separate
+measurement and does not retroactively complete its reset tests.
 
 ## Reset cost and remaining bottlenecks
 

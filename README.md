@@ -121,8 +121,10 @@ and GPU identity. Rerun the gate after changing them, or before increasing the
 number of worlds. Reset seeds and free-air reset perturbations may vary.
 
 The latest GB10 scaling gate measured **87 environment steps/s above tissue**.
-With CUDA MPS, eight scenes actively piercing tissue measured **56 environment
-steps/s**, preserving mesh resolution and solver tolerances. The optional launcher
+A controlled CUDA MPS contact comparison measured **55.92 environment steps/s
+with eight scenes versus 39.95 with sixteen**, preserving mesh resolution and
+solver tolerances. Eight remains the default: it had about 40% higher aggregate
+contact throughput in this comparison. The optional launcher
 starts and cleans up a private MPS daemon:
 
 ```bash
@@ -135,8 +137,8 @@ These are independently owned process scenes. Contact, host synchronization and
 physical resets remain bottlenecks. See [performance and reproducible
 benchmarks](docs/PERFORMANCE.md) and [validation](docs/VALIDATION.md).
 These benchmark rates are not sustained training throughput: a later PPO rollout
-collection took 298 seconds, and sixteen-scene contact/reset timing remains
-incomplete despite a successful sixteen-scene free-space gate.
+collection took 298 seconds. Both scene counts now completed contact stepping;
+physical reset timing at sixteen scenes remains unmeasured.
 
 The [eight-scene stereo reference video](docs/media/reference_extraction_certified.mp4)
 shows physical insertion and complete needle extraction. It uses a geometric

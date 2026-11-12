@@ -19,6 +19,7 @@ import numpy as np
 
 from isaaclab_suturebot.curriculum import STAGES, STATE_DIM, TaskProgress
 from isaaclab_suturebot.observations import teacher_states
+from isaaclab_suturebot.terminal_evidence import extraction_success_requirements, terminal_evidence
 
 DATASET_SCHEMA = 2
 LEGACY_ARRAY_FIELDS = ("states", "actions", "rewards", "returns", "dones", "episode_ids", "env_ids", "steps")
@@ -202,6 +203,7 @@ def collect_reference(
             "clearance.py",
             "reference.py",
             "pretrain.py",
+            "terminal_evidence.py",
             *(("feedback_reference.py",) if reference == "feedback" else ()),
         )
     }
@@ -248,6 +250,7 @@ def collect_reference(
                             "physical_time_s": diagnostics["physical_time_s"],
                             "interaction_events": diagnostics.get("interaction_events", []),
                             "failure_reason": diagnostics.get("failure_reason"),
+                            "terminal_evidence": terminal_evidence(observations[index], metrics, index),
                         }
                     )
             previous_actions[:] = executed
@@ -304,6 +307,8 @@ def collect_reference(
         "action_semantics": ACTION_SEMANTICS.copy(),
         "task_reference_source_sha256": task_sources,
         "task_tolerance_m": task.tolerance,
+        "extraction_success_requirements": extraction_success_requirements(task.tolerance),
+        "terminal_evidence_timing": "post-action at each episode outcome, before reset or subsequent physics steps; null means unavailable or nonfinite",
         "entry_position_m": np.asarray(geometry["entry_position"]).tolist(),
         "exit_position_m": np.asarray(geometry["exit_position"]).tolist(),
         "ready_pose_xyzw": np.asarray(geometry["ready_pose"]).tolist(),
