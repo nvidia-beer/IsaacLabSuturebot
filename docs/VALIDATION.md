@@ -1,13 +1,15 @@
 # What the validation establishes
 
-The latest full project suite passed **536 tests and 217 subtests** in 11.58
-seconds on 12 November 2026 at revision `973b5f0`, using
+The latest full project suite passed **561 tests and 224 subtests** in 11.64
+seconds on 12 November 2026 at revision `a593d0d`, using
 `SUTUREBOT_TEST_DEVICE=cuda:0 .venv/bin/python -m pytest -q` with the stereo
-renderer tested on CUDA. The [captured output](validation/project_validation_973b5f0.log)
-and [command/runtime record](validation/project_validation_973b5f0.json) identify
-this run. The earlier [509-test record](validation/project_validation_cd1ea07.json)
+renderer tested on CUDA. The [captured output](validation/project_validation_a593d0d.log)
+and [command/runtime record](validation/project_validation_a593d0d.json) identify
+this run. The earlier [536-test record](validation/project_validation_973b5f0.json)
 remains archived. The suite includes dataset lineage, replay preflight,
-selected-checkpoint metadata, reset-variation configuration and extraction metrics.
+selected-checkpoint metadata, reset-variation configuration, extraction metrics,
+output collision protection and CPU playback lifecycle contracts. These tests
+do not certify a visible desktop GUI; native viewport verification is separate.
 These results describe the tested revision, not subsequent pending changes. The pinned
 solver separately passed 612 tests with five existing expected failures. Lint
 and format checks passed for the verified changes.

@@ -155,6 +155,20 @@ distance query. No new video accompanies this run. The clock-reference video
 above remains evidence of its own separate run. Angular settling, a dwell,
 thread pull-through and articulated-robot behavior are not established.
 
+## Learned extraction remains unverified
+
+The 16/16 successful perturbed-reference demonstrations were used for separate
+500- and 2,000-epoch behavior-cloning fits, both with zero PPO updates. Their
+training losses are not clearance certificates. The 500-epoch candidate's
+physical evaluation hit an external 600-second wall limit before producing its
+final report or numerical trace. No physical success/failure count can be
+recovered from that incomplete run. A contemporaneous MuJoCo acceleration warning
+is preserved without assuming it caused the wall timeout or was an accepted
+simulation state. See the [experiment and CPU fitting comparison](EXPERIMENTS.md#extraction-bc-candidates-and-an-incomplete-evaluation)
+and [raw incomplete-evaluation evidence](validation/extract_bc_reset03_evaluation_incomplete.json).
+The geometric reference's positive bounds must not be attributed to either
+learned candidate; each requires its own completed physical evaluation.
+
 ## Nominal camera coverage, without a visibility claim
 
 The [CPU probe](../scripts/check_extraction_camera_coverage.py) uses the selected

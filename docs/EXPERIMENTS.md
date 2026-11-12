@@ -110,6 +110,49 @@ this small reset distribution. A behavior-cloned or PPO teacher still requires
 its own independent physical extraction evaluation before any learned-extraction
 claim.
 
+### Extraction BC candidates and an incomplete evaluation
+
+Two separate CPU fits used those same 11,215 physical transitions: 500 epochs
+and 2,000 epochs. Both mask action history, weight the first 30 steps by ten,
+use actor-only velocity dropout of 0.5, and initialize action standard deviation
+to 0.05. **Both have zero PPO updates.** Their exact metadata and checkpoint hashes
+are retained in the [fit/evaluation archive](validation/extract_bc_reset03_fit_evaluation_artifacts.json).
+
+| CPU fitting metric | 500 epochs | 2,000 epochs |
+| --- | ---: | ---: |
+| Full-dataset action MSE | 0.000291222 | 0.000105747 |
+| First 30 steps action MSE | 0.00361719 | 0.00104906 |
+| Remaining steps action MSE | 0.000142506 | 0.0000635683 |
+| Internal fitting wall time | 72.42 s | 299.85 s |
+
+The 500-epoch candidate's eight-world physical evaluation used fresh seed 123,
+0.3 mm reset bounds and a 16-second physical episode limit. It was externally
+terminated at **600.0016 wall seconds, exit code 124**, before the evaluator wrote
+a final report or trace. Its physical success, failure and episode-timeout counts
+are **unknown**; this is not an observed 0/8 result. The
+[incomplete-evaluation record](validation/extract_bc_reset03_evaluation_incomplete.json)
+separates the coordinating execution-tool result from the
+[saved console log](validation/extract_bc_reset03_evaluation_console.txt).
+
+A [contemporaneous MuJoCo warning](validation/extract_bc_reset03_mujoco_warning.txt)
+reports a nonfinite or excessively large acceleration at DOF 3 and simulation
+time 7.9460. The warning does not identify a worker or establish whether it came
+from an accepted step or a rejected solver trial. It does not establish the
+cause of the external timeout or any final episode outcome.
+
+The [CPU comparison](validation/extract_bc_reset03_500_2000_cpu_comparison.json)
+finds a substantial error concentration in initial recovery: first-six-step MSE
+falls from 0.0144140 to 0.004219 with longer fitting. When applying each predicted
+action once to its recorded command pose without physics, backward nominal phase
+increments below −1 µrad occur in 71/96 early rows for the 500-epoch candidate
+and 17/96 for the 2,000-epoch candidate. Both reduce translation error at all 16
+recorded starts in these instantaneous command probes. The diagnostic includes
+explicitly synthetic pose probes; it is not a closed-loop rollout or evidence
+that the longer fit completes extraction. Its
+[source and artifact manifest](validation/extract_bc_initial_recovery_artifacts.json)
+preserve these distinctions. Neither fitting loss nor the incomplete evaluation
+establishes learned extraction.
+
 ## Stereo approach student
 
 `logs/approach_stereo_192/model_final.pt` completed 128 distillation updates

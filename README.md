@@ -99,6 +99,11 @@ The solver is a Git submodule at `third_party/newton-solver-suturebot`, sourced 
 `/home/beer/Dev/Robotics/NewtonSolvers/newton-solver-suturebot`. The local URL is
 intentional; substitute a shared remote when moving to another machine. Prepared
 assets are bundled in the submodule; the original dataset is optional.
+The tested solver pin is `79fb7e3c642d4aefc1ae11b68994c2bd99d12e0f`;
+`git submodule status` shows the checked-out revision. Updating the local source
+repository does not advance this pin automatically. Keep the recorded pin when
+reproducing the selected checkpoints, and rerun the scaling gate after changing
+physical sources or assets.
 
 Isaac Lab uses the tutorial's release commit. Newton is overridden to **1.8.0**,
 required by the solver, with Warp 1.17/cu13 and MuJoCo/MuJoCo-Warp 3.17. A small
@@ -178,7 +183,7 @@ directories are protected because periodic checkpoints depend on their original
 Optional workflows are documented separately:
 
 - [Reference-informed teacher initialization](docs/REFERENCE_INITIALIZATION.md):
-  real physical demonstrations, CPU behavior cloning, then optional PPO.
+  Newton simulator demonstrations, CPU behavior cloning, then optional PPO.
 - [Student weight transfer between stages](docs/STUDENT_INITIALIZATION.md):
   `--student-initial-checkpoint` transfers a prior student's weights while using
   the new stage's separately selected teacher and a fresh optimizer.
@@ -197,7 +202,8 @@ policy images, including the newest left/right pair from its temporal input:
 
 ```bash
 scripts/with_mps.sh uv run --locked --extra isaaclab suturebot-evaluate \
-  --controller student --stage exit \
+  --controller student --stage exit --num-envs 8 --seed 123 \
+  --episode-seconds 12 --reset-position-noise 0 \
   --checkpoint logs/exit_stereo_guided192/model_50.pt \
   --output outputs/selected_exit_student_video.json \
   --video outputs/selected_exit_student_video.mp4
@@ -208,6 +214,14 @@ This command requires ffmpeg with libx264 and performs a fresh physical evaluati
 Completed panes hold their last sampled pre-action view and are labeled; they
 are not presented as exact terminal states. A final slate reports actual outcomes.
 Keep `logs/exit_stereo_guided192/run.json` beside this periodic checkpoint.
+
+[SutureBot's task decomposition](https://suturebot.github.io/) is
+needle pickup, needle throw and knot tying. The local dataset uses
+`1_needle_pickup`, `2_needle_throw` and `3_knot_tying`, with recovery siblings.
+The four stages below subdivide **only the needle-throw primitive**. They start
+with the needle already held and use explicit stage selection; they do not
+implement pickup, bimanual handoff, thread pulling, knot tying or a high-level
+policy that chooses among the dataset's tasks.
 
 | Stage | Completion condition |
 | --- | --- |
@@ -248,6 +262,15 @@ needle capsule and full pad. See the [clearance proof and archive checker](docs/
   are never substituted for simulated observations.
 - The default fixed 8 mm pair is a reproducible simulator target, distinct from
   the recorded episode's approximately 5.41 mm annotation pair.
+
+The inspected source episode is
+`/home/beer/Dev/MSc/SutureBot/data/tissue_3/2_needle_throw/20250428-215300-489212`.
+Its four videos and one annotated entry/exit pair provide visual and geometric
+references. The default training workflow uses live simulation and does not fit
+the policies to that recording's actions or select its annotated pair. The
+optional behavior-cloning initializer instead uses commands collected from the
+geometric controller in Newton. The fixed target is not supplied as a changing
+image goal, so the selected student is not a general user-clicked-point policy.
 
 The default rig is a synthetic rectified pair. `--camera-source recording`
 selects fitted native dVRK cameras, with consistent phantom coordinate mapping.

@@ -47,6 +47,12 @@ transitions, not synthetic state augmentation. Demonstration success does not
 establish learned extraction, stereo control or generalization beyond this small
 fixed-scene reset distribution.
 
+The resulting 500- and 2,000-epoch BC fits have zero PPO updates. The first
+candidate's physical evaluation was externally stopped at 600 wall seconds
+without a final report or trace, so its episode outcomes remain unknown.
+[The fitting and incomplete-evaluation evidence](EXPERIMENTS.md#extraction-bc-candidates-and-an-incomplete-evaluation)
+does not establish learned extraction.
+
 A subsequent physical collection executed independent Gaussian action noise
 with standard deviation 0.02 in normalized servo units. It retained **31/32
 successful entry/exit episodes** and 7,149 actual transitions across eight scenes

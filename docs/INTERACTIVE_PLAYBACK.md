@@ -60,6 +60,10 @@ the independent multiworld stereo renderer has separate validation.
 
 CPU tests cover camera bounds, reset-control suppression, bounded loops, window
 closure, screenshot-array handling, checkpoint/camera restoration, and cleanup
-on failures. They do not open an OpenGL window. Actual desktop and GPU playback
+on failures. The playback viewer retains Newton 1.8's native image-logger
+callback instead of Isaac Lab's incompatible optional streaming-panel patch;
+this override is local to playback. A native viewport update failure aborts
+inspection instead of silently producing a black screenshot. The CPU tests do
+not open an OpenGL window. Actual desktop and GPU playback
 must be checked on the target display before treating GUI support as validated.
 For headless inspection, continue using formal evaluation's `--video` option.
