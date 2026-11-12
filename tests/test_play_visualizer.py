@@ -34,9 +34,7 @@ def test_native_viewer_failure_aborts_inspection_instead_of_saving_black_frame(f
     visualizer._sim_time = 0.0
     visualizer._step_counter = 0
     visualizer._picking_enabled = False
-    visualizer._viewer = SimpleNamespace(
-        _update_frequency=1, is_paused=lambda: True, is_running=lambda: True
-    )
+    visualizer._viewer = SimpleNamespace(_update_frequency=1, is_paused=lambda: True, is_running=lambda: True)
     visualizer._pre_step = Mock()
     visualizer._pump_paused = Mock(side_effect=TypeError("broken draw callback") if failure else None)
     visualizer.backend = SimpleNamespace(model=SimpleNamespace(num_envs=1))

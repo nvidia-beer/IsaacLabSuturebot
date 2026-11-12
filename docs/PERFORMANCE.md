@@ -110,12 +110,32 @@ It requires Linux with `nvidia-cuda-mps-control`, `setsid`, `timeout`, and GNU `
 path, and an MPS-compatible NVIDIA device. Existing `CUDA_VISIBLE_DEVICES` is
 respected. It does not change the GPU compute mode or contact another daemon.
 It sets BLAS/OpenMP thread counts to one before Python starts; override this with
-`SUTUREBOT_CPU_THREADS` if measurements support a different value. Ctrl-C or TERM
-is forwarded to the owned command process group, then its remaining workers are
-stopped before daemon shutdown. The command's exit status is preserved. Private
-logs remain at the printed temporary path for diagnosis.
+`SUTUREBOT_CPU_THREADS` if measurements support a different value. Ctrl-C/SIGINT
+is first forwarded to the command parent, leaving workers and the encoder running
+while it saves artifacts and closes them. The default grace is ten seconds;
+`SUTUREBOT_INTERRUPT_GRACE_SECONDS` accepts an integer from 1 to 120. After that
+bounded opportunity, any remaining owned process group receives TERM, followed
+by KILL if necessary after another five seconds. TERM/HUP are forwarded to the
+owned group directly. Only the private daemon is stopped, after process cleanup.
+Normal command exit status is preserved; an interrupted wrapper exits 130.
+Private logs remain at the printed temporary path for diagnosis.
 The launcher resets inherited signal dispositions before starting Python, so
 SIGINT also interrupts the command directly rather than waiting for cleanup.
+
+For bounded evaluations that should preserve partial results, use
+`timeout --signal=INT --kill-after=30s DURATION scripts/with_mps.sh ...`.
+GNU `timeout` normally returns 124 after reaching its duration even when the
+child saves a report and exits 130. Default TERM does not request Python's
+`KeyboardInterrupt` reporting path. Increase the outer kill allowance if a
+longer launcher grace is configured. This is a bounded cleanup opportunity,
+not a guarantee that an unresponsive native operation will return.
+
+The earlier two-second grace was reproduced dropping a real Python handler's
+three-second artifact save. CPU subprocess tests now verify that save through
+both direct SIGINT and GNU timeout, preserve worker operation during the first
+interrupt, and forcibly clean a parent/worker pair that ignores graceful signals.
+Interrupted evaluation also saves its numerical evidence before potentially slow
+worker cleanup; see [terminal reporting](TERMINAL_EVIDENCE.md#interrupted-evaluations).
 
 The physics workers retain separate processes, model state, contact histories,
 and reset ownership. MPS allows their CUDA work to share the device efficiently.

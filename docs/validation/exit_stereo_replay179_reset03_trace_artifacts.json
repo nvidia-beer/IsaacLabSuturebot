@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scope": "Fresh completed stereo entry/exit evaluation with direct matched initial-pose evidence; no full extraction/generalization claim",
+  "artifacts": {
+    "docs/validation/exit_stereo_replay179_reset03_trace.json": {
+      "sha256": "78e94f9e7c8b9c1ff3b65cf12a7bc9b4e9d457bdf05de84b20636071fd34e978",
+      "bytes": 616678
+    },
+    "docs/validation/exit_stereo_replay179_reset03_trace.npz": {
+      "sha256": "1158067573c366a1ecb480839a8e876e1e02dad952c5ccc4a4119a41c62aca23",
+      "bytes": 519837
+    },
+    "docs/validation/exit_stereo_replay179_reset03_trace_console.txt": {
+      "sha256": "006ba235630199efd9749e7baf9322eff9b619995e9c0683bff6bf9c21133c1f",
+      "bytes": 4079
+    },
+    "docs/validation/exit_stereo_replay179_reset03_trace_audit.json": {
+      "sha256": "d3d474d8bb602015952f56e639e6994df3de866e946594955e6ff19988a62c6d",
+      "bytes": 12649
+    },
+    "docs/validation/audit_replay179_reset_trace.py.txt": {
+      "sha256": "1395086e0659227b62510717e00fceb81cb80eb306883efde3f4f69de81b4f46",
+      "bytes": 8330
+    }
+  },
+  "external_compared_traces": [
+    {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/exit_stereo_50_noise_0.0003.npz",
+      "sha256": "7605abd4c2ac1f879d59e030e03f546e0522c1c4e3761925b02d1f8641195b1c",
+      "bytes": 644880,
+      "report": "docs/validation/exit_stereo_50_noise_0.0003.json",
+      "report_sha256": "833781e72981b2466b2ce7fa585a8f34faaf53cd206a2dde573763ba8df12e67"
+    },
+    {
+      "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/outputs/exit_teacher_frozen32_noise_0003.npz",
+      "sha256": "05def07780481701a8bd0fddf72f69b5069ffd6639b9add2e2cb948c31e53785",
+      "bytes": 1036808,
+      "report": "docs/validation/exit_teacher_frozen32_noise_0003.json",
+      "report_sha256": "612316e64a25cbf269ec70667278f96e4cd8af15eaeaab1586df0054a17f3d90"
+    }
+  ]
+}

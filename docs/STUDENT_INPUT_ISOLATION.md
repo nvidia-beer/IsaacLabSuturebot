@@ -1,6 +1,6 @@
-# Selected visual-policy input isolation
+# Earlier model50 visual-policy input isolation
 
-The selected exit student, `logs/exit_stereo_guided192/model_50.pt`, passes a
+The earlier exit student, `logs/exit_stereo_guided192/model_50.pt`, passes a
 CPU audit of its actual loaded model. Its checkpoint SHA-256 is
 `5e18bdcee1cd6e03adfabfe326fc8c190079cbd3ac295915b5298978f9a7208f`.
 The [reproducible report](validation/exit_stereo_guided192_50_input_isolation.json)

@@ -1,23 +1,26 @@
 # What the validation establishes
 
-The latest full project suite passed **602 tests and 224 subtests** in 11.99
-seconds on 12 November 2026 at revision `1dd5dda`, using
-`.venv/bin/python -m pytest -q`. No `SUTUREBOT_TEST_DEVICE` override was set,
-so its rendering integration test used the default **CPU** device. The
-[captured output](validation/project_validation_1dd5dda.log) and
-[exact command/runtime record](validation/project_validation_1dd5dda.json)
-identify this run. The earlier [592-test run](validation/project_validation_51f8959.json)
-explicitly used `SUTUREBOT_TEST_DEVICE=cuda:0` and supplies the separate CUDA
-renderer evidence. All 35 warnings in the latest run were PyTorch's dependency-level
+The latest full project suite passed **615 tests and 224 subtests** in 12.39
+seconds on 12 November 2026 at revision `7086c22`, using
+`SUTUREBOT_TEST_DEVICE=cuda:0 .venv/bin/python -m pytest -q`.
+The [captured output](validation/project_validation_7086c22.log) and
+[exact command/runtime record](validation/project_validation_7086c22.json)
+identify this run, including the stereo renderer integration on CUDA. The earlier
+[602-test run](validation/project_validation_1dd5dda.json) used the renderer's
+CPU default; its scope remains recorded separately. All 35 warnings in the
+latest run were PyTorch's dependency-level
 `torch.jit.script` deprecation warning. The suite includes dataset lineage, replay preflight,
 selected-checkpoint metadata, reset-variation configuration, extraction metrics,
 output collision protection, optional physical recovery collection, retained
 replay provenance summaries, accepted terminal snapshot reporting, teacher
-optimizer-state reset and CPU playback lifecycle contracts. These tests
+optimizer-state reset, interrupted-evaluation prefix consistency and CPU playback
+lifecycle contracts. These tests
 do not certify a visible desktop GUI; native viewport verification is separate.
 These results describe the tested revision, not subsequent pending changes. The pinned
 solver separately passed 612 tests with five existing expected failures. Lint
-and format checks passed for the verified changes.
+passed at that revision. A later [formatting-only cleanup](validation/formatting_after_7086c22.json)
+corrected six files with identical Python ASTs; whole-tree format and lint checks
+then passed for all 122 Python files.
 See [learning experiments](EXPERIMENTS.md) for actual teacher/student outcomes;
 test counts alone are not evidence of task mastery.
 
@@ -69,7 +72,7 @@ still match. The original trace-analysis script was recovered and archived.
   checkpoint also completed 8/8, in 230–231 steps. These are state teachers,
   not camera-only exit policies; the identical canonical starts do not test
   generalization.
-- The image-only stereo entry/exit checkpoint `model_50.pt` completed
+- The earlier image-only stereo entry/exit checkpoint `model_50.pt` completed
   [8/8 independent student-only evaluations](validation/exit_stereo_guided192_50.json)
   in 217 steps per scene. Entry errors were 0.150393–0.150469 mm and exit errors
   0.667904–0.671748 mm, within the declared 1 mm target tolerance. The
@@ -82,23 +85,35 @@ still match. The original trace-analysis script was recovered and archived.
   broader generalization. The later 192-update final checkpoint produced
   [0/8 successes](validation/exit_stereo_guided192_final.json); continued training
   did not preserve the earlier result.
-- A separate replay continuation completed 179 updates before an external time
-  limit. Its exact interrupted checkpoint subsequently passed
-  [8/8 deterministic stereo entry/exit evaluations](validation/exit_stereo_replay_interrupted_evaluation.json)
-  in 198 steps. Entry errors were 47.90–49.94 µm and exit errors 36.47–37.83 µm.
+- The **recommended stereo entry/exit policy** is
+  `logs/exit_stereo_replay192_from50/model_interrupted.pt`. It completed 179 new
+  updates (96 with teacher assistance and 83 without), initialized from the
+  earlier student's 51 assisted entry/exit updates. Its exact interrupted
+  checkpoint passed [8/8 deterministic evaluations](validation/exit_stereo_replay_interrupted_evaluation.json)
+  in 198 steps, with entry errors 47.90–49.94 µm and exit errors 36.47–37.83 µm.
   The [trace and checkpoint audit](validation/exit_stereo_replay_interrupted_evaluation_audit.json)
-  confirms first-episode accounting, exact model identity and the image-only
-  camera/history contract. This candidate has no separate image-ablation,
-  reset-variation or video evaluations, so the original stereo `model_50.pt`
-  remains the default. Its already-successful initial weights and changed
-  optimization organization prevent isolating replay's causal effect.
-- Separate [translation-reset tests](RESET_VARIATION.md) gave the selected
-  stereo student 8/8 successes with 0.1 mm per-axis variation and 5/8 with
-  0.3 mm. The state teacher achieved 2/8 at exactly matching 0.3 mm starts;
-  six episodes timed out without entry. Every trial had eight distinct poses,
-  with `x,y` sampled from `[-a,a]` and `z` from `[0,a]`, not a norm ball of radius
-  `a`. The two amplitudes reused the same eight normalized draws. This is
-  limited reset-translation evidence on the same geometry and camera.
+  verifies its first episodes, model identity and image-only camera/history
+  contract. A [fresh video evaluation](validation/exit_stereo_replay179_video.json)
+  repeated 8/8. [Matched image interventions](validation/exit_stereo_replay179_ablations.json)
+  produced eight timeouts without entry for blank images and eight task failures
+  at steps 34–35 without entry for swapped eyes. These show image and eye-order
+  sensitivity, not general metric-depth estimation. Its terminal engaged track
+  remains about 5.515 mm: this is tip entry/exit, not full needle extraction.
+  Already-successful initial weights, additional training and changed update
+  organization prevent isolating replay's causal effect.
+- [Translation-reset tests](RESET_VARIATION.md) gave the recommended student
+  **8/8 at both 0.1 and 0.3 mm per-axis variation**, in 194–198 and 191–207 steps.
+  The earlier student achieved 8/8 and 5/8 respectively, while the state teacher
+  achieved 2/8 at 0.3 mm. The [comparison](validation/replay179_reset_comparison.json)
+  verifies matched seed and reset configuration. A subsequent
+  [0.3 mm numerical-trace evaluation](validation/exit_stereo_replay179_reset03_trace_audit.json)
+  repeated 8/8 and directly recorded all eight initial needle/target poses and
+  43D states as bit-identical to the earlier student/teacher trials. The original
+  report-only runs and the 0.1 mm matching claim retain their source-derived
+  qualification. Reset `x,y` are sampled from
+  `[-a,a]` and `z` from `[0,a]`, defining a box rather than a norm ball. The same
+  eight normalized seed-derived directions are reused at both amplitudes.
+  These are limited same-geometry, same-camera reset tests.
 - The geometric reference completed full-needle extraction in 8/8 scenes under
   the strict whole-shaft clearance check. This is physical reachability evidence,
   not learned extraction or thread pull-through.
@@ -127,7 +142,7 @@ and random seed changes alone do not test geometric robustness. A 298-second PPO
 batch and the later worker failure also prevent a sustained training-throughput
 claim. Their causes remain under investigation.
 
-The [selected stereo trace analysis](validation/exit_stereo_guided192_50_trace_analysis.json)
+The [earlier model50 stereo trace analysis](validation/exit_stereo_guided192_50_trace_analysis.json)
 contains 1,736 first-episode transitions with no backward arc increments. Its
 maximum measured needle deviation from the planned reference arc was 1.105 mm
 and 0.01407 radians; the commanded pose reached 1.123 mm and 0.01438 radians.
@@ -138,7 +153,7 @@ pose is absent from the pre-action trace. The
 the exact weights, trace, evaluation, CPU analysis scripts, and plot.
 
 For this periodic checkpoint, `infos` is null and its adjacent `run.json`
-describes the entire completed 192-update run. The selected checkpoint's own
+describes the entire completed 192-update run. That historical checkpoint's own
 payload records iteration index 50 and **51 completed updates**: 13,056 training
 transitions, all under teacher assistance. Update 50 collected with teacher
 coefficient 0.71875; the saved coefficient 0.703125 applies to the next rollout.
@@ -220,7 +235,7 @@ updates. Image-only input disables the 1D normalizer because no 1D groups are se
 Teacher checkpoint weights
 load into the distillation teacher with identical outputs, and teacher action labels
 are clipped to the same bounds as executed commands.
-An additional [CPU isolation audit of the selected exit student](STUDENT_INPUT_ISOLATION.md)
+An additional [CPU isolation audit of the earlier model50 exit student](STUDENT_INPUT_ISOLATION.md)
 loads its actual weights and confirms that nonimage inputs and other worlds'
 images do not alter its output. This checks inference wiring; the physical image
 ablations above supply separate behavioral evidence.

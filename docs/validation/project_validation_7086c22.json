@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "repository_commit": "7086c22e336aaa6c7d1fa813199c0065a50db74f",
+  "date": "2026-11-12",
+  "command": "SUTUREBOT_TEST_DEVICE=cuda:0 .venv/bin/python -m pytest -q > outputs/project_validation_latest.log",
+  "command_source": "Execution coordinator supplied exact command and matching captured full-suite output.",
+  "working_directory": ".",
+  "runtime_scope": "Complete project pytest suite with stereo renderer integration on CUDA; includes CPU model/configuration/reporting contracts. Not a learned-policy success evaluation.",
+  "passed_tests": 615,
+  "passed_subtests": 224,
+  "elapsed_seconds": 12.39,
+  "python": "3.12.12",
+  "architecture": "aarch64",
+  "installed_distributions_at_archive": {
+    "newton": "1.8.0",
+    "warp-lang": "1.17.0+cu13",
+    "torch": "2.11.0+cu130",
+    "isaaclab": "3.0.0",
+    "rsl-rl-lib": "5.5.1",
+    "mujoco": "3.17.0",
+    "mujoco-warp": "3.17.0"
+  },
+  "uv_lock_sha256": "61a75c41d1d327a648169eead14647f8c98bdbcff698ddf79f4a7787bd9f4aa2",
+  "pyproject_sha256": "647a637efc88e05ebcb2ce0a0878e5f1dc0f05d4699d4b7d5fed3ffd92f78acd",
+  "log": "docs/validation/project_validation_7086c22.log",
+  "log_sha256": "035d251ae6a3e4e0ec02c95cc706ebe5be7182a467389e40ae54a1b9c871b7bf",
+  "separate_unchanged_solver_suite": {
+    "passed": 612,
+    "expected_failures": 5,
+    "scope": "Previously completed source solver suite; not rerun as part of the project pytest command"
+  },
+  "openusd_version": "0.26.8",
+  "version_capture": "Target .venv/bin/python inspected after the test run without initializing CUDA",
+  "prior_validation_record": "docs/validation/project_validation_1dd5dda.json",
+  "included_changes": "Interrupted evaluation preserves a conservative complete-step trace/results prefix and explicit unknown outcomes; student image provenance checks. Subsequent staging-only formatting preserves all six changed Python ASTs.",
+  "warnings": {
+    "count": 35,
+    "category": "DeprecationWarning",
+    "origin": "torch/jit/_script.py:1488",
+    "message": "torch.jit.script is deprecated. Please switch to torch.compile or torch.export.",
+    "scope": "All reported warnings are from the installed PyTorch dependency."
+  },
+  "source_solver_submodule_commit": "79fb7e3c642d4aefc1ae11b68994c2bd99d12e0f",
+  "lint": {
+    "result": "passed",
+    "evidence": "Coordinator confirmed target Ruff lint passed. Six formatting discrepancies were corrected only afterward in staging; exact AST and whole-tree checks recorded separately.",
+    "formatting_followup": "docs/validation/formatting_after_7086c22.json"
+  },
+  "test_environment": {
+    "SUTUREBOT_TEST_DEVICE": "cuda:0"
+  },
+  "renderer_device": "cuda:0",
+  "renderer_device_basis": {
+    "path": "tests/test_rendering.py",
+    "selection_expression": "os.getenv(\"SUTUREBOT_TEST_DEVICE\", \"cpu\")",
+    "sha256": "7a041c155017cde1d0d2a3f77defc2c956b76a19ad202ca3fb7b43333a40eb40"
+  },
+  "most_recent_explicit_cuda_renderer_record": "docs/validation/project_validation_7086c22.json"
+}

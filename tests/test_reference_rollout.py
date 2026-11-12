@@ -32,7 +32,11 @@ def checkpoint(tmp_path):
     algorithm.critic.update_normalization(obs)
     evidence = {
         "solver_fingerprint": "fixture-physical-source",
-        "runtime_identity": {"physical_configuration": {"dt": 1 / 60}, "assets": {"pad": "fixture"}, "dependencies": {}},
+        "runtime_identity": {
+            "physical_configuration": {"dt": 1 / 60},
+            "assets": {"pad": "fixture"},
+            "dependencies": {},
+        },
     }
     metadata = {
         **evidence,
@@ -76,7 +80,18 @@ def test_invalid_fraction_rejected(fraction):
         (["--rollout-checkpoint", "teacher.pt"], "together"),
         (["--reference-fraction", "0.5"], "together"),
         (["--rollout-checkpoint", "teacher.pt", "--reference-fraction", "0.5"], "feedback"),
-        (["--fit-only", "--reference", "feedback", "--rollout-checkpoint", "teacher.pt", "--reference-fraction", "0.5"], "fit-only"),
+        (
+            [
+                "--fit-only",
+                "--reference",
+                "feedback",
+                "--rollout-checkpoint",
+                "teacher.pt",
+                "--reference-fraction",
+                "0.5",
+            ],
+            "fit-only",
+        ),
     ],
 )
 def test_cli_rejects_inapplicable_options_before_output_or_collection(monkeypatch, arguments, message):
@@ -99,8 +114,19 @@ def test_collection_cli_forwards_explicit_mixture_in_both_modes(monkeypatch, tmp
     monkeypatch.setattr("isaaclab_suturebot.pretrain.fit_teacher", fit)
     monkeypatch.setattr("isaaclab_suturebot.pretrain.load_dataset", lambda path: ({}, {"stage": "extract"}))
     monkeypatch.setattr(torch, "set_num_threads", Mock())
-    arguments = ["pretrain", "--stage", "extract", "--reference", "feedback", "--rollout-checkpoint", "teacher.pt",
-                 "--reference-fraction", "0.25", "--output", str(tmp_path / "fit")]
+    arguments = [
+        "pretrain",
+        "--stage",
+        "extract",
+        "--reference",
+        "feedback",
+        "--rollout-checkpoint",
+        "teacher.pt",
+        "--reference-fraction",
+        "0.25",
+        "--output",
+        str(tmp_path / "fit"),
+    ]
     if collect_only:
         arguments.append("--collect-only")
     monkeypatch.setattr("sys.argv", arguments)
@@ -120,12 +146,16 @@ def test_loaded_cpu_actor_restores_mask_means_and_frozen_normalizer(checkpoint):
     states[:, 30:36] = 900
     with torch.inference_mode():
         expected = original_actor(
-            TensorDict({"policy": torch.from_numpy(teacher_states(states, action_history=False))}, batch_size=[len(states)])
+            TensorDict(
+                {"policy": torch.from_numpy(teacher_states(states, action_history=False))}, batch_size=[len(states)]
+            )
         ).numpy()
     np.testing.assert_array_equal(rollout(states), expected)
     np.testing.assert_array_equal(rollout(original), expected)
     assert all(torch.equal(before[key], value) for key, value in rollout.actor.state_dict().items())
-    assert all(not parameter.requires_grad and parameter.device.type == "cpu" for parameter in rollout.actor.parameters())
+    assert all(
+        not parameter.requires_grad and parameter.device.type == "cpu" for parameter in rollout.actor.parameters()
+    )
     assert rollout.actor.training is False
     assert rollout.metadata["teacher_action_history"] is False
     assert rollout.metadata["inference_device"] == "cpu"
@@ -162,8 +192,12 @@ def test_invalid_checkpoint_fails_before_physical_workers(monkeypatch, checkpoin
     monkeypatch.setattr("isaaclab_suturebot.scaling.validate_gate", lambda *args, **kwargs: evidence)
     with pytest.raises(ValueError):
         collect_reference(
-            tmp_path / "collection.npz", gate="unused", stage="extract", reference="feedback",
-            rollout_checkpoint=path, reference_fraction=0.5,
+            tmp_path / "collection.npz",
+            gate="unused",
+            stage="extract",
+            reference="feedback",
+            rollout_checkpoint=path,
+            reference_fraction=0.5,
         )
     pool.assert_not_called()
 
@@ -176,7 +210,9 @@ def test_checkpoint_replacement_after_load_is_rejected(checkpoint):
         rollout.verify_unchanged()
 
 
-def test_collector_keeps_feedback_labels_real_executed_history_and_reports_progress(monkeypatch, checkpoint, tmp_path, capsys):
+def test_collector_keeps_feedback_labels_real_executed_history_and_reports_progress(
+    monkeypatch, checkpoint, tmp_path, capsys
+):
     path, evidence, _actor, _states = checkpoint
 
     class Pool:
@@ -192,9 +228,18 @@ def test_collector_keeps_feedback_labels_real_executed_history_and_reports_progr
             pass
 
         def observe(self):
-            return [{"env_id": i, "needle_velocity": np.zeros(6), "diagnostics": {
-                "physical_time_s": self.tick / 60, "interaction_events": [], "status": "outside",
-            }} for i in range(8)]
+            return [
+                {
+                    "env_id": i,
+                    "needle_velocity": np.zeros(6),
+                    "diagnostics": {
+                        "physical_time_s": self.tick / 60,
+                        "interaction_events": [],
+                        "status": "outside",
+                    },
+                }
+                for i in range(8)
+            ]
 
         def geometry(self):
             return {"entry_position": [0, 0, 0], "exit_position": [1, 0, 0], "ready_pose": [0, 0, 0, 0, 0, 0, 1]}
@@ -244,8 +289,17 @@ def test_collector_keeps_feedback_labels_real_executed_history_and_reports_progr
     monkeypatch.setattr("isaaclab_suturebot.pretrain.TaskProgress", Task)
     monkeypatch.setattr("isaaclab_suturebot.feedback_reference.FeedbackReferenceController", Feedback)
     dataset = tmp_path / "mixture.npz"
-    collect_reference(dataset, gate="unused", stage="extract", reference="feedback", episodes_per_env=2,
-                      episode_seconds=2, rollout_checkpoint=path, reference_fraction=0.5, action_noise_std=0)
+    collect_reference(
+        dataset,
+        gate="unused",
+        stage="extract",
+        reference="feedback",
+        episodes_per_env=2,
+        episode_seconds=2,
+        rollout_checkpoint=path,
+        reference_fraction=0.5,
+        action_noise_std=0,
+    )
     arrays, metadata = load_dataset(dataset)
     assert metadata["rollout_mixture"]["reference_fraction"] == 0.5
     assert metadata["rollout_mixture"]["teacher_action_history"] is False
@@ -260,9 +314,16 @@ def test_collector_keeps_feedback_labels_real_executed_history_and_reports_progr
         rows = np.flatnonzero(arrays["episode_ids"] == episode)
         np.testing.assert_array_equal(arrays["states"][rows[0], 30:36], 0)
         np.testing.assert_array_equal(arrays["states"][rows[1:], 30:36], arrays["executed_actions"][rows[:-1]])
-    progress = [json.loads(line)["collection_progress"] for line in capsys.readouterr().out.splitlines() if '"collection_progress"' in line]
+    progress = [
+        json.loads(line)["collection_progress"]
+        for line in capsys.readouterr().out.splitlines()
+        if '"collection_progress"' in line
+    ]
     assert [(item["vector_steps"], item["transitions"], item["completed_episodes"]) for item in progress] == [
-        (60, 480, 0), (61, 488, 8), (120, 960, 8), (122, 976, 16)
+        (60, 480, 0),
+        (61, 488, 8),
+        (120, 960, 8),
+        (122, 976, 16),
     ]
     assert progress[-1]["successful_episodes"] == 16
     for changes in [

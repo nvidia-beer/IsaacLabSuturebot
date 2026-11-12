@@ -71,10 +71,11 @@ remains archived and is not selected.
 Separate [translation-reset tests](docs/RESET_VARIATION.md) gave the recommended
 stereo policy **8/8 successes at both 0.1 and 0.3 mm per-axis variation**, in
 194–198 and 191–207 steps. The older student achieved 5/8 at 0.3 mm and the state
-teacher 2/8. These trials use matched seed and reset configuration; the new
-reports did not archive initial poses, so equality to the earlier measured
-starts is source-derived. These small tests use the same pair and camera;
-the reset amplitudes define a box, not a radius.
+teacher 2/8. A fresh [0.3 mm trace audit](docs/validation/exit_stereo_replay179_reset03_trace_audit.json)
+repeated 8/8 and confirms bit-identical initial needle/target poses and state
+vectors to those earlier trials. The 0.1 mm comparison uses matched seed and
+reset configuration without a new initial-pose trace. These small tests use the
+same pair and camera; the reset amplitudes define a box, not a radius.
 See [complete experiments and raw evidence](docs/EXPERIMENTS.md) for exact
 checkpoints, errors, interrupted runs and limits.
 The [selected checkpoint manifest](docs/validation/selected_checkpoints.json)

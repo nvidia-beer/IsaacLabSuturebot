@@ -27,6 +27,7 @@ stereo student started at exactly matching actual poses.
 | --- | ---: | ---: | --- | --- |
 | Recommended stereo replay179 | 0.1 mm | **8/8** | None | 194–198 |
 | Recommended stereo replay179 | 0.3 mm | **8/8** | None | 191–207 |
+| Replay179, fresh 0.3 mm trace | 0.3 mm | **8/8** | None | 191–207 |
 | Stereo `model_50.pt` | 0.1 mm | **8/8** | None | 212–221 |
 | Stereo `model_50.pt` | 0.3 mm | **5/8** | Three task failures at steps 403, 405, 413 | 209–234 |
 | Frozen-normalization state teacher | 0.3 mm | **2/8** | Six timeouts at step 720, without a valid first entry | 210–213 |
@@ -111,6 +112,28 @@ are reused across amplitudes, and these tests do not establish broad
 generalization. Replay179 also starts from model50 and changes the amount and
 organization of training, so the comparison does not isolate replay's causal
 effect. All historical model50 evidence is retained.
+
+A subsequent **fresh 0.3 mm evaluation with a numerical trace** again passed
+8/8, with episode lengths `[207, 192, 199, 200, 195, 200, 191, 195]`. Direct
+array comparison now confirms that all eight full initial needle poses,
+command poses, and 43-value state vectors are **bit-identical** to those in
+the earlier model50 and state-teacher 0.3 mm traces. This strengthens the
+comparison for the fresh run; it does not retrospectively measure the original
+report-only trials. The [raw report](validation/exit_stereo_replay179_reset03_trace.json),
+[508 KiB numerical trace](validation/exit_stereo_replay179_reset03_trace.npz),
+[CPU audit](validation/exit_stereo_replay179_reset03_trace_audit.json) and
+[manifest](validation/exit_stereo_replay179_reset03_trace_artifacts.json)
+preserve the direct evidence.
+
+The audit includes 1,579 first-episode transitions and excludes 77 samples
+after a world's first episode ended; every excluded sample has zero executed
+action. Accepted entry errors span 19.443–319.584 µm and exit errors
+55.948–221.765 µm. Maximum measured off-arc position error is 0.44645 mm,
+including the intentional initial translation, with 26.493 mrad maximum
+orientation deviation and no backward arc increment exceeding 10 nm. Terminal
+engaged track remains 5.182–5.530 mm, confirming this is entry/exit rather than
+full needle clearance. The report records 72.076 seconds internally and
+76.870 seconds in the wrapper.
 
 Reproduce a student trial with a new output name:
 

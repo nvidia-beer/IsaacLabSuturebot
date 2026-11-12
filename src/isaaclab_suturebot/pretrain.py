@@ -667,7 +667,9 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--reference", choices=("clock", "feedback"), default="clock")
     parser.add_argument(
-        "--rollout-checkpoint", type=Path, help="Optional validated state teacher for feedback-labeled physical collection"
+        "--rollout-checkpoint",
+        type=Path,
+        help="Optional validated state teacher for feedback-labeled physical collection",
     )
     parser.add_argument(
         "--reference-fraction",

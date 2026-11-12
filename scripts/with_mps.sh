@@ -11,6 +11,11 @@ if [[ $# -eq 0 ]]; then
     printf 'Usage: %s [--] command [arguments ...]\n' "$0" >&2
     exit 2
 fi
+interrupt_grace_seconds=${SUTUREBOT_INTERRUPT_GRACE_SECONDS:-10}
+if [[ ! "$interrupt_grace_seconds" =~ ^[1-9][0-9]{0,2}$ ]] || (( interrupt_grace_seconds > 120 )); then
+    printf 'SUTUREBOT_INTERRUPT_GRACE_SECONDS must be an integer from 1 to 120\n' >&2
+    exit 2
+fi
 for dependency in nvidia-cuda-mps-control setsid timeout env; do
     if ! command -v "$dependency" >/dev/null 2>&1; then
         printf 'Required executable not found: %s\n' "$dependency" >&2
@@ -29,7 +34,7 @@ export OMP_NUM_THREADS="${SUTUREBOT_CPU_THREADS:-1}"
 export MKL_NUM_THREADS="${SUTUREBOT_CPU_THREADS:-1}"
 command_pid=''
 daemon_started=0
-signal_received=0
+signal_received=''
 
 cleanup() {
     local status=$?
@@ -38,13 +43,21 @@ cleanup() {
     # The command has its own session/process group. Only that owned group is
     # signaled, including any remaining spawned workers after an interruption.
     if [[ -n "$command_pid" ]]; then
-        if [[ "$signal_received" == 1 ]]; then
+        if [[ "$signal_received" == INT ]]; then
+            # The parent may be saving a trace/video and closing its workers.
+            # Keep the MPS daemon alive until that bounded opportunity ends.
+            for ((attempt = 0; attempt < interrupt_grace_seconds * 20; attempt++)); do
+                kill -0 -- "$command_pid" 2>/dev/null || break
+                sleep 0.05
+            done
+        elif [[ -n "$signal_received" ]]; then
             for ((attempt = 0; attempt < 40; attempt++)); do
                 kill -0 -- "-$command_pid" 2>/dev/null || break
                 sleep 0.05
             done
         fi
         if kill -0 -- "-$command_pid" 2>/dev/null; then
+            printf 'Stopping remaining owned command group %s\n' "$command_pid" >&2
             kill -TERM -- "-$command_pid" 2>/dev/null || true
             for ((attempt = 0; attempt < 100; attempt++)); do
                 kill -0 -- "-$command_pid" 2>/dev/null || break
@@ -65,9 +78,15 @@ cleanup() {
 }
 
 forward_signal() {
-    signal_received=1
+    signal_received=$1
     if [[ -n "$command_pid" ]]; then
-        kill -s "$1" -- "-$command_pid" 2>/dev/null || true
+        if [[ "$1" == INT ]]; then
+            printf 'Forwarding SIGINT to command %s; allowing up to %ss before group cleanup\n' \
+                "$command_pid" "$interrupt_grace_seconds" >&2
+            kill -INT -- "$command_pid" 2>/dev/null || true
+        else
+            kill -s "$1" -- "-$command_pid" 2>/dev/null || true
+        fi
     fi
     exit "$2"
 }

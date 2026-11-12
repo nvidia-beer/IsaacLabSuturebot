@@ -8,6 +8,9 @@ load=lambda n:json.loads((V/n).read_text())
 new=[load(f'exit_stereo_replay179_reset{x}_audit.json') for x in ['01','03']]
 old=[load(f'exit_stereo_50_noise_{x}_audit.json') for x in ['0.0001','0.0003']]
 teacher=load('exit_teacher_frozen32_noise_0003_audit.json')
+fresh=load('exit_stereo_replay179_reset03_trace_audit.json')
+assert fresh['successes']==8
+assert all(item['bit_identical'] for group in fresh['new_actual_initial_states_vs_earlier_traces'].values() for item in group.values())
 pred=[np.array(d['predicted_initial_offsets_m']) for d in new]
 actual=[np.array([e['initial_offset_m'] for e in d['worlds']]) for d in old]
 tactual=np.array([e['initial_offset_m'] for e in teacher['worlds']])
@@ -32,6 +35,7 @@ for label,amplitude,success,failure,timeout,steps,entry,exit in [
  ('exit_frozen32_teacher',.0003,2,0,6,[210,213],[teacher['entry_event_error_m']['min'],teacher['entry_event_error_m']['max']],[teacher['exit_event_error_m']['min'],teacher['exit_event_error_m']['max']]),
 ]:
  rows.append({'policy':label,'per_axis_amplitude_m':amplitude,'successes':success,'task_failures':failure,'timeouts':timeout,'successful_step_range':steps,'entry_error_m_range_over_accepted_entries':entry,'exit_error_m_range_over_accepted_exits':exit})
+rows.append({'policy':'replay179_fresh_trace','per_axis_amplitude_m':.0003,'successes':8,'task_failures':0,'timeouts':0,'successful_step_range':[min(fresh['steps']),max(fresh['steps'])],'entry_error_m_range_over_accepted_entries':[fresh['entry_error_m']['min'],fresh['entry_error_m']['max']],'exit_error_m_range_over_accepted_exits':[fresh['exit_error_m']['min'],fresh['exit_error_m']['max']]})
 report={
  'schema_version':1,'archived_utc':datetime.now(timezone.utc).isoformat(),
  'scope':'Same-scene limited translation tolerance; repeated seed-derived directions, not new anatomy/cameras or broad generalization',
@@ -43,15 +47,17 @@ report={
  'same_normalized_eight_rng_draws_across_amplitudes':True,
  'earlier_model50_teacher_actual03_offsets_identical':True,
  'predicted_replay_offsets_match_earlier_measured_offsets_max_m':[float(np.max(np.abs(p-a))) for p,a in zip(pred,actual)],
- 'new_initial_poses_independently_recorded':False,
- 'initial_pose_limit':'New reports omit initial-pose traces. Matching new starts are source-derived from the unchanged reset implementation, seed and configuration; earlier model50/teacher matching poses were directly measured.',
+ 'initial_pose_recording':{'replay179_original_reset01':False,'replay179_original_reset03':False,'replay179_fresh_reset03_trace':True},
+ 'fresh_reset03_full_initial_states_bit_identical_to_old50_and_teacher':True,
+ 'fresh_trace_audit':'docs/validation/exit_stereo_replay179_reset03_trace_audit.json',
+ 'initial_pose_limit':'Original replay179 reports omit initial-pose traces and retain source-derived matching-start inference. A subsequent distinct0.3mm trace directly records all8 initial needle poses, command poses and43D states, bit-identical to earlier model50 and teacher traces. This does not retrospectively measure the original report-only runs.',
  'causal_limit':'Replay179 started from the already-passing model50, trained longer and changed replay/update organization. This comparison does not isolate the causal effect of replay.',
  'stage_limit':'Entry/exit only; full camera-only needle extraction remains unverified.',
 }
 p=V/'replay179_reset_comparison.json';p.write_text(json.dumps(report,indent=2)+'\n')
-files=[p,Path(__file__),V/'reset_variation_comparison.json',V/'exit_teacher_frozen32_noise_0003_audit.json']
+files=[p,Path(__file__),V/'reset_variation_comparison.json',V/'exit_teacher_frozen32_noise_0003_audit.json',V/'exit_stereo_replay179_reset03_trace_audit.json',V/'exit_stereo_replay179_reset03_trace_artifacts.json']
 for suffix in ['01','03']:
  files.extend([V/f'exit_stereo_replay179_reset{suffix}_audit.json',V/f'exit_stereo_replay179_reset{suffix}_artifacts.json'])
 manifest={'schema_version':1,'scope':report['scope'],'artifacts':{str(p.relative_to(ROOT)):{'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size} for p in files}}
 (V/'replay179_reset_comparison_artifacts.json').write_text(json.dumps(manifest,indent=2)+'\n')
-print(json.dumps({'recommended_checkpoint':report['recommended_stereo_exit_checkpoint'],'actual_new_start_trace':False,'rows':rows},indent=2))
+print(json.dumps({'recommended_checkpoint':report['recommended_stereo_exit_checkpoint'],'fresh03_actual_new_start_trace':True,'rows':rows},indent=2))

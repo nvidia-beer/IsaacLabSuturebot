@@ -159,8 +159,7 @@ class SutureEnv(DirectRLEnv):
         # Replace this per-step mapping so an active world cannot inherit an
         # earlier episode's evidence; values contain no views into worker arrays.
         self.extras["suturebot_terminal"] = {
-            int(index): terminal_snapshot(self.snapshots[index], metrics, index)
-            for index in np.flatnonzero(completed)
+            int(index): terminal_snapshot(self.snapshots[index], metrics, index) for index in np.flatnonzero(completed)
         }
         self.extras["log"] = completed_episode_log(
             metrics,

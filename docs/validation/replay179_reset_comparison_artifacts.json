@@ -3,12 +3,12 @@
   "scope": "Same-scene limited translation tolerance; repeated seed-derived directions, not new anatomy/cameras or broad generalization",
   "artifacts": {
     "docs/validation/replay179_reset_comparison.json": {
-      "sha256": "21bc3dc53695d0576dcd150f1ee86aaf83af9eedd5dd0429d30d0d451d99dc6c",
-      "bytes": 3877
+      "sha256": "bf42703a1fe5106a5ae7534fee9398617625e31d7479c18742207248f1a4a1f7",
+      "bytes": 4751
     },
     "docs/validation/compare_replay179_resets.py.txt": {
-      "sha256": "6bc4d36e2d80725a867e9b300d2001b634dbc108e94efa692f4f7dfcc63e9fd1",
-      "bytes": 4886
+      "sha256": "0530386331050864b814da8bd80206133d819ad1c978f9f70b6e115595dc87c3",
+      "bytes": 5997
     },
     "docs/validation/reset_variation_comparison.json": {
       "sha256": "8286df0ec3879632846a66868687ac35a31f2842d8159e9b0e6c79f3474eb04e",
@@ -17,6 +17,14 @@
     "docs/validation/exit_teacher_frozen32_noise_0003_audit.json": {
       "sha256": "cbf08e08309f666f10f3a7cf38b706fb83f55c2c89e6b60232e88891d771c124",
       "bytes": 7773
+    },
+    "docs/validation/exit_stereo_replay179_reset03_trace_audit.json": {
+      "sha256": "d3d474d8bb602015952f56e639e6994df3de866e946594955e6ff19988a62c6d",
+      "bytes": 12649
+    },
+    "docs/validation/exit_stereo_replay179_reset03_trace_artifacts.json": {
+      "sha256": "0c87b13f833409b902c7ad00cbceb74a8d5a3e0a15ba6cecad2f56a986f79f01",
+      "bytes": 1886
     },
     "docs/validation/exit_stereo_replay179_reset01_audit.json": {
       "sha256": "6d01dac569140a01227d5d6f3af731585781b2cfc3bfbd8c124cdeb6bd4ecc54",

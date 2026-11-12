@@ -351,6 +351,16 @@ deviation parameters are unchanged from model0, corresponding to approximately
 binds these checks to the exact checkpoint; none is a student-only extraction
 evaluation.
 
+The preserved [model100 candidate audit](validation/extract_stereo_replay_model100_artifacts.json)
+confirms **101 completed updates**, 25,856 physical captures and 3,232 actual
+optimizer minibatch steps. Its last training rollout used teacher coefficient
+0.4375; all BC2000 teacher tensors remain unchanged. The frozen expert buffer
+contains the temporal union 0–695 without a complete individual episode, and
+the recent ring contains episode-four steps 192–447 in every world. The final
+run sidecar describes the later 127-update interruption, not this periodic
+candidate's training count. This CPU audit does not establish physical
+extraction success; a fresh evaluation is separate.
+
 The [model125 audit](validation/extract_stereo_replay_model125_cpu_audit.json)
 contains **126 completed updates and 32,256 captures**. Its last optimized rollout
 used teacher coefficient 0.046875; the saved coefficient for the next rollout is
@@ -426,6 +436,28 @@ The evaluation console itself has no warnings. The shared warning file includes
 an acceleration-instability message at wall timestamp 06:39:38, simulation time
 11.7125, but lacks a worker/run identifier or accepted/rejected-trial context.
 It does not establish the cause of the wall timeout or a physical outcome.
+
+### Extraction student model100 evaluation: incomplete, no partial artifacts
+
+The separate 101-update `model_100.pt` candidate was evaluated under source
+`7086c22`, using eight canonical worlds and a 16-second episode horizon. An
+external 360-second limit ended execution with exit 124 after 362.248 seconds
+of wrapper time. The [last recorded progress](validation/extract_stereo_replay100_evaluation_incomplete.json)
+was step **559**, with **one completed episode and zero successes**. No world ID
+or failure/timeout flag was printed, so that episode is classified only as
+completed without success; the remaining seven outcomes are unavailable.
+This is **not a final 0/8 result**.
+
+Although that source included interruption-aware reporting, no JSON report,
+trace NPZ or published video was written in this execution. The archive
+explicitly records their absence. The console contains no warnings; a separate
+accumulated MuJoCo log contains later acceleration warnings without run/worker
+or accepted-trial context. Neither the cause of collection stalling nor the
+reason partial artifacts were not published is established. The
+[artifact manifest](validation/extract_stereo_replay100_evaluation_incomplete_artifacts.json)
+binds the exact checkpoint, raw logs, source hashes and earlier CPU count audit.
+Complete stereo extraction remains unverified; the validated entry/exit policy
+and BC2000 state-policy extraction are separate results.
 
 ## Stereo approach student
 
@@ -853,6 +885,18 @@ blank/swap and both reset tests complete, **replay179 is now the recommended
 stereo entry/exit checkpoint**; model50 remains a historical validated result.
 This does not isolate a causal replay improvement or establish broad
 generalization. No full stereo extraction is established.
+
+A distinct [fresh 0.3 mm trace-backed evaluation](validation/exit_stereo_replay179_reset03_trace.json)
+again passed **8/8**, at steps `[207, 192, 199, 200, 195, 200, 191, 195]`.
+Its [direct comparison audit](validation/exit_stereo_replay179_reset03_trace_audit.json)
+finds every initial needle pose, command pose and 43-value state vector
+bit-identical to the earlier model50 and state-teacher 0.3 mm traces. This
+provides measured matching-start evidence for the fresh run, while the original
+report-only runs remain correctly labeled above. The 1,579 first-episode
+transitions exclude 77 later samples, all with zero executed actions. Entry
+errors were 19.443–319.584 µm and exit errors 55.948–221.765 µm; terminal engaged
+track remained 5.182–5.530 mm. The [full trace and manifest](validation/exit_stereo_replay179_reset03_trace_artifacts.json)
+are archived. No claim of complete stereo extraction follows from this result.
 
 ### Earlier periodic checkpoint audit
 

@@ -8,6 +8,7 @@ import time
 from copy import deepcopy
 from datetime import UTC, datetime
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from isaaclab_suturebot.reset_options import reset_position_noise as evaluation_reset_position_noise
 
@@ -116,6 +117,48 @@ def evaluation_report(
         "scope": "held-needle primitive; no articulated dVRK, pickup, thread or knot",
     }
     return json.loads(json.dumps(report, default=repr, allow_nan=False))
+
+
+def write_evaluation_artifacts(args, report, *, trace=None, trace_metadata=None, video_metadata=None):
+    """Publish available evidence without depending on native-worker shutdown.
+
+    A later video update reuses the already published numerical trace. Its embedded
+    evaluation metadata remains the first report snapshot, with explicit timing.
+    """
+    if video_metadata is not None:
+        report["video"] = video_metadata
+    if trace_metadata is None and trace is not None:
+        trace_metadata = trace.save(args.trace_output, report, allow_empty=report["evaluation_interrupted"])
+    if trace_metadata is not None:
+        report["trace"] = trace_metadata
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with NamedTemporaryFile(
+            "w", dir=args.output.parent, prefix=f".{args.output.name}.", suffix=".tmp", delete=False
+        ) as stream:
+            temporary = Path(stream.name)
+            stream.write(json.dumps(report, indent=2, allow_nan=False) + "\n")
+        temporary.replace(args.output)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+    print(
+        json.dumps(
+            {
+                "report": str(args.output),
+                "controller": args.controller,
+                "stage": args.stage,
+                "episodes_completed": report["episodes_completed"],
+                "success_rate": report["success_rate"],
+                "episodes_unknown": report["episodes_unknown"],
+                "evaluation_interrupted": report["evaluation_interrupted"],
+            },
+            allow_nan=False,
+        ),
+        flush=True,
+    )
+    return trace_metadata
 
 
 def main():
@@ -236,6 +279,41 @@ def main():
     if args.trace_output:
         trace = EvaluationTrace(args.num_envs)
     started = time.perf_counter()
+    trace_metadata = None
+
+    def publish(*, before_cleanup):
+        nonlocal trace_metadata
+        report = evaluation_report(
+            args=args,
+            gate=gate,
+            checkpoint_info=checkpoint_info,
+            environment_config=to_dict(cfg),
+            runner_config=runner_configuration,
+            camera=camera_metadata,
+            results=results,
+            wall_seconds=time.perf_counter() - started,
+            interrupted=interrupted,
+            control_steps_completed=control_steps_completed,
+            discarded_pending_trace=discarded_pending_trace,
+            discarded_uncommitted_trace_steps=discarded_uncommitted_trace_steps,
+        )
+        report["artifact_publication_timing"] = (
+            "before_environment_cleanup" if before_cleanup else "after_environment_cleanup"
+        )
+        report["wall_seconds_scope"] = (
+            "startup and evaluation through this report snapshot; excludes subsequent environment/context cleanup"
+            if before_cleanup
+            else "startup, evaluation, video finalization and environment/context cleanup through this report snapshot"
+        )
+        report["trace_embedded_evaluation_snapshot"] = (
+            "first interrupted report before video finalization and cleanup; later JSON may update video/wall time"
+            if before_cleanup
+            else "completed report after environment/context cleanup"
+        )
+        trace_metadata = write_evaluation_artifacts(
+            args, report, trace=trace, trace_metadata=trace_metadata, video_metadata=video_metadata
+        )
+
     with launch_simulation(cfg, {"visualizer": ["none"], "device": args.device}):
         base = SutureEnv(cfg)
         env = RslRlVecEnvWrapper(base, clip_actions=1.0)
@@ -335,6 +413,14 @@ def main():
                     discarded_pending_trace, discarded_uncommitted_trace_steps = trace.retain_completed_steps(
                         control_steps_completed
                     )
+                if video is not None:
+                    video_metadata = {
+                        "path": str(args.video.resolve()),
+                        "published": False,
+                        "evaluation_interrupted": True,
+                        "reason": "Interrupted video finalization pending; numerical evidence published first",
+                    }
+                publish(before_cleanup=True)
             if video is not None:
                 if interrupted:
                     try:
@@ -349,46 +435,16 @@ def main():
                         }
                 else:
                     video_metadata = video.finish(results)
+                if interrupted:
+                    publish(before_cleanup=True)
         finally:
             try:
                 if video is not None:
                     video.abort()
             finally:
                 env.close()
-    report = evaluation_report(
-        args=args,
-        gate=gate,
-        checkpoint_info=checkpoint_info,
-        environment_config=to_dict(cfg),
-        runner_config=runner_configuration,
-        camera=camera_metadata,
-        results=results,
-        wall_seconds=time.perf_counter() - started,
-        interrupted=interrupted,
-        control_steps_completed=control_steps_completed,
-        discarded_pending_trace=discarded_pending_trace,
-        discarded_uncommitted_trace_steps=discarded_uncommitted_trace_steps,
-    )
-    if video_metadata is not None:
-        report["video"] = video_metadata
-    if trace is not None:
-        report["trace"] = trace.save(args.trace_output, report, allow_empty=interrupted)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-    print(
-        json.dumps(
-            {
-                "report": str(args.output),
-                "controller": args.controller,
-                "stage": args.stage,
-                "episodes_completed": report["episodes_completed"],
-                "success_rate": report["success_rate"],
-                "episodes_unknown": report["episodes_unknown"],
-                "evaluation_interrupted": report["evaluation_interrupted"],
-            },
-            allow_nan=False,
-        )
-    )
+    if not interrupted:
+        publish(before_cleanup=False)
 
     if interrupted:
         raise SystemExit(130)

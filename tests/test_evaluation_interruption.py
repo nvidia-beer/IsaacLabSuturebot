@@ -269,3 +269,96 @@ def test_interrupt_mid_terminal_results_removes_uncommitted_first_world(monkeypa
         assert archive.files == ["metadata_json"]
         metadata = json.loads(archive["metadata_json"].item())
         assert metadata["steps"] == 0 and metadata["evaluation"]["episodes"] == [None, None]
+
+
+@pytest.mark.parametrize("close_error", [None, RuntimeError("cleanup failed"), KeyboardInterrupt()])
+def test_interrupted_artifacts_exist_before_slow_or_failing_close(monkeypatch, tmp_path, close_error):
+    import time
+
+    fixture = setup_run(monkeypatch, tmp_path)
+    snapshot = []
+
+    def close():
+        # Inspect the real JSON/NPZ before simulating slow native worker joins.
+        report = json.loads(fixture.output.read_text())
+        assert report["artifact_publication_timing"] == "before_environment_cleanup"
+        assert "excludes subsequent" in report["wall_seconds_scope"]
+        assert report["episodes_completed"] == 1 and report["episodes"][1] is None
+        assert report["trace"]["sha256"] == file_sha256(fixture.archive)
+        with np.load(fixture.archive, allow_pickle=False) as archive:
+            assert json.loads(archive["metadata_json"].item())["steps"] == 1
+        snapshot.append(fixture.output.read_bytes())
+        time.sleep(0.02)
+        if close_error is not None:
+            raise close_error
+
+    fixture.base.close.side_effect = close
+    expected = type(close_error) if close_error is not None else SystemExit
+    with pytest.raises(expected) as raised:
+        main()
+    if close_error is None:
+        assert raised.value.code == 130
+    assert fixture.output.read_bytes() == snapshot[0]
+    fixture.base.close.assert_called_once()
+
+
+def test_interrupted_numeric_artifacts_precede_video_finalization(monkeypatch, tmp_path):
+    video = SimpleNamespace(capture=Mock(), abort=Mock(), finish=Mock())
+    fixture = setup_run(monkeypatch, tmp_path, video=video)
+    first_trace_hash = []
+
+    def finish(results, *, interrupted):
+        report = json.loads(fixture.output.read_text())
+        assert interrupted is True and report["video"]["published"] is False
+        assert "pending" in report["video"]["reason"]
+        assert report["episodes"] == results
+        first_trace_hash.append(file_sha256(fixture.archive))
+        return {"evaluation_interrupted": True, "published": True, "incomplete_worlds": [1]}
+
+    def close():
+        report = json.loads(fixture.output.read_text())
+        assert report["video"]["published"] is True
+        assert report["trace"]["sha256"] == first_trace_hash[0] == file_sha256(fixture.archive)
+        with np.load(fixture.archive, allow_pickle=False) as archive:
+            embedded = json.loads(archive["metadata_json"].item())["evaluation"]
+            assert embedded["video"]["published"] is False
+            assert "first interrupted report" in embedded["trace_embedded_evaluation_snapshot"]
+
+    video.finish.side_effect = finish
+    fixture.base.close.side_effect = close
+    with pytest.raises(SystemExit) as raised:
+        main()
+    assert raised.value.code == 130
+    video.finish.assert_called_once()
+
+
+def test_interrupted_artifacts_survive_simulation_context_exit_error(monkeypatch, tmp_path):
+    from contextlib import contextmanager
+
+    fixture = setup_run(monkeypatch, tmp_path)
+
+    @contextmanager
+    def simulation(*args, **kwargs):
+        yield
+        assert fixture.output.is_file() and fixture.archive.is_file()
+        raise RuntimeError("native simulation context cleanup failed")
+
+    monkeypatch.setattr("isaaclab.app.launch_simulation", simulation)
+    with pytest.raises(RuntimeError, match="context cleanup failed"):
+        main()
+    assert json.loads(fixture.output.read_text())["evaluation_interrupted"] is True
+    fixture.base.close.assert_called_once()
+
+
+def test_normal_completed_artifacts_still_follow_cleanup(monkeypatch, tmp_path):
+    fixture = setup_run(monkeypatch, tmp_path, interrupt_at=None)
+
+    def close():
+        assert not fixture.output.exists() and not fixture.archive.exists()
+
+    fixture.base.close.side_effect = close
+    main()
+    report = json.loads(fixture.output.read_text())
+    assert report["artifact_publication_timing"] == "after_environment_cleanup"
+    assert "environment/context cleanup through" in report["wall_seconds_scope"]
+    assert report["evaluation_completed"] is True

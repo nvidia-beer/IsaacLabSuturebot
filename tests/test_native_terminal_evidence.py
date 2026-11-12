@@ -16,8 +16,12 @@ def test_pre_reset_capture_survives_actual_selective_reset_hook(monkeypatch):
     env = object.__new__(SutureEnv)
     env._is_closed = True  # No constructed native application to close in this CPU fixture.
     env.cfg = SimpleNamespace(
-        sim=SimpleNamespace(dt=1), decimation=1, episode_length_s=10,
-        events=None, action_noise_model=None, observation_noise_model=None,
+        sim=SimpleNamespace(dt=1),
+        decimation=1,
+        episode_length_s=10,
+        events=None,
+        action_noise_model=None,
+        observation_noise_model=None,
     )
     env.sim = SimpleNamespace(device="cpu")
     env.scene = SimpleNamespace(num_envs=3, reset=Mock())
@@ -30,13 +34,18 @@ def test_pre_reset_capture_survives_actual_selective_reset_hook(monkeypatch):
             "needle_pose": np.array([index, 0.2, 0.3, 0, 0, 0, 1.0]),
             "target_pose": np.array([index + 0.01, 0.2, 0.3, 0, 0, 0, 1.0]),
             "needle_velocity": np.array([0.003, 0.004, 0, 0, 6, 8.0]),
-            "diagnostics": {"status": "inside", "engaged_track_length_m": 0.001 + index,
-                            "physical_time_s": 0.5 + index, "failure_reason": None},
+            "diagnostics": {
+                "status": "inside",
+                "engaged_track_length_m": 0.001 + index,
+                "physical_time_s": 0.5 + index,
+                "failure_reason": None,
+            },
         }
         for index in range(3)
     ]
     metrics = {
-        "success": np.array([True, False, False]), "failure": np.zeros(3, dtype=bool),
+        "success": np.array([True, False, False]),
+        "failure": np.zeros(3, dtype=bool),
         "extraction_clearance_lower_bound_m": np.array([0.000123, np.nan, -0.000321]),
     }
     env._task_result = (np.array([1.0, 0.0, 0.0]), np.array([True, False, False]), metrics)
@@ -51,7 +60,9 @@ def test_pre_reset_capture_survives_actual_selective_reset_hook(monkeypatch):
     env.suture_solver = SimpleNamespace(
         observations=snapshots, reset_worlds=Mock(side_effect=reset_worlds), synchronize_state=Mock()
     )
-    env.progress = SimpleNamespace(reset=Mock(side_effect=lambda ids: metrics["extraction_clearance_lower_bound_m"].fill(99)))
+    env.progress = SimpleNamespace(
+        reset=Mock(side_effect=lambda ids: metrics["extraction_clearance_lower_bound_m"].fill(99))
+    )
     monkeypatch.setattr("isaaclab_suturebot.tasks.env.NewtonManager.get_state_0", lambda: "mirror")
 
     terminated, timed_out = env._get_dones()
@@ -71,8 +82,10 @@ def test_pre_reset_capture_survives_actual_selective_reset_hook(monkeypatch):
     timeout = terminal_outcome_fields(env.extras, 2)
     assert first["terminal_evidence"] == {
         "extraction_clearance_lower_bound_m": 0.000123,
-        "linear_speed_m_s": 0.005, "angular_speed_rad_s": 10.0,
-        "engaged_track_length_m": 0.001, "status": "inside",
+        "linear_speed_m_s": 0.005,
+        "angular_speed_rad_s": 10.0,
+        "engaged_track_length_m": 0.001,
+        "status": "inside",
     }
     assert timeout["terminal_evidence"]["extraction_clearance_lower_bound_m"] == -0.000321
     assert first["terminal_state"]["needle_pose_xyzw"] == [0, 0.2, 0.3, 0, 0, 0, 1]
@@ -104,5 +117,6 @@ def test_missing_and_nonfinite_terminal_diagnostics_remain_json_null():
 
 def test_no_terminal_extras_never_invent_measurements_from_reset_observations():
     assert terminal_outcome_fields({"suturebot": {"success": [True]}}, 0) == {
-        "terminal_evidence": None, "terminal_state": None
+        "terminal_evidence": None,
+        "terminal_state": None,
     }

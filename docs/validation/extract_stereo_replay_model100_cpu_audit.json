@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "scope": "CPU audit of extraction replay identities, counters and retained episode-step coverage; no physical evaluation or learned-extraction claim",
+  "source_commit": "1dd5ddaf1828e52b9198738b693471abb65fa01e",
+  "primary_teacher_training": {
+    "method": "geometric_reference_behavior_cloning",
+    "ppo_updates": 0,
+    "behavior_cloning_epochs": 2000
+  },
+  "primary_teacher_is_prior_ppo_teacher": false,
+  "student_initialization_scope": "Weights-only initialization from179-update exit replay student; its ancestry includes an earlier PPO exit teacher. The primary extraction teacher for this run is independently the zero-PPO BC2000 checkpoint.",
+  "planned_execution_limits": {
+    "gnu_timeout_seconds": 1770,
+    "tool_timeout_seconds": 1800,
+    "basis": "Coordinator provided launcher configuration; not a completed-run result"
+  },
+  "checkpoint": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/extract_stereo_replay192/model_100.pt",
+  "checkpoint_sha256": "37c7e115cf8ee41de1686f29479fbef9e8770eb574d8fa1b0cf11fd0aed0e41f",
+  "checkpoint_bytes": 35703025,
+  "run_metadata_sha256_at_audit": "bd3bc454004e0b6e6956f6eadc358671690539c23b80a1e2192aafe9281f77fb",
+  "analysis_source_sha256": "ec03b8afba3b1d898a37b8c96c0843f2f1de089689fcc2a46f586daa16b33a9c",
+  "audited_implementation_sha256": {
+    "src/isaaclab_suturebot/replay_distillation.py": "626626e9c33e14d0e80c2ce5b3487e6e30e8af9576cb245ac1e2d3ff3e044dba",
+    "src/isaaclab_suturebot/tasks/agents.py": "5472e76ff3d7392db6c9f98126c4f3e00be17a9dbbd6a068e0fc5229d68d4894"
+  },
+  "implementation_scope": "Hashes identify committed source1dd5dda reported frozen throughout this run; saved counters and retained temporal coverage are checked against its implementation.",
+  "periodic_payload_infos": null,
+  "checkpoint_iteration": 100,
+  "completed_new_updates": 101,
+  "primary_teacher": {
+    "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/extract_bc_canonical2000/model_final.pt",
+    "sha256": "96a7d7def0685a6cc3b8583a845ae858fc281d086f66d68b53059e6394eacfbc",
+    "state_comparison": {
+      "all_tensors_equal": true,
+      "tensor_count": 13,
+      "changed_tensor_count": 0,
+      "changed_tensors": {}
+    }
+  },
+  "initial_student": {
+    "path": "/home/beer/Dev/Robotics/IsaacLabSuturebot/logs/exit_stereo_replay192_from50/model_interrupted.pt",
+    "sha256": "723e99d0fc177bf637dc0af2494663be56d65b835e62fe2b313c0b60cd7b5224",
+    "state_comparison": {
+      "all_tensors_equal": false,
+      "tensor_count": 13,
+      "changed_tensor_count": 13,
+      "changed_tensors": {
+        "distribution.log_std_param": {
+          "changed_elements": 6,
+          "elements": 6,
+          "max_abs_difference": 9.21034049987793,
+          "l2_difference": 22.56063458199148
+        },
+        "mlp.0.weight": {
+          "changed_elements": 2883583,
+          "elements": 2883584,
+          "max_abs_difference": 0.1813261564821005,
+          "l2_difference": 12.355945495282183
+        },
+        "mlp.0.bias": {
+          "changed_elements": 256,
+          "elements": 256,
+          "max_abs_difference": 0.03996172733604908,
+          "l2_difference": 0.11715887521481488
+        },
+        "mlp.2.weight": {
+          "changed_elements": 32768,
+          "elements": 32768,
+          "max_abs_difference": 0.06521910382434726,
+          "l2_difference": 1.268778377729976
+        },
+        "mlp.2.bias": {
+          "changed_elements": 128,
+          "elements": 128,
+          "max_abs_difference": 0.01676008105278015,
+          "l2_difference": 0.061107883795090474
+        },
+        "mlp.4.weight": {
+          "changed_elements": 768,
+          "elements": 768,
+          "max_abs_difference": 0.025112424278631806,
+          "l2_difference": 0.10471139114275238
+        },
+        "mlp.4.bias": {
+          "changed_elements": 6,
+          "elements": 6,
+          "max_abs_difference": 0.0014289915561676025,
+          "l2_difference": 0.002064185091662812
+        },
+        "cnns.stereo_rgb.0.weight": {
+          "changed_elements": 4800,
+          "elements": 4800,
+          "max_abs_difference": 0.019463570788502693,
+          "l2_difference": 0.25161326249164184
+        },
+        "cnns.stereo_rgb.0.bias": {
+          "changed_elements": 16,
+          "elements": 16,
+          "max_abs_difference": 0.005816370248794556,
+          "l2_difference": 0.00997716032647205
+        },
+        "cnns.stereo_rgb.2.weight": {
+          "changed_elements": 4608,
+          "elements": 4608,
+          "max_abs_difference": 0.03216841071844101,
+          "l2_difference": 0.3216879489827105
+        },
+        "cnns.stereo_rgb.2.bias": {
+          "changed_elements": 32,
+          "elements": 32,
+          "max_abs_difference": 0.003995991311967373,
+          "l2_difference": 0.010640796033812988
+        },
+        "cnns.stereo_rgb.4.weight": {
+          "changed_elements": 9216,
+          "elements": 9216,
+          "max_abs_difference": 0.028325580060482025,
+          "l2_difference": 0.3949300308701988
+        },
+        "cnns.stereo_rgb.4.bias": {
+          "changed_elements": 32,
+          "elements": 32,
+          "max_abs_difference": 0.004375387157779187,
+          "l2_difference": 0.012109880510181295
+        }
+      }
+    }
+  },
+  "student_change_interpretation": "CNN/MLP tensor changes establish optimized policy-weight changes. The distribution parameter also changes under the explicit std1e-6 override; it alone would not establish gradient learning.",
+  "payload_teacher_guidance": {
+    "schema_version": 1,
+    "warmup_updates": 64,
+    "decay_updates": 64,
+    "completed_updates": 101,
+    "teacher_fraction": 0.421875,
+    "scope": "training actions only; student inference receives no teacher action or state"
+  },
+  "payload_replay_distillation": {
+    "schema_version": 1,
+    "algorithm": "uniform_expert_recent_feed_forward_replay",
+    "configuration": {
+      "replay_expert_capacity": 8192,
+      "replay_recent_capacity": 2048,
+      "replay_batches": 32,
+      "replay_batch_size": 32,
+      "replay_seed": 42
+    },
+    "student_observation_groups": [
+      "stereo_rgb"
+    ],
+    "image_encoding": "exact float32 uint8/255 roundtrip, full temporal channel stack",
+    "teacher_weights_sha256": "01712f23dabef687583eaba5ce235c78148690022d786c18148ffc5fb26d9eb1",
+    "expert_capture_condition": "executed teacher_fraction == 1; permanently frozen at first smaller coefficient",
+    "expert_frozen": true,
+    "expert_records": 8192,
+    "recent_records": 2048,
+    "captured_world_transitions": 25856,
+    "sampled_batches": 3232,
+    "retained_provenance": {
+      "schema_version": 1,
+      "scope": "exact retained episode-step coverage; not geometric phase or task-success evidence",
+      "episode_numbering": "zero-based per world, advanced only by observed done flags",
+      "done_semantics": "completed action ended an episode; includes success, failure and timeout",
+      "expert": {
+        "retained_records": 8192,
+        "records_seen": 16640,
+        "overwritten_records": 8448,
+        "transition_id_range_inclusive": [
+          8448,
+          16639
+        ],
+        "teacher_fraction_range": [
+          1.0,
+          1.0
+        ],
+        "capture_update_range_inclusive": [
+          33,
+          64
+        ],
+        "retained_done_records": 8,
+        "worlds": [
+          {
+            "env_id": 0,
+            "retained_records": 1024,
+            "retained_done_records": 1,
+            "episodes": [
+              {
+                "episode_id": 1,
+                "retained_records": 336,
+                "unique_episode_steps": 336,
+                "episode_step_intervals_inclusive": [
+                  [
+                    360,
+                    695
+                  ]
+                ],
+                "done_step_intervals_inclusive": [
+                  [
+                    695,
+                    695
+                  ]
+                ],
+                "retained_done_records": 1
+              },
+              {
+                "episode_id": 2,
+                "retained_records": 688,
+                "unique_episode_steps": 688,
+                "episode_step_intervals_inclusive": [
+                  [
+                    0,
+                    687
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          },
+          {
+            "env_id": 1,
+            "retained_records": 1024,
+            "retained_done_records": 1,
+            "episodes": [
+              {
+                "episode_id": 1,
+                "retained_records": 336,
+                "unique_episode_steps": 336,
+                "episode_step_intervals_inclusive": [
+                  [
+                    360,
+                    695
+                  ]
+                ],
+                "done_step_intervals_inclusive": [
+                  [
+                    695,
+                    695
+                  ]
+                ],
+                "retained_done_records": 1
+              },
+              {
+                "episode_id": 2,
+                "retained_records": 688,
+                "unique_episode_steps": 688,
+                "episode_step_intervals_inclusive": [
+                  [
+                    0,
+                    687
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          },
+          {
+            "env_id": 2,
+            "retained_records": 1024,
+            "retained_done_records": 1,
+            "episodes": [
+              {
+                "episode_id": 1,
+                "retained_records": 336,
+                "unique_episode_steps": 336,
+                "episode_step_intervals_inclusive": [
+                  [
+                    360,
+                    695
+                  ]
+                ],
+                "done_step_intervals_inclusive": [
+                  [
+                    695,
+                    695
+                  ]
+                ],
+                "retained_done_records": 1
+              },
+              {
+                "episode_id": 2,
+                "retained_records": 688,
+                "unique_episode_steps": 688,
+                "episode_step_intervals_inclusive": [
+                  [
+                    0,
+                    687
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          },
+          {
+            "env_id": 3,
+            "retained_records": 1024,
+            "retained_done_records": 1,
+            "episodes": [
+              {
+                "episode_id": 1,
+                "retained_records": 336,
+                "unique_episode_steps": 336,
+                "episode_step_intervals_inclusive": [
+                  [
+                    360,
+                    695
+                  ]
+                ],
+                "done_step_intervals_inclusive": [
+                  [
+                    695,
+                    695
+                  ]
+                ],
+                "retained_done_records": 1
+              },
+              {
+                "episode_id": 2,
+                "retained_records": 688,
+                "unique_episode_steps": 688,
+                "episode_step_intervals_inclusive": [
+                  [
+                    0,
+                    687
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          },
+          {
+            "env_id": 4,
+            "retained_records": 1024,
+            "retained_done_records": 1,
+            "episodes": [
+              {
+                "episode_id": 1,
+                "retained_records": 336,
+                "unique_episode_steps": 336,
+                "episode_step_intervals_inclusive": [
+                  [
+                    360,
+                    695
+                  ]
+                ],
+                "done_step_intervals_inclusive": [
+                  [
+                    695,
+                    695
+                  ]
+                ],
+                "retained_done_records": 1
+              },
+              {
+                "episode_id": 2,
+                "retained_records": 688,
+                "unique_episode_steps": 688,
+                "episode_step_intervals_inclusive": [
+                  [
+                    0,
+                    687
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          },
+          {
+            "env_id": 5,
+            "retained_records": 1024,
+            "retained_done_records": 1,
+            "episodes": [
+              {
+                "episode_id": 1,
+                "retained_records": 336,
+                "unique_episode_steps": 336,
+                "episode_step_intervals_inclusive": [
+                  [
+                    360,
+                    695
+                  ]
+                ],
+                "done_step_intervals_inclusive": [
+                  [
+                    695,
+                    695
+                  ]
+                ],
+                "retained_done_records": 1
+              },
+              {
+                "episode_id": 2,
+                "retained_records": 688,
+                "unique_episode_steps": 688,
+                "episode_step_intervals_inclusive": [
+                  [
+                    0,
+                    687
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          },
+          {
+            "env_id": 6,
+            "retained_records": 1024,
+            "retained_done_records": 1,
+            "episodes": [
+              {
+                "episode_id": 1,
+                "retained_records": 336,
+                "unique_episode_steps": 336,
+                "episode_step_intervals_inclusive": [
+                  [
+                    360,
+                    695
+                  ]
+                ],
+                "done_step_intervals_inclusive": [
+                  [
+                    695,
+                    695
+                  ]
+                ],
+                "retained_done_records": 1
+              },
+              {
+                "episode_id": 2,
+                "retained_records": 688,
+                "unique_episode_steps": 688,
+                "episode_step_intervals_inclusive": [
+                  [
+                    0,
+                    687
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          },
+          {
+            "env_id": 7,
+            "retained_records": 1024,
+            "retained_done_records": 1,
+            "episodes": [
+              {
+                "episode_id": 1,
+                "retained_records": 336,
+                "unique_episode_steps": 336,
+                "episode_step_intervals_inclusive": [
+                  [
+                    360,
+                    695
+                  ]
+                ],
+                "done_step_intervals_inclusive": [
+                  [
+                    695,
+                    695
+                  ]
+                ],
+                "retained_done_records": 1
+              },
+              {
+                "episode_id": 2,
+                "retained_records": 688,
+                "unique_episode_steps": 688,
+                "episode_step_intervals_inclusive": [
+                  [
+                    0,
+                    687
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          }
+        ]
+      },
+      "recent": {
+        "retained_records": 2048,
+        "records_seen": 25856,
+        "overwritten_records": 23808,
+        "transition_id_range_inclusive": [
+          23808,
+          25855
+        ],
+        "teacher_fraction_range": [
+          0.4375,
+          0.546875
+        ],
+        "capture_update_range_inclusive": [
+          93,
+          100
+        ],
+        "retained_done_records": 0,
+        "worlds": [
+          {
+            "env_id": 0,
+            "retained_records": 256,
+            "retained_done_records": 0,
+            "episodes": [
+              {
+                "episode_id": 4,
+                "retained_records": 256,
+                "unique_episode_steps": 256,
+                "episode_step_intervals_inclusive": [
+                  [
+                    192,
+                    447
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          },
+          {
+            "env_id": 1,
+            "retained_records": 256,
+            "retained_done_records": 0,
+            "episodes": [
+              {
+                "episode_id": 4,
+                "retained_records": 256,
+                "unique_episode_steps": 256,
+                "episode_step_intervals_inclusive": [
+                  [
+                    192,
+                    447
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          },
+          {
+            "env_id": 2,
+            "retained_records": 256,
+            "retained_done_records": 0,
+            "episodes": [
+              {
+                "episode_id": 4,
+                "retained_records": 256,
+                "unique_episode_steps": 256,
+                "episode_step_intervals_inclusive": [
+                  [
+                    192,
+                    447
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          },
+          {
+            "env_id": 3,
+            "retained_records": 256,
+            "retained_done_records": 0,
+            "episodes": [
+              {
+                "episode_id": 4,
+                "retained_records": 256,
+                "unique_episode_steps": 256,
+                "episode_step_intervals_inclusive": [
+                  [
+                    192,
+                    447
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          },
+          {
+            "env_id": 4,
+            "retained_records": 256,
+            "retained_done_records": 0,
+            "episodes": [
+              {
+                "episode_id": 4,
+                "retained_records": 256,
+                "unique_episode_steps": 256,
+                "episode_step_intervals_inclusive": [
+                  [
+                    192,
+                    447
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          },
+          {
+            "env_id": 5,
+            "retained_records": 256,
+            "retained_done_records": 0,
+            "episodes": [
+              {
+                "episode_id": 4,
+                "retained_records": 256,
+                "unique_episode_steps": 256,
+                "episode_step_intervals_inclusive": [
+                  [
+                    192,
+                    447
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          },
+          {
+            "env_id": 6,
+            "retained_records": 256,
+            "retained_done_records": 0,
+            "episodes": [
+              {
+                "episode_id": 4,
+                "retained_records": 256,
+                "unique_episode_steps": 256,
+                "episode_step_intervals_inclusive": [
+                  [
+                    192,
+                    447
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          },
+          {
+            "env_id": 7,
+            "retained_records": 256,
+            "retained_done_records": 0,
+            "episodes": [
+              {
+                "episode_id": 4,
+                "retained_records": 256,
+                "unique_episode_steps": 256,
+                "episode_step_intervals_inclusive": [
+                  [
+                    192,
+                    447
+                  ]
+                ],
+                "done_step_intervals_inclusive": [],
+                "retained_done_records": 0
+              }
+            ]
+          }
+        ]
+      },
+      "observed_done_count_by_world": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "next_episode_step_by_world": [
+        448,
+        448,
+        448,
+        448,
+        448,
+        448,
+        448,
+        448
+      ]
+    },
+    "allocated_cpu_bytes": 3398338560,
+    "expert_sample_fraction": 0.5,
+    "buffers_embedded": false,
+    "full_training_resume_supported": false,
+    "restart": "primary teacher checkpoint plus explicit prior-student weights-only initialization and fresh guidance",
+    "scope": "training replay only; no teacher state or replay provenance in student inference inputs"
+  },
+  "derived_bookkeeping": {
+    "last_executed_rollout_teacher_fraction": 0.4375,
+    "next_rollout_teacher_fraction": 0.421875,
+    "completed_pure_teacher_rollouts": 65,
+    "actual_captured_world_transitions": 25856,
+    "completed_optimized_rollout_captures": 25856,
+    "partial_next_rollout_captures": 0,
+    "expert_retained_transition_id_range_inclusive": [
+      8448,
+      16639
+    ],
+    "recent_retained_transition_id_range_inclusive": [
+      23808,
+      25855
+    ],
+    "expert_retained_vector_step_count": 1024,
+    "recent_retained_vector_step_count": 256,
+    "coverage_scope": "Transition-ID ranges and retained episode-step intervals are saved. They describe temporal coverage, not geometric phase, accepted puncture events or episode success.",
+    "schedule_endpoint_note": "The first decay rollout at update 64 still has coefficient 1; teacher-only capture spans 65 rollouts once 65 updates complete."
+  },
+  "geometric_phase_coverage_recorded_in_checkpoint": false,
+  "retained_episode_step_coverage_recorded": true,
+  "phase_coverage_limit": "Saved temporal intervals and done flags do not identify geometric phase or distinguish success, failure and timeout. Replay RGB buffers remain omitted.",
+  "sidecar_limit": "run.json is a run-level provenance snapshot and may show initial zero buffer counts while training is active; the periodic payload's guidance/replay records are authoritative for this checkpoint.",
+  "physical_success_established_by_audit": false,
+  "comparison_limit": "This extraction run changes teacher, stage, initial student, guidance, expert capacity and exploration scale. It is not an isolated replay ablation. No student extraction success is inferred from this training checkpoint."
+}

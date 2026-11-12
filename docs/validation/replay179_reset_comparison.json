@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "archived_utc": "2026-11-12T04:52:45.328179+00:00",
+  "archived_utc": "2026-11-12T04:59:47.789180+00:00",
   "scope": "Same-scene limited translation tolerance; repeated seed-derived directions, not new anatomy/cameras or broad generalization",
   "recommended_stereo_exit_checkpoint": "logs/exit_stereo_replay192_from50/model_interrupted.pt",
   "checkpoint_sha256": "723e99d0fc177bf637dc0af2494663be56d65b835e62fe2b313c0b60cd7b5224",
@@ -102,6 +102,25 @@
         2.4629908928229364e-05,
         3.253464153301961e-05
       ]
+    },
+    {
+      "policy": "replay179_fresh_trace",
+      "per_axis_amplitude_m": 0.0003,
+      "successes": 8,
+      "task_failures": 0,
+      "timeouts": 0,
+      "successful_step_range": [
+        191,
+        207
+      ],
+      "entry_error_m_range_over_accepted_entries": [
+        1.9443219599909183e-05,
+        0.0003195835708488348
+      ],
+      "exit_error_m_range_over_accepted_exits": [
+        5.594813209287736e-05,
+        0.00022176451702869124
+      ]
     }
   ],
   "reset_semantics": "x,y independent[-a,a]; z abs(draw[-a,a]); orientation unchanged. Amplitude is not a norm bound.",
@@ -111,8 +130,14 @@
     3.4443771998118747e-09,
     2.8825510025253485e-09
   ],
-  "new_initial_poses_independently_recorded": false,
-  "initial_pose_limit": "New reports omit initial-pose traces. Matching new starts are source-derived from the unchanged reset implementation, seed and configuration; earlier model50/teacher matching poses were directly measured.",
+  "initial_pose_recording": {
+    "replay179_original_reset01": false,
+    "replay179_original_reset03": false,
+    "replay179_fresh_reset03_trace": true
+  },
+  "fresh_reset03_full_initial_states_bit_identical_to_old50_and_teacher": true,
+  "fresh_trace_audit": "docs/validation/exit_stereo_replay179_reset03_trace_audit.json",
+  "initial_pose_limit": "Original replay179 reports omit initial-pose traces and retain source-derived matching-start inference. A subsequent distinct0.3mm trace directly records all8 initial needle poses, command poses and43D states, bit-identical to earlier model50 and teacher traces. This does not retrospectively measure the original report-only runs.",
   "causal_limit": "Replay179 started from the already-passing model50, trained longer and changed replay/update organization. This comparison does not isolate the causal effect of replay.",
   "stage_limit": "Entry/exit only; full camera-only needle extraction remains unverified."
 }

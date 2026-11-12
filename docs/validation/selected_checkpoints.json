@@ -223,7 +223,10 @@
         "docs/validation/exit_stereo_replay179_ablations.json",
         "docs/validation/exit_stereo_replay179_reset01.json",
         "docs/validation/exit_stereo_replay179_reset03.json",
-        "docs/validation/replay179_reset_comparison.json"
+        "docs/validation/replay179_reset_comparison.json",
+        "docs/validation/exit_stereo_replay179_reset03_trace.json",
+        "docs/validation/exit_stereo_replay179_reset03_trace_audit.json",
+        "docs/validation/exit_stereo_replay179_reset03_trace_artifacts.json"
       ],
       "reset_translation_probes": [
         {
@@ -242,10 +245,25 @@
           "successful_steps": [
             191,
             207
-          ]
+          ],
+          "fresh_traced_replication": {
+            "successes": 8,
+            "episodes": 8,
+            "steps": [
+              207,
+              192,
+              199,
+              200,
+              195,
+              200,
+              191,
+              195
+            ],
+            "actual_initial_states_bit_identical_to_historical_comparisons": true
+          }
         }
       ],
-      "reset_initial_pose_evidence": "Matched seed123, reset source and configuration; new reports omit initial-pose traces. Equality to earlier measured starts is source-derived, not independently recorded in these new reports."
+      "reset_initial_pose_evidence": "Fresh0.3mm traced evaluation repeated8/8 and directly verified bit-identical full initial needle/target poses and43D states to historical model50/state-teacher trials. Original report-only runs and0.1mm comparison use matched seed123/source/configuration without independently stored new initial poses."
     },
     {
       "id": "extract_bc_state_teacher",
