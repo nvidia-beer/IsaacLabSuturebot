@@ -153,6 +153,11 @@ def parser():
         default=None,
         help="Teacher-only: keep loaded actor/critic normalization fixed; inherit a resumed checkpoint's setting",
     )
+    result.add_argument(
+        "--control-mode",
+        choices=("free_needle", "physical_grasp"),
+        help="Fresh runs default to physical_grasp; checkpoints restore their recorded control task",
+    )
     result.add_argument("--checkpoint", type=Path)
     result.add_argument(
         "--student-initial-checkpoint",
@@ -168,6 +173,11 @@ def parser():
         help="Initial position perturbation in meters; default: 0.0007 for approach, 0 for other stages",
     )
     result.add_argument("--camera-source", choices=("auto", "recording"), default="auto")
+    result.add_argument(
+        "--render-appearance",
+        choices=("surgical", "minimal"),
+        help="Fresh runs default to surgical; student checkpoints restore their recorded appearance",
+    )
     result.add_argument("--image-size", nargs=2, type=int, metavar=("WIDTH", "HEIGHT"))
     result.add_argument("--camera-distance-scale", type=float)
     result.add_argument(
@@ -232,6 +242,8 @@ def main():
             runtime_identity=report["runtime_identity"],
             camera_source=args.camera_source,
             student_inputs=args.student_inputs if args.mode == "student" else None,
+            render_appearance=args.render_appearance,
+            control_mode=args.control_mode,
         )
         validate_guidance_checkpoint(args.teacher_guidance, checkpoint_info)
     validate_replay_training_checkpoint(args.mode, args.replay_distillation, checkpoint_info)
@@ -265,7 +277,14 @@ def main():
     from isaaclab_suturebot.tasks.env_cfg import SutureEnvCfg, SutureStereoEnvCfg
 
     cfg = SutureStereoEnvCfg() if args.mode == "student" else SutureEnvCfg()
-    from isaaclab_suturebot.checkpoints import configure_camera, configure_teacher_observations
+    from isaaclab_suturebot.checkpoints import (
+        configure_camera,
+        configure_control,
+        configure_render_appearance,
+        configure_teacher_observations,
+    )
+
+    configure_control(cfg, checkpoint_info, control_mode=args.control_mode)
 
     if student_initial_info is None:
         configure_camera(cfg, checkpoint_info, image_size=args.image_size, distance_scale=args.camera_distance_scale)
@@ -280,6 +299,7 @@ def main():
             image_size=args.image_size,
             distance_scale=args.camera_distance_scale,
         )
+    configure_render_appearance(cfg, student_initial_info or checkpoint_info, appearance=args.render_appearance)
     cfg.scene.num_envs, cfg.sim.device, cfg.seed = args.num_envs, args.device, args.seed
     cfg.stage, cfg.camera_source, cfg.episode_length_s = args.stage, args.camera_source, args.episode_seconds
     cfg.scaling_report = str(args.gate.resolve())
@@ -305,6 +325,8 @@ def main():
     run_cfg.num_steps_per_env, run_cfg.max_iterations = args.steps_per_env, args.iterations
     metadata = {
         "mode": args.mode,
+        "control_mode": cfg.control_mode,
+        "control_contract": configure_control(cfg, checkpoint_info, control_mode=args.control_mode),
         "stage": args.stage,
         "seed": args.seed,
         "num_envs": args.num_envs,
@@ -320,7 +342,11 @@ def main():
         "runtime_identity": report["runtime_identity"],
         "environment_configuration": to_dict(cfg),
         "runner_configuration": runner_config(run_cfg),
-        "scope": "held-needle primitive; no articulated dVRK, pickup, thread or knot",
+        "scope": (
+            "physical contact grasp with independently actuated gripper and needle; no full robot-arm controller or knot"
+            if cfg.control_mode == "physical_grasp"
+            else "legacy directly servoed needle primitive; no physical grasp"
+        ),
         "training_completed": False,
         "evaluation_success_rate": None,
         "exploration": {"requested_action_std": args.action_std},
@@ -362,6 +388,7 @@ def main():
                 metadata["camera"] = stereo_observation_metadata(
                     env.unwrapped.renderer.camera.metadata(),
                     cfg.stereo_history,
+                    appearance=env.unwrapped.renderer.appearance_metadata(),
                 )
                 validate_student_camera(checkpoint_info, metadata["camera"])
                 if student_initial_info is not None:

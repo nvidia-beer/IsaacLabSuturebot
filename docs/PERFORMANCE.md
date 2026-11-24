@@ -1,323 +1,568 @@
-# Parallel simulation performance
+# Parallel simulation and benchmarking
 
-Eight independent physical scenes passed the scaling gate before curriculum work
-started. Each scene contains the authored wound tissue crop (7,205 particles and
-29,160 tetrahedra), a dynamic curved needle, finite force Cartesian control, and
-the source solver's contact, puncture, and friction mechanics. Four physical
-substeps per 60 Hz action, the default nonlinear iteration budgets, and all
-convergence tolerances are retained. The benchmark does not include thread or an
-articulated robot.
+Optimize for **aggregate environment steps per second** when collecting many
+parallel simulations. Keep per-scene latency and memory as secondary measures;
+a faster single scene does not establish better batch throughput.
 
-Eight scenes remain the training default. A controlled contact comparison
-measured **55.92 environment steps/s with eight scenes versus 39.95 with
-sixteen** under MPS. Eight was about 40% faster in aggregate for this workload;
-sixteen-scene physical reset timing remains unmeasured. This is a measured
-choice between these two configurations, not an exhaustive optimum.
+Use eight physical scenes as the starting configuration. Every scene owns a
+worker process, rigid-body state, FEM tissue, ANCF thread and contact history.
+CUDA MPS can share GPU execution among those processes. Throughput depends on
+contact, rendering, resets and policy updates; measure the workload you intend
+to train instead of inferring training speed from a short physics check.
 
-Measurements on the NVIDIA GB10 with CUDA 13, 12 November 2026:
+## Current standalone optimization measurements
 
-| Workload | Scenes | Aggregate scene steps/second |
-| --- | ---: | ---: |
-| Reference insertion, separate CUDA contexts | 1 | 18.98 |
-| Reference insertion, separate CUDA contexts | 8 | 21.06 |
-| Reference insertion, CUDA MPS | 8 | 55.91 |
+The optional analytic contact response is installed in both solver checkouts.
+**60 FPS has not been reached.** On the GB10, the final public on/off comparison
+measured **12.030 → 13.688 FPS during loaded insertion**. Eight MPS scenes measured
+**38.362 → 42.496 aggregate insertion steps/s**, or **4.795 → 5.312 FPS per scene**.
+These are one pair each; the earlier private eight-scene pair gained only 1.7%,
+so the observed gains are not a universal speedup claim.
 
-The contact workload runs 340 actions per scene, or 5.67 seconds of physical
-time, driving the needle through the two wound lips at 3 mm/s with the original
-smooth acceleration ramp. Throughput measures calls to `step`, including full
-tissue observation copies, and excludes startup and resets. All eight scenes
-recorded physical entry and exit events, remained finite, and had no failed
-physical steps. Needle shaft extraction is not established by this workload:
-the reference ends after the tip exits.
+Run the faster measured option from the standalone solver checkout:
 
-MPS improved this measurement by 2.65 times relative to the earlier eight-context
-run. An unrelated GPU example overlapped part of that earlier run, so the ratio
-is indicative rather than a controlled hardware speedup. These are simulator
-measurements, not policy learning throughput. Rendering, policy updates, episode
-resets, and workload phase affect training speed. The earlier approach-only
-scaling gate was faster because the needle had not entered tissue.
+```bash
+./docker/run.sh fem_needle_grasp --analytic-contact-newton --lift-height 0
+```
 
-The raw [single-scene](validation/contact_1_initial.json),
-[eight-scene](validation/contact_8_initial.json), and
-[eight-scene MPS](validation/contact_8_mps.json) reports include per-frame timings
-and physical diagnostics. The [MPS control log](validation/contact_8_mps_control.json)
-records the private daemon, eight active scene contexts, and successful shutdown.
-MPS preserves the physical model and solver settings. Floating point summation
-order can change: runs were physically consistent, but were not bitwise identical.
+The viewer now includes an inspection lift; `--lift-height 0` preserves the
+insertion-only workload used by the measurements below.
 
-## Sixteen-scene trial
+It remains off by default. The actual installed CUDA suite passed 1,087 tests in
+209.972 seconds (three skips and five expected failures), with all 8,969 source
+and asset hashes unchanged. The ordinary Docker command also passed the complete
+360-frame physical insertion test. No Docker rebuild is required with the
+current source-mounted image.
 
-A separate [sixteen-scene scaling gate](validation/scaling16.json) passed all
-checks with the unchanged physical model: sixteen distinct worker processes,
-overlapping worker execution intervals on every measured step, finite states,
-positive tetrahedral volumes, fixed boundaries, independent action responses,
-and selective reset isolation. It measured 161.71 aggregate environment steps
-per second, or 10.107 vector steps per second, during 120 free-space steps after
-eight warmup steps. Startup took 17.72 seconds. This proves sixteen concurrent
-scenes for that workload; it does not establish the same throughput in contact.
+The final public-option Nsight capture covers all 41 late-insertion frames
+219–259: **649,522 kernels, 625,909 of them graph nodes (96.4%)**. Physics wall
+union is **5.710 s**, with **2.654 s** of traced CUDA activity (46.5% activity
+coverage, not SM utilization). **1,517 native trial batches produced 164 accepted
+intervals**, with no adaptive refinement. Actual copies occupied 48.1 ms in
+worker command ranges. The main remaining cost is repeated nonlinear coupling
+and its dependent GPU results; drawing is excluded. The largest individual
+kernel family is the fused Chebyshev recurrence at 307 ms summed. The
+[final Nsight report](../third_party/newton-solver-suturebot/nsys/results/fem_needle_grasp-2026-11-13-renewed/final-capture.nsys-rep)
+and [interactive breakdown](../third_party/newton-solver-suturebot/nsys/results/fem_needle_grasp-2026-11-13-renewed/index.html)
+retain trace-quality evidence and raw timing hashes. Profiled runs are not FPS
+benchmarks.
 
-The subsequent 340-step contact trial reached the selected-scene reset timing
-block before its 160-second time limit interrupted it. At the last printed
-sample, zero-based frame 320, all sixteen scenes were outside tissue with three
-entries, three exits, and no reported physical failure. That version of the
-script wrote its JSON only after resets, so the full per-frame timings, final validation flags,
-and reset results were lost. The [raw log](validation/contact16_incomplete.log)
-and [explicitly incomplete diagnostic](validation/contact16_incomplete.json)
-are retained as historical evidence; that interrupted trial supplies no
-completed contact-throughput or reset result.
-A concurrent CPU fitting job was permitted, so this was also not an isolated
-CPU performance comparison. The two bounded commands took about 202 seconds
-including startup and cleanup. Eight scenes remain the training default.
+### Earlier contact-graph comparison
 
-Fresh sequential eight- and sixteen-scene runs then completed the same 340-frame
-contact workload with the frozen target code, identical physical configuration,
-MPS, and no other GPU job. Both passed finite-state, entry/exit and failure-free
-checks. Every scene recorded three physical entries and exits and exactly 1,360
-accepted substeps, with no refinement. Neither run requested reset timing.
+The contact-graph extension (`73d6750c…`, 13 November 2026) is installed in the
+standalone solver and this project's solver submodule. It extends captured
+force evaluation to an already authorized opening while the accepted tip is
+outside the tissue. Fresh geometric certificates still reject new punctures,
+opening changes and uncertain paths to the original force evaluation.
 
-| Completed contact run | Startup (s) | Measured stepping (s) | Aggregate scene steps/s | Mean vector-step latency (s) |
-| --- | ---: | ---: | ---: | ---: |
-| [Eight scenes](validation/contact8_controlled.json) | 13.743 | 48.639 | **55.922** | 0.1431 |
-| [Sixteen scenes](validation/contact16_complete.json) | 18.164 | 136.160 | **39.953** | 0.4005 |
+**60 FPS has not been reached.** A two-per-variant ABBA comparison on the GB10
+measured **11.976 → 12.547 insertion FPS**, pooled over frames 102–269 of the
+same 360-frame workload, excluding drawing. This is about 4.8%; individual
+baseline runs ranged from 11.427 to 12.581 FPS and candidate runs from 12.075
+to 13.057 FPS. These small samples do not establish a general speedup or a
+confidence interval. Force-graph fallbacks fell from 127/116 to 40/38.
 
-Eight scenes delivered 1.400 times the aggregate contact throughput; sixteen
-increased vector-step latency by 2.799 times. This favors the existing
-eight-scene default for contact training despite the faster sixteen-scene
-free-space gate. It does not establish learned-policy throughput or an optimal
-world count for every workload. There was one complete run per count, without
-rendering, policy updates or reset tests; startup is reported separately and
-shutdown is excluded. The sixteen-scene contact-reset cost remains unknown.
-The [comparison and artifact hashes](validation/contact_8_vs_16_comparison.json)
-bind both raw reports, execution logs and the benchmark source snapshot.
+Eight scenes passed all 2,880 observed physical frames and accepted-clock
+checks at **35.426 aggregate insertion steps/s**, or **4.428 FPS per scene**.
+The earlier composition measured 35.590 aggregate steps/s, so an eight-scene
+throughput improvement is not established.
 
-The original `outputs/scaling.json` is unchanged. The new gate is
-`outputs/scaling16.json`; a future sixteen-scene training run would need to
-select it explicitly with `--gate outputs/scaling16.json`. No contact or solver
-tolerance was relaxed for this trial.
+| Full physical workload | Insertion rate | Whole-sequence rate |
+|---|---:|---:|
+| Contact graph extension, one scene, first paired run | 12.0745 FPS | 17.4544 FPS |
+| Contact graph extension, one scene, second paired run | 13.0571 FPS | 18.3728 FPS |
+| Previous composition, corresponding baseline runs | 11.4270 / 12.5812 FPS | 16.9229 / 18.0689 FPS |
+| Contact graph extension, eight MPS scenes | 35.426 aggregate steps/s | 51.901 aggregate steps/s |
+| Previous composition, eight MPS scenes | 35.590 aggregate steps/s | 52.608 aggregate steps/s |
 
-## Use MPS
+The full selected wound remains active: 7,205 nodes and 29,160 tetrahedra.
+Each default frame retains four coupled intervals and four native MuJoCo
+microsteps per interval. The free rigid needle, frictional grasp, thread
+collisions, materials, fixed boundaries, residual checks, rollback and numerical
+budgets remain intact. Numerical and physical-state validation does not certify
+stitch quality.
 
-The optional launcher starts a daemon in a fresh private temporary directory,
-runs the command and its workers, and shuts down only that daemon:
+The earlier outside-capture runtime candidate passed the 1,021-case CUDA suite, with three skips and
+five expected failures. Promotion removed only a redundant source-mirroring
+test and its copied-source fixture, retaining exact runtime bytes and every
+functional test. The installed focused suite passed all 62 cases, and the complete installed
+CUDA suite passed 1,020 cases in 201.815 seconds (three skips and five expected
+failures). All 8,947 source and asset hashes stayed unchanged during validation.
+Runtime Python
+sources match between both checkouts.
+
+The extension builds on captured preparation, cooperative shaft projection,
+bounded fresh surface-facet scratch, exact scoped host-wrench reuse and worker
+BLAS limits. FEM still verifies the explicit FP64 residual of the current
+normalized compact matrix against the rounded FP32 Krylov solution. This
+certificate catches recursive-residual drift without weakening the configured
+linear-action or physical acceptance budgets.
+
+### Earlier outside-capture Nsight trace
+
+The outside-capture baseline trace covers late insertion frames 219–259 before enabling the analytic option.
+All 41 requested worker command ranges are present. There are **721,857 kernel
+records, of which 694,858 (96.3%) are CUDA graph nodes**. No dropped CUDA records
+were reported; generic OS-runtime coverage warnings remain.
+
+Physics ranges occupy 6.072 s. Traced kernel/copy activity occupies a 3.020 s
+union inside those ranges, or 49.7%. This is device-work coverage, **not SM
+occupancy or utilization**. Observation accounts for 86.5 ms, about 1.4% of
+worker command time.
+
+The dominant remaining issue is repeated coupled work: **1,846 native trial
+batches for 167 accepted intervals**, with 256 ALM dual updates and one adaptive
+refinement. The window has 28 force-graph fallbacks, 945 host-wrench reuses and
+733 remaining repeated native readbacks. Capturing most kernels has not removed
+the CPU/GPU dependency between successive nonlinear trials.
+
+| Summed GPU kernel group | Time in the profiled window |
+|---|---:|
+| Physical contact and geometric queries | 340 ms |
+| Fused compact Chebyshev operations | 279 ms |
+| BVH and triangle/edge preparation | 255 ms |
+| Krylov vector updates and loop control | 254 ms |
+| Krylov reductions | 254 ms |
+| Sparse matrix–vector products | 235 ms |
+| Device copy/set kernels | 159 ms |
+| Contact preconditioner actions | 156 ms |
+| Cooperative shaft preparation/search | 112 ms |
+| Explicit residual/certificate operations | 69 ms |
+
+These are summed kernel durations, not additive end-to-end percentages. Other
+kernel symbols are preserved in the full audit. Actual device copies occupy
+about 53 ms in worker command ranges. CPU CUDA-copy API timing includes waits
+for producer work and backpressure; it is not a measure of transfer bandwidth.
+The profiled run includes instrumentation overhead and is not an FPS benchmark.
+
+### Numerical experiments
+
+A GPU FSAI8 preconditioner passed current-matrix residual checks and complete
+one- and eight-scene procedures. Its 12.762 insertion FPS and 36.314 aggregate
+steps/s are too close to the available baselines to establish an overall gain.
+A frozen rigid-response SPD metric and retained inverse-history proposals
+increased work and were not installed.
+
+Parallel assembly and an FP32 coefficient guess reduced the small Schur solve's
+59-packet total from 5.176 ms for the host round trip to 3.800 ms on the GPU.
+The warm integrated procedure passed at 12.794 insertion FPS versus 12.553 for
+a matched baseline; whole-sequence rates were 18.156 versus 18.131. Work counts
+also varied, so the microbenchmark improvement does not establish a material
+full-scene speedup. The original current-operator certificate and PCG remain
+mandatory in this experiment.
+
+The analytic contact-response candidate builds separate position and velocity
+responses from four already executed native microsteps. It adds no finite-
+difference native integrations. Reduced six-column solves and deferred unused
+Anderson recovery lowered its preparation overhead. With the outside graph
+extension it completed a single-scene run at **13.441 insertion FPS**, 19.236
+whole-sequence FPS, 6,003 native batches and zero adaptive refinements.
+
+Its immediate eight-scene comparison was **38.565 → 39.212 aggregate insertion
+steps/s**, or 4.821 → 4.902 FPS per scene. That is only 1.7% in one pair; the
+older 35.426 run is not a matched baseline for this comparison. These private-carrier results remain historical evidence and do not replace the
+final public-source comparison below.
+Mixed-surface Newton, a fresh surface-cap derivative and deferred preconditioner
+recovery did not outperform this shaft-only version and remain isolated.
+
+The public `ee70a741…` source passed **1,087 CUDA tests in 210.333 seconds**,
+with five skips and five expected failures. On that same source tree, the public
+option measured **12.029587 → 13.688293 insertion FPS** (off → on), and
+17.494620 → 19.435965 whole-procedure FPS. Both runs passed all 360 observed
+physical frames. Native batches changed from 7,565 to 5,979. This single pair
+is not a confidence interval or a universal speedup, and it does not isolate
+per-iteration cost from the changed nonlinear trajectory.
+
+Both final public eight-scene runs passed all 2,880 observed frames each. The
+same-carrier pair measured **38.362491 → 42.495529 loaded aggregate steps/s**
+(off → on), or **4.795311 → 5.311941 FPS per scene**. Whole-procedure aggregate
+rates were 55.563782 → 59.943630 steps/s. The loaded gain is 10.77% in this
+single pair; the earlier private-composition pair gained only 1.7%, illustrating
+run and source variation. Neither pair establishes a universal speedup. The 66-path promotion has completed in both solver checkouts and keeps the
+analytic option **off by default**. The separate installed CUDA suite and ordinary Docker CLI checks also passed,
+as recorded above. Frozen-source and installed-source checks retain separate
+provenance.
+The report's `public-validation.json` records the exact source, CUDA log and
+lossless raw on/off timing copies. Its builder updates completed eight-scene
+results only after checking the same source manifest and physical pass.
+
+Preallocated pinned readbacks produced no established gain: 13.101 loaded FPS
+versus 13.492 for their unchanged control, with 6,269 versus 5,956 native batches.
+They remain isolated; producer waits, rather than bulk transfer bandwidth,
+dominate measured readback wall time.
+
+The earlier private-composition Nsight capture has 651,997 kernel records, 628,730
+of them graph nodes, over the same 41 late frames. Physics wall union is 5.738 s
+and CUDA activity union is 2.694 s; 1,519 native trial batches produce 164 accepted
+intervals with no refinement. Actual copies occupy about 48.5 ms in worker ranges.
+A separate reduced-RHS CPU profile measured 2.193 s in device NumPy readbacks
+and 0.336 s in 6,200 native MuJoCo microsteps. The readbacks include waits for
+preceding GPU computation. These measurements identify repeated nonlinear work
+and dependent synchronization, not bulk transfer bandwidth, as the main problem.
+
+An early current-matrix FP64 certificate passed 47 CUDA tests and skipped CG
+in 542 of 6,033 retained solves (about 9%). It nevertheless slowed the complete
+loaded window to 13.216 FPS versus 13.680 for the unchanged analytic control.
+The added check cost outweighed the saved initialization, so it was not installed.
+
+The final analytic joint-dual experiment produced five extra proposals, all
+rejected by fresh residuals, and measured 13.638 versus 13.630 loaded FPS for
+its control. It was not installed. Its original focused suite also had one
+endpoint-parity outlier; unchanged repeated parent/candidate controls passed
+but did not conclusively explain that outlier. No tolerance was relaxed.
+
+A final projected tangential-multiplier relaxation experiment passed all 28
+focused CUDA tests and retained the original physical residual, normal update,
+rollback and acceptance budgets. At relaxation 1.5 it measured **13.109 insertion
+FPS**, versus **13.365 FPS** for the unchanged control, with 1,221 versus 949
+dual updates and one versus zero adaptive refinements. A launch-only sensitivity
+check at 1.25 used identical runtime bytes and measured **13.722 FPS**, 1,201
+dual updates and no refinement. All three completed the full 360-frame physical
+and native-clock checks. The small single-run difference at 1.25 does not
+establish a repeatable gain; neither variant was installed. These checks do not
+certify successful stitch placement. The interactive report preserves all
+three raw timings, exercised-option counters, source manifests and test evidence.
+
+The [new interactive timing and bottleneck report](../third_party/newton-solver-suturebot/nsys/results/fem_needle_grasp-2026-11-13-renewed/index.html)
+contains frame latency plots, the latest kernel audit, paired comparisons and
+lossless original timing data with hashes. The
+[previous report](../third_party/newton-solver-suturebot/nsys/results/fem_needle_grasp-2026-11-13-composed/index.html)
+retains its phase-specific Nsight recordings, earlier comparisons, and an actual
+160-evaluation coupling stall. Generated artifacts remain ignored by Git.
+Experiments remain separate from the installed runtime until validated.
+
+The historical measurements below predate the current composition and native
+automatic-reset guard. They are not current correctness-certified baselines.
+
+## Measure one loaded insertion first
+
+The [physical insertion benchmark](../scripts/benchmark_insertion.py) runs the
+procedural grasper, rigid needle, FEM tissue and contacting thread through one
+entry/exit without training or a viewer:
+
+```bash
+./docker/run.sh -- python scripts/benchmark_insertion.py \
+  --output .cache/performance/insertion.json
+```
+
+Require `status: complete` and `physical_passed: true` before comparing timings.
+`performance.loaded_window` measures frames 102–269 of the default 360-frame
+procedure, including controller, physics and normal observations. This default
+window includes first contact and sustained insertion for the recorded stitch.
+Use the same window in both comparison runs.
+Initialization is separate; keep it and complete-run timing when evaluating
+startup changes.
+Repeat with the persistent cache warmed, retain identical mesh/substeps/solver
+budgets, and run competing trials sequentially. Add `--pool` to include the
+viewer's worker communication. This is simulation throughput; live drawing and
+display synchronization add their own cost. Graph, transfer and predictor
+counter deltas identify which work was reused. Reports belong under ignored
+`.cache/`; this one-scene procedure does not replace the scaling gate below.
+
+Articulated MuJoCo dynamics still run on the CPU. FEM, thread updates and
+native state-transfer kernels reuse CUDA graphs, but the complete articulated
+convergence loop is not one GPU graph. Its CPU/GPU synchronization therefore
+still limits step latency. MPS shares GPU execution among independent workers;
+it does not remove the dependency between rigid and tissue solves in one scene.
+
+## Historical surface-contact convergence measurements
+
+The initial surface-only preconditioner applied before the first accepted
+needle track. The current solver also combines surface and shaft search
+curvature when both contacts are active. The historical experiment below
+measured the initial surface-only change. It records the facets already visited
+by the original force kernel and uses a positive friction approximation to
+reduce repeated slip reversals during convergence. The actual surface law,
+rigid grasp, tissue mesh, thread, solver tolerances and acceptance checks stay
+the same. The free-needle examples and public coupler retain their original
+default; unsupported or invalid recordings use the existing search path.
+
+In a paired GB10 Docker run with warm caches, the same full 360-frame,
+one-worker pool workload improved from **7.36 to 7.94 loaded steps/s**.
+First-contact frames 106–117 fell from 2.637 s to 0.905 s and from 976 to 333
+native rigid trial integrations. Frames 118–269 remained approximately
+20.12 s in both runs: the improvement is concentrated at initial contact.
+Both runs completed the physical insertion and retained the same four
+substeps, native 200/50 iteration budgets and rigid tolerance of `1e-12`.
+These are paired simulation measurements, not drawing FPS or a guarantee
+for a different GPU or contact trajectory.
+
+An eight-worker MPS run of the same complete procedure passed every scene and
+measured **16.89 aggregate loaded steps/s**. Compare equivalent scene counts
+and MPS settings before attributing a throughput difference to this change.
+The paired eight-worker baseline failed force convergence in one worker before
+finishing the procedure; its incomplete timing is excluded, so this pair does
+not establish an eight-worker speedup.
+A completed baseline repeat measured 12.86 aggregate loaded steps/s, compared
+with the candidate's 16.89. One baseline worker needed 45 step refinements;
+the candidate workers needed one to three each. An earlier successful baseline
+measured 15.82, so contact-refinement variability materially affects these
+single-run comparisons. Repeat both configurations before treating the observed
+throughput difference as a general expectation.
+The `surface_pc_applications`, `surface_pc_selection_changes` and
+`surface_pc_graph_captures` / `surface_pc_graph_launches` counters distinguish
+contact preconditioning and reuse from ordinary force/FEM graph activity.
+They are host counters and add no device readback. Raw benchmark and profiler
+artifacts remain outside the tracked project.
+
+## Profile the physics
+
+Measure throughput without a profiler first, then collect a CUDA/NVTX timeline
+using Nsight Systems and the optional `nvtx` package in the same environment.
+Tracing graph nodes exposes the individual solver kernels and adds overhead.
+CPU sampling is optional:
+
+```bash
+mkdir -p .cache/performance/profile
+nsys profile --trace=cuda,nvtx --sample=none --cpuctxsw=none \
+  --cuda-graph-trace=node \
+  --capture-range=nvtx --nvtx-capture=profile@suturebot-insertion --capture-range-end=stop \
+  --output .cache/performance/profile/insertion \
+  .venv/bin/python scripts/benchmark_insertion.py --annotate \
+  --cprofile .cache/performance/profile/python.prof \
+  --output .cache/performance/profile/insertion.json
+nsys stats --report cuda_api_sum,cuda_gpu_kern_sum,cuda_gpu_mem_time_sum,cuda_gpu_mem_size_sum \
+  .cache/performance/profile/insertion.nsys-rep
+```
+
+This captures the benchmark's default loaded window; keep the same window and
+physical configuration in the unprofiled comparison. Graph launch, memcpy and
+stream-synchronization **API durations include host waiting**. They are not
+independent GPU costs and must not be added to kernel durations. Read transferred
+bytes and device-copy durations from the memory reports before attributing a
+bottleneck to bandwidth. A long host memcpy call can accompany a tiny transfer
+that waits for its producer. Kernel percentages describe summed kernel time,
+not a percentage of end-to-end wall time.
+
+Nsight Compute adds per-kernel hardware counters. Counter access is separate
+from CUDA execution and Nsight Systems tracing: `ERR_NVGPUCTRPERM` means the
+current account lacks counter permission. An administrator can authorize a
+bounded profiling session without changing the project's normal Docker defaults
+or permanently changing driver settings. Profilers and timing runs must execute
+sequentially on the same GPU.
+
+For a focused reproduction, freeze an actual compact FEM matrix, RHS, inverse
+diagonal and Chebyshev coefficients after a representative physical step. Keep
+the sparse layout (`row_counts=None` for compact storage), solver tolerance and
+iteration budget unchanged. Warm the solve before collecting a few selected
+kernel launches. A counter probe may disable graphs to isolate kernels; record
+that difference and keep graphs enabled in separate CUDA-event timing. The
+audited fixture has 5,364 free nodes and 65,902 3x3 blocks. This reproduces the
+linear solve, **not** nonlinear contact retries,
+assembly, MuJoCo/thread coupling or complete-scene throughput. Batched variants
+must check residuals separately for every world. Comparing against serial
+captured solves does not establish an advantage over concurrent MPS workers.
+If implementing packed solves, compare small groups of four or eight systems
+against one larger batch: larger grids can lose matrix/vector reuse across
+iterations. Retain independent convergence thresholds and acceptance/reset state
+for every world. This is a solver architecture experiment, separate from choosing
+the number of processes in the existing MPS backend.
+
+On the original counter-capture fixture, before the installed packed matvec
+change, the sparse matvec launched 63 blocks of 256 threads
+(about 0.22 waves per SM); CG/Chebyshev vector updates launch 21 blocks, and
+final reductions only one or two. The sparse-load counter analysis also shows
+excess sectors relative to ideal access. These findings support investigating
+small-grid utilization and memory access patterns; they do not establish
+saturated memory bandwidth or prove a proposed kernel rewrite is faster.
+
+Short kernels are sensitive to replay, cache state and changing GPU clocks.
+Do not interpret instrumented kernel duration as normal latency, or trust an
+out-of-range achieved-occupancy percentage. Use launch geometry and consistent
+counter evidence to form a hypothesis, then test it with unprofiled CUDA-event
+measurements and the complete physical benchmark. NVIDIA describes the replay
+and memory save/restore behavior in its
+[Nsight Compute profiling guide](https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#replay).
+
+## Generate the required eight-scene gate
+
+From the repository root, after [building the Docker image](../docker/README.md):
+
+```bash
+./docker/run.sh --mps scale --steps 120
+./docker/run.sh --mps native
+```
+
+This writes `outputs/docker/scaling.json`. The Docker `train`, `native` and
+`play` aliases use that gate. For a local environment, use a separate report:
 
 ```bash
 uv sync --locked --extra isaaclab
-scripts/with_mps.sh .venv/bin/suturebot-scale --num-envs 8 --steps 120
-scripts/with_mps.sh .venv/bin/suturebot-train \
-  --mode teacher --stage approach --num-envs 8 --iterations 128 --output logs/new_approach_teacher_mps
+scripts/with_mps.py .venv/bin/suturebot-scale \
+  --control-mode physical_grasp --num-envs 8 --steps 120 \
+  --output outputs/scaling.json
+scripts/with_mps.py .venv/bin/python scripts/check_native.py \
+  --gate outputs/scaling.json
 ```
 
-It requires Linux with `nvidia-cuda-mps-control`, `setsid`, `timeout`, and GNU `env` on the
-path, and an MPS-compatible NVIDIA device. Existing `CUDA_VISIBLE_DEVICES` is
-respected. It does not change the GPU compute mode or contact another daemon.
-It sets BLAS/OpenMP thread counts to one before Python starts; override this with
-`SUTUREBOT_CPU_THREADS` if measurements support a different value. Ctrl-C/SIGINT
-is first forwarded to the command parent, leaving workers and the encoder running
-while it saves artifacts and closes them. The default grace is ten seconds;
-`SUTUREBOT_INTERRUPT_GRACE_SECONDS` accepts an integer from 1 to 120. After that
-bounded opportunity, any remaining owned process group receives TERM, followed
-by KILL if necessary after another five seconds. TERM/HUP are forwarded to the
-owned group directly. Only the private daemon is stopped, after process cleanup.
-Normal command exit status is preserved; an interrupted wrapper exits 130.
-Private logs remain at the printed temporary path for diagnosis.
-The launcher resets inherited signal dispositions before starting Python, so
-SIGINT also interrupts the command directly rather than waiting for cleanup.
+The gate exercises independent gripper and jaw commands above the tissue.
+Checks cover concurrent worker intervals, physical time advancement, finite
+state, positive tissue volume, fixed boundaries, distinct action responses,
+independent body layouts, jaw actuation, solver failures and selective-reset
+isolation. It does not certify needle insertion, a load-bearing grasp over a
+trajectory, or learned task completion.
 
-For bounded evaluations that should preserve partial results, use
-`timeout --signal=INT --kill-after=30s DURATION scripts/with_mps.sh ...`.
-GNU `timeout` normally returns 124 after reaching its duration even when the
-child saves a report and exits 130. Default TERM does not request Python's
-`KeyboardInterrupt` reporting path. Increase the outer kill allowance if a
-longer launcher grace is configured. This is a bounded cleanup opportunity,
-not a guarantee that an unresponsive native operation will return.
+Training validates the gate against the current solver source, physical
+configuration, dependency versions, assets and GPU identity. Re-run it after
+those change, and generate separate gates for host and container environments.
+A gate must cover at least eight scenes and at least the requested training
+scene count. Changing `free_needle` to `physical_grasp` requires a new gate.
 
-Launch interruptible runs with a direct virtual-environment executable, such as
-`.venv/bin/python -m isaaclab_suturebot.evaluate`. The installed `uv run` does not
-forward a parent-only SIGINT to its Python child, so place environment setup
-outside this launcher. Historical experiment commands remain recorded as
-executed; they do not establish graceful interruption through `uv run`.
+The JSON separates startup from measured stepping. Use
+`environment_steps_per_second` for aggregate throughput and
+`vector_steps_per_second` for the rate of whole-batch control steps. Median
+and p95 step latency and the fraction of overlapping worker intervals are
+also reported. Timing excludes startup, warmup and reset; it includes physical
+stepping and observation transfer, without policy training or stereo rendering.
+Failed gates withhold throughput fields. Overlapping worker intervals do not
+prove simultaneous GPU-kernel residency.
 
-The earlier two-second grace was reproduced dropping a real Python handler's
-three-second artifact save. CPU subprocess tests now verify that save through
-both direct SIGINT and GNU timeout, preserve worker operation during the first
-interrupt, and forcibly clean a parent/worker pair that ignores graceful signals.
-Interrupted evaluation also saves its numerical evidence before potentially slow
-worker cleanup; see [terminal reporting](TERMINAL_EVIDENCE.md#interrupted-evaluations).
-The [CPU interrupt diagnostic](validation/mps_interrupt_cpu.json) is reproduced
-with `.venv/bin/python scripts/check_mps_interrupt.py --output outputs/mps_interrupt_cpu.json`.
-It substitutes a private stub for MPS control and runs no GPU work. It records
-the exact launcher/script hashes, interpreter and uv version, and each real
-process's observed artifact-save/exit behavior.
+## Compare scene counts and end-to-end cost
 
-The physics workers retain separate processes, model state, contact histories,
-and reset ownership. MPS allows their CUDA work to share the device efficiently.
-A native Isaac Lab training process also has its own CUDA context for rendering
-and policy computation.
-
-To reproduce the contact workload and reset checks:
+First complete the single-scene insertion and eight-scene gate above. Then
+measure the same loaded insertion with 8, 16 and 32 scenes, running each command
+only after the preceding report has `status: complete` and
+`physical_passed: true`:
 
 ```bash
-scripts/with_mps.sh .venv/bin/python scripts/benchmark_contact.py \
-  --envs 8 --frames 340 --reset-timing --output logs/contact_8_mps.json
+./docker/run.sh --mps -- python scripts/benchmark_insertion.py \
+  --pool --envs 8 --output .cache/performance/insertion_8.json
+./docker/run.sh --mps -- python scripts/benchmark_insertion.py \
+  --pool --envs 16 --output .cache/performance/insertion_16.json
+./docker/run.sh --mps -- python scripts/benchmark_insertion.py \
+  --pool --envs 32 --output .cache/performance/insertion_32.json
 ```
 
-The benchmark now atomically checkpoints its versioned JSON report immediately
-after physical stepping, before any reset call. It then checkpoints every
-validated selected reset, the all-scene reset, and final cleanup. The physical
-measurements and per-frame timings therefore survive an interrupted reset test.
-An atomic replacement prevents a partial write from corrupting the previous
-checkpoint; nonfinite failure metadata is represented as JSON `null`.
+Compare `performance.loaded_window.env_steps_per_s`: completed scene steps
+divided by wall time. For example, eight scenes each advancing ten steps per
+second produce 80 aggregate steps/s. Keep the default mesh, four substeps,
+360-frame procedure, observation payload and frames 102–269 measurement window
+identical. Inspect every scene's final diagnostics and controller status;
+stopped workers do not count as throughput. Window solver counters describe
+scene zero, while final diagnostics contain all scenes. Pool coupling evaluation
+counts are unavailable and reported as `null`.
 
-Inspect completion fields before interpreting a result:
+Run trials sequentially on an otherwise idle GPU and retain separate outputs.
+Repeat successful counts with warmed caches to measure variability. Compare
+the same commands without `--mps` to measure whether MPS helps this workload.
+Choose the count with the best completed aggregate throughput that fits memory.
+The current worker backend runs native MuJoCo on the CPU and each FEM solver on
+the GPU; MPS schedules those independent workers. A true batched MuJoCo-Warp
+backend is a different architecture and needs full coupled-physics validation
+before its rigid-only benchmark can be used to predict suturing throughput.
 
-- `physical_complete` says all requested frames ran. `physical_passed` also
-  requires finite state, entry and exit in every scene, and no physical failure.
-- `reset.requested` distinguishes an omitted reset test. `reset.completed` is
-  true only after all three selected resets, neighbor isolation, and the
-  all-scene reset have been validated. The selected trial count and timing list
-  show partial progress; unverified checks and timings remain `null`.
-- `status=complete` and `phase=finished` require successful physical validation
-  and completed cleanup. A caught interruption records `status=interrupted`
-  with its active phase. A hard termination can leave `status=running`; its
-  saved physics data remains usable, but later phases are not established.
-
-Exact reset comparisons cover observed needle pose, commanded target pose,
-needle velocity, tissue positions, and tissue velocities. Entry/exit counts and
-physical time must return to zero; reported failure reason and interaction
-status, when present, must match initialization. Neighbor checks compare those
-same observed arrays plus their diagnostics and event histories. These checks
-do not establish equality of every hidden nonlinear-solver buffer; the report
-records this observation scope explicitly.
-
-The CLI returns a nonzero status for failed physical validation and propagates
-interruptions. The old incomplete sixteen-scene artifact above cannot be
-recovered by this reporting change. The new completed comparison is a separate
-measurement and does not retroactively complete its reset tests.
-
-## Reset cost and remaining bottlenecks
-
-After contact, resetting one selected scene took 1.91–2.07 seconds under MPS;
-resetting all eight concurrently took 2.32 seconds. The selected scene's tissue
-and needle exactly matched its initial state, and other scenes' state and
-contact history were unchanged. Reset currently rebuilds the selected source
-scene to clear all nonlinear solver and contact history reliably. Frequent
-short-episode resets can dominate training time.
-
-A single-scene profile found 45,782 device-to-host array conversions over 1,360
-physical substeps. Those calls accounted for about 12 seconds of a 22-second
-profiled run, including waits for solver and rigid-state synchronization. Full
-observation copying itself was small (about 0.05 seconds). Compact observations
-are available through `include_tissue=False`, but retaining nonlinear solver
-state on the device and reducing synchronization is the larger future opportunity.
-The installed Warp stream context changes device-global state, so sharing these
-solvers across Python threads was not used as a concurrency shortcut.
-
-The source solver commit `79fb7e3c642d4aefc1ae11b68994c2bd99d12e0f` passed the
-required CUDA suite: 612 tests, including the new parallel isolation/reset tests,
-with five existing expected failures. Source lint and formatting checks passed.
-
-## Extraction reference and reward
-
-The extraction reference continues to `plan.finish_angle + needle_span`, using
-the source stitch planner's clearance for the needle tail. With the default
-geometry and 3 mm/s speed, the reference reaches that pose after approximately
-11.80 seconds. Allow 14 seconds for evaluation and settling:
+Generate a matching unloaded gate for any count selected for training:
 
 ```bash
-scripts/with_mps.sh .venv/bin/suturebot-evaluate \
-  --controller reference --stage extract --episode-seconds 14 \
-  --output outputs/reference_extract.json
+./docker/run.sh --mps scale --num-envs 8 --steps 120 \
+  --output outputs/docker/benchmark_8/scaling.json
+./docker/run.sh --mps scale --num-envs 16 --steps 120 \
+  --output outputs/docker/benchmark_16/scaling.json
 ```
 
-This command evaluates physical reachability; it is not a trained policy. The
-340-frame contact report above ends earlier and does not establish extraction.
+Compare successful reports with identical physical settings, and repeat trials
+to assess variability. More scenes can reduce aggregate throughput through
+CPU scheduling, synchronization or GPU contention. If selecting a different
+count, pass its report explicitly to training with `--gate` and set
+`--num-envs` accordingly. Retain an eight-scene gate for the native smoke check.
 
-After an accepted exit at the material goal, extraction shaping rewards reduced
-shaft engagement and actual needle pose progress toward the clear endpoint.
-Engaged length, pose error, and the previous target potential are anchored once
-at that transition. Repeated exit events cannot reset those baselines. This phase
-has no positive reward for standing still; its progress shaping uses the PPO
-discount of 0.995, so forward/backward cycles cannot accumulate discounted
-progress rewards. Approach, insertion, and exit shaping are unchanged. Success
-requires accepted entry/exit evidence, outside status, negligible engaged length,
-low actual velocity, and a strictly positive conservative clearance bound for the
-entire capsule chain against the whole deformed pad. The bound includes inactive
-tissue, needle radius, rigid pose error, and active tissue deformation. See
-[the extraction certificate](EXTRACTION_CLEARANCE.md) for its proof and limits.
+Use `./docker/run.sh --mps preview` to measure a short stereo-rendering workload;
+its report separates physical stepping and rendering time. For actual training
+cost, run your selected stage and policy configuration into a new output
+directory and inspect its log. Episode resets rebuild selected physical scenes
+to clear solver and contact history, so short episodes can have substantially
+different costs. No solver tolerance should be relaxed just to improve a
+benchmark number.
 
-## Reproduce the whole-shaft clearance check
+## Optional independent procedural collection
 
-The 840-step, eight-scene physical reference completed extraction in all scenes.
-At its final accepted state, the conservative capsule-to-deformed-pad clearance
-bound exceeded 0.867 mm, every track had zero engagement, fixed particles matched
-their initial state exactly, and the minimum tetrahedral volume ratio exceeded
-0.999985. This validates the final state of the geometric reference, not a learned
-policy or clearance at every earlier time. See the archived
-[clearance result](validation/reference_extraction_clearance.json).
-
-That historical report's `first_success_step=672` used the earlier status/track
-criterion and does **not** establish whole-shaft clearance at step 672. A later
-CPU check found a negative rest-pad capsule bound at that pose. The certificate
-above applies to the saved final state at step 840. The current online guard
-rejects step 672 and certifies the actual saved final state in all eight scenes;
-the archived intermediate tissue state is insufficient to recover its exact
-first certified success time retrospectively.
-
-A fresh run with the strict online guard completed **8/8 scenes**, first
-succeeding at step 700 (11.6667 s) with an online lower bound of 0.03211 mm in
-each scene. At the saved final step 840, every scene had zero engagement,
-unchanged fixed nodes, and a direct whole-capsule clearance bound of at least
-0.867072 mm. The minimum tetrahedral volume ratio was 0.999984974. The CPU checker
-verified the new archive's SHA256 and embedded metadata against its report.
-See the [new physical trace](validation/reference_extraction_certified.json),
-[clearance certificate](validation/reference_extraction_certified_clearance.json),
-and [stereo video](media/reference_extraction_certified.mp4). These establish
-reference reachability, not learned-policy extraction.
-
-The run simulated 14 seconds in 118.83 seconds including worker startup,
-rendering, and video encoding: approximately 56.55 aggregate environment steps
-per wall second. Its 421-frame video includes the initial state and plays at
-30 fps, so the encoded duration is 14.033 seconds. The saved state remains in
-`outputs/reference/extraction_certified.final_state.npz`; the
-[artifact manifest](validation/extraction_certified_artifacts.json) records its
-hash alongside the tracked reports, video, preview, and task implementation.
-
-Record a new video and preserve its actual final state with:
+The [independent rollout benchmark](../scripts/benchmark_independent_rollouts.py)
+lets each worker run its own unchanged procedural controller and observations.
+Workers synchronize only before frame 102 and after frame 269, so an adaptive
+physics step in one scene does not hold every other scene at that same frame.
 
 ```bash
-scripts/with_mps.sh .venv/bin/python scripts/record_reference.py \
-  --stage extract --frames 840 --num-envs 8 --save-final-state \
-  --output outputs/reference/new_extraction.mp4
+./docker/run.sh --mps -- python scripts/benchmark_independent_rollouts.py \
+  --envs 8 --output .cache/performance/independent_8.json
 ```
 
-The flag adds `new_extraction.final_state.npz`; the default recording outputs and
-camera settings are unchanged. The archive stores accepted needle/tissue state,
-reference geometry, fixed-particle indices, and physical-run metadata. The JSON
-report records its SHA256. No pickled Python objects are required.
+This runs the same 360-frame procedure, four substeps and full observations as
+`benchmark_insertion.py`. It includes each worker's controller, action, physics
+and observation work. Every scene must finish six physical seconds, enter and
+exit the tissue, complete the held-grasp arc, and pass final tissue/rigid-state
+integrity checks. Failed or incomplete runs withhold throughput. Source and
+physical-asset fingerprints identify the measured workload.
 
-Check that archive without starting CUDA or the simulator:
+For `N` workers, `performance.loaded.env_steps_per_s` is
+`N * 168 / (max(finish_i) - min(start_i))`, using the worker start/finish times
+at the two measurement boundaries. The report also gives
+`N * 168 / max(finish_i - start_i)` and the release skew; neither includes
+barrier waiting. Per-worker p50/p95 durations, startup and complete-run timing
+are separate. Compare successful runs with the same MPS setting, source,
+physics parameters and observation payload; contact refinements can cause
+substantial run-to-run variation.
+
+These are aggregate collection steps per second, not per-scene drawing FPS.
+This optional script does not change `ParallelSutureScenes`, its synchronous
+vector-policy interface, training or the required scaling gate.
+
+## MPS operation and interruption
+
+The Docker `--mps` option invokes `scripts/with_mps.py`. The same wrapper can
+launch local executables directly:
 
 ```bash
-OPENBLAS_NUM_THREADS=1 uv run --locked python scripts/check_reference_clearance.py \
-  --state outputs/reference/new_extraction.final_state.npz \
-  --report outputs/reference/new_extraction.json \
-  --output outputs/reference/new_extraction.clearance.json
+scripts/with_mps.py .venv/bin/suturebot-train \
+  --mode teacher --stage approach --num-envs 8 --iterations 128 \
+  --gate outputs/scaling.json --output logs/new_approach_teacher_mps
 ```
 
-The checker reconstructs the entire pad using the final active tissue positions
-and the unchanged inactive regions. It verifies a closed, consistently oriented
-surface and tests the full authored needle capsule chain. Exact point-to-triangle
-distances at polyline samples give a conservative continuous clearance bound
-after subtracting the capsule radius, half the maximum sample gap, a raw
-quaternion normalization allowance, and a 1 nm numerical margin. A winding-number test distinguishes an outside needle from one
-fully embedded inside tissue. Positive tetrahedral volumes, finite state, exact
-fixed positions, physical completion evidence, and shaft release are also required.
-Exit status is zero only when every scene passes; failed checks return one and
-malformed/mismatched archives return two.
+The launcher needs Linux, an MPS-compatible NVIDIA device,
+Python 3 and `nvidia-cuda-mps-control`. It uses only the Python standard library
+and respects `CUDA_VISIBLE_DEVICES`, starts a private daemon and stops only that
+daemon.
+It does not change GPU compute mode. Local-run logs remain in the printed
+temporary directory; Docker removes its container-local temporary files on exit.
+BLAS/OpenMP thread counts default to one; use
+`SUTUREBOT_CPU_THREADS` only after measuring its effect.
 
-To recheck the first recorded extraction, use `extraction.final_state.npz` and
-`extraction.json` with a new output such as `extraction.clearance.rechecked.json`.
-That archive predates the official save option: its final poses must match the
-report's final trace exactly, and the certificate explicitly records that no
-original full-state file hash was available. New recordings use the stronger
-metadata and SHA256 checks.
+For graceful interruption, run `.venv/bin/suturebot-*` or `.venv/bin/python`
+directly after `uv sync`; inside Docker use the image's `suturebot-*` or
+`python`. Do not put `uv run` between the wrapper and Python: the installed uv
+does not forward the wrapper's parent-only SIGINT to its Python child.
+
+Ctrl-C first interrupts the application parent, allowing it to save artifacts
+while its workers remain available. `SUTUREBOT_INTERRUPT_GRACE_SECONDS`
+sets a 1–120 second grace, default 10. Remaining owned processes then receive
+TERM and, after another five seconds if needed, KILL. The private MPS daemon
+is stopped afterward. Normal exit codes are preserved; an interrupted wrapper
+returns 130. A native operation that does not return can exhaust this grace.
+
+For a bounded local evaluation, put GNU `timeout --signal=INT --kill-after=30s`
+and a duration before the MPS command. Its exit code is normally 124 when the
+deadline is reached, even if the child saves a partial report. Default TERM
+does not request Python's interruption-reporting path. Partial evaluation
+reports identify completed first-episode outcomes and leave unfinished worlds
+unknown; a timeout is not evidence that every world failed.
+
+## Optional legacy contact benchmark
+
+`scripts/benchmark_contact.py` exercises the explicit six-action `free_needle`
+backend with a geometric insertion trajectory. It does not benchmark the
+default physical gripper or its contacting thread and cannot produce a
+physical-grasp training gate:
+
+```bash
+./docker/run.sh --mps -- python scripts/benchmark_contact.py \
+  --envs 8 --frames 340 --reset-timing \
+  --output outputs/docker/legacy_contact_new.json
+```
+
+This script records stepping separately from optional reset timing and
+atomically saves the physical report before attempting resets. Read
+`physical_complete`, `physical_passed`, `reset.requested`, `reset.completed`,
+`status` and `phase` before interpreting a result. Interrupted reset checks do
+not erase completed stepping measurements, but do not establish reset success.
+The reference ends at needle-tip exit; it is not a whole-needle extraction
+test. The [feedback-reference guide](FEEDBACK_REFERENCE.md) describes the
+separate legacy controller workflow.

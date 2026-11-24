@@ -7,10 +7,123 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
+from isaaclab_suturebot.control import (
+    DEFAULT_CONTROL_MODE,
+    action_dimension,
+    control_contract,
+    teacher_dimension,
+    validate_control_mode,
+)
+
 STAGES = ("approach", "insert", "exit", "extract")
 CONTROLLERS = ("teacher", "student", "student_evaluation")
 PHYSICS_IDENTITY_FIELDS = ("physical_configuration", "assets", "dependencies")
 STUDENT_INPUTS = ("stereo", "stereo-command")
+RENDER_APPEARANCES = ("surgical", "minimal")
+LEGACY_RENDER_APPEARANCE = {"mode": "minimal", "version": 1}
+
+
+def checkpoint_control_contract(metadata):
+    """Missing identity means the original six-action free-needle task only."""
+    if not isinstance(metadata, dict):
+        raise ValueError("Checkpoint control metadata must be a dictionary")
+    environment = metadata.get("environment_configuration", {})
+    runtime = metadata.get("runtime_identity", {})
+    if not isinstance(environment, dict) or not isinstance(runtime, dict):
+        raise ValueError(
+            "Checkpoint control configuration requires dictionary runtime provenance and environment metadata"
+        )
+    physical = runtime.get("physical_configuration", {})
+    if not isinstance(physical, dict):
+        raise ValueError("Checkpoint physical configuration must be a dictionary")
+    declared = [mapping["control_mode"] for mapping in (metadata, environment, physical) if "control_mode" in mapping]
+    mode = validate_control_mode(declared[0] if declared else "free_needle")
+    if any(value != mode for value in declared):
+        raise ValueError("Checkpoint control mode conflicts with environment or physical configuration")
+    expected = control_contract(mode)
+    recorded = metadata.get("control_contract")
+    if recorded is not None and recorded != expected:
+        raise ValueError("Checkpoint action/observation control contract is incompatible")
+    if mode == "physical_grasp" and recorded is None:
+        raise ValueError("Physical grasp checkpoint requires an explicit action/observation control contract")
+    for key, size in (
+        ("action_space", action_dimension(mode)),
+        ("observation_space", teacher_dimension(mode)),
+        ("state_space", teacher_dimension(mode)),
+    ):
+        if key in environment and environment[key] != size:
+            raise ValueError(f"Checkpoint {key} conflicts with its control mode")
+    return expected
+
+
+def configure_control(cfg, metadata=None, *, control_mode=None):
+    """Select fresh grasp control or restore the checkpoint's exact legacy/new task."""
+    recorded = checkpoint_control_contract(metadata)["control_mode"] if metadata is not None else None
+    mode = validate_control_mode(control_mode if control_mode is not None else recorded or DEFAULT_CONTROL_MODE)
+    if recorded is not None and mode != recorded:
+        raise ValueError("Requested control mode differs from checkpoint; cross-mode policy transfer is unsupported")
+    if mode == "physical_grasp" and metadata is not None:
+        import math
+
+        threshold = metadata.get("environment_configuration", {}).get("grasp_contact_force_threshold_n", 1e-5)
+        if (
+            isinstance(threshold, bool)
+            or not isinstance(threshold, (int, float))
+            or not math.isfinite(threshold)
+            or threshold <= 0
+        ):
+            raise ValueError("Checkpoint grasp contact force threshold must be finite and positive")
+        cfg.grasp_contact_force_threshold_n = float(threshold)
+    cfg.control_mode = mode
+    cfg.action_space = action_dimension(mode)
+    cfg.observation_space = cfg.state_space = teacher_dimension(mode)
+    return control_contract(mode)
+
+
+def _validate_render_appearance(appearance):
+    if not isinstance(appearance, dict) or appearance.get("mode") not in RENDER_APPEARANCES:
+        raise ValueError("Render appearance must declare a surgical or minimal mode")
+    if (
+        type(appearance.get("version")) is not int
+        or appearance["version"] not in (1, 2)
+        or (appearance["version"] == 2 and appearance["mode"] != "surgical")
+    ):
+        raise ValueError("Unsupported render appearance version")
+    return deepcopy(appearance)
+
+
+def render_appearance_contract(metadata):
+    """Old students saw only the regional tissue and needle, regardless of new defaults."""
+    camera = metadata.get("camera", {})
+    environment = metadata.get("environment_configuration", {})
+    if not isinstance(camera, dict) or not isinstance(environment, dict):
+        raise ValueError("Checkpoint render appearance requires dictionary camera and environment metadata")
+    appearance = _validate_render_appearance(camera.get("render_appearance", LEGACY_RENDER_APPEARANCE))
+    mode = checkpoint_control_contract(metadata)["control_mode"]
+    if appearance["mode"] == "surgical" and appearance["version"] != (2 if mode == "physical_grasp" else 1):
+        raise ValueError("Surgical render appearance version conflicts with checkpoint control mode")
+    if environment.get("render_appearance", appearance["mode"]) != appearance["mode"]:
+        raise ValueError("Checkpoint render appearance conflicts with its environment configuration")
+    return appearance
+
+
+def configure_render_appearance(cfg, metadata=None, *, appearance=None):
+    """Restore student appearance; fresh students and nonvisual teachers use the new default."""
+    if appearance is not None and appearance not in RENDER_APPEARANCES:
+        raise ValueError("Render appearance must be surgical or minimal")
+    recorded = render_appearance_contract(metadata) if metadata and metadata.get("mode") == "student" else None
+    if recorded is not None and appearance is not None and appearance != recorded["mode"]:
+        raise ValueError("Requested render appearance differs from the student checkpoint")
+    cfg.render_appearance = (
+        appearance
+        if appearance is not None
+        else recorded["mode"]
+        if recorded
+        else getattr(cfg, "render_appearance", "surgical")
+    )
+    if cfg.render_appearance not in RENDER_APPEARANCES:
+        raise ValueError("Render appearance must be surgical or minimal")
+    return cfg.render_appearance
 
 
 def teacher_action_history_contract(metadata=None):
@@ -60,6 +173,7 @@ def configure_camera(cfg, metadata=None, *, image_size=None, distance_scale=None
     """
     import math
 
+    configure_render_appearance(cfg, metadata)
     if metadata is not None and metadata.get("mode") == "student":
         camera = metadata.get("camera", {})
         environment = metadata.get("environment_configuration", {})
@@ -80,12 +194,15 @@ def configure_camera(cfg, metadata=None, *, image_size=None, distance_scale=None
         raise ValueError("Stereo history must have one or two frames")
 
 
-def stereo_observation_metadata(camera, history):
+def stereo_observation_metadata(camera, history, *, appearance=None):
     """Bind numerical cameras to the exact image stack consumed by the policy."""
     if type(history) is not int or history < 1:
         raise ValueError("Stereo history must be a positive integer")
     return {
         **camera,
+        "render_appearance": _validate_render_appearance(
+            LEGACY_RENDER_APPEARANCE if appearance is None else appearance
+        ),
         "stereo_history": history,
         "observation_channel_order": [
             f"t{frame - history + 1}:{eye}:{channel}"
@@ -111,7 +228,11 @@ def validate_student_camera(metadata, actual):
     if not isinstance(environment, dict):
         raise ValueError("Student checkpoint lacks valid environment configuration")
     history = recorded.get("stereo_history", environment.get("stereo_history", 1))
+    appearance = _validate_render_appearance(actual.get("render_appearance"))
+    if render_appearance_contract(metadata) != appearance:
+        raise ValueError("Student checkpoint render appearance differs from the actual renderer")
     defaults = stereo_observation_metadata({}, history)
+    defaults.pop("render_appearance")
     for key, default in {"camera_order": ["left", "right"], **defaults}.items():
         if recorded.get(key, default) != actual.get(key):
             raise ValueError(f"Student checkpoint camera observation contract differs: {key}")
@@ -241,6 +362,8 @@ def validate_checkpoint(
     camera_source=None,
     student_inputs=None,
     teacher_action_history=None,
+    render_appearance=None,
+    control_mode=None,
 ):
     """Bind learned policies to their task, physical workload, and camera source.
 
@@ -259,7 +382,16 @@ def validate_checkpoint(
         raise ValueError("Checkpoint validation requires a recognized camera source")
     if student_inputs is not None and student_inputs not in STUDENT_INPUTS:
         raise ValueError("Checkpoint validation requires recognized student inputs")
+    if render_appearance is not None and render_appearance not in RENDER_APPEARANCES:
+        raise ValueError("Checkpoint validation requires a recognized render appearance")
     metadata = checkpoint_metadata(path)
+    recorded_control = checkpoint_control_contract(metadata)
+    if control_mode is not None and validate_control_mode(control_mode) != recorded_control["control_mode"]:
+        raise ValueError("Requested control mode differs from checkpoint; cross-mode policy transfer is unsupported")
+    if metadata["mode"] == "student":
+        recorded_appearance = render_appearance_contract(metadata)
+        if render_appearance is not None and render_appearance != recorded_appearance["mode"]:
+            raise ValueError("Requested render appearance differs from the student checkpoint")
     recorded_action_history = teacher_action_history_contract(metadata)
     if teacher_action_history is not None:
         if type(teacher_action_history) is not bool:

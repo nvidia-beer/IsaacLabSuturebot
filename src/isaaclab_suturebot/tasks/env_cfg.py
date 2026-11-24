@@ -14,9 +14,11 @@ class SutureEnvCfg(DirectRLEnvCfg):
     seed = 42
     decimation = 1
     episode_length_s = 5.0
-    action_space = 6
-    observation_space = 43
-    state_space = 43
+    action_space = 7
+    observation_space = 72
+    state_space = 72
+    control_mode: str = "physical_grasp"
+    grasp_contact_force_threshold_n: float = 1e-5
     stage: str = "approach"
     teacher_action_history: bool = True
     stereo: bool = False
@@ -25,6 +27,7 @@ class SutureEnvCfg(DirectRLEnvCfg):
     image_height: int = 144
     camera_source: str = "auto"
     camera_distance_scale: float = 0.65
+    render_appearance: str = "surgical"
     recording_frame: int = 4
     worker_substeps: int = 4
     reset_position_noise_m: float = 0.0007
@@ -43,4 +46,19 @@ class SutureEnvCfg(DirectRLEnvCfg):
 
 @configclass
 class SutureStereoEnvCfg(SutureEnvCfg):
+    stereo = True
+
+
+@configclass
+class FreeNeedleEnvCfg(SutureEnvCfg):
+    """Explicit legacy six-action task; old checkpoints never imply a grasp."""
+
+    control_mode = "free_needle"
+    action_space = 6
+    observation_space = 43
+    state_space = 43
+
+
+@configclass
+class FreeNeedleStereoEnvCfg(FreeNeedleEnvCfg):
     stereo = True

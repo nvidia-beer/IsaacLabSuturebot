@@ -31,7 +31,9 @@ def probe():
         {"tissue_positions": vertices.copy(), "needle_pose": np.array([0, 0, 0.007, 0, 0, 0, 1], np.float32)}
         for _ in range(2)
     ]
-    renderer = StereoRenderer(geometry, 2, width=64, height=48, device="cpu")
+    # This probe archives the earlier selected student's minimal image path.
+    # New presentation assets have their own appearance contract and tests.
+    renderer = StereoRenderer(geometry, 2, width=64, height=48, device="cpu", appearance="minimal")
     baseline = renderer.render(observations)
     initial_cameras = renderer.camera.poses.copy()
     poisoned = copy.deepcopy(observations)
@@ -89,6 +91,7 @@ def probe():
         "device": "cpu",
         "image_shape": list(baseline.shape),
         "camera": renderer.camera.metadata(),
+        "render_appearance": renderer.appearance_metadata(),
         "checks": checks,
         "passed": all(checks.values()),
         "scope": "Synthetic two-world ray-rendering probe; no physical workers, learned-policy inference, or task success evaluation",

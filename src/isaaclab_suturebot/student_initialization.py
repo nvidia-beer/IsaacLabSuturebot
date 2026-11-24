@@ -6,8 +6,10 @@ import hashlib
 from pathlib import Path
 
 from isaaclab_suturebot.checkpoints import (
+    checkpoint_control_contract,
     checkpoint_metadata,
     configure_camera,
+    configure_control,
     configure_teacher_observations,
     validate_checkpoint,
 )
@@ -37,6 +39,7 @@ def validate_student_initial_checkpoint(
         runtime_identity=runtime_identity,
         camera_source=camera_source,
         student_inputs=student_inputs,
+        control_mode=checkpoint_control_contract(teacher_metadata)["control_mode"],
     )
 
 
@@ -44,6 +47,9 @@ def configure_student_initialization(cfg, teacher_metadata, student_metadata, *,
     """Take optics from the prior student and teacher-state masking from the teacher."""
     if teacher_metadata.get("mode") != "teacher" or student_metadata.get("mode") != "student":
         raise ValueError("Student initialization needs separate teacher and student checkpoints")
+    if checkpoint_control_contract(teacher_metadata) != checkpoint_control_contract(student_metadata):
+        raise ValueError("Teacher and initial student control contracts differ")
+    configure_control(cfg, teacher_metadata)
     configure_camera(cfg, student_metadata, image_size=image_size, distance_scale=distance_scale)
     configure_teacher_observations(cfg, teacher_metadata)
 

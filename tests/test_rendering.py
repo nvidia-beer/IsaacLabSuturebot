@@ -81,7 +81,9 @@ def test_fitted_camera_preserves_native_pair_and_cv_axis_conversion():
 @pytest.mark.integration
 def test_live_stereo_world_isolation(tmp_path):
     geometry, observations = _scene()
-    renderer = StereoRenderer(geometry, 2, width=64, height=48, device=os.getenv("SUTUREBOT_TEST_DEVICE", "cpu"))
+    renderer = StereoRenderer(
+        geometry, 2, width=64, height=48, device=os.getenv("SUTUREBOT_TEST_DEVICE", "cpu"), appearance="minimal"
+    )
     original = renderer.render(observations)
     assert original.shape == (2, 2, 48, 64, 3)
     assert original.dtype == np.uint8

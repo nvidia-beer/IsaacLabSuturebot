@@ -25,8 +25,8 @@ class InspectionControls:
         return False
 
 
-def fit_inspection_camera(points, *, width=1280, height=720, focal_length=12.0):
-    """Frame a bounding sphere outside Newton's 5 cm orbit/1 cm clipping limits."""
+def fit_inspection_camera(points, *, width=1280, height=720, focal_length=12.0, view_direction=(0.65, -0.4, 1.0)):
+    """Frame the bounds, with ``view_direction`` pointing from target to eye."""
     points = np.asarray(points, dtype=float)
     if points.ndim != 2 or points.shape[1] != 3 or len(points) == 0 or not np.isfinite(points).all():
         raise ValueError("Camera framing needs nonempty finite [N,3] points")
@@ -38,8 +38,10 @@ def fit_inspection_camera(points, *, width=1280, height=720, focal_length=12.0):
     vertical = math.atan(15.2908 / (2 * focal_length))
     horizontal = math.atan(math.tan(vertical) * width / height)
     distance = max(0.075, 1.15 * radius / math.sin(min(vertical, horizontal)), radius + 0.02)
-    direction = np.array([0.65, -0.4, 1.0])
-    direction /= np.linalg.norm(direction)
+    direction = np.asarray(view_direction, dtype=float)
+    if direction.shape != (3,) or not np.isfinite(direction).all() or np.linalg.norm(direction) == 0:
+        raise ValueError("Camera view direction must contain three finite values and be nonzero")
+    direction = direction / np.linalg.norm(direction)
     return tuple(target + distance * direction), tuple(target)
 
 

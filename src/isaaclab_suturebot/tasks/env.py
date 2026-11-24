@@ -10,10 +10,11 @@ from isaaclab.physics import PhysicsEvent
 from isaaclab_newton.physics import NewtonBuilderCfg, NewtonManager
 from newton_solver_suturebot.parallel import ParallelSutureScenes, SutureSceneConfig
 
+from isaaclab_suturebot.control import action_dimension, proprioception_dimension, teacher_dimension
 from isaaclab_suturebot.curriculum import TaskProgress
 from isaaclab_suturebot.observations import teacher_states
-from isaaclab_suturebot.physics import NewtonSutureManager
-from isaaclab_suturebot.rendering import StereoCamera, StereoRenderer, populate_render_worlds
+from isaaclab_suturebot.physics import NewtonSutureManager, populate_worker_worlds
+from isaaclab_suturebot.rendering import StereoCamera, StereoRenderer
 from isaaclab_suturebot.scaling import validate_gate
 from isaaclab_suturebot.stereo_history import StereoHistory
 from isaaclab_suturebot.terminal_evidence import terminal_snapshot
@@ -60,6 +61,8 @@ class SutureEnv(DirectRLEnv):
     cfg: SutureEnvCfg
 
     def __init__(self, cfg: SutureEnvCfg, render_mode: str | None = None, **kwargs):
+        cfg.action_space = action_dimension(cfg.control_mode)
+        cfg.observation_space = cfg.state_space = teacher_dimension(cfg.control_mode)
         self.pool = None
         self.renderer = None
         self._task_result = None
@@ -68,17 +71,29 @@ class SutureEnv(DirectRLEnv):
         self._stereo_history = StereoHistory(cfg.scene.num_envs, cfg.stereo_history)
         if type(cfg.teacher_action_history) is not bool:
             raise ValueError("teacher_action_history must be boolean")
+        if cfg.render_appearance not in ("surgical", "minimal"):
+            raise ValueError("render_appearance must be 'surgical' or 'minimal'")
         try:
             super().__init__(cfg, render_mode, **kwargs)
             self.suture_solver = NewtonManager._solver
-            self.progress = TaskProgress(self.num_envs, stage=cfg.stage, geometry=self.geometry)
+            self.progress = TaskProgress(
+                self.num_envs,
+                stage=cfg.stage,
+                geometry=self.geometry,
+                control_mode=cfg.control_mode,
+                grasp_contact_force_threshold_n=cfg.grasp_contact_force_threshold_n,
+            )
             # The camera/teacher groups coexist for asymmetric PPO/distillation.
             self.single_observation_space = gym.spaces.Dict(
                 {
-                    "policy": gym.spaces.Box(-np.inf, np.inf, (43,), np.float32),
-                    "critic": gym.spaces.Box(-np.inf, np.inf, (43,), np.float32),
-                    "teacher_state": gym.spaces.Box(-np.inf, np.inf, (43,), np.float32),
-                    "proprioception": gym.spaces.Box(-np.inf, np.inf, (17,), np.float32),
+                    "policy": gym.spaces.Box(-np.inf, np.inf, (teacher_dimension(cfg.control_mode),), np.float32),
+                    "critic": gym.spaces.Box(-np.inf, np.inf, (teacher_dimension(cfg.control_mode),), np.float32),
+                    "teacher_state": gym.spaces.Box(
+                        -np.inf, np.inf, (teacher_dimension(cfg.control_mode),), np.float32
+                    ),
+                    "proprioception": gym.spaces.Box(
+                        -np.inf, np.inf, (proprioception_dimension(cfg.control_mode),), np.float32
+                    ),
                 }
             )
             if cfg.stereo:
@@ -100,6 +115,7 @@ class SutureEnv(DirectRLEnv):
             raise ValueError("Worker backend requires decimation=1 and physics.num_substeps=1; use worker_substeps.")
         config = SutureSceneConfig(
             device=self.device,
+            control_mode=self.cfg.control_mode,
             frame_dt=self.physics_dt,
             substeps=self.cfg.worker_substeps,
             reset_position_noise_m=self.cfg.reset_position_noise_m,
@@ -117,7 +133,7 @@ class SutureEnv(DirectRLEnv):
         builder = self.sim.get_or_create_backend(NewtonBuilderCfg(physics_cfg=self.cfg.sim.physics))
         if builder.body_count or builder.particle_count:
             raise RuntimeError("SutureEnv requires an empty stage before adding worker scene mirrors.")
-        populate_render_worlds(builder, self.geometry, self.num_envs)
+        populate_worker_worlds(builder, self.geometry, self.num_envs, control_mode=self.cfg.control_mode)
         # Isaac Lab's pinned Newton 1.6 backend snapshots legacy deformable
         # ranges from the builder. Newton 1.8 removed those fields. This scene
         # constructs its particle mirrors directly, so supply their exact
@@ -177,7 +193,9 @@ class SutureEnv(DirectRLEnv):
         actions = self.actions.detach().cpu().numpy()
         state = torch.as_tensor(
             teacher_states(
-                self.progress.features(self.snapshots, actions), action_history=self.cfg.teacher_action_history
+                self.progress.features(self.snapshots, actions),
+                action_history=self.cfg.teacher_action_history,
+                control_mode=getattr(self.cfg, "control_mode", "free_needle"),
             ),
             device=self.device,
         )
@@ -216,6 +234,7 @@ class SutureEnv(DirectRLEnv):
                 width=self.cfg.image_width,
                 height=self.cfg.image_height,
                 auto_distance_scale=self.cfg.camera_distance_scale,
+                appearance=self.cfg.render_appearance,
                 device=self.device,
             )
         if self._stereo_cache is None:

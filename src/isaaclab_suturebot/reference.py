@@ -32,6 +32,10 @@ def action_to(old, target, config, *, strict=False):
 
 class ReferenceController:
     def __init__(self, geometry, config, stage="exit"):
+        from isaaclab_suturebot.control import require_free_needle
+
+        require_free_needle(geometry, operation="Needle reference controller")
+        require_free_needle(getattr(config, "control_mode", "free_needle"), operation="Needle reference controller")
         self.geometry, self.config, self.stage = geometry, config, stage
 
     def __call__(self, snapshots):

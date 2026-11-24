@@ -47,7 +47,7 @@ def terminal_snapshot(observation, metrics, index):
     tissue mesh is copied and the online task clearance is not recomputed.
     """
     diagnostics = observation["diagnostics"]
-    return {
+    result = {
         "terminal_evidence": terminal_evidence(observation, metrics, index),
         "terminal_state": {
             "needle_pose_xyzw": _finite_vector(observation.get("needle_pose"), 7),
@@ -57,6 +57,26 @@ def terminal_snapshot(observation, metrics, index):
             "failure_reason": diagnostics.get("failure_reason"),
         },
     }
+    if "gripper_pose" in observation:
+        state = result["terminal_state"]
+        state["control_mode"] = "physical_grasp"
+        state["command_target_body"] = "gripper"
+        for key, size in (
+            ("gripper_pose", 7),
+            ("gripper_target_pose", 7),
+            ("gripper_velocity", 6),
+            ("jaw_position_rad", 2),
+            ("jaw_velocity_rad_s", 2),
+            ("jaw_target_rad", 2),
+            ("jaw_contact_normal_force_n", 2),
+            ("jaw_contact_count", 2),
+            ("needle_relative_pose", 7),
+        ):
+            state[key] = _finite_vector(observation.get(key), size)
+        for key in ("jaw_body_poses", "jaw_body_velocities", "rigid_body_poses", "rigid_body_velocities"):
+            value = np.asarray(observation.get(key, []), dtype=float)
+            state[key] = value.tolist() if value.ndim == 2 and value.size and np.isfinite(value).all() else None
+    return result
 
 
 def extraction_success_requirements(tolerance):

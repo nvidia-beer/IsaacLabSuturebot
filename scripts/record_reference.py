@@ -105,7 +105,7 @@ def save_final_state(path, geometry, snapshots, *, solver_fingerprint, physical_
     return {"path": str(path), "schema_version": 1, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--num-envs", type=int, default=8)
     parser.add_argument(
@@ -122,6 +122,12 @@ def main():
     parser.add_argument("--columns", type=int, default=2, help="Scene pairs per grid row.")
     parser.add_argument("--stage", choices=("approach", "insert", "exit", "extract"), default="extract")
     parser.add_argument("--device", default="cuda:0")
+    parser.add_argument(
+        "--render-appearance",
+        choices=("surgical", "minimal"),
+        default="surgical",
+        help="Surgical adds presentation tools and one-way live thread; minimal preserves the earlier image style.",
+    )
     parser.add_argument("--gate", type=Path, default=Path("outputs/scaling.json"))
     parser.add_argument("--output", type=Path, default=Path("outputs/reference/reference.mp4"))
     parser.add_argument(
@@ -132,7 +138,7 @@ def main():
     parser.add_argument(
         "--recording-cameras", action="store_true", help="Use fitted native dVRK optical poses, not source pixels."
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if min(args.num_envs, args.frames, args.stride, args.width, args.height, args.columns) < 1:
         parser.error("Scene count, steps, stride, image size and columns must be positive.")
     if not np.isfinite(args.fps) or args.fps <= 0:
@@ -174,7 +180,13 @@ def main():
                 world_from_recording=np.linalg.inv(np.asarray(recording.manifest["phantom"]["T_world_from_native"])),
             )
         renderer = StereoRenderer(
-            geometry, args.num_envs, camera=camera, width=args.width, height=args.height, device=args.device
+            geometry,
+            args.num_envs,
+            camera=camera,
+            width=args.width,
+            height=args.height,
+            device=args.device,
+            appearance=args.render_appearance,
         )
         controller = ReferenceController(geometry, config, args.stage)
         progress = TaskProgress(args.num_envs, stage=args.stage, geometry=geometry)
@@ -229,6 +241,9 @@ def main():
                     for step in range(1, args.frames + 1):
                         actions = controller(snapshots)
                         snapshots = pool.step(actions)
+                        # Presentation dynamics receive every accepted state;
+                        # video sampling must not skip needle/tissue motion.
+                        renderer.advance_visuals(snapshots)
                         _, _, metrics = progress.update(snapshots, actions)
                         for index in range(args.num_envs):
                             if metrics["success"][index] and first_success_step[index] is None:
@@ -273,7 +288,7 @@ def main():
         report = {
             "controller": "geometric_reference",
             "learned_policy": False,
-            "scope": "held needle insertion/extraction; no robot articulation, grasp or thread",
+            "scope": "held needle insertion/extraction physics; no robot articulation, grasp dynamics or coupled suture thread",
             "stage": args.stage,
             "num_envs": args.num_envs,
             "physical_steps": args.frames,
@@ -283,6 +298,9 @@ def main():
             "encoded_fps": args.fps / args.stride,
             "playback_speed_relative_to_physics": args.fps * config.frame_dt,
             "camera": renderer.camera.metadata(),
+            "render_appearance": renderer.appearance_metadata(),
+            "render_scene": renderer.scene_metadata(),
+            "renderer_diagnostics": renderer.diagnostics(),
             "source_video_pixels_used": False,
             "gate": str(args.gate.resolve()),
             "solver_fingerprint": gate["solver_fingerprint"],

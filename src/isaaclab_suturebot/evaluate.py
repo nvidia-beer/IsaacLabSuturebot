@@ -21,8 +21,8 @@ def terminal_outcome_fields(extras, index):
 
 def freeze_completed_actions(actions, results):
     """Leave first episodes active and preserve any policy-owned output buffer."""
-    if actions.ndim != 2 or actions.shape != (len(results), 6):
-        raise ValueError("Evaluation actions must have shape [world,6]")
+    if actions.ndim != 2 or actions.shape[0] != len(results) or actions.shape[1] not in (6, 7):
+        raise ValueError("Evaluation actions must have shape [world,6 or 7]")
     frozen = actions.clone()
     finished = [index for index, result in enumerate(results) if result is not None]
     frozen[finished] = 0
@@ -77,6 +77,7 @@ def evaluation_report(
         "created_utc": datetime.now(UTC).isoformat(),
         "controller": args.controller,
         "stage": args.stage,
+        "control_mode": environment_config.get("control_mode", "free_needle"),
         "checkpoint": str(args.checkpoint.resolve()) if args.checkpoint else None,
         "checkpoint_metadata": checkpoint_info,
         "seed": args.seed,
@@ -164,6 +165,11 @@ def write_evaluation_artifacts(args, report, *, trace=None, trace_metadata=None,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--controller", choices=("teacher", "student", "reference", "zero"), default="teacher")
+    parser.add_argument(
+        "--control-mode",
+        choices=("free_needle", "physical_grasp"),
+        help="Fresh runs default to physical_grasp; checkpoints restore their recorded control task",
+    )
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--stage", choices=("approach", "insert", "exit", "extract"), default="approach")
     parser.add_argument("--num-envs", type=int, default=8)
@@ -184,6 +190,11 @@ def main():
     )
     parser.add_argument("--episode-seconds", type=float, help="Default: 14 for extraction, 12 for other stages")
     parser.add_argument("--camera-source", choices=("auto", "recording"), default="auto")
+    parser.add_argument(
+        "--render-appearance",
+        choices=("surgical", "minimal"),
+        help="Fresh runs default to surgical; student checkpoints restore their recorded appearance",
+    )
     parser.add_argument("--image-size", nargs=2, type=int, metavar=("WIDTH", "HEIGHT"))
     parser.add_argument("--camera-distance-scale", type=float)
     parser.add_argument(
@@ -240,6 +251,8 @@ def main():
             runtime_identity=gate["runtime_identity"],
             camera_source=args.camera_source,
             student_inputs=args.student_inputs if args.controller == "student" else None,
+            render_appearance=args.render_appearance,
+            control_mode=args.control_mode,
         )
 
     import numpy as np
@@ -255,10 +268,22 @@ def main():
     from isaaclab_suturebot.tasks.env_cfg import SutureEnvCfg, SutureStereoEnvCfg
 
     cfg = SutureStereoEnvCfg() if args.controller == "student" else SutureEnvCfg()
-    from isaaclab_suturebot.checkpoints import configure_camera, configure_teacher_observations
+    from isaaclab_suturebot.checkpoints import (
+        configure_camera,
+        configure_control,
+        configure_render_appearance,
+        configure_teacher_observations,
+    )
+
+    configure_control(cfg, checkpoint_info, control_mode=args.control_mode)
 
     configure_camera(cfg, checkpoint_info, image_size=args.image_size, distance_scale=args.camera_distance_scale)
     configure_teacher_observations(cfg, checkpoint_info)
+    configure_render_appearance(cfg, checkpoint_info, appearance=args.render_appearance)
+    if args.controller == "reference":
+        from isaaclab_suturebot.control import require_free_needle
+
+        require_free_needle(cfg.control_mode, operation="Reference evaluation")
     cfg.scene.num_envs, cfg.sim.device, cfg.seed = args.num_envs, args.device, args.seed
     cfg.stage, cfg.camera_source = args.stage, args.camera_source
     cfg.scaling_report = str(args.gate.resolve())
@@ -277,7 +302,7 @@ def main():
         from isaaclab_suturebot.evaluation_trace import EvaluationTrace, file_sha256
 
     if args.trace_output:
-        trace = EvaluationTrace(args.num_envs)
+        trace = EvaluationTrace(args.num_envs, control_mode=cfg.control_mode)
     started = time.perf_counter()
     trace_metadata = None
 
@@ -322,7 +347,9 @@ def main():
             if cfg.stereo:
                 from isaaclab_suturebot.checkpoints import stereo_observation_metadata, validate_student_camera
 
-                camera_metadata = stereo_observation_metadata(base.renderer.camera.metadata(), cfg.stereo_history)
+                camera_metadata = stereo_observation_metadata(
+                    base.renderer.camera.metadata(), cfg.stereo_history, appearance=base.renderer.appearance_metadata()
+                )
                 validate_student_camera(checkpoint_info, camera_metadata)
             if args.controller in ("teacher", "student"):
                 runner_cfg = (
@@ -362,7 +389,7 @@ def main():
                         elif args.controller == "reference":
                             actions = torch.as_tensor(reference(base.snapshots), device=args.device)
                         else:
-                            actions = torch.zeros((args.num_envs, 6), device=args.device)
+                            actions = torch.zeros((args.num_envs, cfg.action_space), device=args.device)
                         actions = freeze_completed_actions(actions, results)
                         if trace is not None:
                             trace.before_step(base.snapshots, obs["teacher_state"], actions.clamp(-1, 1))

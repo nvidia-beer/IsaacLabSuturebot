@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import copy
 import json
+import shutil
 import tempfile
 import unittest
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from unittest.mock import patch
 
@@ -154,6 +155,50 @@ class ScalingGateTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "changed"):
                 self.validate(config=config)
 
+    def test_two_substep_gate_accepts_only_matching_physical_intervals(self):
+        config = replace(self.config, substeps=2)
+        self.report["config"] = asdict(config)
+        self.report["runtime_identity"] = fixture_runtime(config)
+        self.assertTrue(self.validate(num_envs=8, config=config)["passed"])
+        with self.assertRaisesRegex(ValueError, "changed"):
+            self.validate(num_envs=8, config=self.config)
+
+    def test_benchmark_passes_substeps_to_actual_worker_configuration(self):
+        from isaaclab_suturebot.scaling import benchmark
+
+        with patch(
+            "newton_solver_suturebot.parallel.ParallelSutureScenes", side_effect=RuntimeError("stop before GPU")
+        ) as pool:
+            with self.assertRaisesRegex(RuntimeError, "stop before GPU"):
+                benchmark(device="cpu", output=self.path, control_mode="free_needle", substeps=2)
+        config = pool.call_args.args[0]
+        self.assertEqual(config.substeps, 2)
+        self.assertEqual(config.frame_dt, 1 / 60)
+
+    def test_benchmark_rejects_invalid_substeps_before_creating_workers(self):
+        from isaaclab_suturebot.scaling import benchmark
+
+        with patch("newton_solver_suturebot.parallel.ParallelSutureScenes") as pool:
+            for substeps in (0, -1, 2.5, True):
+                with self.subTest(substeps=substeps), self.assertRaisesRegex(ValueError, "positive integer"):
+                    benchmark(device="cpu", output=self.path, substeps=substeps)
+        pool.assert_not_called()
+
+    def test_scaling_cli_forwards_selected_substeps_and_retains_four_default(self):
+        from isaaclab_suturebot import scaling
+
+        report = {"passed": True, "checks": {}, "environment_steps_per_second": 1.0, "num_envs": 8}
+        for flags, expected in (([], 4), (["--substeps", "2"], 2)):
+            with (
+                self.subTest(flags=flags),
+                patch("sys.argv", ["suturebot-scale", *flags]),
+                patch.object(scaling, "benchmark", return_value=report) as benchmark,
+                self.assertRaises(SystemExit) as exit_status,
+            ):
+                scaling.main()
+            self.assertEqual(exit_status.exception.code, 0)
+            self.assertEqual(benchmark.call_args.kwargs["substeps"], expected)
+
     def test_different_or_inconsistent_device_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "device"):
             self.validate(device="cuda:0")
@@ -228,6 +273,62 @@ class ScalingGateTests(unittest.TestCase):
         self.assertNotEqual(before["sha256"], changed_payload["sha256"])
         self.assertNotEqual(changed_payload["sha256"], changed_mapping["sha256"])
         self.assertIn("phantom/payload.usda", before["files"])
+
+    def test_source_layout_changes_invalidate_physical_grasp_but_not_free_needle(self):
+        root = Path(self.temp.name) / "package"
+        assets = root / "examples/assets"
+        phantom = assets / "phantom_pad/phantom_regions.usd"
+        needle = assets / "needle_insertion/needle.usda"
+        recording = assets / "dvrk/recordings/tissue3_215300"
+        for path in (phantom.parent, needle.parent, recording):
+            path.mkdir(parents=True)
+        phantom.write_text('#usda 1.0\ndef Xform "Pad" {}\n')
+        needle.write_text('#usda 1.0\ndef Xform "Needle" {}\n')
+        metadata, motion = recording / "recording.json", recording / "motion.npz"
+        metadata.write_text('{"registered_ports_m": [[0.1, 0, 0.2], [-0.1, 0, 0.2]]}\n')
+        np.savez(motion, body_transforms=np.eye(4)[None, None])
+        config = asdict(self.config)
+        config["control_mode"] = "physical_grasp"
+
+        with (
+            patch("isaaclab_suturebot.scaling._solver_root", return_value=root),
+            patch(
+                "newton_solver_suturebot._src.suturebot_layout.source_layout_asset_paths",
+                return_value=(metadata, motion),
+            ),
+        ):
+            before = asset_fingerprint(config)
+            free_before = asset_fingerprint(self.config)
+            metadata.write_text('{"registered_ports_m": [[0.11, 0, 0.2], [-0.1, 0, 0.2]]}\n')
+            changed_ports = asset_fingerprint(config)
+            moved_tool = np.eye(4)
+            moved_tool[0, 3] = 0.001
+            np.savez(motion, body_transforms=moved_tool[None, None])
+            changed_motion = asset_fingerprint(config)
+            self.assertEqual(free_before, asset_fingerprint(self.config))
+        self.assertNotEqual(before["sha256"], changed_ports["sha256"])
+        self.assertNotEqual(changed_ports["sha256"], changed_motion["sha256"])
+        self.assertEqual(
+            {key for key in before["files"] if key.startswith("layout/")},
+            {
+                "layout/dvrk/recordings/tissue3_215300/recording.json",
+                "layout/dvrk/recordings/tissue3_215300/motion.npz",
+            },
+        )
+        self.assertFalse(any(key.startswith("layout/") for key in free_before["files"]))
+
+        # Moving the same bundle between a source checkout and a submodule
+        # must preserve evidence identities; host paths are not asset keys.
+        moved_root = Path(self.temp.name) / "relocated_package"
+        shutil.copytree(root, moved_root)
+        with (
+            patch("isaaclab_suturebot.scaling._solver_root", return_value=moved_root),
+            patch(
+                "newton_solver_suturebot._src.suturebot_layout.source_layout_asset_paths",
+                return_value=tuple(moved_root / path.relative_to(root) for path in (metadata, motion)),
+            ),
+        ):
+            self.assertEqual(changed_motion, asset_fingerprint(config))
 
 
 if __name__ == "__main__":

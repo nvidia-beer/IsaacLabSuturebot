@@ -181,7 +181,10 @@ def test_training_lifecycle_records_latest_replay_progress_in_checkpoints_and_si
     saved = {}
     runner.save = lambda path, infos: saved.update({str(path): copy.deepcopy(infos)})
     environment = SimpleNamespace(
-        renderer=SimpleNamespace(camera=SimpleNamespace(metadata=lambda: {})),
+        renderer=SimpleNamespace(
+            camera=SimpleNamespace(metadata=lambda: {}),
+            appearance_metadata=lambda: {"mode": "surgical", "version": 1},
+        ),
         close=Mock(),
     )
     environment.unwrapped = environment

@@ -100,6 +100,7 @@ class FrozenStateRollout:
             controller="teacher",
             solver_fingerprint=evidence["solver_fingerprint"],
             runtime_identity=evidence["runtime_identity"],
+            control_mode="free_needle",
         )
         configuration = metadata.get("runner_configuration")
         groups = configuration.get("obs_groups") if isinstance(configuration, dict) else None

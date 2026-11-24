@@ -226,12 +226,18 @@ class StereoRenderer:
         baseline: float = 0.006,
         auto_distance_scale: float = 0.65,
         device: str = "cuda:0",
-        shadows: bool = False,
+        shadows: bool | None = None,
+        appearance: str = "surgical",
     ) -> None:
         if num_envs < 1:
             raise ValueError("num_envs must be positive.")
         if not np.isfinite(auto_distance_scale) or auto_distance_scale <= 0:
             raise ValueError("auto_distance_scale must be finite and positive.")
+        if appearance not in ("minimal", "surgical"):
+            raise ValueError("appearance must be 'minimal' or 'surgical'.")
+        self.appearance = appearance
+        self.physical_surgical = appearance == "surgical" and geometry.get("control_mode") == "physical_grasp"
+        shadows = appearance == "surgical" if shadows is None else shadows
         self.num_envs = num_envs
         self.device = wp.get_device(device)
         rest = np.asarray(geometry["tissue_rest_positions"], dtype=np.float32)
@@ -258,6 +264,16 @@ class StereoRenderer:
             transform = wp.transform(wp.vec3(pose[:3]), wp.quat(pose[3:]))
             needle_world = np.array([wp.transform_point(transform, wp.vec3(p)) for p in centerline])
             framing = np.concatenate([framing, needle_world])
+        if self.physical_surgical:
+            body_poses = np.asarray(geometry["rigid_body_rest_poses"])
+            tool_points = []
+            for tool in geometry["grippers"]:
+                for index in [tool["palm_body_index"], *tool["jaw_body_indices"]]:
+                    body = wp.transform(*body_poses[index])
+                    tool_points.extend(
+                        np.asarray(wp.transform_point(body, wp.vec3(point))) for point in ((0, -0.008, 0), (0, 0.01, 0))
+                    )
+            framing = np.concatenate((framing, np.asarray(tool_points).reshape(-1, 3)))
         # The closer rig is validated for this fixed insertion workspace. Keep
         # generic render geometry at the original conservative framing.
         distance_scale = auto_distance_scale if "insertion_plan" in geometry else 1.0
@@ -266,43 +282,76 @@ class StereoRenderer:
         )
         self.width, self.height = self.camera.width, self.camera.height
         builder = newton.ModelBuilder(up_axis="Z")
-        populate_render_worlds(builder, geometry, num_envs)
+        self.scene = None
+        if appearance == "surgical":
+            from .surgical_render import SurgicalRenderScene
+
+            if self.physical_surgical:
+                from .physical_surgical_render import PhysicalSurgicalRenderScene
+
+                self.scene = PhysicalSurgicalRenderScene(builder, geometry, num_envs, self.device)
+            else:
+                self.scene = SurgicalRenderScene(builder, geometry, num_envs, self.device)
+        else:
+            populate_render_worlds(builder, geometry, num_envs)
         self.model = builder.finalize(device=self.device)
         self.state = self.model.state()
         self.sensor = SensorCamera(
             self.model,
             default_render_config=SensorCamera.RenderConfig(
                 enable_shadows=shadows,
+                enable_textures=appearance == "surgical",
+                anti_aliasing=SensorCamera.AntiAliasing.SSAA
+                if appearance == "surgical" and not self.physical_surgical
+                else SensorCamera.AntiAliasing.NONE,
                 enable_particles=False,
                 enable_backface_culling=False,
                 max_distance=2.0,
             ),
-            load_textures=False,
+            load_textures=appearance == "surgical",
         )
-        self.sensor.create_default_light(enable_shadows=shadows, direction=wp.vec3(-0.3, 0.3, -1.0))
+        if appearance == "surgical":
+            self.sensor.create_default_light(
+                enable_shadows=shadows, direction=wp.vec3(-0.45, 0.1, -1.0), color=(0.95, 0.92, 0.90)
+            )
+            self.sensor.set_ambient_light((0.23, 0.25, 0.28), (0.12, 0.10, 0.10))
+        else:
+            self.sensor.create_default_light(enable_shadows=shadows, direction=wp.vec3(-0.3, 0.3, -1.0))
         camera_poses = np.repeat(self.camera.poses[:, None, :], num_envs, axis=1)
         self.camera_transforms = [wp.array(poses, dtype=wp.transform, device=self.device) for poses in camera_poses]
         self.camera_rays = []
+        sample_scale = 2 if self.physical_surgical else 1
         for eye in range(2):
             k = self.camera.intrinsics[eye]
             # OpenCV stores k1,k2,p1,p2,k3,k4,k5,k6,s1,s2,s3,s4.
             names = ("k1", "k2", "p1", "p2", "k3", "k4", "k5", "k6", "s1", "s2", "s3", "s4")
             distortion = dict(zip(names, self.camera.distortion[eye].tolist(), strict=True))
             rays = SensorCamera.compute_camera_rays_pinhole_opencv(
-                self.width,
-                self.height,
-                float(k[0, 0]),
-                float(k[1, 1]),
+                self.width * sample_scale,
+                self.height * sample_scale,
+                float(k[0, 0] * sample_scale),
+                float(k[1, 1] * sample_scale),
                 # Newton rays use pixel corners (.5 for first pixel), while
                 # OpenCV calibration uses integer centers (0 for first pixel).
-                float(k[0, 2] + 0.5),
-                float(k[1, 2] + 0.5),
+                float((k[0, 2] + 0.5) * sample_scale),
+                float((k[1, 2] + 0.5) * sample_scale),
+                sample_count=4 if appearance == "surgical" and not self.physical_surgical else 1,
                 device=self.device,
                 **distortion,
             )
             self.camera_rays.append(rays)
         self._colors = [self.sensor.allocate_image_color(num_envs, self.width, self.height) for _ in range(2)]
         self._depth = [self.sensor.allocate_image_depth(num_envs, self.width, self.height) for _ in range(2)]
+        if self.physical_surgical:
+            shape = (num_envs, self.height * 2, self.width * 2)
+            self._sample_hdr = [wp.empty(shape, dtype=wp.vec3, device=self.device) for _ in range(2)]
+            self._sample_normals = [wp.empty(shape, dtype=wp.vec3, device=self.device) for _ in range(2)]
+            self._sample_shapes = [wp.empty(shape, dtype=wp.uint32, device=self.device) for _ in range(2)]
+            self._sample_depth = [wp.empty(shape, dtype=float, device=self.device) for _ in range(2)]
+            materials = np.full(self.model.shape_count, -1, dtype=np.float32)
+            for index, roughness in self.scene.metal_shapes:
+                materials[index] = roughness
+            self._metal_roughness = wp.array(materials, dtype=float, device=self.device)
 
     def render(self, observations: list[dict[str, Any]]) -> np.ndarray:
         """Ray trace both eyes from the same physical timestep in every world."""
@@ -314,22 +363,78 @@ class StereoRenderer:
             raise ValueError("Snapshot geometry changed shape; recreate the renderer after remeshing.")
         if not np.isfinite(positions).all() or not np.isfinite(poses).all():
             raise ValueError("Cannot render nonfinite physical state.")
-        self.state.particle_q.assign(positions.reshape(-1, 3))
-        self.state.body_q.assign(poses)
+        if self.scene is None:
+            self.state.particle_q.assign(positions.reshape(-1, 3))
+            self.state.body_q.assign(poses)
+        else:
+            self.scene.update(self.state, observations, positions, poses)
         self.model.bvh_refit_shapes(self.state)
         self.model.bvh_refit_particles(self.state)
         for eye in range(2):
+            if self.physical_surgical:
+                from .metal_render import resolve_metal_samples
+
+                self.sensor.update(
+                    self.state,
+                    self.camera_transforms[eye],
+                    self.camera_rays[eye],
+                    hdr_color_image=self._sample_hdr[eye],
+                    normal_image=self._sample_normals[eye],
+                    shape_index_image=self._sample_shapes[eye],
+                    depth_image=self._sample_depth[eye],
+                    clear_data=SensorCamera.ClearData(clear_depth=-1.0),
+                    sync_deformables=eye == 0,
+                )
+                wp.launch(
+                    resolve_metal_samples,
+                    (self.num_envs, self.height, self.width),
+                    [
+                        self._sample_hdr[eye],
+                        self._sample_normals[eye],
+                        self._sample_shapes[eye],
+                        self._sample_depth[eye],
+                        self.camera_rays[eye],
+                        self.camera_transforms[eye],
+                        self._metal_roughness,
+                        self._colors[eye],
+                        self._depth[eye],
+                    ],
+                    device=self.device,
+                )
+                continue
             self.sensor.update(
                 self.state,
                 self.camera_transforms[eye],
                 self.camera_rays[eye],
                 color_image=self._colors[eye],
                 depth_image=self._depth[eye],
-                clear_data=SensorCamera.ClearData(clear_color=0xFF25201E, clear_depth=-1.0),
+                clear_data=SensorCamera.ClearData(
+                    clear_color=0xFF25201E if self.appearance == "minimal" else 0xFF5E5742, clear_depth=-1.0
+                ),
                 sync_deformables=eye == 0,
             )
         packed = np.stack([color.numpy() for color in self._colors], axis=1)
         return np.stack([(packed >> shift).astype(np.uint8) for shift in (0, 8, 16)], axis=-1)
+
+    def appearance_metadata(self) -> dict[str, Any]:
+        """Versioned image contract stored with camera policy checkpoints."""
+        return {"mode": self.appearance, "version": 2 if self.physical_surgical else 1}
+
+    def advance_visuals(self, observations: list[dict[str, Any]]) -> None:
+        """Consume each accepted physical step when video frames are subsampled.
+
+        Rasterization may be skipped; visual thread dynamics must still see
+        each boundary state. A subsequent render at this same time is idempotent.
+        """
+        if self.scene is not None and self.scene.thread is not None:
+            self.scene.thread.update(observations)
+
+    def scene_metadata(self) -> dict[str, Any]:
+        """Describe visible assets and distinguish presentation from physics."""
+        return {"scope": "active FEM + needle only"} if self.scene is None else self.scene.metadata()
+
+    def diagnostics(self) -> dict[str, Any]:
+        return {} if self.scene is None else self.scene.diagnostics()
 
     def depth(self) -> np.ndarray:
         """Return the most recently rendered ray-hit distances [m], negative on miss."""

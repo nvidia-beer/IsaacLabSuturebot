@@ -8,6 +8,14 @@ from pathlib import Path
 
 import numpy as np
 
+from isaaclab_suturebot.control import (
+    GRASP_OBSERVATION_FIELDS,
+    action_dimension,
+    control_contract,
+    teacher_dimension,
+    validate_control_mode,
+)
+
 
 def file_sha256(path):
     with Path(path).open("rb") as stream:
@@ -28,9 +36,10 @@ class EvaluationTrace:
     marks only transitions through that world's first terminal step, inclusive.
     """
 
-    def __init__(self, num_envs):
+    def __init__(self, num_envs, *, control_mode="free_needle"):
         if type(num_envs) is not int or num_envs < 1:
             raise ValueError("Trace requires a positive number of worlds")
+        self.control_mode = validate_control_mode(control_mode)
         self.num_envs = num_envs
         self.completed = np.zeros(num_envs, dtype=bool)
         self.rows = []
@@ -46,16 +55,35 @@ class EvaluationTrace:
             row[name] = np.stack([_array(item[name]) for item in snapshots])
             if row[name].shape != (self.num_envs, size) or not np.isfinite(row[name]).all():
                 raise ValueError(f"Trace {name} must be finite [world,{size}]")
+        if self.control_mode == "physical_grasp":
+            for name, shape in GRASP_OBSERVATION_FIELDS.items():
+                row[name] = np.stack([_array(item[name]) for item in snapshots])
+                if row[name].shape != (self.num_envs, *shape) or not np.isfinite(row[name]).all():
+                    raise ValueError(f"Trace {name} must be finite and match the physical grasp contract")
+            for name, width in (("rigid_body_poses", 7), ("rigid_body_velocities", 6), ("thread_positions", 3)):
+                row[name] = np.stack([_array(item[name]) for item in snapshots])
+                if (
+                    row[name].ndim != 3
+                    or row[name].shape[0] != self.num_envs
+                    or row[name].shape[-1] != width
+                    or not np.isfinite(row[name]).all()
+                ):
+                    raise ValueError(f"Trace {name} must be finite [world,item,{width}]")
         row["teacher_state"] = _array(teacher_state)
         row["executed_actions"] = _array(actions)
-        if row["teacher_state"].shape != (self.num_envs, 43) or not np.isfinite(row["teacher_state"]).all():
-            raise ValueError("Trace teacher_state must be finite [world,43]")
         if (
-            row["executed_actions"].shape != (self.num_envs, 6)
+            row["teacher_state"].shape != (self.num_envs, teacher_dimension(self.control_mode))
+            or not np.isfinite(row["teacher_state"]).all()
+        ):
+            raise ValueError(f"Trace teacher_state must be finite [world,{teacher_dimension(self.control_mode)}]")
+        if (
+            row["executed_actions"].shape != (self.num_envs, action_dimension(self.control_mode))
             or not np.isfinite(row["executed_actions"]).all()
             or np.any(np.abs(row["executed_actions"]) > 1)
         ):
-            raise ValueError("Trace executed_actions must contain bounded finite [world,6] solver commands")
+            raise ValueError(
+                f"Trace executed_actions must contain bounded finite [world,{action_dimension(self.control_mode)}] solver commands"
+            )
         row["env_ids"] = np.asarray([item["env_id"] for item in snapshots], dtype=np.int64)
         row["reset_count"] = np.asarray([item["reset_count"] for item in snapshots], dtype=np.int64)
         row["physical_time_s"] = np.asarray([item["diagnostics"]["physical_time_s"] for item in snapshots])
@@ -120,8 +148,9 @@ class EvaluationTrace:
         ):
             raise ValueError("Learned-policy trace requires the exact validated checkpoint SHA-256")
         metadata = {
-            "schema_version": 1,
+            "schema_version": 2 if self.control_mode == "physical_grasp" else 1,
             "format": "isaaclab_suturebot.evaluation_trace",
+            "control_contract": control_contract(self.control_mode),
             "steps": len(self.rows),
             "num_envs": self.num_envs,
             "checkpoint_sha256": digest,
@@ -134,8 +163,12 @@ class EvaluationTrace:
                 "state_timing": "needle/target/velocity/tip/teacher_state/time/reset_count before executed_actions",
                 "pose": "world metres followed by quaternion xyzw",
                 "needle_velocity": "source world linear m/s then angular rad/s",
-                "teacher_state": "actual 43D environment teacher_state group, including configured action-history masking",
-                "executed_actions": "six Cartesian servo increments after the configured [-1,1] action clipping",
+                "teacher_state": f"actual {teacher_dimension(self.control_mode)}D environment teacher_state group, including configured action-history masking",
+                "executed_actions": (
+                    "six world-frame gripper servo increments plus incremental jaw opening; clipped [-1,1]"
+                    if self.control_mode == "physical_grasp"
+                    else "six Cartesian servo increments after the configured [-1,1] action clipping"
+                ),
                 "outcome_timing": "rewards/dones/timeouts/task_* after the step; task metrics preserved before auto-reset",
                 "first_episode_mask": "true through first terminal transition inclusive; false for all later auto-reset episodes",
                 "missing_metric": "NaN or infinity in task error/clearance arrays preserves the original diagnostic value",
@@ -149,7 +182,7 @@ class EvaluationTrace:
         return {
             "path": str(path.resolve()),
             "sha256": file_sha256(path),
-            "schema_version": 1,
+            "schema_version": 2 if self.control_mode == "physical_grasp" else 1,
             "steps": len(self.rows),
             "num_envs": self.num_envs,
         }

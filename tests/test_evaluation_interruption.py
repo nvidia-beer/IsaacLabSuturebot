@@ -35,7 +35,10 @@ def setup_run(monkeypatch, tmp_path, *, interrupt_at=1, video=None, setup_interr
             }
             for index in range(2)
         ],
-        renderer=SimpleNamespace(camera=SimpleNamespace(metadata=lambda: {"width": 16, "height": 12})),
+        renderer=SimpleNamespace(
+            camera=SimpleNamespace(metadata=lambda: {"width": 16, "height": 12}),
+            appearance_metadata=lambda: {"mode": "minimal", "version": 1},
+        ),
         close=Mock(),
         get_observations=Mock(side_effect=KeyboardInterrupt if setup_interrupt else None, return_value=observations),
     )
@@ -79,6 +82,8 @@ def setup_run(monkeypatch, tmp_path, *, interrupt_at=1, video=None, setup_interr
     output, archive = tmp_path / "evaluation.json", tmp_path / "trace.npz"
     flags = [
         "evaluate",
+        "--control-mode",
+        "free_needle",
         "--controller",
         "student" if video else "zero",
         "--num-envs",

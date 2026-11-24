@@ -1,5 +1,6 @@
 """The optional launcher owns its daemon/group and preserves command outcomes."""
 
+import json
 import os
 import signal
 import subprocess
@@ -9,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-LAUNCHER = Path(__file__).parents[1] / "scripts/with_mps.sh"
+LAUNCHER = Path(__file__).parents[1] / "scripts/with_mps.py"
 
 
 @pytest.fixture
@@ -20,6 +21,11 @@ def control_stub(tmp_path):
         "#!/usr/bin/env bash\n"
         'if [[ "${1:-}" == "-d" ]]; then command=start; else read -r command; fi\n'
         'printf "%s %s\\n" "$command" "$CUDA_MPS_PIPE_DIRECTORY" >> "$CONTROL_TEST_LOG"\n'
+        'if [[ "$command" == start ]]; then\n'
+        '    if [[ -n "${CONTROL_START_SIGNAL:-}" ]]; then kill -s "$CONTROL_START_SIGNAL" "$PPID"; fi\n'
+        '    exit "${CONTROL_START_STATUS:-0}"\n'
+        "fi\n"
+        'exit "${CONTROL_QUIT_STATUS:-0}"\n'
     )
     control.chmod(0o755)
     environment = dict(os.environ)
@@ -36,7 +42,14 @@ def control_stub(tmp_path):
 def test_command_status_and_only_private_daemon_cleanup(control_stub, status):
     environment, log = control_stub
     result = subprocess.run(
-        ["bash", str(LAUNCHER), "--", sys.executable, "-c", f"raise SystemExit({status})"],
+        [
+            sys.executable,
+            str(LAUNCHER),
+            "--",
+            sys.executable,
+            "-c",
+            f"raise SystemExit({status})",
+        ],
         env=environment,
         capture_output=True,
         text=True,
@@ -49,18 +62,143 @@ def test_command_status_and_only_private_daemon_cleanup(control_stub, status):
     assert "/unrelated-existing-mps" not in start
 
 
-@pytest.mark.parametrize("received, expected", [(signal.SIGINT, 130), (signal.SIGTERM, 143)])
+def test_arguments_and_environment(control_stub):
+    environment, log = control_stub
+    environment["SUTUREBOT_CPU_THREADS"] = "2"
+    arguments = [
+        "two words",
+        "",
+        "$(must-not-execute)",
+        "--option=value",
+        "quoted'\"text",
+    ]
+    names = (
+        "CUDA_MPS_PIPE_DIRECTORY",
+        "CUDA_MPS_LOG_DIRECTORY",
+        "OPENBLAS_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "MKL_NUM_THREADS",
+    )
+    program = f"import json, os, sys; print(json.dumps([sys.argv[1:], {{key: os.environ[key] for key in {names!r}}}]))"
+    launcher = [sys.executable, str(LAUNCHER)]
+    result = subprocess.run(
+        [*launcher, "--", sys.executable, "-c", program, *arguments],
+        env=environment,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert result.returncode == 0, result.stderr
+    # The launcher may print its pipe path before the application's JSON.
+    received, child_environment = json.loads(result.stdout.splitlines()[-1])
+    assert received == arguments
+    private_pipe = child_environment["CUDA_MPS_PIPE_DIRECTORY"]
+    assert log.read_text().splitlines() == [
+        f"start {private_pipe}",
+        f"quit {private_pipe}",
+    ]
+    assert private_pipe != environment["CUDA_MPS_PIPE_DIRECTORY"]
+    assert Path(private_pipe).parent == Path(child_environment["CUDA_MPS_LOG_DIRECTORY"]).parent
+    assert all(child_environment[name] == "2" for name in names[2:])
+
+
+def test_missing_application_preserves_not_found_status_and_stops_daemon(control_stub, tmp_path):
+    environment, log = control_stub
+    result = subprocess.run(
+        [sys.executable, str(LAUNCHER), str(tmp_path / "missing-application")],
+        env=environment,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert result.returncode == 127, result.stderr
+    start, stop = log.read_text().splitlines()
+    assert stop == start.replace("start ", "quit ", 1)
+
+
+def test_daemon_start_failure_does_not_launch_application(control_stub, tmp_path):
+    environment, log = control_stub
+    environment["CONTROL_START_STATUS"] = "9"
+    marker = tmp_path / "application-ran"
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(LAUNCHER),
+            sys.executable,
+            "-c",
+            f"from pathlib import Path; Path({str(marker)!r}).touch()",
+        ],
+        env=environment,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert result.returncode != 0, result.stderr
+    assert not marker.exists()
+    assert len(log.read_text().splitlines()) == 1
+    assert log.read_text().startswith("start ")
+
+
+@pytest.mark.parametrize("received, expected", [("INT", 130), ("TERM", 143), ("HUP", 129)])
+def test_signal_during_failed_daemon_start_preserves_signal_status(control_stub, tmp_path, received, expected):
+    environment, log = control_stub
+    environment.update(CONTROL_START_STATUS="9", CONTROL_START_SIGNAL=received)
+    marker = tmp_path / "application-ran"
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(LAUNCHER),
+            sys.executable,
+            "-c",
+            f"from pathlib import Path; Path({str(marker)!r}).touch()",
+        ],
+        env=environment,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert result.returncode == expected, result.stderr
+    assert not marker.exists()
+    events = log.read_text().splitlines()
+    assert len(events) == 1 and events[0].startswith("start ")
+
+
+@pytest.mark.parametrize("application_status", [0, 7])
+def test_daemon_cleanup_failure_preserves_application_failure(control_stub, application_status):
+    environment, log = control_stub
+    environment["CONTROL_QUIT_STATUS"] = "9"
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(LAUNCHER),
+            sys.executable,
+            "-c",
+            f"raise SystemExit({application_status})",
+        ],
+        env=environment,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert result.returncode == (application_status or 1), result.stderr
+    assert "MPS cleanup failed" in result.stderr
+    assert log.read_text().splitlines()[-1].startswith("quit ")
+
+
+@pytest.mark.parametrize(
+    "received, expected",
+    [(signal.SIGINT, 130), (signal.SIGTERM, 143), (signal.SIGHUP, 129)],
+)
 @pytest.mark.parametrize("recipient", ["wrapper", "command"])
 def test_default_python_signals_and_owned_daemon_cleanup(control_stub, tmp_path, received, expected, recipient):
     environment, log = control_stub
     ready = tmp_path / "ready"
-    # Use Python's ordinary handlers: installing a custom one would hide the
-    # ignored SIGINT disposition inherited from Bash background commands.
+    # Ordinary Python handlers verify signals work without application setup.
     program = (
         f"from pathlib import Path; import os, time; Path({str(ready)!r}).write_text(str(os.getpid())); time.sleep(30)"
     )
     process = subprocess.Popen(
-        ["bash", str(LAUNCHER), sys.executable, "-c", program],
+        [sys.executable, str(LAUNCHER), sys.executable, "-c", program],
         env=environment,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -88,7 +226,10 @@ def test_default_python_signals_and_owned_daemon_cleanup(control_stub, tmp_path,
 def test_interrupt_allows_delayed_save_before_owned_worker_cleanup(control_stub, tmp_path, delivery):
     environment, log = control_stub
     ready, saved = tmp_path / "ready", tmp_path / "saved.json"
-    worker_ready, worker_interrupted = tmp_path / "worker.ready", tmp_path / "worker.interrupted"
+    worker_ready, worker_interrupted = (
+        tmp_path / "worker.ready",
+        tmp_path / "worker.interrupted",
+    )
     worker_program = (
         "from pathlib import Path; import os, signal, time; "
         f"signal.signal(signal.SIGINT, lambda *_: Path({str(worker_interrupted)!r}).write_text('interrupted')); "
@@ -106,7 +247,7 @@ def test_interrupt_allows_delayed_save_before_owned_worker_cleanup(control_stub,
         f"Path({str(ready)!r}).write_text(str(os.getpid()))\n"
         "while True: time.sleep(1)\n"
     )
-    command = ["bash", str(LAUNCHER), sys.executable, "-c", program]
+    command = [sys.executable, str(LAUNCHER), sys.executable, "-c", program]
     if delivery == "gnu_timeout":
         command = ["timeout", "--signal=INT", "--kill-after=15s", "1s", *command]
     process = subprocess.Popen(
@@ -140,7 +281,7 @@ def test_invalid_interrupt_grace_rejected_before_starting_daemon(control_stub, g
     environment, log = control_stub
     environment["SUTUREBOT_INTERRUPT_GRACE_SECONDS"] = grace
     result = subprocess.run(
-        ["bash", str(LAUNCHER), "true"],
+        [sys.executable, str(LAUNCHER), "true"],
         env=environment,
         capture_output=True,
         text=True,
@@ -168,7 +309,7 @@ def test_unresponsive_parent_and_worker_are_bounded_and_group_killed(control_stu
         "while True: time.sleep(1)\n"
     )
     process = subprocess.Popen(
-        ["bash", str(LAUNCHER), sys.executable, "-c", program],
+        [sys.executable, str(LAUNCHER), sys.executable, "-c", program],
         env=environment,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,

@@ -1,86 +1,69 @@
-# Stereo recording and one insertion/exit pair
+# Recording data and material point bindings
 
-`python -m isaaclab_suturebot.data --image-size 192 108 --output recording-report.json`
-inspects the solver submodule's bundled `tissue3_215300` recording. No source-dataset
-checkout or preparation environment is required. The locator discovers the installed
-`newton_solver_suturebot` package, so moving the repository does not break asset paths.
-
-For the original videos and CSVs, optionally add:
+The solver submodule bundles the prepared `tissue3_215300` recording. The data
+utility locates it through the installed `newton_solver_suturebot` package; an
+original dataset checkout is optional. Run from the repository root:
 
 ```bash
---dataset-episode /home/beer/Dev/MSc/SutureBot/data/tissue_3/2_needle_throw/20250428-215300-489212 --hash-videos
+.venv/bin/python -m isaaclab_suturebot.data \
+  --image-size 192 144 --output outputs/new_recording_report.json
 ```
 
-The inspection reads the episode and reports its two stereo streams, CSV frame count,
-timestamps and two clicked points. When `ffprobe` is installed it also checks video
-frame counts. It never modifies the dataset. Video hashing is optional.
+To inspect original videos and CSVs, add
+`--dataset-episode /path/to/episode`. Optional `--hash-videos` records video hashes;
+`ffprobe`, when installed, supplies video frame counts. The command reads the
+dataset without modifying it. Use `--help` for a custom prepared recording path.
 
-## What is measured and what is estimated
+## Source data and calibration
 
-The episode has 601 source frames at nominal 30 Hz. `left.mp4` and `right.mp4` are
-960 × 540 endoscope views. `psm1.mp4` and `psm2.mp4` are 640 × 480 wrist cameras,
-which are additional reference views, not the stereo policy inputs. The raw CSV
-contains nanosecond timestamps, Cartesian poses, joint measurements and setpoints.
-Use its nonuniform timestamps, not `index / 30`, to align motion with images.
+The source episode contains 601 frames at nominal 30 Hz. `left.mp4` and `right.mp4`
+are the 960 × 540 endoscope pair; `psm1.mp4` and `psm2.mp4` are additional wrist
+views. Align images and measured motion using the CSV's nanosecond timestamps,
+which need not be uniformly spaced.
 
 The bundled `fem_dvrk` example replays measured tool kinematics on a static phantom.
-It does not simulate contact, tissue deformation or suturing. Its prepared JPEGs
-are resized real video pixels. Its overlays combine those pixels with a model render.
-Neither image source is a closed-loop synthetic observation: a policy observation
-must render the current simulated needle, tools and deforming tissue from both eyes.
-The bundled dVRK replay deliberately excludes needle/thread geometry; these remain
-visible only in its source video. A separate physical scene must supply them.
+Its prepared JPEGs contain real source-video pixels. This replay does not simulate
+needle/thread contact or tissue deformation. Training observations instead render
+the current physical scene independently through both cameras; source-video
+overlays are not policy observations.
 
-Camera poses and intrinsics are image-based fitted estimates. The default recording
-explicitly has `alignment.accepted = false` and
-`absolute_metric_accuracy_validated = false`. Its fitted baseline is about 7.60 mm.
-The pair is **not rectified**: the two estimated rotations differ, so a rectified
-stereo assumption is incorrect. Earlier source-project calibration notes describe
-another estimate; they must not be substituted for this prepared bundle's matrices.
+The recording's camera intrinsics, optical poses and phantom alignment are fitted
+estimates. Its metadata explicitly records `alignment.accepted = false` and
+`absolute_metric_accuracy_validated = false`. The fitted pair is **not rectified**;
+preserve each eye's full matrix rather than replacing it with a baseline offset.
+The exported report retains these provenance flags and point-projection residuals.
 
-`camera_transform(name, frame)` returns **T_world_from_camera_cv** with column vectors,
-CV axes (+X right, +Y down, +Z forward), metres and a Z-up world. These are optical
-camera poses, not tool or dVRK base poses. To use Newton's GL camera convention,
-multiply the camera rotation on the right by `diag(1, -1, -1)`.
-The recorded camera/phantom world must be transformed consistently if the training
-scene uses another origin. Full camera matrices must be used; assuming a shared
-principal point or simply shifting one eye by an arbitrary baseline changes the view.
+`camera_transform(name, frame)` returns `T_world_from_camera_cv`: column vectors,
+metres, a Z-up world, and optical axes +X right, +Y down, +Z forward. Newton's GL
+camera convention requires right-multiplying the rotation by `diag(1, -1, -1)`.
+Tool or robot-base poses are not optical extrinsics. When moving from the recorded
+world to native FEM coordinates, apply the inverse phantom placement consistently
+to the cameras, tissue and labels.
 
-Intrinsics resizing follows the prepared image pixel-center convention:
+Intrinsics resizing uses pixel centers:
 
 ```text
-fx' = sx * fx                    fy' = sy * fy
-cx' = sx * (cx + 0.5) - 0.5     cy' = sy * (cy + 0.5) - 0.5
+fx' = sx * fx                   fy' = sy * fy
+cx' = sx * (cx + 0.5) - 0.5    cy' = sy * (cy + 0.5) - 0.5
 ```
 
-Distortion coefficients are preserved. The default endoscope coefficients are zero;
-the generic reader does not silently discard nonzero distortion in another recording.
-`load_recording()` enforces left/right order and rejects placeholders, nonfinite or
-improper camera transforms, inconsistent timestamps and explicitly invalid bindings.
-Only common valid frames are usable (4–600 for the default recording).
+The reader preserves distortion coefficients, enforces `left`, `right` order, and
+rejects invalid transforms, timestamps and material bindings. The default recording
+supports common camera frames 4–600; its default camera frame is 4.
 
-## One material point pair
+## One insertion and exit pair
 
-`point_labels.json` carries one insertion point and one exit point from the final
-left-eye image. Original source pixels are `(510.47, 214.79)` and `(485.69, 290.15)`.
-They are static annotation labels, not measured contact times. The prepared world
-coordinates are approximately `(0.039511, -0.040200, 0.002637)` and
-`(0.038264, -0.045459, 0.002814)` metres, both on Region01. Their separation is about
-5.41 mm. These are estimated surface locations conditional on the fitted calibration.
+`point_labels.json` contains one pair annotated in the final left-eye image. These
+are static labels, not measured puncture times. Their estimated surface positions
+lie on Region01, about 5.41 mm apart, conditional on the fitted calibration.
 
-The **default physical training scene uses a different, synthetic single pair**:
-entry XY `(0.030, -0.040)` and exit XY `(0.030, -0.048)` metres, projected onto
-Wound 1 by the physical scene builder. This convenient 8 mm pair is selected in
-`SutureSceneConfig`; the dataset inspection utility does not automatically replace
-it with the recorded pair. Thus the default training run is not a reproduction
-of the annotated demonstration. The recording also applies a fitted rigid phantom
-translation, while physics uses its own reference geometry. Reusing a recorded
-pair requires matching the region vertex indexing and applying the same world
-transform consistently to tissue, labels and both cameras. Comparing the default
-simulator pair directly to the raw clicked pixels would be incorrect.
+The default physical task uses a **different synthetic pair**: entry XY
+`(0.030, -0.040)` and exit XY `(0.030, -0.048)` metres, projected onto Wound 1.
+`SutureSceneConfig` selects this 8 mm pair. Inspecting the recording does not replace
+the task's targets or make the task a reproduction of the annotated demonstration.
 
-Each point includes a triangle index, three region-local reference vertex indices,
-and barycentric weights. Keep that binding when tissue deforms:
+Each recorded point carries a triangle index, three region-local reference vertex
+indices and barycentric weights. Evaluate that binding on the deformed vertices:
 
 ```python
 from isaaclab_suturebot.data import load_recording
@@ -88,27 +71,16 @@ from isaaclab_suturebot.data import load_recording
 recording = load_recording()
 entry, exit_point = recording.points
 entry_world = entry.position_from_vertices(region_world_vertices)
-K_left = recording.camera_intrinsics("left", (192, 108))
+K_left = recording.camera_intrinsics("left", (192, 144))
 T_left = recording.camera_transform("left", 4)
 ```
 
-Supply the full vertex array of the same region, preserving its index order. If a
-physics preprocessing step changes vertex numbering, construct and validate an explicit
-mapping before reusing the binding. The reader's validation is structural; it does
-not certify calibration, tissue correspondence or geometric identity. Source-report
-limitations and projection residuals are retained in the exported JSON.
+Supply the full vertex array for the same region and preserve its index order.
+If preprocessing renumbers vertices, validate an explicit mapping before using
+the binding. Structural validation does not establish physical registration or
+calibration accuracy. See [camera configuration](CAMERA_SAMPLING.md) for fresh
+simulated stereo previews.
 
-## Inspection performed
-
-The original left, right, PSM1 and PSM2 videos were decoded at exact frames
-4, 150, 300, 450 and 600. All 20 sampled images were visually inspected in contact
-sheets, along with the full-size final left image and the bundled `fem_dvrk` preview.
-The stereo source images show the same tissue slit, two tools, a curved needle and
-thread from distinct eye viewpoints. The wrist views show these from different
-moving perspectives. This was a sampled visual inspection, not a claim that every
-video frame was inspected or that calibration was independently validated.
-The existing replay also passed a 12-frame CPU smoke test with `--viewer null --test`.
-
-Source demonstrations retain the bundled dataset provenance (CC-BY-4.0); reused dVRK
-CAD assets retain their own bundled licenses. No original videos are copied into this
-repository by the inspection command.
+Source demonstrations retain the bundled CC-BY-4.0 provenance. Reused dVRK CAD
+assets retain their own bundled licenses. The inspection command does not copy
+original videos into this repository.

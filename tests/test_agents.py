@@ -19,7 +19,7 @@ from isaaclab_suturebot.tasks.agents import (
     runner_config,
     student_config,
 )
-from isaaclab_suturebot.tasks.env_cfg import SutureEnvCfg, SutureStereoEnvCfg
+from isaaclab_suturebot.tasks.env_cfg import FreeNeedleEnvCfg, SutureEnvCfg, SutureStereoEnvCfg
 
 
 def observations(batch=2):
@@ -57,9 +57,12 @@ class AgentContractTests(unittest.TestCase):
 
     def test_native_config_dimensions_match_task_feature_contract(self):
         cfg = SutureEnvCfg()
-        self.assertEqual(cfg.action_space, 6)
-        self.assertEqual(cfg.observation_space, STATE_DIM)
-        self.assertEqual(cfg.state_space, STATE_DIM)
+        self.assertEqual(cfg.action_space, 7)
+        self.assertEqual(cfg.observation_space, 72)
+        self.assertEqual(cfg.state_space, 72)
+        self.assertEqual(FreeNeedleEnvCfg().action_space, 6)
+        self.assertEqual(FreeNeedleEnvCfg().observation_space, STATE_DIM)
+        self.assertEqual(FreeNeedleEnvCfg().state_space, STATE_DIM)
         self.assertFalse(cfg.stereo)
         self.assertTrue(SutureStereoEnvCfg().stereo)
 

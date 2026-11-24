@@ -41,7 +41,17 @@ def probe(launcher, *, uv=None):
         )
         application = [sys.executable, "-c", program]
         if uv is not None:
-            application = [uv, "run", "--offline", "--no-project", "--python", sys.executable, "python", "-c", program]
+            application = [
+                uv,
+                "run",
+                "--offline",
+                "--no-project",
+                "--python",
+                sys.executable,
+                "python",
+                "-c",
+                program,
+            ]
         environment = dict(os.environ)
         environment.update(
             PATH=str(root) + os.pathsep + environment["PATH"],
@@ -51,7 +61,7 @@ def probe(launcher, *, uv=None):
             SUTUREBOT_INTERRUPT_GRACE_SECONDS="10",
         )
         process = subprocess.Popen(
-            ["bash", str(launcher), *application],
+            [sys.executable, str(launcher), *application],
             env=environment,
             text=True,
             stdout=subprocess.PIPE,
@@ -94,7 +104,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("outputs/mps_interrupt_cpu.json"))
     args = parser.parse_args()
-    launcher = Path(__file__).resolve().with_name("with_mps.sh")
+    launcher = Path(__file__).resolve().with_name("with_mps.py")
     uv = shutil.which("uv")
     direct = probe(launcher)
     wrapped = probe(launcher, uv=uv) if uv else None

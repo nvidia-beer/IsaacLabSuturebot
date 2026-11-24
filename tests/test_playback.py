@@ -168,7 +168,10 @@ def test_main_restores_contract_and_closes_worker_on_each_failure(monkeypatch, f
         max_episode_length=8,
         sim=sim,
         close=Mock(),
-        renderer=SimpleNamespace(camera=SimpleNamespace(metadata=lambda: {"width": 192, "height": 144})),
+        renderer=SimpleNamespace(
+            camera=SimpleNamespace(metadata=lambda: {"width": 192, "height": 144}),
+            appearance_metadata=lambda: {"mode": "minimal", "version": 1},
+        ),
         geometry={"needle_centerline": np.array([[0, 0, 0], [0, 0, 0.01]])},
         snapshots=[{"needle_pose": [0, 0, 0, 0, 0, 0, 1], "tissue_positions": np.array([[0, 0, 0]])}],
     )
@@ -208,6 +211,7 @@ def test_main_restores_contract_and_closes_worker_on_each_failure(monkeypatch, f
     assert validate.call_args.kwargs["runtime_identity"] == gate["runtime_identity"]
     cfg = captured["cfg"]
     assert cfg.teacher_action_history is False and cfg.scene.num_envs == 1
+    assert cfg.render_appearance == "minimal"
     assert (cfg.image_width, cfg.image_height, cfg.stereo_history, cfg.camera_distance_scale) == (192, 144, 2, 0.65)
     viewer = cfg.sim.visualizer_cfgs[0]
     assert viewer.class_type == "isaaclab_suturebot.play_visualizer:InspectionVisualizer"

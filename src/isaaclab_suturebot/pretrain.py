@@ -512,6 +512,13 @@ def fit_teacher(
     if type(mask_action_history) is not bool:
         raise ValueError("mask_action_history must be boolean")
     arrays, provenance = load_dataset(dataset)
+    from isaaclab_suturebot.control import control_contract, require_free_needle
+
+    for physical in (
+        provenance.get("physical_scene_configuration") or {},
+        (provenance.get("runtime_identity") or {}).get("physical_configuration", {}),
+    ):
+        require_free_needle(physical.get("control_mode", "free_needle"), operation="Reference behavior cloning")
     validate_velocity_dropout(velocity_dropout_probability, provenance=provenance)
     weights = torch.as_tensor(
         initial_action_weights(arrays["steps"], initial_steps=initial_steps, initial_weight=initial_weight)
@@ -584,6 +591,8 @@ def fit_teacher(
         "camera": None,
         "camera_source": None,
         "training_method": "geometric_reference_behavior_cloning",
+        "control_mode": "free_needle",
+        "control_contract": control_contract("free_needle"),
         "ppo_updates": 0,
         "training_completed": True,
         "behavior_cloning_epochs": epochs,

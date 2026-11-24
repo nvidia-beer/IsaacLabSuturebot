@@ -1,3 +1,3 @@
 [submodule "third_party/newton-solver-suturebot"]
 	path = third_party/newton-solver-suturebot
-	url = /home/beer/Dev/Robotics/NewtonSolvers/newton-solver-suturebot
+	url = git@github.com:nvidia-beer/newton-solver-suturebot.git

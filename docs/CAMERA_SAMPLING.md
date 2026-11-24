@@ -1,62 +1,64 @@
-# Stereo sampling for the fixed needle throw
+# Stereo camera configuration
 
-The default task uses **192 × 144 pixels per eye**, two temporal frames, and a
-synthetic stereo rig at **0.65 times the original camera-to-target distance**.
-The baseline remains 6 mm and the vertical field of view remains 48 degrees.
-The observation has 12 channels: previous left RGB, previous right RGB,
-current left RGB, current right RGB. This change improves needle sampling; it
-does not establish learned-policy success or metric stereo accuracy.
+The default task renders **192 × 144 pixels per eye** with two temporal frames.
+Its 12-channel observation order is previous left RGB, previous right RGB,
+current left RGB, current right RGB. The default student consumes these images;
+the optional `stereo-command` input also includes commanded tool state.
 
-The original 96 × 72 rig renders the physical needle's **0.56 mm diameter**
-at only 0.65–0.84 pixels over the saved reference trajectory. A 0.2 mm motion,
-the approach position tolerance, shifts the initial tip by only 0.15–0.21
-pixels along the three world axes. Motion along the optical depth direction
-changes stereo disparity by only 0.020 pixels. This is inadequate sampling
-for reliable evidence of visual precision from a successful training run alone.
+The default `auto` camera is a synthetic rectified pair with a 6 mm baseline and
+48-degree vertical field of view. The task uses `camera_distance_scale = 0.65`
+for its insertion workspace. Both eyes render the same accepted physical state,
+including the needle, tool bodies, thread and full tissue surface.
 
-The table uses analytic projection of the accepted physical poses in
-`outputs/reference/extraction.json` and the authored needle centerline/radius
-in `outputs/reference/extraction.final_state.npz`. It includes 420 recorded
-timesteps (steps 2–840), eight worlds, both eyes, all 33 centerline vertices,
-and the final snapshot. The final snapshot repeats the final trajectory time.
+## Generate a fresh preview
 
-| Eye resolution | Rig distance scale | Vertical FOV | Needle diameter, pixels | 0.2 mm XYZ tip motion, pixels | 0.2 mm optical-depth disparity change | Full shaft within both images |
-| --- | --- | --- | --- | --- | --- | --- |
-| 96 × 72 | 1.00 | 48° | 0.65–0.84 | 0.205 / 0.214 / 0.145 | 0.020 px | 100% |
-| 192 × 144 | 1.00 | 48° | 1.30–1.68 | 0.410 / 0.428 / 0.291 | 0.040 px | 100% |
-| 192 × 144 | 1.00 | 35° | 1.84–2.38 | 0.578 / 0.604 / 0.410 | 0.056 px | 100% |
-| 192 × 144 | 0.50 | 48° | 2.44–4.26 | 0.790 / 0.781 / 0.566 | 0.141 px | 76.96% |
-| **192 × 144** | **0.65** | **48°** | **1.93–2.92** | **0.618 / 0.626 / 0.440** | **0.088 px** | **100%** |
-| 192 × 144 | 0.75 | 48° | 1.70–2.41 | 0.540 / 0.553 / 0.384 | 0.068 px | 100% |
+After installation, run from the repository root:
 
-The selected rig keeps the nearest recorded centerline point 31.0 mm in
-front of the cameras and provides at least 17.7 pixels of image-edge clearance
-after allowing for the capsule radius. Halving the original distance clips
-the shaft in about 23% of saved frames, although the tip remains in frame.
-That closer alternative would require a new pointing/cropping assessment.
+```bash
+scripts/with_mps.py .venv/bin/python scripts/render_stereo.py \
+  --control-mode physical_grasp --num-envs 8 --steps 48 \
+  --width 192 --height 144 --render-appearance surgical \
+  --output outputs/new_stereo_preview
+```
 
-Coverage means projected geometry lies within the image frustum. It does not
-mean that tissue cannot occlude the needle, that unsaved intermediate states
-were checked, or that arbitrary learned actions cannot leave the view. Capsule
-projection uses a focal-length-times-radius-over-depth margin. Pose sensitivity
-is evaluated at the first saved tip pose with finite 0.2 mm displacements.
-The look-at target is reconstructed from the same local tissue/needle bounds;
-its consistency error against the saved optical axis is below 0.00004 mm.
+The script closes the finite jaws, then ramps a small Cartesian command. It writes
+`initial.png` and `final.png` with one left/right row per world, separate eye images
+for world 0, `report.json` with camera and scene metadata, and `render_state.npz`
+with the accepted physical states. This is a scene preview, not a learned-policy
+evaluation. Use a fresh output directory for each configuration.
 
-The 35-degree alternative keeps the original camera poses fixed. Changing only
-the FOV constant inside `auto_view` also moves the camera farther away to fit
-the same bounds, which would largely cancel the intended zoom.
+Inspect the entire needle, jaws and thread in both eyes. Check their sampling and
+occlusion throughout the motion and across the reset variations you intend to
+train. Geometry inside the image frustum can still be hidden by tissue or a tool;
+image coverage alone does not establish metric accuracy or control precision.
 
-[Raw numerical results](camera_sampling.json) include source SHA-256 hashes,
-original numerical camera calibration, all assessed alternatives, and the
-projection assumptions. The saved trajectory was generated by a geometric
-reference controller, not a learned policy. These sampling calculations use
-no new GPU simulation or rendered images.
+## Configure training cameras
 
-`StereoCamera.auto_view(distance_scale=1.0)` retains its conservative generic
-default. `StereoRenderer(auto_distance_scale=0.65)` applies the closer framing
-only when geometry includes an `insertion_plan`. Native tasks forward
-`cfg.camera_distance_scale`; set it to `1.0` to reproduce the previous rig.
-Explicit fitted recording cameras keep their supplied poses. Camera provenance
-records the synthetic distance scale, and checkpoint camera validation must
-reject mismatched image dimensions or optical poses.
+Training and evaluation expose these options through their module CLIs:
+
+| Option | Purpose |
+| --- | --- |
+| `--image-size WIDTH HEIGHT` | Set per-eye resolution. |
+| `--camera-source auto` | Use the synthetic workspace camera pair. |
+| `--camera-distance-scale SCALE` | Change the synthetic pair's distance from the workspace. |
+| `--camera-source recording` | Use the bundled recording's fitted optical cameras. |
+| `--render-appearance surgical` | Render the authored scene and current physical bodies. |
+| `--render-appearance minimal` | Use the simpler diagnostic appearance. |
+
+Higher resolution increases rendering and policy cost. A closer camera magnifies
+the needle but can crop the shaft or tools. Check a new configuration before
+training. `scripts/render_stereo.py --help` lists the preview's own options;
+its resolution flags are `--width` and `--height`, and it uses the default synthetic
+distance scale.
+
+For a fresh recording-camera preview, add `--recording-cameras` to the preview
+command and choose another output directory. These cameras are fitted estimates
+with different optical rotations, not a rectified measured calibration. The
+renderer transforms them into native FEM coordinates using the inverse phantom
+placement. See [recording conventions and material bindings](DATA.md).
+
+Student checkpoints bind image dimensions, optical matrices, camera order,
+temporal history and rendering appearance. Resume or evaluate with the saved
+configuration; changing that contract requires a new student run. For task setup,
+see [Isaac Lab integration](ISAACLAB_INTEGRATION.md), and for parallel rendering
+and training setup, see [performance guidance](PERFORMANCE.md).

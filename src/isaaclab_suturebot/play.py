@@ -10,6 +10,11 @@ from pathlib import Path
 
 def parser():
     result = argparse.ArgumentParser(description=__doc__)
+    result.add_argument(
+        "--control-mode",
+        choices=("free_needle", "physical_grasp"),
+        help="Fresh runs default to physical_grasp; checkpoints restore their recorded control task",
+    )
     result.add_argument("--checkpoint", type=Path, required=True)
     result.add_argument("--controller", choices=("teacher", "student"), default="student")
     result.add_argument("--stage", choices=("approach", "insert", "exit", "extract"), default="exit")
@@ -27,6 +32,11 @@ def parser():
         help="Initial position noise in meters; established stage defaults otherwise",
     )
     result.add_argument("--camera-source", choices=("auto", "recording"), default="auto")
+    result.add_argument(
+        "--render-appearance",
+        choices=("surgical", "minimal"),
+        help="Fresh runs default to surgical; student checkpoints restore their recorded appearance",
+    )
     result.add_argument("--student-inputs", choices=("stereo", "stereo-command"), default="stereo")
     result.add_argument("--screenshot", type=Path, help="Optional PNG of the last displayed native viewport")
     return result
@@ -63,6 +73,8 @@ def main():
         )
     from isaaclab_suturebot.checkpoints import (
         configure_camera,
+        configure_control,
+        configure_render_appearance,
         configure_teacher_observations,
         stereo_observation_metadata,
         validate_checkpoint,
@@ -81,6 +93,8 @@ def main():
         runtime_identity=gate["runtime_identity"],
         camera_source=args.camera_source,
         student_inputs=args.student_inputs if args.controller == "student" else None,
+        render_appearance=args.render_appearance,
+        control_mode=args.control_mode,
     )
 
     from isaaclab.app import launch_simulation
@@ -100,8 +114,10 @@ def main():
     from isaaclab_suturebot.tasks.env_cfg import SutureEnvCfg, SutureStereoEnvCfg
 
     cfg = SutureStereoEnvCfg() if args.controller == "student" else SutureEnvCfg()
+    configure_control(cfg, checkpoint_info, control_mode=args.control_mode)
     configure_camera(cfg, checkpoint_info)
     configure_teacher_observations(cfg, checkpoint_info)
+    configure_render_appearance(cfg, checkpoint_info, appearance=args.render_appearance)
     cfg.scene.num_envs, cfg.sim.device, cfg.seed = 1, args.device, args.seed
     cfg.stage, cfg.camera_source = args.stage, args.camera_source
     cfg.scaling_report = str(args.gate.resolve())
@@ -129,7 +145,9 @@ def main():
             env = RslRlVecEnvWrapper(base, clip_actions=1.0)
             observations = env.get_observations()
             if cfg.stereo:
-                camera = stereo_observation_metadata(base.renderer.camera.metadata(), cfg.stereo_history)
+                camera = stereo_observation_metadata(
+                    base.renderer.camera.metadata(), cfg.stereo_history, appearance=base.renderer.appearance_metadata()
+                )
                 validate_student_camera(checkpoint_info, camera)
             run_cfg = student_config(args.student_inputs) if args.controller == "student" else StatePPORunnerCfg()
             run_cfg.seed, run_cfg.device = args.seed, args.device

@@ -1372,6 +1372,7 @@ source = { editable = "third_party/newton-solver-suturebot" }
 dependencies = [
     { name = "newton", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
     { name = "numpy", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "threadpoolctl", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
     { name = "warp-lang", version = "1.17.0+cu13", source = { url = "https://github.com/NVIDIA/warp/releases/download/v1.17.0/warp_lang-1.17.0%2Bcu13-py3-none-manylinux_2_28_x86_64.whl" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
     { name = "warp-lang", version = "1.17.0+cu13", source = { url = "https://github.com/NVIDIA/warp/releases/download/v1.17.0/warp_lang-1.17.0%2Bcu13-py3-none-manylinux_2_34_aarch64.whl" }, marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
 ]
@@ -1399,6 +1400,7 @@ requires-dist = [
     { name = "pillow", marker = "extra == 'examples'", specifier = ">=11.3" },
     { name = "pyglet", marker = "extra == 'examples'", specifier = ">=2.1.6,<3" },
     { name = "pyopengl", marker = "extra == 'examples'", specifier = ">=3.1.9,<4" },
+    { name = "threadpoolctl", specifier = ">=3.6,<4" },
     { name = "usd-core", marker = "(platform_machine != 'aarch64' and extra == 'examples') or (sys_platform != 'linux' and extra == 'examples')", specifier = ">=26.8,<27" },
     { name = "usd-exchange", marker = "platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'examples'", specifier = ">=3.0.1,<4" },
     { name = "warp-lang", marker = "platform_machine != 'aarch64' and platform_machine != 'x86_64'", specifier = "==1.17.0" },
@@ -2308,6 +2310,15 @@ dependencies = [
 wheels = [
     { url = "https://files.pythonhosted.org/packages/41/69/67ee5dfdea932e1c64a4d5503abad2b6dcf5aeb829cd1207b214d2b581ce/tensordict-0.12.4-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:1655ac424d0df5088bdcf3ded26a53c59b6a33ab634c5218fe24828ec7449a2f", size = 533512, upload-time = "2026-05-22T00:09:24.017Z" },
     { url = "https://files.pythonhosted.org/packages/c2/ff/a46de97c251d369f0e1074fef1c67979953d6f824fa2cfe52ef96e370f81/tensordict-0.12.4-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:299c33bbcbbce4fdd1e84b579ad4f271be17ed4fed005b00168c7c1af0672609", size = 537565, upload-time = "2026-05-22T00:09:26.021Z" },
+]
+
+[[package]]
+name = "threadpoolctl"
+version = "3.6.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/b7/4d/08c89e34946fce2aec4fbb45c9016efd5f4d7f24af8e5d93296e935631d8/threadpoolctl-3.6.0.tar.gz", hash = "sha256:8ab8b4aa3491d812b623328249fab5302a68d2d71745c8a4c719a2fcaba9f44e", size = 21274, upload-time = "2025-03-13T13:49:23.031Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/32/d5/f9a850d79b0851d1d4ef6456097579a9005b31fea68726a4ae5f2d82ddd9/threadpoolctl-3.6.0-py3-none-any.whl", hash = "sha256:43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb", size = 18638, upload-time = "2025-03-13T13:49:21.846Z" },
 ]
 
 [[package]]

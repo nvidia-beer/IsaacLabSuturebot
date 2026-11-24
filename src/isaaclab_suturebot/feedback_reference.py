@@ -98,6 +98,10 @@ class FeedbackReferenceController:
     """
 
     def __init__(self, geometry, config, stage="exit", *, parameters=None):
+        from isaaclab_suturebot.control import require_free_needle
+
+        require_free_needle(geometry, operation="Needle reference controller")
+        require_free_needle(getattr(config, "control_mode", "free_needle"), operation="Needle reference controller")
         if stage not in {"approach", "insert", "exit", "extract"}:
             raise ValueError(f"Unsupported feedback reference stage: {stage}")
         if (
