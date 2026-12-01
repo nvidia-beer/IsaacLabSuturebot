@@ -1,0 +1,76 @@
+#usda 1.0
+(
+    doc = """The light and the render product of the suture scene's path-traced frames (render.py points them at the
+    stage's camera, its resolution and its GPU).
+
+    EndoscopeLamp: the endoscope lights what it sees, a small lamp just behind its lens, brightest along its axis.
+    Its focus dims it towards the edges of the view, as in the dVRK recordings' images. A recording's camera
+    references it as its Lamp.
+    ViewLamp: the lamp of a model's camera, whose 50 degree view is wider than the endoscope's: EndoscopeLamp, spread
+    so that the pad it shows is as bright on average as in the recordings' images.
+    Cavity: the dim light around the scene that the cavity scatters back [nits]; it lights no background.
+    Endoscope: RTX's reference path tracing, 32 samples a frame (its most) and denoised, in which only the endoscope
+    lights the scene: what it does not light is black. Unlike real-time path tracing, which draws the pad black where
+    a reflection sees it, it scatters light under the pad wherever a path meets it. No frame accumulates more: the
+    first, which waits for the scene to load, would otherwise be sharper than the rest."""
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+class SphereLight "EndoscopeLamp" (
+    prepend apiSchemas = ["ShapingAPI"]
+)
+{
+    float inputs:intensity = 2000000
+    float inputs:radius = 0.002
+    float inputs:shaping:cone:angle = 60
+    float inputs:shaping:cone:softness = 0.5
+    float inputs:shaping:focus = 50
+    double3 xformOp:translate = (0, 0, 0.005)
+    uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+
+class SphereLight "ViewLamp" (
+    inherits = </EndoscopeLamp>
+)
+{
+    float inputs:shaping:focus = 20
+}
+
+over "World"
+{
+    def DomeLight "Cavity"
+    {
+        float inputs:intensity = 60
+    }
+}
+
+def Scope "Render"
+{
+    def RenderProduct "Endoscope" (
+        prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1"]
+    )
+    {
+        custom token omni:rtx:rendermode = "PathTracing"
+        custom int omni:rtx:pt:samplesPerIteration = 32
+        custom uint omni:rtx:pt:samplesPerPixel = 32
+        custom bool omni:rtx:pt:denoising:enabled = 1
+        custom token omni:rtx:background:source:type = "color"
+        custom color3f omni:rtx:background:source:color = (0, 0, 0)
+        custom float omni:rtx:rt:ambientLight:intensity = 0
+        custom bool omni:rtx:rt:sss:enabled = 1
+        # ovrtx 0.5 misses transform changes in eco mode, which freezes its frames after 500 of them.
+        custom bool omni:rtx:rt:ecoMode:enabled = 0
+        # The first frame waits for the materials and textures to load.
+        custom token[] omni:rtx:waitForEvents = ["AllLoadingFinished", "OnlyOnFirstRequest"]
+        rel orderedVars = </Render/Vars/LdrColor>
+    }
+
+    def Scope "Vars"
+    {
+        def RenderVar "LdrColor"
+        {
+            uniform string sourceName = "LdrColor"
+        }
+    }
+}

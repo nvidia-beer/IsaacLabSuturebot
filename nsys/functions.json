@@ -1,0 +1,64 @@
+[
+    {
+        "_comment": "The functions Nsight Systems annotates in nsys/profile.sh. Methods only: its annotation breaks classmethods.",
+        "module": "isaaclab.envs.manager_based_rl_env",
+        "functions": ["ManagerBasedRLEnv.step", "ManagerBasedRLEnv._reset_idx"]
+    },
+    {"module": "isaaclab.managers.action_manager", "functions": ["ActionManager.process_action", "ActionManager.apply_action"]},
+    {"module": "isaaclab.managers.observation_manager", "functions": ["ObservationManager.compute"]},
+    {"module": "isaaclab.managers.reward_manager", "functions": ["RewardManager.compute"]},
+    {"module": "isaaclab.managers.termination_manager", "functions": ["TerminationManager.compute"]},
+    {
+        "module": "newton_solver_suturebot._src.solvers.suture",
+        "functions": [
+            "SolverSuture.step",
+            "SolverSuture._attempts",
+            "SolverSuture._add_loads",
+            "SolverSuture._command_tools",
+            "SolverSuture._pose_errors",
+            "SolverSuture._accept",
+            "SolverSuture._keep_events",
+            "SolverSuture.tissue_failures",
+            "SolverSuture.take_tool_targets",
+            "SolverSuture.observe",
+            "SolverSuture.restore"
+        ]
+    },
+    {
+        "module": "newton_solver_suturebot._src.solvers.coupled.coupling",
+        "functions": [
+            "NeedleTissueCoupler.step",
+            "NeedleTissueCoupler._device_trials",
+            "NeedleTissueCoupler._solve_device",
+            "NeedleTissueCoupler._device_outcome",
+            "NeedleTissueCoupler._open_attempt",
+            "NeedleTissueCoupler._begin_attempt",
+            "NeedleTissueCoupler._close_attempt",
+            "NeedleTissueCoupler._take"
+        ]
+    },
+    {"module": "newton_solver_suturebot._src.solvers.coupled.coupling_graph", "functions": ["_CapturedNeedleTrials.solve"]},
+    {
+        "module": "newton_solver_suturebot._src.solvers.coupled.interface.insertion",
+        "functions": [
+            "NeedleTissueInteraction.check_step_resolution",
+            "NeedleTissueInteraction.accept",
+            "NeedleTissueInteraction.retain_trial_forces",
+            "NeedleTissueInteraction._stage_certified_trial",
+            "NeedleTissueInteraction._prepare_device_queries",
+            "NeedleTissueInteraction._material_crossings"
+        ]
+    },
+    {"module": "newton_solver_suturebot._src.solvers.coupled.interface.tunnel_alm", "functions": ["_TunnelALM.add_forces", "_TunnelALM.commit"]},
+    {
+        "module": "newton_solver_suturebot._src.geometry.needle_queries",
+        "functions": [
+            "NeedleQueryGeometry.update",
+            "NeedleQueryGeometry.commit",
+            "NeedleQueryGeometry.point_candidates",
+            "NeedleQueryGeometry.surface_candidates"
+        ]
+    },
+    {"module": "newton_solver_suturebot._src.solvers.thread.worker_thread", "functions": ["WorkerThread.advance", "WorkerThread.add_forces"]},
+    {"module": "newton_solver_suturebot._src.solvers.fem.solver", "functions": ["SolverFEM.step", "SolverFEM.refresh_tangent"]}
+]

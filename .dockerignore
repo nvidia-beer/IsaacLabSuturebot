@@ -11,10 +11,9 @@
 **/dist
 **/build
 **/results
-**/nsys/results
 **/*.nsys-rep
-**/*.ncu-rep
 **/imgui.ini
 docs/media
-docs/validation
 third_party/newton-solver-suturebot/docs/media
+*.pdf
+groot_h_dvrk_isaaclab.md

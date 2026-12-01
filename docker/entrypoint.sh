@@ -8,15 +8,16 @@ for metadata in pyproject.toml uv.lock third_party/newton-solver-suturebot/pypro
     fi
 done
 
-if [[ ${1:-} == --mps ]]; then
-    shift
-    for binary in nvidia-cuda-mps-control nvidia-cuda-mps-server; do
-        if ! command -v "$binary" >/dev/null 2>&1; then
-            printf 'Missing %s. Check NVIDIA Container Toolkit compute support, or omit --mps.\n' "$binary" >&2
-            exit 127
-        fi
-    done
-    set -- python3 /workspace/scripts/with_mps.py "$@"
+ovrtx_bin=/opt/venv/lib/python3.12/site-packages/ovrtx/bin
+ovrtx_cache=$(readlink "$ovrtx_bin/cache")
+export OVRTX_SHADER_CACHE_PATH=${ovrtx_cache%/package}/driver
+mkdir -p "$OVRTX_SHADER_CACHE_PATH"
+if [[ ! -d $ovrtx_cache ]]; then
+    cp -r "$ovrtx_bin/cache.shipped" "$ovrtx_cache.partial"
+    mv "$ovrtx_cache.partial" "$ovrtx_cache"
 fi
+
 if (($# == 0)); then set -- bash; fi
+# A shell at a terminal starts with the menu of the task's commands; the shell follows the chosen one, or Enter.
+if [[ $* == bash && -t 0 && -t 1 ]]; then suturebot || true; fi
 exec "$@"

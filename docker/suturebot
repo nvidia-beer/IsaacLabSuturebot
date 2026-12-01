@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+# The container's shortcut for the needle-insertion task.
+#
+#     suturebot                      choose a command, the checkpoint to play and the arguments from a menu
+#     suturebot train --num_envs 16
+#     suturebot play --num_envs 4 --checkpoint logs/rsl_rl/dvrk_needle_insertion_state/<run>/model_<iteration>.pt
+#
+# Each command runs one program of the checkout with the task's options in front. The arguments after the command
+# are that program's own, so a later --visualizer replaces the default none.
+set -euo pipefail
+cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.."
+
+task=SutureBot-Needle-Insertion-dVRK
+# Where training writes the task's runs: the experiment name of its PPO configuration.
+runs=logs/rsl_rl/dvrk_needle_insertion_state
+# Where the browser shows the frames that a visualizer or the demo streams.
+page=http://localhost:8090
+names=(train play zero demo profile test)
+declare -A what=(
+    [train]="Train the policy with PPO; checkpoints go to logs/rsl_rl/"
+    [play]="Run a trained policy, given --checkpoint"
+    [zero]="Step the task with zero actions"
+    [demo]="The scripted procedure, path-traced as the endoscope sees it"
+    [profile]="Profile the task's steps with Nsight Systems; reports in nsys/results/"
+    [test]="The unit tests"
+)
+# The arguments the menu offers for each command.
+declare -A offered=(
+    [train]="--num_envs 16" [play]="--num_envs 4" [zero]="--num_envs 2 --max_steps 60"
+    [demo]="--save_every 150" [profile]="--num_envs 16" [test]=""
+)
+
+usage() {
+    printf 'Usage: suturebot [COMMAND [ARGUMENTS...]]\n\nCommands of the task %s:\n' "$task"
+    for name in "${names[@]}"; do printf '  %-8s %s\n' "$name" "${what[$name]}"; done
+    printf '\n%s\n%s\n%s\n' \
+        "Without a command, at a terminal, suturebot asks for one, for the checkpoint to play and for the arguments." \
+        "ARGUMENTS go to the program the command runs (suturebot train --help shows them); a later --visualizer" \
+        "replaces the default none."
+}
+
+# pick TITLE ENTER ROW...: asks for one of the rows by its number and sets `picked` to its index; fails on an empty
+# answer, which the prompt calls ENTER.
+pick() {
+    local title=$1 enter=$2 number=0 row answer
+    shift 2
+    printf '%s\n' "$title"
+    for row in "$@"; do printf '  %2d  %s\n' $((++number)) "$row"; done
+    while read -rp "Number [1-$#], Enter $enter: " answer && [[ -n $answer ]]; do
+        if [[ $answer =~ ^[0-9]+$ ]] && ((answer >= 1 && answer <= $#)); then
+            picked=$((answer - 1))
+            return 0
+        fi
+    done
+    return 1
+}
+
+# The last checkpoint of each of the task's ten newest training runs, newest run first.
+checkpoints() {
+    local run model
+    for run in $(printf '%s\n' "$runs"/*/ | sort -r | head -n 10); do
+        model=$(printf '%s\n' "$run"model_*.pt | sort -V | tail -n 1)
+        if [[ -f $model ]]; then printf '%s\n' "$model"; fi
+    done
+}
+
+if (($# == 0)) && [[ -t 0 ]]; then
+    rows=()
+    for name in "${names[@]}"; do rows+=("$(printf '%-8s %s' "$name" "${what[$name]}")"); done
+    pick "Commands of the task $task:" "to leave" "${rows[@]}" || exit 0
+    set -- "${names[$picked]}"
+    if [[ $1 == play ]]; then
+        mapfile -t models < <(checkpoints)
+        if ((${#models[@]} == 0)); then
+            printf 'No checkpoint under %s/: train first.\n' "$runs"
+            exit 0
+        fi
+        pick "Checkpoints, newest run first:" "to leave" "${models[@]}" || exit 0
+        set -- play --checkpoint "$PWD/${models[$picked]}"
+    fi
+    # The container has no display: a visualizer renders offscreen and streams its frames to the browser.
+    view=()
+    if [[ $1 == @(train|play|zero) ]]; then
+        picked=0
+        pick "Picture of the scene, at $page in a browser:" "for OpenGL" \
+            "newton_gl   OpenGL" "newton_rtx  path-traced" "none        no picture" || true
+        case $picked in 0) view=(--visualizer newton_gl) ;; 1) view=(--visualizer newton_rtx) ;; esac
+    fi
+    read -rp "Arguments [${offered[$1]}]: " answer || answer=
+    read -ra arguments <<< "${answer:-${offered[$1]}}"
+    set -- "$@" "${arguments[@]}" "${view[@]}"
+    printf 'suturebot %s\n' "$*"
+    if ((${#view[@]})) || [[ $1 == demo ]]; then printf 'Watch at %s\n' "$page"; fi
+fi
+
+case "${1-}" in
+    -h|--help) usage ;;
+    train|play) exec isaaclab "$1" --rl_library rsl_rl --task "$task" --visualizer none "${@:2}" ;;
+    zero) exec isaaclab zero_agent --task "$task" --visualizer none "${@:2}" ;;
+    demo) exec python scripts/render_demo.py "${@:2}" ;;
+    profile) exec nsys/profile.sh "${@:2}" ;;
+    test) exec python -m pytest -q "${@:2}" ;;
+    *)
+        if (($#)); then printf 'suturebot: unknown command %s\n\n' "$1" >&2; else printf 'suturebot: no command\n\n' >&2; fi
+        usage >&2
+        exit 2 ;;
+esac

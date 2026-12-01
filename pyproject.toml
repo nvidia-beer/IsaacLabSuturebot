@@ -5,7 +5,7 @@ build-backend = "uv_build"
 [project]
 name = "isaaclab-suturebot"
 version = "0.1.0"
-description = "Parallel Newton suturing physics with stereo policy learning for Isaac Lab"
+description = "Isaac Lab needle-insertion task on the SutureBot suture physics."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
@@ -22,16 +22,15 @@ dependencies = [
 
 [project.optional-dependencies]
 isaaclab = ["isaaclab==3.0.0", "torchvision==0.26.0"]
+# The RTX renderer of Isaac Lab's visualizers (``--visualizer newton_rtx``), as pinned by Isaac Lab 3.0.0's extra.
+rtx = ["ovrtx==0.5.1.385782", "ovstage==0.2.1.385922"]
+# The browser stream of the visualizers' frames (WebRTC).
+stream = ["ovstream==0.3.0"]
+# NVTX, with which Nsight Systems annotates the functions it profiles (nsys/profile.sh).
+profiling = ["newton-solver-suturebot[profiling]"]
 
 [project.entry-points."isaaclab.tasks"]
 isaaclab_suturebot = "isaaclab_suturebot.tasks"
-
-[project.scripts]
-suturebot-scale = "isaaclab_suturebot.scaling:main"
-suturebot-train = "isaaclab_suturebot.train:main"
-suturebot-evaluate = "isaaclab_suturebot.evaluate:main"
-suturebot-play = "isaaclab_suturebot.play:main"
-suturebot-data = "isaaclab_suturebot.data:main"
 
 [dependency-groups]
 dev = ["ruff==0.17.3", "pytest>=8.3,<10"]
@@ -45,6 +44,8 @@ newton-solver-suturebot = { path = "third_party/newton-solver-suturebot", editab
 isaaclab = { git = "https://github.com/isaac-sim/IsaacLab.git", rev = "d061bf35a58273ef0cc8aceae76392166f9b7d15", subdirectory = "tools/wheel_builder" }
 torch = { index = "pytorch-cu130" }
 torchvision = { index = "pytorch-cu130" }
+ovrtx = { index = "nvidia" }
+ovstage = { index = "nvidia" }
 warp-lang = [
     { url = "https://github.com/NVIDIA/warp/releases/download/v1.17.0/warp_lang-1.17.0%2Bcu13-py3-none-manylinux_2_34_aarch64.whl", marker = "platform_machine == 'aarch64'" },
     { url = "https://github.com/NVIDIA/warp/releases/download/v1.17.0/warp_lang-1.17.0%2Bcu13-py3-none-manylinux_2_28_x86_64.whl", marker = "platform_machine == 'x86_64'" },
@@ -55,15 +56,42 @@ name = "pytorch-cu130"
 url = "https://download.pytorch.org/whl/cu130"
 explicit = true
 
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com"
+explicit = true
+
 [tool.ruff]
 line-length = 120
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
-ignore = ["E501"]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["isaaclab_suturebot"]
+section-order = [
+    "future",
+    "standard-library",
+    "third-party",
+    "isaaclab",
+    "isaaclab-rl",
+    "isaaclab-tasks",
+    "first-party",
+    "local-folder",
+]
+
+[tool.ruff.lint.isort.sections]
+isaaclab = ["isaaclab", "isaaclab_newton"]
+"isaaclab-rl" = ["isaaclab_rl"]
+"isaaclab-tasks" = ["isaaclab_tasks"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.pyi" = ["F403"]
+
+[tool.ruff.format]
+docstring-code-format = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
-markers = ["integration: runs physical Newton simulation", "cuda: requires an NVIDIA GPU"]
+addopts = "-ra"

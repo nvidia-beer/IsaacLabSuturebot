@@ -1,14 +1,18 @@
-The NVIDIA Isaac Lab arm tutorial provides the reference state-PPO-teacher and
-camera-student-distillation workflow. Local reference: IsaacLabTutorial.
-https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/2026-10.0/train-a-robot-arm/index.html
+Third-party notices
 
-Isaac Lab: Copyright (c) The Isaac Lab Project Developers, BSD-3-Clause.
-RSL-RL: Copyright (c) ETH Zurich and NVIDIA CORPORATION, BSD-3-Clause.
-Newton and newton-solver-suturebot: Apache-2.0. Their source notices and asset
-attribution are preserved in their original packages and the Git submodule.
-
-SutureBot task definitions and recordings: Haworth et al., SutureBot: A Precision
+docs/media/recording_side_by_side.png: the left half is a frame of the SutureBot dataset,
+https://huggingface.co/datasets/jchen396/SutureBot, episode
+tissue_3/1_needle_pickup/20250428-215248-974340 (left endoscope, 5 s in), with a label drawn
+on it. The solver's source inventory identifies the dataset's license as CC-BY-4.0,
+https://creativecommons.org/licenses/by/4.0/. Haworth et al., SutureBot: A Precision
 Framework & Benchmark For Autonomous End-to-End Suturing, NeurIPS 2025.
 https://suturebot.github.io/
-The original dataset is not redistributed by this parent repository. Prepared
-assets remain in the submodule with its THIRD_PARTY_NOTICES and provenance.
+
+Its right half and the other images and videos under docs/media are renderings of scenes of
+newton-solver-suturebot. The sources and licenses of what they show (dVRK instrument models,
+phantom pad, recordings) are in THIRD_PARTY_NOTICES of the Git submodule
+third_party/newton-solver-suturebot.
+
+Isaac Lab (BSD-3-Clause), RSL-RL (BSD-3-Clause), Newton (Apache-2.0) and
+newton-solver-suturebot (Apache-2.0) are dependencies: this repository holds none of their
+source.

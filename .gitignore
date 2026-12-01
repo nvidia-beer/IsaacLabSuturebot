@@ -9,3 +9,12 @@ outputs/
 dist/
 *.egg-info/
 MUJOCO_LOG.TXT
+nsys/results/
+imgui.ini
+/*.pdf
+/groot_h_dvrk_isaaclab.md
+.agents/
+.aws/
+.claude/
+.codex/
+.cursor/

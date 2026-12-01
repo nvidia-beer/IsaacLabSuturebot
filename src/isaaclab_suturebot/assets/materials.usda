@@ -1,0 +1,109 @@
+#usda 1.0
+(
+    doc = """The MDL materials of the suture scene's path-traced frames (render.py binds them by name).
+
+    Pad: OmniSurface subsurface scattering, the silicone of the dVRK phantom's images. Its radius (mean free path)
+    of 1.0, 0.5 and 0.35 mm lets red light travel deepest, under a wet specular coat with the bumps of
+    textures/pad_normal.png, which covers 2 cm of the pad: its texture coordinates are in metres.
+    Nickel: OmniSurface metal, a GGX microfacet conductor. Its base colour is nickel's reflectance; the specular
+    colour only tints the edges.
+    Shaft: OmniPBR, black and not metallic: the metallic map has no influence.
+    Thread: OmniPBR, the dark violet of a braided suture.
+    Colours are linear."""
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "World"
+{
+    def Scope "Looks"
+    {
+        def Material "Pad"
+        {
+            token outputs:mdl:surface.connect = </World/Looks/Pad/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </World/Looks/Pad/Shader.outputs:out>
+            token outputs:mdl:displacement.connect = </World/Looks/Pad/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniSurface.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniSurface"
+                float inputs:diffuse_reflection_weight = 1
+                color3f inputs:diffuse_reflection_color = (0.7, 0.29, 0.23)
+                bool inputs:enable_diffuse_transmission = 1
+                float inputs:subsurface_weight = 1
+                color3f inputs:subsurface_transmission_color = (0.7, 0.29, 0.23)
+                color3f inputs:subsurface_scattering_color = (1.0, 0.5, 0.35)
+                float inputs:subsurface_scale = 0.001
+                float inputs:specular_reflection_weight = 1
+                float inputs:specular_reflection_roughness = 0.22
+                float inputs:specular_reflection_ior = 1.4
+                asset inputs:geometry_normal_image = @./textures/pad_normal.png@ (
+                    colorSpace = "raw"
+                )
+                uniform float inputs:uvw_s_scale = 50
+                uniform float inputs:uvw_t_scale = 50
+                token outputs:out
+            }
+        }
+
+        def Material "Nickel"
+        {
+            token outputs:mdl:surface.connect = </World/Looks/Nickel/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </World/Looks/Nickel/Shader.outputs:out>
+            token outputs:mdl:displacement.connect = </World/Looks/Nickel/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniSurface.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniSurface"
+                float inputs:metalness = 1
+                float inputs:diffuse_reflection_weight = 1
+                color3f inputs:diffuse_reflection_color = (0.66, 0.609, 0.526)
+                float inputs:specular_reflection_weight = 1
+                color3f inputs:specular_reflection_color = (0.85, 0.84, 0.8)
+                float inputs:specular_reflection_roughness = 0.32
+                token outputs:out
+            }
+        }
+
+        def Material "Shaft"
+        {
+            token outputs:mdl:surface.connect = </World/Looks/Shaft/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </World/Looks/Shaft/Shader.outputs:out>
+            token outputs:mdl:displacement.connect = </World/Looks/Shaft/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                color3f inputs:diffuse_color_constant = (0.012, 0.012, 0.014)
+                float inputs:reflection_roughness_constant = 0.3
+                float inputs:metallic_constant = 0
+                float inputs:metallic_texture_influence = 0
+                float inputs:specular_level = 0.5
+                token outputs:out
+            }
+        }
+
+        def Material "Thread"
+        {
+            token outputs:mdl:surface.connect = </World/Looks/Thread/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </World/Looks/Thread/Shader.outputs:out>
+            token outputs:mdl:displacement.connect = </World/Looks/Thread/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                color3f inputs:diffuse_color_constant = (0.03, 0.008, 0.07)
+                float inputs:reflection_roughness_constant = 0.45
+                token outputs:out
+            }
+        }
+    }
+}

@@ -1,169 +1,127 @@
-"""Isaac Lab Newton manager for independently solved coupled suturing worlds.
+"""Isaac Lab's Newton manager for the suture worlds: one ``SolverSuture`` steps the world of every environment.
 
-Each worker runs the source MuJoCo needle plus custom FEM tissue solver. Isaac
-Lab calls this manager through its ordinary physics lifecycle. The canonical
-Newton model mirrors accepted worker states for scene queries/visualization;
-no second solver integrates that mirror. Host IPC prevents CUDA graph capture.
+The task's prestartup event gives the manager the scene of one world and the place of each environment's world
+(:meth:`NewtonSutureManager.add_worlds`). When Isaac Lab finalizes its Newton model, the manager puts a world of that
+scene at each place and then builds the solver from the finished model, whose state becomes Isaac Lab's. The solver
+finds its own contacts and steps a frame from its target arrays, which the task's action writes. Its frame runs on the
+host between kernels, so it is not captured in a CUDA graph. The worlds that the task's reset event marks in Isaac
+Lab's reset mask are put back to their start by the solver.
 """
 
 from __future__ import annotations
 
 import newton
-import numpy as np
 import warp as wp
-from isaaclab.utils import configclass
-from isaaclab_newton.physics import NewtonManager, NewtonSolverCfg
-from newton.solvers import SolverBase
 
-from isaaclab_suturebot.control import action_dimension, validate_control_mode
+from isaaclab_newton.physics import NewtonManager
 
 
-class SutureWorkerSolver(SolverBase):
-    """Dispatch one synchronous physics interval to concurrent coupled solvers."""
+def _keep_newton_image_panel() -> None:
+    """Let Newton's viewer draw its own image panel.
 
-    def __init__(self, model, pool):
-        super().__init__(model)
-        self.pool = pool
-        self.control_mode = validate_control_mode(getattr(pool.config, "control_mode", "free_needle"))
-        self.actions = np.zeros((pool.num_envs, action_dimension(self.control_mode)), dtype=np.float32)
-        self.observations = pool.observe()
-        self.step_count = 0
-
-    def synchronize_state(self, state) -> None:
-        positions = np.asarray([obs["tissue_positions"] for obs in self.observations], dtype=np.float32)
-        velocities = np.asarray([obs["tissue_velocities"] for obs in self.observations], dtype=np.float32)
-        if self.control_mode == "physical_grasp":
-            poses = np.asarray([obs["rigid_body_poses"] for obs in self.observations], dtype=np.float32)
-            twists = np.asarray([obs["rigid_body_velocities"] for obs in self.observations], dtype=np.float32)
-            if (
-                poses.ndim != 3
-                or poses.shape[0] != self.pool.num_envs
-                or poses.shape[-1] != 7
-                or twists.shape != (*poses.shape[:2], 6)
-            ):
-                raise ValueError("Physical grasp requires independent [world,body,pose/twist] state")
-            poses, twists = poses.reshape(-1, 7), twists.reshape(-1, 6)
-        else:
-            poses = np.asarray([obs["needle_pose"] for obs in self.observations], dtype=np.float32)
-            twists = np.asarray([obs["needle_velocity"] for obs in self.observations], dtype=np.float32)
-        if poses.shape != (self.model.body_count, 7) or not np.isfinite(poses).all() or not np.isfinite(twists).all():
-            raise ValueError("Worker body state must match the explicit native mirror layout")
-        state.particle_q.assign(positions.reshape(-1, 3))
-        state.particle_qd.assign(velocities.reshape(-1, 3))
-        state.body_q.assign(poses)
-        state.body_qd.assign(twists)
-        # Each mirrored body is a free joint. Keeping q synchronized also makes
-        # generic Newton FK consistent with the solver's accepted body pose.
-        state.joint_q.assign(poses.reshape(-1))
-        state.joint_qd.assign(twists.reshape(-1))
-
-    def step(self, state_in, state_out, control, contacts, dt):
-        if not np.isclose(dt, self.pool.config.frame_dt, rtol=1e-6, atol=1e-9):
-            raise ValueError("Isaac Lab physics timestep must equal the worker control interval.")
-        self.observations = self.pool.step(self.actions)
-        self.synchronize_state(state_out)
-        self.step_count += 1
-
-    def reset_worlds(self, ids):
-        ids = list(map(int, ids))
-        if ids:
-            result = self.pool.reset(ids)
-            for env_id, observation in zip(ids, result, strict=True):
-                self.observations[env_id] = observation
-                self.actions[env_id] = 0
-
-
-def populate_worker_worlds(builder, geometry, num_envs, *, control_mode):
-    """Mirror explicit body order without imposing physical joints or attachments.
-
-    These free kinematic bodies are only state mirrors; worker MuJoCo joints
-    and contact forces exclusively determine the accepted poses. Original needle/tool CAD is attached to the corresponding independent
-    mirror bodies for inspection. The separate stereo model also displays the
-    physical thread; this native mirror retains only active tissue particles.
+    Isaac Lab 3.0.0's Newton viewer replaces the panel's ``draw`` with one of Newton 1.6's signature; the solver needs
+    Newton 1.8, which calls it with more arguments, so that viewer would fail on every frame.
     """
-    from isaaclab_suturebot.rendering import populate_render_worlds
+    from isaaclab_visualizers.newton.newton_visualizer import _NewtonViewerUIMixin
 
-    if validate_control_mode(control_mode) == "free_needle":
-        populate_render_worlds(builder, geometry, num_envs)
-        return
-    labels = geometry["rigid_body_labels"]
-    poses = np.asarray(geometry["rigid_body_rest_poses"], dtype=np.float32)
-    needle_index = geometry["needle_body_index"]
-    if not labels or len(set(labels)) != len(labels) or poses.shape != (len(labels), 7) or not np.isfinite(poses).all():
-        raise ValueError("Physical grasp geometry requires unique body labels and finite rest poses")
-    if type(needle_index) is not int or not 0 <= needle_index < len(labels):
-        raise ValueError("Physical grasp geometry requires an explicit needle body index")
-    rest = np.asarray(geometry["tissue_rest_positions"], dtype=np.float32)
-    triangles = np.asarray(geometry["tissue_triangles"], dtype=np.int32)
-    from isaaclab_suturebot.visual_scene import load_dvrk_tool, load_needle_visual, physical_tool_parts
+    _NewtonViewerUIMixin._patch_image_logger = lambda self: None
 
-    needle = load_needle_visual(geometry.get("needle_visual_asset"))
-    body_meshes = {index: [] for index in range(len(labels))}
-    body_meshes[needle_index].extend(mesh.to_newton_mesh() for mesh in needle.meshes)
-    for assembly in geometry.get("grippers", []):
-        asset = load_dvrk_tool(
-            instrument=assembly["instrument"],
-            jaw_opening=0,
-            shaft_length_m=assembly.get("parameters", {}).get("shaft_length_m"),
-        )
-        for index, mesh in physical_tool_parts(asset, assembly, body_count=len(labels)):
-            body_meshes[index].append(mesh.to_newton_mesh())
-    shape_cfg = newton.ModelBuilder.ShapeConfig(density=0.0, has_shape_collision=False, has_particle_collision=False)
-    for env_id in range(num_envs):
-        builder.begin_world()
-        offset = builder.particle_count
-        builder.add_particles(rest, np.zeros_like(rest), np.zeros(len(rest)))
-        builder.add_triangles(*(triangles + offset).T, color=(0.73, 0.39, 0.43))
-        for index, (label, pose) in enumerate(zip(labels, poses, strict=True)):
-            body = builder.add_body(
-                xform=wp.transform(wp.vec3(pose[:3]), wp.quat(pose[3:])),
-                is_kinematic=True,
-                label=f"{label}_{env_id}",
-            )
-            for mesh in body_meshes[index]:
-                # Mesh-authored metallic/roughness materials reach Newton GL;
-                # no collision capsule chain remains visible over needle CAD.
-                builder.add_shape_mesh(body, mesh=mesh, cfg=shape_cfg)
-        builder.end_world()
+
+_keep_newton_image_panel()
 
 
 class NewtonSutureManager(NewtonManager):
-    """Select the concurrent MuJoCo/custom-FEM adapter using solver_cfg.class_type."""
+    """Newton manager whose solver is the ``SolverSuture`` of every environment's suture world."""
 
-    _pool = None
+    # Set by add_worlds: the scene's config, its world and solver settings and, until the model holds the worlds, a
+    # builder of one world and the place of each environment's world [m].
+    config = world = settings = builder = places = None
+    # The solver of every world, how many frames it has stepped and how many times worlds were put back.
+    solver = None
+    frames = resets = 0
 
     @classmethod
-    def register_pool(cls, pool):
-        if cls._pool is not None and cls._pool is not pool:
-            raise RuntimeError("Another suturing pool is already registered.")
-        cls._pool = pool
+    def add_worlds(cls, config, places) -> None:
+        """Make the scene of ``config`` once; the model will hold one world of it at each of ``places`` [m]."""
+        from newton_solver_suturebot import add_suture_world, suture_world
+
+        from isaaclab_suturebot.display import add_display
+
+        world, NewtonSutureManager.settings = suture_world(config)
+        NewtonSutureManager.builder = newton.ModelBuilder()
+        NewtonSutureManager.world = add_suture_world(NewtonSutureManager.builder, world)
+        add_display(NewtonSutureManager.builder, NewtonSutureManager.world)
+        NewtonSutureManager.config, NewtonSutureManager.places = config, places
 
     @classmethod
-    def _build_solver(cls, model, solver_cfg):
-        if cls._pool is None:
-            raise RuntimeError("Register the physical worker pool during environment scene setup.")
-        NewtonManager._solver = SutureWorkerSolver(model, cls._pool)
+    def _prepare_builder_for_finalize(cls, builder: newton.ModelBuilder) -> None:
+        if cls.world is None:
+            raise RuntimeError("No suture world was added: the task's prestartup event adds it")
+        if builder.world_count or builder.body_count or builder.particle_count:
+            raise RuntimeError("The suture worlds are the whole model: the Isaac Lab scene must have no assets")
+        # Each world's labels under its environment's prim path: the visualizers map bodies by labels unique to a world.
+        for index, place in enumerate(cls.places):
+            builder.begin_world()
+            builder.add_builder(
+                cls.builder,
+                xform=wp.transform(tuple(map(float, place)), wp.quat_identity()),
+                label_prefix=f"/World/envs/env_{index}",
+            )
+            builder.end_world()
+        # The model has the worlds now; where each stands is the solver's ``origins``.
+        NewtonSutureManager.builder = NewtonSutureManager.places = None
+        # Isaac Lab's backend reads the deformable groups of Newton 1.6; Newton 1.8 has none.
+        for family in ("cloth", "soft"):
+            for field in ("label", "particle_start", "particle_end"):
+                if not hasattr(builder, f"_{family}_{field}"):
+                    setattr(builder, f"_{family}_{field}", [])
+
+    @classmethod
+    def _build_solver(cls, model: newton.Model, solver_cfg) -> None:
+        from newton_solver_suturebot import SolverSuture
+
+        if cls._solver_dt != cls.settings.frame_dt:
+            raise ValueError(f"A physics step must be one frame of the suture solver, {cls.settings.frame_dt} s")
+        NewtonSutureManager.solver = SolverSuture(model, cls.world, cls.settings)
+        # Isaac Lab's state is the solver's own, as in the solver's examples: a frame copies no state in or out.
+        cls.backend.state_0 = NewtonSutureManager.solver.state
+        NewtonSutureManager.frames = 0
+        NewtonManager._solver = NewtonSutureManager.solver
         NewtonManager._use_single_state = True
         NewtonManager._needs_collision_pipeline = False
         NewtonManager._supports_rigid_body_force_input = False
 
     @classmethod
-    def _eval_fk_impl(cls, world_reset_mask, fk_mask):
-        # Worker state is authoritative; this sync does not advance physics.
-        cls._solver.synchronize_state(cls.backend.state_0)
+    def _run_solver_substeps(cls, contacts) -> None:
+        """One frame of every world, without Isaac Lab's force staging and clearing.
+
+        The solver's frame writes ``body_f`` and ``particle_f`` of the state itself; nothing applies outside forces.
+        """
+        state = cls.backend.state_0
+        NewtonSutureManager.solver.step(state, state, None, None, cls._solver_dt)
+        NewtonSutureManager.frames += 1
 
     @classmethod
-    def _supports_cuda_graph_capture(cls):
+    def _reset_solver_internals(cls, world_mask) -> None:
+        """Put the worlds of Isaac Lab's reset mask back to their start: ``invalidate_body_state`` marks them on the
+        device and ``forward`` or the next step calls this."""
+        NewtonSutureManager.solver.reset(cls.backend.state_0, world_mask)
+        NewtonSutureManager.resets += 1
+
+    @classmethod
+    def _eval_fk_impl(cls, world_reset_mask, fk_mask) -> None:
+        """Nothing: the solver's poses are its own, and kinematics from the joints would move its tools."""
+
+    @classmethod
+    def _supports_cuda_graph_capture(cls) -> bool:
+        """No: the solver's frame runs on the host between kernels, so Isaac Lab steps it without a graph."""
         return False
 
     @classmethod
-    def _solver_specific_clear(cls):
-        if cls._pool is not None:
-            cls._pool.close()
-        cls._pool = None
-
-
-@configclass
-class SutureSolverCfg(NewtonSolverCfg):
-    class_type: type = NewtonSutureManager
-    solver_type: str = "suturebot_mujoco_fem_workers"
+    def _solver_specific_clear(cls) -> None:
+        solver = NewtonSutureManager.solver
+        NewtonSutureManager.solver = NewtonSutureManager.config = NewtonSutureManager.world = None
+        NewtonSutureManager.settings = NewtonSutureManager.builder = NewtonSutureManager.places = None
+        NewtonSutureManager.frames = NewtonSutureManager.resets = 0
+        if solver is not None:
+            solver.close()
