@@ -20,12 +20,12 @@ frames, four per environment step. The project follows the form of
 
 | Needle insertion and extraction (`fem_needle_grasp`) | Tissue pinch (`fem_tool_tissue`) |
 | --- | --- |
-| <a href="docs/media/needle_grasp_rtx.mp4"><img src="docs/media/needle_grasp_rtx.jpg" width="100%" alt="The needle driver driving the needle through the pad, path-traced"></a> | <a href="docs/media/tool_tissue_pinch_rtx.mp4"><img src="docs/media/tool_tissue_pinch_rtx.jpg" width="100%" alt="The jaws pinching a ridge of the pad and lifting it, path-traced"></a> |
+| <a href="docs/media/needle_grasp_rtx.mp4"><img src="docs/media/needle_grasp_rtx.gif" width="100%" alt="The needle driver driving the needle through the pad, path-traced"></a> | <a href="docs/media/tool_tissue_pinch_rtx.mp4"><img src="docs/media/tool_tissue_pinch_rtx.gif" width="100%" alt="The jaws pinching a ridge of the pad and lifting it, path-traced"></a> |
 
-*The solver's examples path-traced with OVRTX (click for the videos): the needle driven through the pad, let go,
-taken by its tip and pulled out with its thread; the jaws pinching a ridge of the pad and lifting it. The videos
-play at 60 frames a second of simulated time. Each 960×540 frame was rendered offline, physics included, in
-about 1.7 s (needle) and 1.0 s (pinch).*
+*The solver's examples path-traced with OVRTX: the needle driven through the pad, let go, taken by its tip and
+pulled out with its thread; the jaws pinching a ridge of the pad and lifting it. The animations play in the
+simulation's own time, 15 frames a second at 640×360; click one for its video, 60 frames a second at 960×540. Each
+frame of the videos was rendered offline, physics included, in about 1.7 s (needle) and 1.0 s (pinch).*
 
 ## Project
 
