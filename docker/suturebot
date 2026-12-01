@@ -20,14 +20,14 @@ declare -A what=(
     [train]="Train the policy with PPO; checkpoints go to logs/rsl_rl/"
     [play]="Run a trained policy, given --checkpoint"
     [zero]="Step the task with zero actions"
-    [demo]="The scripted procedure, path-traced as the endoscope sees it"
+    [demo]="The scripted procedure as a picture: OpenGL, or path-traced as the endoscope sees it"
     [profile]="Profile the task's steps with Nsight Systems; reports in nsys/results/"
     [test]="The unit tests"
 )
 # The arguments the menu offers for each command.
 declare -A offered=(
     [train]="--num_envs 16" [play]="--num_envs 4" [zero]="--num_envs 2 --max_steps 60"
-    [demo]="--save_every 150" [profile]="--num_envs 16" [test]=""
+    [demo]="" [profile]="--num_envs 16" [test]=""
 )
 
 usage() {
@@ -80,12 +80,18 @@ if (($# == 0)) && [[ -t 0 ]]; then
     fi
     # The container has no display: a visualizer renders offscreen and streams its frames to the browser.
     view=()
-    if [[ $1 == @(train|play|zero) ]]; then
-        picked=0
-        pick "Picture of the scene, at $page in a browser:" "for OpenGL" \
-            "newton_gl   OpenGL" "newton_rtx  path-traced" "none        no picture" || true
-        case $picked in 0) view=(--visualizer newton_gl) ;; 1) view=(--visualizer newton_rtx) ;; esac
-    fi
+    picked=0
+    case $1 in
+        train|play|zero)
+            pick "Picture of the scene, at $page in a browser:" "for OpenGL" \
+                "newton_gl   OpenGL" "newton_rtx  path-traced" "none        no picture" || true
+            case $picked in 0) view=(--visualizer newton_gl) ;; 1) view=(--visualizer newton_rtx) ;; esac ;;
+        demo)
+            # Without a visualizer the demo path-traces its own frames.
+            pick "Picture of the scene, at $page in a browser:" "for OpenGL" \
+                "newton_gl   OpenGL" "path-traced as the endoscope sees it" || true
+            if ((picked == 0)); then view=(--visualizer newton_gl); fi ;;
+    esac
     read -rp "Arguments [${offered[$1]}]: " answer || answer=
     read -ra arguments <<< "${answer:-${offered[$1]}}"
     set -- "$@" "${arguments[@]}" "${view[@]}"

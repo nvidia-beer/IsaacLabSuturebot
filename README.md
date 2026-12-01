@@ -104,7 +104,8 @@ OVRTX as the endoscope of the dVRK recordings sees it:
 ```
 
 Open <http://localhost:8090> and click Connect. The demo writes the USD stage it renders to
-`outputs/render/stage.usda` and, every 150 frames, a frame beside it.
+`outputs/render/stage.usda` and, every 150 frames, a frame beside it. `./docker/run.sh demo --visualizer newton_gl`
+shows the same procedure in Isaac Lab's OpenGL viewer instead, which is faster and writes nothing.
 
 The solver's own examples and the measured motion of a dVRK recording render the same way, each frame saved as a PNG
 under `outputs/`:
@@ -201,7 +202,7 @@ src/isaaclab_suturebot/
   tasks/needle_insertion/config/dvrk/env_cfg.py   state task
   tasks/needle_insertion/config/dvrk/agents/      RSL-RL PPO config
   tasks/needle_insertion/mdp/                     actions, targets, observations, rewards, terminations, curriculum
-scripts/render_demo.py                            the path-traced demo of the scripted procedure
+scripts/render_demo.py                            the demo of the scripted procedure, path-traced or in OpenGL
 scripts/render_example.py                         a solver example, path-traced
 scripts/render_recording.py                       a dVRK recording's measured motion, path-traced
 scripts/pad_normal_map.py                         writes the pad's normal map

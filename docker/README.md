@@ -28,7 +28,7 @@ to http://localhost:8090. A shell follows the command, or an empty answer. In th
 | `train` | `isaaclab train --rl_library rsl_rl --task SutureBot-Needle-Insertion-dVRK --visualizer none` |
 | `play` | `isaaclab play --rl_library rsl_rl --task SutureBot-Needle-Insertion-dVRK --visualizer none`, given `--checkpoint` |
 | `zero` | `isaaclab zero_agent --task SutureBot-Needle-Insertion-dVRK --visualizer none` |
-| `demo` | `python scripts/render_demo.py`: the scene's scripted procedure, path-traced as the endoscope sees it |
+| `demo` | `python scripts/render_demo.py`: the scene's scripted procedure, path-traced as the endoscope sees it, or drawn in OpenGL with `--visualizer newton_gl` |
 | `profile` | `nsys/profile.sh`: the task's steps under Nsight Systems (see [Profiling](#profiling)) |
 | `test` | `python -m pytest -q` |
 

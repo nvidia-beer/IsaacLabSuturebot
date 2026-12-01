@@ -98,6 +98,10 @@ def test_the_menu_asks_for_a_picture_and_says_where_to_watch_it(tmp_path):
         stepped = _run(command, environment, typed=f"3\n{typed}\n").stdout.splitlines()
         assert stepped[-1].endswith(f"--visualizer none --num_envs 2 --max_steps 60{picture}"), typed
         assert ("Watch at http://localhost:8090" in stepped) == bool(picture), typed
-    # The demo streams by itself; the unit tests show nothing.
-    assert "Watch at http://localhost:8090" in _run(command, environment, typed="4\n\n").stdout
+    # The demo is the fourth command: OpenGL by Enter, or its own path-traced frames; it always has a picture.
+    for typed, picture in (("\n", " --visualizer newton_gl"), ("2\n", "")):
+        shown = _run(command, environment, typed=f"4\n{typed}\n").stdout.splitlines()
+        assert shown[-1] == f"python scripts/render_demo.py{picture}", typed
+        assert "Watch at http://localhost:8090" in shown, typed
+    # The unit tests show nothing.
     assert "Watch at" not in _run(command, environment, typed="6\n\n").stdout
